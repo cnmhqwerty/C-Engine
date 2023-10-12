@@ -7,7 +7,7 @@ namespace Physics
 {
 	void PhysicsHello()
 	{
-		std::cout << "hello from physics team member 1" << std::endl;
+		std::cout << "hello from physics team member Josh Spurgeon" << std::endl;
 		std::cout << "hello from physics team member 2" << std::endl;
 		std::cout << "hello from physics team member 3" << std::endl;
 		std::cout << "hello from physics team member 4" << std::endl;

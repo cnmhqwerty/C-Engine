@@ -15,5 +15,6 @@ namespace Runtime
 		std::cout << "hello from architecture team member: James Ellicott" << std::endl;
 		std::cout << "hello from architecture team member: Maya Ashton" << std::endl;
 		std::cout << "hello from architecture team member: Juan-Luke!!!!!" << std::endl;
+		std::cout << "hello from architecture team member: Josh Murray ;)" << std::endl;
 	}
 }

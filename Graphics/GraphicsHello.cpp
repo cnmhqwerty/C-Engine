@@ -8,7 +8,7 @@ namespace Graphics
 	void GraphicsHello()
 	{
 		std::cout << "hello from graphics kunish" << std::endl;
-		std::cout << "hello from graphics tom" << std::endl;
+		std::cout << "hello from graphics tom austin" << std::endl;
 		std::cout << "hello from graphics team member 3" << std::endl;
 		std::cout << "hello from graphics team member 4" << std::endl;
 		std::cout << "hello from graphics team member 5" << std::endl;

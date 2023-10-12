@@ -8,7 +8,7 @@ namespace Audio
 	void AudioHello()
 	{
 		std::cout << "hello from audio team member 1" << std::endl;
-		std::cout << "hello from audio team member 2" << std::endl;
+		std::cout << "hello from audio team member Rory" << std::endl;
 		std::cout << "hello from audio team member 3" << std::endl;
 		std::cout << "hello from audio team member 4" << std::endl;
 		std::cout << "hello from audio team member 5" << std::endl;

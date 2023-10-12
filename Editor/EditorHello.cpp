@@ -5,7 +5,6 @@
 
 namespace Editor
 {
-	#pragma region breakFaybian
 	void EditorHello()
 	{
 		std::cout << "hello from Chloe!" << std::endl;
@@ -16,5 +15,4 @@ namespace Editor
 		std::cout << "hello from Dawood!" << std::endl;
 
 	}
-	#pragma endRegion
 }

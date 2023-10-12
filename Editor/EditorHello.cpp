@@ -7,7 +7,7 @@ namespace Editor
 {
 	void EditorHello()
 	{
-		std::cout << "hello from editor team member 1" << std::endl;
+		std::cout << "hello from Chloe" << std::endl;
 		std::cout << "hello from editor team member 2" << std::endl;
 		std::cout << "hello from editor team member 3" << std::endl;
 		std::cout << "hello from editor team member 4" << std::endl;

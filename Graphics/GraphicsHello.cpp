@@ -10,7 +10,7 @@ namespace Graphics
 		std::cout << "hello from graphics kunish" << std::endl;
 		std::cout << "hello from graphics tom" << std::endl;
 		std::cout << "hello from graphics team member 3" << std::endl;
-		std::cout << "hello from graphics michal" << std::endl;
+		std::cout << "hello from graphics michal!" << std::endl;
 		std::cout << "hello from graphics team member 5" << std::endl;
 		std::cout << "hello from graphics team member 6" << std::endl;
 	}

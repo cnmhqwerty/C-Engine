@@ -12,6 +12,6 @@ namespace Editor
 		std::cout << "hello from editor team member 3" << std::endl;
 		std::cout << "hello from editor team member 4" << std::endl;
 		std::cout << "hello from editor team member 5" << std::endl;
-		std::cout << "hello from editor team member 6" << std::endl;
+		std::cout << "hello from editor team member Dawood" << std::endl;
 	}
 }

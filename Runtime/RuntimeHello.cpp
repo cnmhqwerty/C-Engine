@@ -7,7 +7,7 @@ namespace Runtime
 {
 	void RuntimeHello()
 	{
-		std::cout << "hello from architecture team member 1" << std::endl;
+		std::cout << "hello from architecture team member Mike Cooke" << std::endl;
 		std::cout << "hello from architecture team member 2" << std::endl;
 		std::cout << "hello from architecture team member 3" << std::endl;
 		std::cout << "hello from architecture team member 4" << std::endl;

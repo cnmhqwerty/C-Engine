@@ -128,6 +128,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Audio.h" />
     <ClInclude Include="Editor.h" />
     <ClInclude Include="EditVariables.h" />
     <ClInclude Include="Hierarchy.h" />
@@ -140,6 +141,7 @@
     <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Audio.cpp" />
     <ClCompile Include="EditorHello.cpp" />
     <ClCompile Include="EditVariables.cpp" />
     <ClCompile Include="Hierarchy.cpp" />

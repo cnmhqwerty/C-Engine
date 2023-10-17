@@ -1,7 +1,11 @@
 ﻿#pragma once
 
-class Hierarchy_cpp
+namespace Editor
 {
-public:
-    
-};
+    class Hierarchy
+    {
+    public:
+        Hierarchy();
+        virtual ~Hierarchy();
+    };
+}

@@ -31,6 +31,7 @@ int main(int argc, char* argv[])
 	// engine configuration
 #elif _EDITOR
 	// editor configuration
+	Editor::SetupVariableInput();
 	Editor::RunDemo();
 #endif
 

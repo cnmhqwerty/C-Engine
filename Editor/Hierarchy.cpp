@@ -174,6 +174,8 @@ void Editor::RunDemo()
             ImGui::End();
         }
 
+        Editor::InputVar();
+
         // Rendering
         ImGui::Render();
         int display_w, display_h;

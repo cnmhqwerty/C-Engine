@@ -45,6 +45,9 @@
     <ClInclude Include="imgui-docking\imstb_truetype.h">
       <Filter>ImGUI</Filter>
     </ClInclude>
+    <ClInclude Include="EditVariables.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EditorHello.cpp">
@@ -73,6 +76,9 @@
     </ClCompile>
     <ClCompile Include="imgui-docking\backends\imgui_impl_glfw.cpp">
       <Filter>ImGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="EditVariables.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -7,6 +7,9 @@ namespace Input
 {
 	void InputHello()
 	{
+		std::cout << "hello from input team leader Molly!" << std::endl;
 		std::cout << "hello from joe" << std::endl;
+		std::cout << "hello from lewis" << std::endl;
+		std::cout << "hello from ben" << std::endl;
 	}
 }

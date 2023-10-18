@@ -7,7 +7,7 @@ Editor::Audio::Audio()
 {
 	if (ImGui::Begin("Audio")) 
 	{
-
+		ImGui::Checkbox("Mute",&isMuted);
 	}ImGui::End();
 }
 

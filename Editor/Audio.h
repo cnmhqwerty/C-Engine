@@ -7,5 +7,7 @@ namespace Editor
 	public:
 		Audio();
 		virtual ~Audio();
+
+		bool isMuted;
 	};
 }

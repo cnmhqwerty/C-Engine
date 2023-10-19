@@ -22,7 +22,7 @@ int main(int argc, char* argv[])
 {
 	std::cout << "hello, world\n my name Thomas The Thnak Enghyne\n Gis a quid";
 	Audio::AudioHello();
-	Editor::EditorHello();
+	//Editor::EditorHello();
 	Graphics::GraphicsHello();
 	Input::InputHello();
 	Physics::PhysicsHello();
@@ -36,8 +36,8 @@ int main(int argc, char* argv[])
 	// engine configuration
 #elif _EDITOR
 	// editor configuration
-	editVar.SetupVariableInput();
-	Editor::RunDemo();
+	//editVar.SetupVariableInput(); // HL  - commented these out, they are not in the main branch
+	//Editor::RunDemo();
 #endif
 
 }

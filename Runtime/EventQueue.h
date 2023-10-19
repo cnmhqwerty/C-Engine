@@ -1,18 +1,23 @@
 #pragma once
 #include "Event.h"
 
-class EventQueue {
-public:
-    EventNode* head;
+namespace Runtime
+{
+	class EventQueue
+	{
+	private:
+		static int head;
+		static int tail;
+		static const int MAX_QUEUE = 16;
+		static EventNode queue[MAX_QUEUE];
 
-    EventNode() 
-    {
-        this->head = nullptr;
-    }
+	public:
+		static void init() 
+		{
+			head = 0;
+			tail = 0;
+		}
 
-    void AddEvent(int data) {
-        EventNode* newEvent = new EventNode(data);
-        newEvent->next = this->head;
-        this->head = newEvent;
-    }
-};
+	
+	};
+}

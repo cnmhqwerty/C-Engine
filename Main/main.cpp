@@ -36,8 +36,8 @@ int main(int argc, char* argv[])
 	// engine configuration
 #elif _EDITOR
 	// editor configuration
-	//editVar.SetupVariableInput(); // HL  - commented these out, they are not in the main branch
-	//Editor::RunDemo();
+	editVar.SetupVariableInput();
+	Editor::RunDemo();
 #endif
 
 }

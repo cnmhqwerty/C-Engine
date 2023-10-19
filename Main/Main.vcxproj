@@ -274,7 +274,7 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;glfw3.lib;opengl32.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Debug;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\Graphics\SDL\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Debug;..\graphics\SDL\lib;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Engine Debug|x64'">
@@ -289,7 +289,7 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Debug</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Debug;..\graphics\SDL\lib;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Engine Test Debug|x64'">
@@ -304,7 +304,7 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Debug</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Debug;..\graphics\SDL\lib;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Editor Release|x64'">
@@ -323,7 +323,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Release;graphics\SDL\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL\lib;D:..\Editor\imgui-docking\libs\glfw\lib-vc2010-64</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Engine Release|x64'">
@@ -342,7 +342,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Release;graphics\SDL\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL\lib;D:..\Editor\imgui-docking\libs\glfw\lib-vc2010-64</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Engine Test Release|x64'">
@@ -361,7 +361,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Release;graphics\SDL\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL\lib;D:..\Editor\imgui-docking\libs\glfw\lib-vc2010-64</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>

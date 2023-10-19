@@ -6,6 +6,7 @@
 #include "imgui_impl_opengl3.h"
 
 using namespace Editor;
+#if 0 // this needs fixing - class doesn't exist (also use capital first letter for a class)
 
 std::vector<hierarchy_objects> objects;
 
@@ -37,3 +38,5 @@ hierarchy::hierarchy()
 hierarchy::~hierarchy()
 {
 }
+
+#endif

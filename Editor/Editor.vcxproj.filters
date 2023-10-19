@@ -24,31 +24,25 @@
     <ClInclude Include="Hierarchy.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="MenuBar.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="imgui-docking\imconfig.h">
-      <Filter>ImGUI</Filter>
+      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="imgui-docking\imgui.h">
-      <Filter>ImGUI</Filter>
+      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="imgui-docking\imgui_internal.h">
-      <Filter>ImGUI</Filter>
+      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="imgui-docking\imstb_rectpack.h">
-      <Filter>ImGUI</Filter>
+      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="imgui-docking\imstb_textedit.h">
-      <Filter>ImGUI</Filter>
+      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="imgui-docking\imstb_truetype.h">
-      <Filter>ImGUI</Filter>
-    </ClInclude>
-    <ClInclude Include="EditVariables.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Audio.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="MenuBar.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -59,34 +53,28 @@
     <ClCompile Include="Hierarchy.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="imgui-docking\imgui.cpp">
-      <Filter>ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="imgui-docking\imgui_demo.cpp">
-      <Filter>ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="imgui-docking\imgui_draw.cpp">
-      <Filter>ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="imgui-docking\imgui_tables.cpp">
-      <Filter>ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="imgui-docking\imgui_widgets.cpp">
-      <Filter>ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="imgui-docking\backends\imgui_impl_opengl3.cpp">
-      <Filter>ImGUI</Filter>
+    <ClCompile Include="MenuBar.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="imgui-docking\backends\imgui_impl_glfw.cpp">
-      <Filter>ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="EditVariables.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Audio.cpp">
+    <ClCompile Include="imgui-docking\backends\imgui_impl_opengl3.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="MenuBar.cpp">
+    <ClCompile Include="imgui-docking\imgui.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui-docking\imgui_demo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui-docking\imgui_draw.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui-docking\imgui_tables.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui-docking\imgui_widgets.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

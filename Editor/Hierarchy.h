@@ -13,15 +13,14 @@ namespace Editor
     class hierarchy_objects
     {
     public:
-        const char* name;
+        std::string name;
         hierarchy_objects()
         {
             name = "empty";
         }
-        hierarchy_objects(const char* Name)
+        hierarchy_objects(std::string Name)
         {
             name = Name;
         }
-        virtual ~hierarchy_objects();
     };
 }

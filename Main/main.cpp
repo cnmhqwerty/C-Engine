@@ -13,7 +13,10 @@
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
-#include <SDL3/SDL_main.h> // HL - SDL needs this include in the same file as main - needd to find out why as this is not nice.
+
+#include "EditVariables.h"
+
+Editor::EditVariables editVar;
 
 int main(int argc, char* argv[])
 {
@@ -33,6 +36,8 @@ int main(int argc, char* argv[])
 	// engine configuration
 #elif _EDITOR
 	// editor configuration
+	editVar.SetupVariableInput();
+	Editor::RunDemo();
 #endif
-	return 0;
+
 }

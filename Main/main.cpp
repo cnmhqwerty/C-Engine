@@ -16,7 +16,7 @@
 
 int main(int argc, char* argv[])
 {
-	std::cout << "hello, world\n my name Thomas The Thnak Enghyne\n Gis a quid";
+	std::cout << "hello, world\n my name Thomas The Tank Engine\n Gis a quid";
 	Audio::AudioHello();
 	Graphics::GraphicsHello();
 	Input::InputHello();

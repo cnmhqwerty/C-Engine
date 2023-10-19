@@ -13,6 +13,7 @@
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
+#include <SDL3/SDL_main.h> // HL - SDL needs this include in the same file as main - needd to find out why as this is not nice.
 
 int main(int argc, char* argv[])
 {
@@ -34,5 +35,5 @@ int main(int argc, char* argv[])
 	Editor::SetupVariableInput();
 	Editor::RunDemo();
 #endif
-
+	return 0;
 }

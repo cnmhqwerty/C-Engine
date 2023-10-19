@@ -2,6 +2,7 @@
 #include "MenuBar.h"
 #include "EditVariables.h"
 #include "Editor.h"
+#include "Commands.h"
 #include "Audio.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
@@ -188,7 +189,7 @@ void Editor::RunDemo()
         //Audio
         Audio::Audio();
         Hierarchy:hierarchy();
-
+        CheckboxCommand::CheckboxCommands();
         
         // Rendering
         ImGui::Render();

@@ -1,13 +1,30 @@
 #include "Commands.h"
-
+#include <imgui.h>
 using namespace Editor;
 
-void CheckboxCommand::Execute() {
-	isBool = !*wasBool;
-	//Do the thing
+Commands *cmd = new CheckboxCommand();
+
+void Editor::CheckboxCommand::CheckboxCommands() {
+	//Exists soleley to test the undo button
+	if (ImGui::Begin("Command Test"))
+	{
+		if (ImGui::Button("Add")){
+			cmd->Execute();
+		}
+		if (ImGui::Button("Undo")) {
+			cmd->Undo();
+		}
+	}ImGui::End();
 }
 
-void CheckboxCommand::Undo() {
-	*wasBool = isBool;
-	//undo the thing
+Commands::Commands()
+{
+}
+
+void Commands::Execute()
+{
+}
+
+void Commands::Undo()
+{
 }

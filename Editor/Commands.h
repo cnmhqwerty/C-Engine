@@ -1,27 +1,38 @@
 #pragma once
 
-#include <imgui_widgets.cpp>
+#include <iostream>
 
 namespace Editor {
-	class Command
+	class Commands
 	{
 	public:
-		virtual ~Command() {}
-		virtual void Execute() = 0;
-		virtual void Undo() = 0;
+		Commands();
+		virtual ~Commands(){}
+		virtual void Execute();
+		virtual void Undo();
 	};
 
-	class CheckboxCommand : public Command {
+	class CheckboxCommand : public Commands
+	{
+	public:
+		static void CheckboxCommands();
+		CheckboxCommand() {}
+		CheckboxCommand(bool* v) :
+			wasBool{ v }
+		{}
+		virtual ~CheckboxCommand() {}
+		void Execute() {
+			std::cout << "Done";
+			//isBool = !*wasBool;    << this was intended to track state of checkbox but cannot figure out how to get the state to begin with
+			//Do the thing
+		};
+		void Undo() {
+			//*wasBool = isBool;
+			std::cout << "Undone";
+		};
 
 		bool* wasBool;
 		bool isBool;
 
-	public:
-		virtual ~CheckboxCommand() {}
-		CheckboxCommand(bool* v) :
-			wasBool(v)
-		{}
-		void Execute();
-		void Undo();
 	};
 }

@@ -181,7 +181,7 @@ void Editor::RunDemo()
         //Audio
         
         Audio::Audio();
-        Hierarchy:Hierarchy();
+        Hierarchy:hierarchy();
 
         //Audio
         

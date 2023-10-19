@@ -1,6 +1,7 @@
 ﻿#include "Hierarchy.h"
 
 #include <iostream>
+#include <vector>
 
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
@@ -10,32 +11,34 @@
 
 using namespace Editor;
 
-static int clicked = 0;
+std::vector<hierarchy_objects> objects;
 
-Hierarchy::Hierarchy()
+hierarchy::hierarchy()
 {
     if (ImGui::Begin("Hierarchy"))
     {
+        unsigned int obSize = objects.size();
         ImGui::SeparatorText("Tools");
         if (ImGui::Button("Add Object"))
-            clicked++;
+            objects.emplace_back("object");
+            //clicked++;
             //std::cout << clicked;
         if (ImGui::Button("Remove Object"))
-            clicked--;
+            objects.pop_back();
+            //clicked--;
             //std::cout << clicked;
         ImGui::SeparatorText("Objects Below");
-        //for (int i = 0; i == clicked; i++)
-        //{
-            if (ImGui::TreeNode("Object"))
+        for (unsigned int i = 0; i < obSize; i++)
+        {
+            if (ImGui::TreeNode(objects[i].name))
             {
-                ImGui::Text("Child1");
                 ImGui::TreePop();
             }
-        //}
+        }
     }
         ImGui::End();
 }
 
-Hierarchy::~Hierarchy()
+hierarchy::~hierarchy()
 {
 }

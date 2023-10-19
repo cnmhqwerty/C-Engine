@@ -1,11 +1,27 @@
 ﻿#pragma once
+#include <string>
 
 namespace Editor
 {
-    class Hierarchy
+    class hierarchy
     {
     public:
-        Hierarchy();
-        virtual ~Hierarchy();
+        hierarchy();
+        virtual ~hierarchy();
+    };
+
+    class hierarchy_objects
+    {
+    public:
+        const char* name;
+        hierarchy_objects()
+        {
+            name = "empty";
+        }
+        hierarchy_objects(const char* Name)
+        {
+            name = Name;
+        }
+        virtual ~hierarchy_objects();
     };
 }

@@ -12,6 +12,7 @@ namespace Editor {
 		void SCHandlerSettings();
 		void SCHandlerView();
 		void SCHandlerHelp();
+		void SCHandlerOther();
 	};
 
 }

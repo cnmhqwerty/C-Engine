@@ -13,6 +13,8 @@ void Editor::MenuBar::RenderMenuBar(){
         ViewDropdown();
         HelpDropdown();
 
+        preferences.DisplayPreferences();
+
         ImGui::EndMainMenuBar();
     }
 }
@@ -181,7 +183,7 @@ void Editor::MenuBar::SettingsDropdown() {
 
         //Preferences
         if (ImGui::MenuItem("Preferences")) {
-            preferences.DisplayPreferences();
+            preferences.TogglePreferences();
             printf("PREFERENCES!\n");
         }
 

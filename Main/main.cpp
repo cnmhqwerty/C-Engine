@@ -13,7 +13,7 @@
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
-
+#include "docking.h"
 #include "EditVariables.h"
 
 Editor::EditVariables editVar;
@@ -38,6 +38,7 @@ int main(int argc, char* argv[])
 	// editor configuration
 	editVar.SetupVariableInput();
 	Editor::RunDemo();
+	Editor::Docking();
 #endif
 
 }

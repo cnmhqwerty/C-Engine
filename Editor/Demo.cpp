@@ -184,7 +184,11 @@ void Editor::RunDemo()
             ImGui::End();
         }
 
+
         editVar.InputVar();
+
+        //Editor::InputVar();
+
         //Audio
         Audio::Audio();
         Hierarchy:hierarchy();

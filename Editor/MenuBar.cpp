@@ -38,17 +38,17 @@ void Editor::MenuBar::FileDropdown() {
 
             if (ImGui::MenuItem("Project 1"))
             {
-                //PROJECT 1
+                printf("PROJECT 1!\n");
             }
 
             if (ImGui::MenuItem("Project 2"))
             {
-                //PROJECT 2
+                printf("PROJECT 2!\n");
             }
 
             if (ImGui::MenuItem("Project 3"))
             {
-                //PROJECT 3
+                printf("PROJECT 3!\n");
             }
 
             ImGui::EndMenu();
@@ -58,19 +58,19 @@ void Editor::MenuBar::FileDropdown() {
 
         //Save
         if (ImGui::MenuItem("Save", "Ctrl + S")) {
-
+            printf("SAVE!\n");
         }
 
         //Save As
         if (ImGui::MenuItem("Save As", "Ctrl + Shift + S")) {
-
+            printf("SAVE AS!\n");
         }
 
         ImGui::Separator(); //SEPARATOR
 
         //Exit
         if (ImGui::MenuItem("Exit", "Alt + F4")) {
-
+            printf("EXIT!\n");
         }
 
         ImGui::EndMenu();
@@ -95,46 +95,46 @@ void Editor::MenuBar::EditDropdown() {
 
         //Undo
         if (ImGui::MenuItem("Undo History")) {
-
+            printf("UNDO HISTORY!\n");
         }
 
         ImGui::Separator(); //SEPARATOR
 
         //Select All (Hierarchy)
         if (ImGui::MenuItem("Select All", "Ctrl + A")) {
-
+            printf("SELECT ALL!\n");
         }
 
         //Deselect All (Hierarchy)
         if (ImGui::MenuItem("Deselect All", "Ctrl + D")) {
-
+            printf("DESELECT ALL!\n");
         }
 
         //Collapse All (Hierarchy)
         if (ImGui::MenuItem("Collapse All")) {
-
+            printf("COLLAPSE ALL!\n");
         }
 
         //Minimise All (Hierarchy)
         if (ImGui::MenuItem("Minimise All")) {
-
+            printf("MINIMISE ALL!\n");
         }
 
         ImGui::Separator(); //SEPARATOR
 
         //Cut
         if (ImGui::MenuItem("Cut", "Ctrl + X")) {
-
+            printf("CUT!\n");
         }
 
         //Copy
         if (ImGui::MenuItem("Copy", "Ctrl + C")) {
-
+            printf("COPY!\n");
         }
 
         //Paste
         if (ImGui::MenuItem("Paste", "Ctrl + V")) {
-
+            printf("PASTE!\n");
         }
 
         ImGui::EndMenu();
@@ -181,6 +181,7 @@ void Editor::MenuBar::SettingsDropdown() {
 
         //Preferences
         if (ImGui::MenuItem("Preferences")) {
+            preferences.DisplayPreferences();
             printf("PREFERENCES!\n");
         }
 
@@ -239,5 +240,3 @@ void Editor::MenuBar::HelpDropdown() {
     }
 
 }
-
-

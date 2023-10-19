@@ -1,4 +1,5 @@
 ﻿#include "MenuBar.h" ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////TEST
+#include "EditVariables.h"
 #include "Editor.h"
 #include "Hierarchy.h"
 #include "Audio.h"
@@ -15,6 +16,7 @@
 using namespace Editor;
 
 Editor::MenuBar menuBar; ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////TEST
+extern Editor::EditVariables editVar;
 
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
 // To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
@@ -180,7 +182,7 @@ void Editor::RunDemo()
             ImGui::End();
         }
 
-        Editor::InputVar();
+        editVar.InputVar();
         //Audio
         
         Audio::Audio();

@@ -14,6 +14,10 @@
 #include "scripting.h"
 #include "ui.h"
 
+#include "EditVariables.h"
+
+Editor::EditVariables editVar;
+
 int main(int argc, char* argv[])
 {
 	std::cout << "hello, world\n my name Thomas The Thnak Enghyne\n Gis a quid";
@@ -31,7 +35,7 @@ int main(int argc, char* argv[])
 	// engine configuration
 #elif _EDITOR
 	// editor configuration
-	Editor::SetupVariableInput();
+	editVar.SetupVariableInput();
 	Editor::RunDemo();
 #endif
 

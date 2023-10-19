@@ -85,12 +85,12 @@ void Editor::MenuBar::EditDropdown() {
 
         //Undo
         if (ImGui::MenuItem("Undo", "Ctrl + Z")) {
-
+            printf("UNDO!\n");
         }
 
         //Undo
         if (ImGui::MenuItem("Redo", "Ctrl + Y")) {
-
+            printf("REDO!\n");
         }
 
         //Undo
@@ -153,17 +153,17 @@ void Editor::MenuBar::AssetsDropdown() {
 
             if (ImGui::MenuItem("Option 1"))
             {
-                //OPTION 1
+                printf("OPTION 1!\n");
             }
 
             if (ImGui::MenuItem("Option 2"))
             {
-                //OPTION 2
+                printf("OPTION 2!\n");
             }
 
             if (ImGui::MenuItem("Option 3"))
             {
-                //OPTION 3
+                printf("OPTION 3!\n");
             }
 
             ImGui::EndMenu();
@@ -181,12 +181,12 @@ void Editor::MenuBar::SettingsDropdown() {
 
         //Preferences
         if (ImGui::MenuItem("Preferences")) {
-
+            printf("PREFERENCES!\n");
         }
 
         //Project Settings
         if (ImGui::MenuItem("Project Settings")) {
-
+            printf("PROJECT SETTINGS!\n");
         }
 
         ImGui::EndMenu();
@@ -201,12 +201,12 @@ void Editor::MenuBar::ViewDropdown() {
 
         //Panels
         if (ImGui::MenuItem("Panels")) {
-
+            printf("PANELS!\n");
         }
 
         //Layout
         if (ImGui::MenuItem("Layout")) {
-
+            printf("LAYOUT!\n");
         }
 
         ImGui::EndMenu();
@@ -221,17 +221,17 @@ void Editor::MenuBar::HelpDropdown() {
 
         //Help
         if (ImGui::MenuItem("Help")) {
-
+            printf("HELP!\n");
         }
 
         //About
         if (ImGui::MenuItem("About")) {
-
+            printf("ABOUT!\n");
         }
 
         //Documentation
         if (ImGui::MenuItem("Documentation")) {
-
+            printf("DOCUMENTATION!\n");
         }
 
 

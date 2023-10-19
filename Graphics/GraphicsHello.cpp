@@ -7,7 +7,23 @@
 
 namespace Graphics
 {
-	void RunWindow()
+    void Texture()//will need Manageimages() first
+    {
+        //load a texture from a tilesheet that can be represented on the screen
+    }
+
+    void Sprite()//will need Texture() first 
+    {
+        //take a texture and create multiple instances of it
+    }
+
+    void Manageimages() 
+    {
+    //create a cache to store tilesheets
+    //will need to be able to store a new tilesheets and avoid duplicate tilesheets
+    }
+
+	void RunWindow()//create a temp gameloop until editor team has there own
 	{
         const int WIDTH = 640;
         const int HEIGHT = 480;

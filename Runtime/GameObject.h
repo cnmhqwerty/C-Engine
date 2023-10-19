@@ -1,5 +1,8 @@
 #pragma once
+#include "stdafx.h"
 #include <string>
+#include <vector>
+#include "Component.h"
 
 
 namespace Runtime
@@ -11,5 +14,12 @@ namespace Runtime
 		std::string tag;
 
 		GameObject(std::string Name);
+
+	private:
+		std::vector<Component*> components;
+
+	public:
+		template<class T>
+		Component* GetComponent(const T& comp);
 	};
 }

@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+class GameObject;
 using namespace std;
 namespace Runtime
 {
@@ -7,10 +8,10 @@ namespace Runtime
 	{
 	protected:
 		string name;
-		private Object& owner;
+		GameObject& owner;
 		virtual void Update() = 0;
 	public:
-		Component(&Object owner) :owner(owner) {}
+		Component(GameObject &owner) :owner(owner) {}
 
 	};
 }

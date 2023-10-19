@@ -4,11 +4,12 @@
 
 namespace Runtime
 {
-	class Object
+	class GameObject
 	{
 	public:
 		std::string name;
+		std::string tag;
 
-		Object(std::string Name);
+		GameObject(std::string Name);
 	};
 }

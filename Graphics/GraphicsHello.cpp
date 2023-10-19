@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include <iostream>
+#include <SDL3\SDL.h>
 
 // placeholder file with a single function which says hello
 
@@ -37,10 +38,10 @@ namespace Graphics
 	}
 	void GraphicsHello()
 	{
-    std::cout << "hello from graphics kunish!" << std::endl;
-    std::cout << "hello from graphics tom austin" << std::endl;
+        std::cout << "hello from graphics kunish!" << std::endl;
+        std::cout << "hello from graphics tom austin" << std::endl;
 		std::cout << "hello from graphics michal" << std::endl;
-    std::cout << "hello from graphics hamzah" << std::endl;
+        std::cout << "hello from graphics hamzah" << std::endl;
 		std::cout << "hello from graphics shawn" << std::endl;
 		std::cout << "hello from graphics team member 6" << std::endl;
 	}

@@ -1,9 +1,20 @@
 #pragma once
+#include "stdafx.h"
 
-namespace Runtime {
-	class Event {
+namespace Runtime
+{
+	class EventNode
+	{
 	public:
-		Event();
-		virtual ~Event() = 0;
+		int data;
+		EventNode* next;
+
+		EventNode(int data) 
+		{
+			this->data = data;
+			this->next = nullptr;
+		}
 	};
+
+
 }

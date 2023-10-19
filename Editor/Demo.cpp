@@ -17,7 +17,7 @@
 
 using namespace Editor;
 
-extern Editor::EditVariables editVar; 
+extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
@@ -186,11 +186,9 @@ void Editor::RunDemo()
 
         editVar.InputVar();
         //Audio
-        
         Audio::Audio();
         Hierarchy:hierarchy();
 
-        //Audio
         
         // Rendering
         ImGui::Render();

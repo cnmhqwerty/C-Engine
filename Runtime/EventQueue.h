@@ -9,7 +9,7 @@ namespace Runtime
 		static int head;
 		static int tail;
 		static const int MAX_QUEUE = 16;
-		static EventType queue[MAX_QUEUE];
+		static Event queue[MAX_QUEUE];
 
 	public:
 		static void init() 
@@ -18,7 +18,7 @@ namespace Runtime
 			tail = 0;
 		}
 		
-		static void AppendEvent(EventType Event) 
+		static void AppendEvent(Event Event) 
 		{
 			//Sets tail equal to passed event and moves along
 			queue[tail] = Event;
@@ -30,13 +30,6 @@ namespace Runtime
 			}
 		}
 
-		static void ReadEvent() 
-		{
-			//Code for reading and sending data away here
-
-			RemoveEvent();
-		}
-
 		static void RemoveEvent()
 		{
 			//Moving head along effectivly deletes because all data is overwritten when tails moves to it
@@ -46,6 +39,13 @@ namespace Runtime
 			{
 				head = 0;
 			}
+		}
+
+		static void ReadEvent() 
+		{
+			//Code for reading and sending data away here
+
+			RemoveEvent();
 		}
 	};
 }

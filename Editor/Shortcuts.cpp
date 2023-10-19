@@ -42,7 +42,7 @@ void Editor::Shortcuts::SCHandlerHelp() {
 
 }
 
-void Editor::Shortcuts::SCHandlerFile() {
+void Editor::Shortcuts::SCHandlerOther() {
 
 	//
 

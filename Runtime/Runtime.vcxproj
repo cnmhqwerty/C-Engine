@@ -134,6 +134,7 @@
     <ClInclude Include="Observer.h" />
     <ClInclude Include="Runtime.h" />
     <ClInclude Include="stdafx.h" />
+    <ClInclude Include="Subject.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EventQueue.cpp" />

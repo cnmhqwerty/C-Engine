@@ -19,7 +19,9 @@ namespace Runtime
 		std::vector<Component*> components;
 
 	public:
+		void Update();
+		template<class T> void AddComponent();
 		template<class T>
-		Component* GetComponent(const T& comp);
+		Component* GetComponent(/*const T& comp*/);
 	};
 }

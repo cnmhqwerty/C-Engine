@@ -7,11 +7,10 @@ namespace Runtime
 	class Component
 	{
 	protected:
-		string name;
 		GameObject& owner;
 		virtual void Update() = 0;
 	public:
-		Component(GameObject &owner) :owner(owner) {}
+		Component(GameObject& owner) :owner(owner) {}
 
 	};
 }

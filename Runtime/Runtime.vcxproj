@@ -136,6 +136,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EventQueue.cpp" />
+    <ClCompile Include="GameLoop.cpp" />
     <ClCompile Include="RuntimeHello.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

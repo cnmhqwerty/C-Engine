@@ -10,8 +10,8 @@
 #define FREQ 44100
 #define CHUNK_SIZE 2048
 
-using EffectMap = std::map < std::string, Mix_Chunk*>;
-using MusicMap = std::map<std::string, Mix_Music*>;
+//using EffectMap = std::map < std::string, Mix_Chunk*>;
+//using MusicMap = std::map<std::string, Mix_Music*>;
 
 class SoundManager
 {
@@ -28,8 +28,8 @@ public:
 
 private:
 	SoundManager();
-	MusicMap m_MusicMap;
-	EffectMap m_EffectMap;
+	//MusicMap m_MusicMap;
+	//EffectMap m_EffectMap;
 	static SoundManager* s_Instance;
 };
 

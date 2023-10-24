@@ -1,5 +1,5 @@
 #include "Event.h"
 
-Runtime::Event::Event()
+Runtime::Event::Event() : m_eventType(Runtime::EventType::NONE), m_payload{0,0,0,0,0,0,0,0}
 {
 }

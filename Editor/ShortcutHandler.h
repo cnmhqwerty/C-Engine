@@ -1,7 +1,7 @@
 #pragma once
 #include <iostream>
 #include "imgui.h"
-
+#include "Preferences.h"
 namespace Editor {
 
 	class ShortcutHandler {
@@ -11,6 +11,7 @@ namespace Editor {
 		void ManageShortcuts();
 
 	private:
+		Preferences preferences;
 		//ImGuiIO& io2;
 
 		//Ctrl Shift Alt functions

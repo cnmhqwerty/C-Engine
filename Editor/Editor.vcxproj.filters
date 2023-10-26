@@ -49,6 +49,9 @@
     <ClCompile Include="ShortcutHandler.cpp">
       <Filter>Class Files</Filter>
     </ClCompile>
+    <ClCompile Include="EditShortcuts.cpp">
+      <Filter>Class Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -85,6 +88,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Preferences.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EditVariables.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EditShortcuts.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

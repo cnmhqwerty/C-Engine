@@ -1,5 +1,6 @@
 #include "ShortcutHandler.h"
 #include "imgui.h"
+#include "Preferences.h"
 
 /*
 todo:
@@ -194,6 +195,7 @@ void Editor::ShortcutHandler::SCHSettings() {
     ImGuiIO& io = ImGui::GetIO();
 
     if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_P)) {
+        preferences.TogglePreferences();
         printf("PREFERENCES\n");
     }
 

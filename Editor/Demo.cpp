@@ -1,6 +1,7 @@
 ﻿#include "Demo.h"
 #include "MenuBar.h"
 #include "ShortcutHandler.h"
+#include "Preferences.h"
 #include "EditVariables.h"
 #include "Editor.h"
 #include "Audio.h"
@@ -21,6 +22,7 @@ using namespace Editor;
 extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
+Preferences preferences;
 
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
 // To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
@@ -149,6 +151,7 @@ void Editor::RunDemo()
 
         menuBar.RenderMenuBar();
         shortcutHandler.ManageShortcuts();
+        preferences.DisplayPreferences();
 
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)

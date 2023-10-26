@@ -13,8 +13,6 @@ void Editor::MenuBar::RenderMenuBar(){
         ViewDropdown();
         HelpDropdown();
 
-        preferences.DisplayPreferences();
-
         ImGui::EndMainMenuBar();
     }
 }

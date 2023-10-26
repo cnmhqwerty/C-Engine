@@ -1,13 +1,9 @@
-﻿#include "Hierarchy.h"
-
-#include <iostream>
+﻿#include "Editor.h"
+#include "Hierarchy.h"
 #include <vector>
-
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
-
-#include "Editor.h"
 
 using namespace Editor;
 
@@ -26,7 +22,7 @@ hierarchy::hierarchy()
         }
 
         unsigned int obSize = objects.size();
-
+        
         ImGui::SeparatorText("Objects");
         static int selected = -1;
         static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;

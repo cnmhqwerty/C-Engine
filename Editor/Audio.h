@@ -7,5 +7,13 @@ namespace Editor
 	public:
 		Audio();
 		virtual ~Audio();
+
+		bool isMuted;
+		bool isLooped;
+		bool playOnAwake;
+		int  priority;
+		int  pitch;
+		int  reverb;
+		float volume;
 	};
 }

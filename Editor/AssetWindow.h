@@ -33,33 +33,3 @@ namespace Editor
 
 
 
-
-
-
-
-
-/*
-#include "Editor.h"
-
-#pragma once
-#ifndef ASSET_WINDOW_H
-#define ASSET_WINDOW_H
-
-#include <vector>
-#include <string>
-
-namespace Editor {
-
-    class AssetWindow {
-    public:
-        //AssetWindow(std::vector<std::string>& assets);
-        void Render();
-
-        AssetWindow();//{}
-
-    private:
-        std::vector<std::string>& assets;
-    };
-
-#endif // ASSET_WINDOW_H
-}*/

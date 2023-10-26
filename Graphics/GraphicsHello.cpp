@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include <iostream>
-#include <SDL3\SDL.h>
+#include <SDL.h>
 
 // placeholder file with a single function which says hello
 
@@ -30,7 +30,7 @@ namespace Graphics
         SDL_Renderer* renderer = NULL;
 
         SDL_Init(SDL_INIT_VIDEO);
-        window = SDL_CreateWindow("Hello SDL", WIDTH, HEIGHT, 0);
+        window = SDL_CreateWindow("Hello SDL", 0, 0, WIDTH, HEIGHT, 0);
         renderer = SDL_CreateRenderer(window, NULL, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
         SDL_DestroyRenderer(renderer);
         SDL_DestroyWindow(window);
@@ -38,6 +38,7 @@ namespace Graphics
 	}
 	void GraphicsHello()
 	{
+        RunWindow();
         std::cout << "hello from graphics kunish!" << std::endl;
         std::cout << "hello from graphics tom austin" << std::endl;
 		std::cout << "hello from graphics michal" << std::endl;

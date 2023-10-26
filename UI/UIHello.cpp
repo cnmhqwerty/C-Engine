@@ -1,8 +1,7 @@
 #include "stdafx.h"
 #include <iostream>
 
-
-
+//#include <SDL.h>
 namespace UI
 {
 	/*void UIHello()

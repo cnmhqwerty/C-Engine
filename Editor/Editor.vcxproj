@@ -130,6 +130,7 @@
   <ItemGroup>
     <ClInclude Include="AssetWindow.h" />
     <ClInclude Include="Audio.h" />
+    <ClInclude Include="Demo.h" />
     <ClInclude Include="Editor.h" />
     <ClInclude Include="EditVariables.h" />
     <ClInclude Include="Hierarchy.h" />
@@ -139,11 +140,13 @@
     <ClInclude Include="imgui-docking\imstb_rectpack.h" />
     <ClInclude Include="imgui-docking\imstb_textedit.h" />
     <ClInclude Include="imgui-docking\imstb_truetype.h" />
+    <ClInclude Include="MenuBar.h" />
     <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AssetWindow.cpp" />
     <ClCompile Include="Audio.cpp" />
+    <ClCompile Include="Demo.cpp" />
     <ClCompile Include="EditorHello.cpp" />
     <ClCompile Include="EditVariables.cpp" />
     <ClCompile Include="Hierarchy.cpp" />
@@ -154,6 +157,7 @@
     <ClCompile Include="imgui-docking\imgui_draw.cpp" />
     <ClCompile Include="imgui-docking\imgui_tables.cpp" />
     <ClCompile Include="imgui-docking\imgui_widgets.cpp" />
+    <ClCompile Include="MenuBar.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

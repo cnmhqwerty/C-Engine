@@ -1,7 +1,24 @@
 #pragma once
+#include "Editor.h"
+#include <string>
 
-class EditVariables
+namespace Editor
 {
-public:
+	class EditVariables
+	{
+		 //std::string input;
+		 //std::string storedInput;
 
-};
+		 char input;
+		 char storedInput;
+
+		 char dispInput;
+		 char dispStoredInput;
+
+	public:
+
+		void SetupVariableInput();
+		void InputVar();
+
+	};
+}

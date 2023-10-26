@@ -19,6 +19,8 @@ namespace Editor {
 		bool CtrlShift();
 		bool CtrlShiftAlt();
 		bool CtrlAlt();
+		bool Shift();
+		bool ShiftAlt();
 		bool Alt();
 
 		//Shortcuts by menu dropdown

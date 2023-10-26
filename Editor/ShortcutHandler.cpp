@@ -35,6 +35,8 @@ void Editor::ShortcutHandler::ManageShortcuts() {
 
 //Ctrl / Shift / Alt functions:
 
+//check that ctrl etc are checking for the button itself, as well as if that button is in the saved shortcut string.
+
 bool Editor::ShortcutHandler::Ctrl() {
     ImGuiIO& io = ImGui::GetIO();
     if (io.KeyCtrl && !io.KeyShift && !io.KeyAlt) {

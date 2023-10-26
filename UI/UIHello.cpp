@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include <iostream>
 
-//#include <SDL.h>
+#include "../Graphics/SDL2/include/SDL.h"
 namespace UI
 {
 	/*void UIHello()

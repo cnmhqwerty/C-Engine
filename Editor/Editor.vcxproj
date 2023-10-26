@@ -129,7 +129,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Audio.h" />
+    <ClInclude Include="Demo.h" />
+    <ClInclude Include="Docking.h" />
     <ClInclude Include="Editor.h" />
+    <ClInclude Include="EditVariables.h" />
     <ClInclude Include="Hierarchy.h" />
     <ClInclude Include="imgui-docking\imconfig.h" />
     <ClInclude Include="imgui-docking\imgui.h" />
@@ -141,7 +145,12 @@
     <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AssetList.cpp" />
+    <ClCompile Include="Audio.cpp" />
+    <ClCompile Include="Demo.cpp" />
+    <ClCompile Include="Docking.cpp" />
     <ClCompile Include="EditorHello.cpp" />
+    <ClCompile Include="EditVariables.cpp" />
     <ClCompile Include="Hierarchy.cpp" />
     <ClCompile Include="imgui-docking\backends\imgui_impl_glfw.cpp" />
     <ClCompile Include="imgui-docking\backends\imgui_impl_opengl3.cpp" />

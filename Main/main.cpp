@@ -13,7 +13,7 @@
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
-
+#include "docking.h"
 #include "EditVariables.h"
 
 Editor::EditVariables editVar;
@@ -36,8 +36,9 @@ int main(int argc, char* argv[])
 	// engine configuration
 #elif _EDITOR
 	// editor configuration
-	//editVar.SetupVariableInput(); // HL  - commented these out, they are not in the main branch
-	//Editor::RunDemo();
+	editVar.SetupVariableInput();
+	Editor::RunDemo();
+	Editor::Docking();
 #endif
 
 }

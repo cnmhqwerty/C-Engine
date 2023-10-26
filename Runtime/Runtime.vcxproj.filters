@@ -13,6 +13,12 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Header Files\Event System">
+      <UniqueIdentifier>{78c60757-bd3f-44f1-b584-bce01e94e5e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Event System\Events">
+      <UniqueIdentifier>{5270d957-2fb3-408f-8fd7-8e3a7e2dfb97}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h">
@@ -22,13 +28,31 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Event.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Event System</Filter>
     </ClInclude>
     <ClInclude Include="EventQueue.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Event System</Filter>
     </ClInclude>
-    <ClInclude Include="TagsManager.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Observer.h">
+      <Filter>Header Files\Event System</Filter>
+    </ClInclude>
+    <ClInclude Include="Subject.h">
+      <Filter>Header Files\Event System</Filter>
+    </ClInclude>
+    <ClInclude Include="MouseEventPayload.h">
+      <Filter>Header Files\Event System\Events</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysicsEventPayload.h">
+      <Filter>Header Files\Event System\Events</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionEventPayload.h">
+      <Filter>Header Files\Event System\Events</Filter>
+    </ClInclude>
+    <ClInclude Include="KeyEventPayload.h">
+      <Filter>Header Files\Event System\Events</Filter>
+    </ClInclude>
+    <ClInclude Include="EventType.h">
+      <Filter>Header Files\Event System</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -38,7 +62,7 @@
     <ClCompile Include="EventQueue.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="TagsManager.cpp">
+    <ClCompile Include="Event.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

@@ -4,11 +4,11 @@
 #include "../Graphics/SDL2/include/SDL.h"
 namespace UI
 {
-	/*void UIHello()
+	void UIHello()
 	{
 		std::cout << "hello from UI" << std::endl;
 	}
-	*/
+	
 
 
 	//MAKE RIGHT CLICK OPEN A MENU TO ALLOW USER TO MAKE THESE THINGS

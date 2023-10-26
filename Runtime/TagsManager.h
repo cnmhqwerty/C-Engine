@@ -13,6 +13,6 @@ namespace Runtime
 
 		void AddTag(string* tag);
 		void RemoveTag(int index);
-
+		void SetTag(string tag);
 	};
 }

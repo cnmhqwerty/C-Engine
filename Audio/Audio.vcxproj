@@ -136,6 +136,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
+  <ItemGroup>
     <ClInclude Include="Audio.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="stdafx.h" />

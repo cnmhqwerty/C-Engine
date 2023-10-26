@@ -6,6 +6,7 @@ namespace Physics
 {
 	void TestBed()
 	{
+		/* - HL 26/10 - commented this out because it is not valid c++ and is not building
 		class Test
 		{
 			//virtual void Step(Settings* settings);
@@ -13,5 +14,6 @@ namespace Physics
 			virtual void MouseDown(const b2Vec2& p);
 			virtual void MouseUp(const b2Vec2& p);
 		};
+		*/
 	}
 }

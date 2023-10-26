@@ -1,32 +1,26 @@
 #include "Audio.h"
+#include "AudioValues.h"
+
+#include "AudioValues.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 
-Editor::Audio::Audio()
-{
 
+Editor::Audio::Audio(AudioValues& values, EditVariables& inputBox)
+{
 	if (ImGui::Begin("Audio Source")) 
 	{
-		ImGui::Checkbox("Mute",&isMuted);
-		ImGui::Checkbox("Loop", &isLooped);
-		ImGui::Checkbox("Play On Awake", &playOnAwake);
-		//ImGui::InputInt("Priority", &priority);
-		ImGui::SliderInt("Pitch", &pitch, 0, 10);
-		ImGui::SliderInt("Reverb", &reverb, 0, 10);
+		ImGui::Checkbox("Mute",&values.isMuted);
+		ImGui::Checkbox("Loop", &values.isLooped);
+		ImGui::Checkbox("Play On Awake", &values.playOnAwake);
+		inputBox.InputVar();//calling for prio
+		ImGui::SliderInt("Pitch", &values.pitch, 0, 10);
+		ImGui::SliderInt("Reverb", &values.reverb, 0, 10);
+		ImGui::SliderInt("% Volume", &values.volume, 0, 100);
 	}ImGui::End();
 }
 
 Editor::Audio::~Audio()
 {
 }
-
-
-/*void SliderPercent(float value, float* volume)
-{
-	float f = value * 100;
-	if (ImGui::SliderFloat("Volume", volume, 0, 10)) 
-	{
-		value = *volume / 100.0f;
-	}
-}*/

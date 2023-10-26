@@ -6,39 +6,21 @@
 
 using namespace Editor;
 
-void EditVariables::SetupVariableInput()
+/*void EditVariables::SetupVariableInput()
 {
     //input = "";
     //storedInput = "0";
-
-    input = 0;
-    storedInput = '0';
-}
+}*/
 
 void EditVariables::InputVar()
 {
-    //code for creating a basic window
-    if (ImGui::Begin("testWindow"))
+    ImGui::Text(labName.c_str());
+
+    ImGui::InputTextWithHint("##inputVariable", storedInput, input, 8);
+
+    if (input[0] != 0)
     {
-        ImGui::Text("Input Variable >");
-
-        ImGui::InputTextWithHint("##inputVariable", &storedInput, &input, 8);
-
-        //ImGui::InputTextWithHint("##inputVariable", &(storedInput.c_str()), &(input.c_str()), 8);
-        //storedInput
-    }ImGui::End();
-
-    /*if (input != "")
-    {
-        storedInput = input;
-        input = nullptr;
-    }*/
-
-    if (input != 0)
-    {
-        storedInput = input;
-        input = 0;
+        strcpy_s(storedInput, input);
+        input[0] = 0;
     }
-
-    std::cout << input;
 }

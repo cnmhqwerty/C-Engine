@@ -16,7 +16,7 @@
 #include "Hierarchy.h"
 
 using namespace Editor;
-
+#include "AudioValues.h"
 extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 
@@ -123,6 +123,8 @@ void Editor::RunDemo()
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
 
+    AudioValues audioValues;
+    EditVariables* audioPriorityBox = new EditVariables("Priority");
     // Main loop
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
@@ -184,9 +186,9 @@ void Editor::RunDemo()
             ImGui::End();
         }
 
-        editVar.InputVar();
+        //editVar.InputVar("a", "b");
         //Audio
-        Audio::Audio();
+        Audio::Audio(audioValues, *audioPriorityBox);
         Hierarchy:hierarchy();
 
         

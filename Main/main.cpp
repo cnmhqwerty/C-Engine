@@ -16,7 +16,7 @@
 #include "docking.h"
 #include "EditVariables.h"
 
-Editor::EditVariables editVar;
+//Editor::EditVariables editVar;
 
 int main(int argc, char* argv[])
 {
@@ -36,7 +36,7 @@ int main(int argc, char* argv[])
 	// engine configuration
 #elif _EDITOR
 	// editor configuration
-	editVar.SetupVariableInput();
+	//editVar.SetupVariableInput();
 	Editor::RunDemo();
 	Editor::Docking();
 #endif

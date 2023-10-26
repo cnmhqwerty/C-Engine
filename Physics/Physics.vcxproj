@@ -130,13 +130,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Physics.h" />
-    <ClInclude Include="PhysicsTestBed.h" />
     <ClInclude Include="PhysicsWorld.h" />
     <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="PhysicsHello.cpp" />
-    <ClCompile Include="PhysicsTestBed.cpp" />
     <ClCompile Include="PhysicsWorld.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

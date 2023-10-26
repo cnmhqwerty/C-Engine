@@ -27,12 +27,18 @@
     <ClInclude Include="EventQueue.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="TagsManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="RuntimeHello.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="EventQueue.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TagsManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

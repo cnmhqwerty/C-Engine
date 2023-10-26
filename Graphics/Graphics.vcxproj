@@ -19,10 +19,12 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AddSpriteSheet.h" />
     <ClInclude Include="graphics.h" />
     <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AddSpriteSheet.cpp" />
     <ClCompile Include="GraphicsHello.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

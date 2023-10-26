@@ -1,7 +1,9 @@
 #include "stdafx.h"
+#include "AddSpriteSheet.h"
 #include <iostream>
 #include <fstream>
 #include <SDL.h>
+#include "SDL2_Image\include\SDL_image.h"
 
 #include <string>
 #include <vector>
@@ -43,7 +45,7 @@ namespace Graphics
     {
         if (isSpriteSheet) 
         {
-            spriteSheetname = std::fstream(FileName);
+            
         }
         else 
         {
@@ -74,6 +76,7 @@ namespace Graphics
 
     void GraphicsHello()
     {
+        SheetManager* Sheetmanager = new SheetManager();
         std::cout << "hello from graphics kunish!" << std::endl;
         std::cout << "hello from graphics tom austin" << std::endl;
         std::cout << "hello from graphics michal" << std::endl;

@@ -3,6 +3,7 @@
 #include "EditVariables.h"
 #include "Editor.h"
 #include "Audio.h"
+#include "AssetWindow.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
@@ -16,6 +17,10 @@
 #include "Hierarchy.h"
 
 using namespace Editor;
+
+//Editor::assetwindow aWind;
+//Editor::assetwindow *aWind = nullptr;
+
 
 extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
@@ -187,9 +192,11 @@ void Editor::RunDemo()
         editVar.InputVar();
         //Audio
         Audio::Audio();
-        Hierarchy:hierarchy();
-
+    Hierarchy:hierarchy();
+    assetwindow:assetwindow();
         
+
+
         // Rendering
         ImGui::Render();
         int display_w, display_h;

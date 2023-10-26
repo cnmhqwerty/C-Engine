@@ -71,10 +71,12 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Audio\openAl_library_includes;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)Audio\openAL_built_libraries\debug\OpenAL;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>C:\Users\molly\source\repos\GameEngines\Audio\include\SDL Mixer;C:\Users\molly\source\repos\GameEngines\Audio\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Audio\openAl_library_includes;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)Audio\openAL_built_libraries\debug\OpenAL;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -134,7 +136,6 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
     <ClInclude Include="Audio.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="stdafx.h" />
@@ -142,6 +143,7 @@
   <ItemGroup>
     <ClCompile Include="AudioHello.cpp" />
     <ClCompile Include="SoundManager.cpp" />
+    <ClCompile Include="test.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

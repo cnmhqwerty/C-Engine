@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include <iostream>
+#include<AL/al.h>
 
 // placeholder file with a single function which says hello
 

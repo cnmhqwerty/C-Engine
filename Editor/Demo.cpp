@@ -8,6 +8,10 @@
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 #include <stdio.h>
+#include <string>
+//---
+#include "Stack.h"
+//---
 #define GL_SILENCE_DEPRECATION
 #if defined(IMGUI_IMPL_OPENGL_ES2)
 #include <GLES2/gl2.h>
@@ -190,6 +194,27 @@ void Editor::RunDemo()
         Audio::Audio();
         Hierarchy:hierarchy();
         CheckboxCommand::CheckboxCommands();
+
+        Stack* stack = new Stack();
+        stack->Add(*(new stack_object("a")));
+        stack->Add(*(new stack_object("b")));
+        stack->Add(*(new stack_object("c")));
+        stack->Add(*(new stack_object("d")));
+        stack->Add(*(new stack_object("e")));
+        stack->Add(*(new stack_object("f")));
+
+        stack->RemoveTop();
+
+        stack->Add(*(new stack_object("g")));
+
+        std::vector<stack_object> check = stack->ReturnStack();
+
+        std::cout << "-----------------------------------------------------------------------------" << std::endl;
+
+        for (int i = 0;i < check.size();i++) 
+        {
+            std::cout << check.at(i).name << std::endl;
+        }
         
         // Rendering
         ImGui::Render();

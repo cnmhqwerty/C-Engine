@@ -5,9 +5,9 @@
 
 using namespace Editor;
 
-void Stack::Add(stack_object obj)
+void Stack::Add(Commands obj)
 {
-	std::vector<stack_object> stackTemp;
+	std::vector<Commands> stackTemp;
 	stackTemp.push_back(obj);
 
 	for (int i = 0;i < stack.size();i++) 
@@ -20,9 +20,9 @@ void Stack::Add(stack_object obj)
 
 void Stack::RemoveTop()
 {
-	stack_object front = stack.front();
+	Commands front = stack.front();
 
-	std::vector<stack_object> stackTemp;
+	std::vector<Commands> stackTemp;
 
 	for (int i = 1;i < stack.size();i++)
 	{
@@ -34,11 +34,12 @@ void Stack::RemoveTop()
 	stack = stackTemp;
 }
 
-stack_object* Stack::ReturnTop()
+Commands* Stack::ReturnTop()
 {
 	return &(stack.front());
 }
-std::vector<stack_object> Stack::ReturnStack()
+
+std::vector<Commands> Stack::ReturnStack()
 {
 	return stack;
 }

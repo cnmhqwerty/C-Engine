@@ -4,15 +4,15 @@ using namespace Editor;
 
 Commands *cmd = new CheckboxCommand();
 
-void Editor::CheckboxCommand::CheckboxCommands() {
+void Editor::CheckboxCommand::CheckboxCommands(Stack &stack) {
 	//Exists soleley to test the undo button
 	if (ImGui::Begin("Command Test"))
 	{
 		if (ImGui::Button("Add")){
-			cmd->Execute();
+			cmd->Execute(stack);
 		}
 		if (ImGui::Button("Undo")) {
-			cmd->Undo();
+			cmd->Undo(stack);
 		}
 	}ImGui::End();
 }
@@ -21,10 +21,10 @@ Commands::Commands()
 {
 }
 
-void Commands::Execute()
-{
+void Commands::Execute(Stack& stack){
+	stack.Add(*new CheckboxCommand());
 }
 
-void Commands::Undo()
+void Commands::Undo(Stack& stack)
 {
 }

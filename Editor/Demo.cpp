@@ -127,6 +127,7 @@ void Editor::RunDemo()
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
+        Stack* stack = new Stack();
 
     // Main loop
 #ifdef __EMSCRIPTEN__
@@ -193,28 +194,26 @@ void Editor::RunDemo()
         //Audio
         Audio::Audio();
         Hierarchy:hierarchy();
-        CheckboxCommand::CheckboxCommands();
+        CheckboxCommand::CheckboxCommands(*stack);
 
-        Stack* stack = new Stack();
-        stack->Add(*(new stack_object("a")));
-        stack->Add(*(new stack_object("b")));
-        stack->Add(*(new stack_object("c")));
-        stack->Add(*(new stack_object("d")));
-        stack->Add(*(new stack_object("e")));
-        stack->Add(*(new stack_object("f")));
+        /*stack->Add(*(new stack_object("b", )));
+        stack->Add(*(new stack_object("c", )));
+        stack->Add(*(new stack_object("d", )));
+        stack->Add(*(new stack_object("e", )));
+        stack->Add(*(new stack_object("f", )));*/
 
-        stack->RemoveTop();
+        //stack->RemoveTop();
 
-        stack->Add(*(new stack_object("g")));
+        //stack->Add(*(new stack_object("g")));
 
-        std::vector<stack_object> check = stack->ReturnStack();
+        //std::vector<stack_object> check = stack->ReturnStack();
 
-        std::cout << "-----------------------------------------------------------------------------" << std::endl;
+        //std::cout << "-----------------------------------------------------------------------------" << std::endl;
 
-        for (int i = 0;i < check.size();i++) 
+        /*for (int i = 0; i < check.size(); i++)
         {
             std::cout << check.at(i).name << std::endl;
-        }
+        }*/
         
         // Rendering
         ImGui::Render();

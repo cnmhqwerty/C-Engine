@@ -4,4 +4,9 @@
 namespace Editor
 {
 	void Docking();
+	void DefaultLayout();
+	
+	
 }
+
+	

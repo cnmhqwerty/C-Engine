@@ -1,4 +1,5 @@
 #pragma once
+#include <iostream>
 #include <cstdint>
 #include <string>
 #include "EventType.h"
@@ -8,12 +9,11 @@
 
 namespace Runtime {
 	struct Event {
-	public:
 		EventType m_eventType;
 		uint32_t m_payload[8];
 
-	protected:
 		Event();
+		Event(EventType _eventType);
 		virtual ~Event() = default;
 	};
 }

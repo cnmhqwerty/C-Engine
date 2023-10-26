@@ -4,6 +4,7 @@
     <ClCompile Include="EventQueue.cpp" />
     <ClCompile Include="RuntimeHello.cpp" />
     <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="HierachyManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h" />
@@ -12,5 +13,6 @@
     <ClInclude Include="Runtime.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="GameObject.h" />
+    <ClInclude Include="HierachyManager.h" />
   </ItemGroup>
 </Project>

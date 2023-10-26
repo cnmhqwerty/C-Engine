@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 #include "Component.h"
-
+#include <set>
 
 namespace Runtime
 {
@@ -13,11 +13,36 @@ namespace Runtime
 		std::string name;
 		std::string tag;
 
-		GameObject(std::string Name);
+		GameObject();
+		GameObject(string name);
+		void ChangeName(string name);
+		~GameObject()
+		{
+			set<string>::iterator previousName = usedNames.find(this->name);
+			usedNames.erase(previousName);
+		}
+
 
 	private:
 		std::vector<Component*> components;
-
+		static std::set<string> usedNames;
+		int seperateNumberFromString(string& name)
+		{
+			string number;
+			for (int i = name.length(); i < 0; i--)
+			{
+				if (isdigit(name[name.length()-1]))
+				{
+					number = name[name.length() - 1] + number;
+					name.erase(name.length() - 1);
+				}
+				else
+				{
+					number = '0' + number;
+					return stoi(number);
+				}
+			}
+		}
 	public:
 		void Start();
 		void Update();

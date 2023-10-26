@@ -210,10 +210,10 @@ void Editor::RunDemo()
 
         //std::cout << "-----------------------------------------------------------------------------" << std::endl;
 
-        /*for (int i = 0; i < check.size(); i++)
+        for (int i = 0; i < check.size(); i++)
         {
             std::cout << check.at(i).name << std::endl;
-        }*/
+        }
         
         // Rendering
         ImGui::Render();

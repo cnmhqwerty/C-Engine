@@ -39,6 +39,13 @@ Commands* Stack::ReturnTop()
 	return &(stack.front());
 }
 
+Commands* Stack::ReturnAndRemove() 
+{
+	Commands* toReturn = ReturnTop();
+	RemoveTop();
+	return toReturn;
+}
+
 std::vector<Commands> Stack::ReturnStack()
 {
 	return stack;

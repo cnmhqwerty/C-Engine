@@ -27,4 +27,5 @@ void Commands::Execute(Stack& stack){
 
 void Commands::Undo(Stack& stack)
 {
+	Commands* command = stack.ReturnAndRemove();
 }

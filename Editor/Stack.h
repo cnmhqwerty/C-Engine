@@ -39,6 +39,6 @@ namespace Editor
         std::vector<Commands> ReturnStack();
         int ReturnSize();
 		bool IsEmpty();
-
+        Commands* ReturnAndRemove();
 	};
 }

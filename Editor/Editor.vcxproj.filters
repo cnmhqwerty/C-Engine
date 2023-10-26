@@ -40,13 +40,13 @@
     <ClCompile Include="MenuBar.cpp">
       <Filter>Class Files</Filter>
     </ClCompile>
-    <ClCompile Include="Shortcuts.cpp">
-      <Filter>Class Files</Filter>
-    </ClCompile>
     <ClCompile Include="AssetList.cpp">
       <Filter>Class Files</Filter>
     </ClCompile>
     <ClCompile Include="Preferences.cpp">
+      <Filter>Class Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ShortcutHandler.cpp">
       <Filter>Class Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -75,7 +75,7 @@
     <ClInclude Include="MenuBar.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Shortcuts.h">
+    <ClInclude Include="ShortcutHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="stdafx.h">

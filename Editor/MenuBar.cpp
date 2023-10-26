@@ -53,6 +53,48 @@ void Editor::MenuBar::FileDropdown() {
                 printf("PROJECT 3!\n");
             }
 
+
+            if (ImGui::MenuItem("Project 4"))
+            {
+                printf("PROJECT 4!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 5"))
+            {
+                printf("PROJECT 5!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 6"))
+            {
+                printf("PROJECT 6!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 7"))
+            {
+                printf("PROJECT 7!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 8"))
+            {
+                printf("PROJECT 8!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 9"))
+            {
+                printf("PROJECT 9!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 10"))
+            {
+                printf("PROJECT 10!\n");
+            }
+
             ImGui::EndMenu();
         }
 
@@ -182,13 +224,13 @@ void Editor::MenuBar::SettingsDropdown() {
     if (ImGui::BeginMenu("Settings")) {
 
         //Preferences
-        if (ImGui::MenuItem("Preferences")) {
+        if (ImGui::MenuItem("Preferences", "Ctrl + P")) {
             preferences.TogglePreferences();
             printf("PREFERENCES!\n");
         }
 
         //Project Settings
-        if (ImGui::MenuItem("Project Settings")) {
+        if (ImGui::MenuItem("Project Settings", "Ctrl + Shift + P")) {
             printf("PROJECT SETTINGS!\n");
         }
 
@@ -223,7 +265,7 @@ void Editor::MenuBar::HelpDropdown() {
     if (ImGui::BeginMenu("Help")) {
 
         //Help
-        if (ImGui::MenuItem("Help")) {
+        if (ImGui::MenuItem("Help", "Ctrl + Alt + H")) {
             printf("HELP!\n");
         }
 

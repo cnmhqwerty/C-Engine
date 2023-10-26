@@ -275,7 +275,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;glfw3.lib;opengl32.lib;SDL2.lib;sdl2main.lib;sdl2_mixer.lib;sdl2_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>..\x64\Debug;..\graphics\SDL2\lib\x64;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\physics\box2d\lib\debug</AdditionalLibraryDirectories>
-      <AdditionalLibraryDirectories>..\x64\Debug;..\graphics\SDL2\lib\x64;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib\x64;</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Debug;..\graphics\SDL2\lib;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib;</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Engine Debug|x64'">
@@ -290,7 +290,7 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;sdl2.lib;sdl2main.lib;sdl2_mixer.lib;sdl2_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Debug;..\graphics\SDL2\lib\x64;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib\x64;</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Debug;..\graphics\SDL2\lib;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib;</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Engine Test Debug|x64'">
@@ -305,7 +305,7 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;sdl2.lib;sdl2main.lib;sdl2_mixer.lib;sdl2_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Debug;..\graphics\SDL2\lib\x64;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib\x64;</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Debug;..\graphics\SDL2\lib;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib;</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Editor Release|x64'">
@@ -324,7 +324,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;glfw3.lib;opengl32.lib;SDL2.lib;sdl2main.lib;sdl2_mixer.lib;sdl2_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL2\lib\x64;D:..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib\x64;</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL2\lib;D:..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Engine Release|x64'">
@@ -343,7 +343,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;SDL2.lib;sdl2main.lib;sdl2_mixer.lib;sdl2_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL2\lib\x64;D:..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib\x64;</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL2\lib;D:..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib;</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Engine Test Release|x64'">
@@ -362,7 +362,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;SDL2.lib;sdl2main.lib;sdl2_mixer.lib;sdl2_image.lib;sdl2_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL2\lib\x64;D:..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib\x64;</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL2\lib;D:..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib;</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>

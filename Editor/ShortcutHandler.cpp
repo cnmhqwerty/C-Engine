@@ -1,6 +1,8 @@
 #include "ShortcutHandler.h"
 #include "imgui.h"
 #include "Preferences.h"
+#include <fstream>
+#include <string>
 
 /*
 todo:
@@ -218,4 +220,30 @@ void Editor::ShortcutHandler::SCHHelp() {
 
 void Editor::ShortcutHandler::SCHOther() {
     ImGuiIO& io = ImGui::GetIO();
+}
+
+bool Editor::ShortcutHandler::getSavedShortcut(int optionID) {
+
+    std::ifstream inputFile("shortcuts.txt");
+    std::string content;
+    if (inputFile.is_open()) {
+
+        //set content string to inputFile contents
+        inputFile >> content;
+        //std::cout << content << std::endl;
+
+        inputFile.close();
+    }
+    else {
+        printf("Cant open file");
+    }
+
+    //update characters
+    /*
+    content[(optionID * 14)] = ctrl ? '1' : '0';
+    content[(optionID * 14) + 1] = shift ? '1' : '0';
+    content[(optionID * 14) + 2] = alt ? '1' : '0';
+    content[(optionID * 14) + 3] = 'n';
+    */
+    return 0;
 }

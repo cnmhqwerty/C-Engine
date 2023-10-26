@@ -12,7 +12,7 @@ namespace Editor {
 
 	private:
 		Preferences preferences;
-		//ImGuiIO& io2;
+		//ImGuiIO io2;
 
 		//Ctrl Shift Alt functions
 		bool Ctrl();
@@ -29,6 +29,8 @@ namespace Editor {
 		void SCHView();
 		void SCHHelp();
 		void SCHOther();
+
+		bool getSavedShortcut(int optionID);
 	};
 
 }

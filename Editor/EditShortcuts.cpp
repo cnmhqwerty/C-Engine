@@ -176,41 +176,36 @@ void Editor::EditShortcuts::EditOther() {
 
 void Editor::EditShortcuts::WriteToShortcuts(bool ctrl, bool shift, bool alt, char character, int optionID) {
 
-            std::ifstream inputFile("shortcuts.txt");
-            std::string content;
-            if (inputFile.is_open()) {
+    std::ifstream inputFile("shortcuts.txt");
+    std::string content;
+    if (inputFile.is_open()) {
 
-                //set content string to inputFile contents
-                inputFile >> content;
-                //std::cout << content << std::endl;
+        //set content string to inputFile contents
+        inputFile >> content;
+        //std::cout << content << std::endl;
 
-                inputFile.close();
-            }
-
+        inputFile.close();
+    }
             
-            //update characters
-            
-            
-            content[(optionID * 14)] = ctrl ? '1':'0';
-            content[(optionID * 14)+1] = shift ? '1':'0';
-            content[(optionID * 14)+2] = alt ? '1':'0';
-            content[(optionID * 14) + 3] = 'n';
-            
-            
+    //update characters
+                     
+    content[(optionID * 14)] = ctrl ? '1':'0';
+    content[(optionID * 14)+1] = shift ? '1':'0';
+    content[(optionID * 14)+2] = alt ? '1':'0';
+    content[(optionID * 14) + 3] = 'n';
 
+    //open output file
+    std::ofstream outputFile("shortcuts.txt");
 
-            //open output file
-            std::ofstream outputFile("shortcuts.txt");
-
-            if (outputFile.is_open()) {
-                //add content to output file
-                //outputFile << std::to_string(ctrl ? 1:0) << std::to_string(shift ? 1 : 0) << std::to_string(alt ? 1 : 0) << std::endl;
-                outputFile << content << std::endl;
-                outputFile.close();
-            }
-            else {
-                printf("cant open file\n");
-            }
+    if (outputFile.is_open()) {
+        //add content to output file
+        //outputFile << std::to_string(ctrl ? 1:0) << std::to_string(shift ? 1 : 0) << std::to_string(alt ? 1 : 0) << std::endl;
+        outputFile << content << std::endl;
+        outputFile.close();
+    }
+    else {
+        printf("cant open file\n");
+    }
 
 }
 

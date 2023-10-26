@@ -14,6 +14,9 @@
 #include "scripting.h"
 #include "ui.h"
 
+#include "GameObject.h"
+#include "Component.h"
+
 #include "EditVariables.h"
 
 Editor::EditVariables editVar;
@@ -30,6 +33,15 @@ int main(int argc, char* argv[])
 	Scripting::ScriptingHello();
 	UI::UIHello();
 
+	Runtime::GameObject test = Runtime::GameObject("test");
+	cout << "GameObject: " << test.name << endl;
+
+	Runtime::TestComponent testComp = Runtime::TestComponent();
+
+	test.AddComponent(&testComp);
+	test.GetComponent<Runtime::TestComponent>();
+	cout << "Components owner: " << (test.GetComponent<Runtime::TestComponent>())->owner->name << endl;
+
 #ifdef _ENGINE_TEST
 	// engine test configuration
 #elif _ENGINE
@@ -39,5 +51,4 @@ int main(int argc, char* argv[])
 	editVar.SetupVariableInput();
 	Editor::RunDemo();
 #endif
-
 }

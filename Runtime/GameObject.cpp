@@ -2,37 +2,26 @@
 #include "GameObject.h"
 #include "Component.h"
 
+using namespace Runtime;
+
 Runtime::GameObject::GameObject(std::string Name)
 {
 	name = Name;
 }
 
+void Runtime::GameObject::Start()
+{
+	for (auto component : components)
+	{
+		component->Start();
+	}
+}
+
 void Runtime::GameObject::Update()
 {
-	for (auto componentAuto : components)
+	for (auto component : components)
 	{
-		Component* component = *componentAuto;
-		component.Update();
+		component->Update();
 	}
 }
 
-template<class T>
-void Runtime::GameObject::AddComponent()
-{
-	components.push_back((new T())*);
-}
-
-template<class T>
-Runtime::Component* Runtime::GameObject::GetComponent(/*const T& comp*/)
-{
-	for (auto componentAuto : components)
-	{
-		Component* component = *componentAuto;
-		if (dynamic_cast<T>(component) != nullptr)
-		{
-			return component;
-		}
-	}
-	
-	return nullptr;
-}

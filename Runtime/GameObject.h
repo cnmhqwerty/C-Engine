@@ -19,9 +19,30 @@ namespace Runtime
 		std::vector<Component*> components;
 
 	public:
+		void Start();
 		void Update();
-		template<class T> void AddComponent();
+		
+		/*template<class T>*/
+		void AddComponent(Component* c)
+		{
+			c->SetOwner(this);
+			components.push_back(c);
+			//dynamic_cast<Component*>(new T(this))
+		}
+
 		template<class T>
-		Component* GetComponent(/*const T& comp*/);
+		Component* GetComponent(/*const T& comp*/)
+		{
+			for (auto componentAuto : components)
+			{
+				Component* component = componentAuto;
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					return component;
+				}
+			}
+
+			return nullptr;
+		}
 	};
 }

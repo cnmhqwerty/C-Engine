@@ -2,8 +2,8 @@
 
 #include <iostream>
 #include "Stack.h"
-
 namespace Editor {
+
 	class Commands
 	{
 	public:
@@ -16,7 +16,7 @@ namespace Editor {
 	class CheckboxCommand : public Commands
 	{
 	public:
-		static void CheckboxCommands(Stack &stack);
+		void CheckboxCommands(Editor::Stack &undoStack, Editor::Stack &redoStack);
 		CheckboxCommand() {}
 		CheckboxCommand(bool* v) :
 			wasBool{ v }

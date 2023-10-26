@@ -1,6 +1,5 @@
 #pragma once
 #include "Editor.h"
-#include "Commands.h"
 #include <string>
 #include <iostream>
 #include <vector>
@@ -8,6 +7,7 @@
 
 namespace Editor
 {
+    class Commands;
     /*class stack_object
     {
         void* obj;
@@ -29,16 +29,16 @@ namespace Editor
 	class Stack
 	{
         int stackSize = 0;
-        std::vector<Commands> stack;
+        std::vector<Editor::Commands> stack;
 
 	public:
 
-        void Add(Commands obj);
+        void Add(Editor::Commands obj);
         void RemoveTop();
-        Commands* ReturnTop();
-        std::vector<Commands> ReturnStack();
+        Editor::Commands* ReturnTop();
+        std::vector<Editor::Commands> ReturnStack();
         int ReturnSize();
 		bool IsEmpty();
-        Commands* ReturnAndRemove();
+        Editor::Commands* ReturnAndRemove();
 	};
 }

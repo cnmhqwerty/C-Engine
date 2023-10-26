@@ -2,10 +2,10 @@
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
-
+#include "Commands.h"
 using namespace Editor;
 
-void Stack::Add(Commands obj)
+void Editor::Stack::Add(Commands obj)
 {
 	std::vector<Commands> stackTemp;
 	stackTemp.push_back(obj);
@@ -18,7 +18,7 @@ void Stack::Add(Commands obj)
 	stack = stackTemp;
 }
 
-void Stack::RemoveTop()
+void Editor::Stack::RemoveTop()
 {
 	Commands front = stack.front();
 
@@ -34,29 +34,29 @@ void Stack::RemoveTop()
 	stack = stackTemp;
 }
 
-Commands* Stack::ReturnTop()
+Commands* Editor::Stack::ReturnTop()
 {
 	return &(stack.front());
 }
 
-Commands* Stack::ReturnAndRemove() 
+Commands* Editor::Stack::ReturnAndRemove()
 {
 	Commands* toReturn = ReturnTop();
 	RemoveTop();
 	return toReturn;
 }
 
-std::vector<Commands> Stack::ReturnStack()
+std::vector<Commands> Editor::Stack::ReturnStack()
 {
 	return stack;
 }
 
-int Stack::ReturnSize()
+int Editor::Stack::ReturnSize()
 {
 	return stack.size();
 }
 
-bool Stack::IsEmpty() 
+bool Editor::Stack::IsEmpty()
 {
 	return stack.size() == 0;
 }

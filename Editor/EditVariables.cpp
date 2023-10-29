@@ -11,7 +11,7 @@ void EditVariables::SetupVariableInput()
     //input = "";
     //storedInput = "0";
 
-    input = 0;
+    input = 5;
     storedInput = '0';
 }
 

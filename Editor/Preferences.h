@@ -9,7 +9,7 @@ namespace Editor {
 		char storedInput;
 
 	public:
-
+		//Preferences();
 
 		void DisplayPreferences();
 		void TogglePreferences();
@@ -17,7 +17,7 @@ namespace Editor {
 		//bool isOpen();
 
 	private:
-		EditShortcuts editShortcuts;
+		//EditShortcuts editShortcuts;
 	};
 
 }

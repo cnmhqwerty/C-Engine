@@ -2,18 +2,32 @@
 #include "imgui_internal.h"
 #include "Preferences.h"
 #include <iostream>
+#include "EditShortcuts.h"
+
+/*
+
+originally, editShortcuts was declared in header file
+but TogglePreferences() and DisplayPreferences() both
+ended up using multiple instances? so its declared in
+here globally now.
+
+need to fix by putting it in constructor
+
+*/
 
 bool isOpen = false;
+Editor::EditShortcuts editShortcuts;
 //bool test = true;
 int a = 1;
 
 
-void Editor::Preferences::TogglePreferences() {
 
+void Editor::Preferences::TogglePreferences() {
+    printf("TOGGLE PREFERENCES CALLED");
     isOpen = !isOpen;
     input = 0;
     storedInput = '0';
-
+    editShortcuts.UpdateValues(-1);
 }
 
 void Editor::Preferences::DisplayPreferences() {

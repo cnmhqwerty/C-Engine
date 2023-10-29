@@ -31,6 +31,11 @@ void Editor::ShortcutHandler::ManageShortcuts() {
     SCHView();
     SCHHelp();
     SCHOther();
+
+    if (CheckShortcut(7)) {
+
+    }
+
 }
 
 //Ctrl / Shift / Alt functions:
@@ -63,6 +68,28 @@ bool Editor::ShortcutHandler::CtrlShiftAlt() {
     ImGuiIO& io = ImGui::GetIO();
     if (io.KeyCtrl && io.KeyShift && io.KeyAlt) {
         //printf("CTRL SHIFT ALT\n");
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+bool Editor::ShortcutHandler::Shift() {
+    ImGuiIO& io = ImGui::GetIO();
+    if (!io.KeyCtrl && io.KeyShift && !io.KeyAlt) {
+        //printf("ALT\n");
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+bool Editor::ShortcutHandler::ShiftAlt() {
+    ImGuiIO& io = ImGui::GetIO();
+    if (!io.KeyCtrl && io.KeyShift && io.KeyAlt) {
+        //printf("ALT\n");
         return 1;
     }
     else {
@@ -247,5 +274,78 @@ bool Editor::ShortcutHandler::getSavedShortcut(int optionID) {
     content[(optionID * 14) + 2] = alt ? '1' : '0';
     content[(optionID * 14) + 3] = 'n';
     */
+    return 0;
+}
+
+bool Editor::ShortcutHandler::CheckShortcut(int optionID) {
+    
+    bool CSA = false;
+
+    std::ifstream boolContent("shortcuts.txt");
+    std::ifstream keyCharContent("shortcuts.txt");
+    std::string boolString;
+    std::string keyCharString;
+    char keyChar;
+
+    if (boolContent.is_open()) {
+
+        int startPosition = optionID * 14;
+
+        boolContent.seekg(startPosition);
+
+        char boolCharArray[4];
+        boolContent.read(boolCharArray, 3);
+
+        if (boolContent.gcount() == 3) {
+            boolCharArray[3] = '\0';
+            boolString = boolCharArray;
+        }
+    }
+
+    if (keyCharContent.is_open()) {
+
+        keyCharContent >> keyCharString;
+        keyChar = keyCharString[(optionID * 14)+ 3];
+
+        keyCharContent.close();
+
+    }
+
+    std::cout << keyChar << std::endl;
+
+    
+    if (boolString == "000") {
+        CSA = true;
+    }
+    else if (boolString == "001") {
+        CSA = Alt();
+    }
+    else if (boolString == "010") {
+        CSA = Shift();
+    }
+    else if (boolString == "011") {
+        CSA = ShiftAlt();
+    }
+    else if (boolString == "100") {
+        CSA = Ctrl();
+    }
+    else if (boolString == "101") {
+        CSA = CtrlAlt();
+    }
+    else if (boolString == "110") {
+        CSA = CtrlShift();
+    }
+    else if (boolString == "111") {
+        CSA = CtrlShiftAlt();
+    }
+
+
+    if (CSA) {
+        printf("CSA TRUE\n");
+
+    }
+
+    //std::cout << boolString << std::endl;
+    
     return 0;
 }

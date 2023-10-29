@@ -15,7 +15,7 @@ void Editor::EditShortcuts::DisplayEditShortcuts() {
 
     if (ImGui::CollapsingHeader("Keyboard Shortcuts:"))
     {
-        ImGui::BulletText("Customise the keyboard shortcuts  by toggling Ctrl, Shift, Alt, and then choosing a key.");
+        ImGui::BulletText("Customise the keyboard shortcuts by toggling Ctrl, Shift, Alt, and then choosing a key.");
 
         EditFile();
         EditEdit();
@@ -37,11 +37,11 @@ void Editor::EditShortcuts::DisplayEditShortcuts() {
 
 }
 
-void Editor::EditShortcuts::CreateRow(std::string name, int optionID, bool& ctrl, bool& shift, bool& alt, char character[1]) {
+void Editor::EditShortcuts::CreateRow(std::string name, int optionID, bool& ctrl, bool& shift, bool& alt, char character[2]) {
     std::string ctrlString = ("##" + name + "Ctrl");
     std::string shiftString = ("##" + name + "Shift");
     std::string altString = ("##" + name + "Alt");
-    std::string characterString = ("++" + name + "Character");
+    std::string characterString = ("##" + name + "Character");
     std::string saveString = ("##" + name + "Save");
     std::string resetString = ("##" + name + "Reset");
 
@@ -49,7 +49,8 @@ void Editor::EditShortcuts::CreateRow(std::string name, int optionID, bool& ctrl
     ImGui::TableNextColumn(); ImGui::Checkbox(("Ctrl" + ctrlString).c_str(), &ctrl);
     ImGui::TableNextColumn(); ImGui::Checkbox(("Shift" + shiftString).c_str(), &shift);
     ImGui::TableNextColumn(); ImGui::Checkbox(("Alt" + altString).c_str(), &alt);
-    ImGui::TableNextColumn(); ImGui::InputTextWithHint(shiftString.c_str(), "Enter text here...", character, 2);
+    ImGui::TableNextColumn(); ImGui::InputTextWithHint(characterString.c_str(), "_", character, 2);
+
     ImGui::TableNextColumn();
     if (ImGui::Button(("Save" + saveString).c_str())) {
         WriteToShortcuts(ctrl, shift, alt, character, optionID);
@@ -59,6 +60,7 @@ void Editor::EditShortcuts::CreateRow(std::string name, int optionID, bool& ctrl
         ResetToDefault(optionID);
     }
 }
+
 
 void Editor::EditShortcuts::EditFile() {
     

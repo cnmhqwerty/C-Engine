@@ -7,7 +7,7 @@ namespace Editor {
 	class ShortcutHandler {
 	public:
 		//ShortcutHandler();
-
+		bool CheckShortcut(int optionID);
 		void ManageShortcuts();
 
 	private:

@@ -41,9 +41,14 @@ void Editor::Preferences::DisplayPreferences() {
         {
             ImGui::Text("User Preferences & Settings");
             
+
             editShortcuts.DisplayEditShortcuts();
 
+            if (ImGui::CollapsingHeader("hiiiii :3")){
+            }
 
+            if (ImGui::CollapsingHeader("hii hi hiiiii =3")) {
+            }
 
         }
         ImGui::End();

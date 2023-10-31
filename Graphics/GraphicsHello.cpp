@@ -57,8 +57,8 @@ namespace Graphics
 		image.height = tileHeight;
 		image.numRows = numRows;
 		image.numColumns = numColumns;
-		image.selectedTileX = -1; // No tile selected initially
-		image.selectedTileY = -1; // No tile selected initially
+		image.selectedTileX = -1; //no tiles selected
+		image.selectedTileY = -1;
 		imageArray.push_back(image);
 		return true;
 	}
@@ -76,7 +76,7 @@ namespace Graphics
 			}
 			else 
 			{
-				// Clear selection when the mouse is not over a tile.
+				//if mouse is not over a tile then remove value
 				image.selectedTileX = -1;
 				image.selectedTileY = -1;
 			}

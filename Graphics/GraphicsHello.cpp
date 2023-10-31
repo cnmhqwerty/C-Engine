@@ -2,7 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <SDL.h>
-
+#include "SDL2_Image\include\SDL_image.h"
 #include <string>
 #include <vector>
 // placeholder file with a single function which says hello
@@ -13,30 +13,45 @@ namespace Graphics
     SDL_Window* window = NULL;
     SDL_Renderer* renderer = NULL;
     SDL_Texture* sprite;
-    std::vector<SDL_Surface*> images;
     
-    void ManageImages() 
-    {
-        int imageIndex = 1;
-        //putting images into array and loading
-        std::string filename = "image" + std::to_string(imageIndex) + ".bmp";
-        SDL_Surface* image = SDL_LoadBMP(filename.c_str());
+    struct Image {
+        SDL_Texture* texture;
+        int width;
+        int height;
+    };
 
-        if (image) {
-            images.push_back(image);
-            imageIndex++;
+    std::vector<Image> imageArray;
+
+    bool loadImage(const char* filename) {
+        SDL_Surface* surface = IMG_Load(filename);
+        if (surface == nullptr) {
+            return false;  // failed to load image
         }
+
+        SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+
+        if (texture == nullptr) {
+            return false;  // failed to create texture
+        }
+
+        int width, height;
+        SDL_QueryTexture(texture, nullptr, nullptr, &width, &height);
+
+        Image image;
+        image.texture = texture;
+        image.width = width;
+        image.height = height;
+
+        imageArray.push_back(image);
+
+        return true;
     }
+
 
     void Sprite()//will need Texture() first 
     {
         //take a texture and create multiple instances of it
-    }
-
-    void Manageimages() 
-    {
-        sprite = SDL_CreateTextureFromSurface(renderer, images[0]);
-
     }
 
     void AddSheet(std::string FileName, bool isSpriteSheet) 
@@ -61,6 +76,9 @@ namespace Graphics
     void UpdateWindow() //where graphics loop will go
     {
         SDL_RenderClear(renderer);
+        for (const Image& image : imageArray) {
+            SDL_RenderCopy(renderer, image.texture, nullptr, nullptr);
+        }
         //SDL_RenderCopy(renderer, image, NULL, NULL); -causes compile error
         SDL_RenderPresent(renderer);
     }
@@ -74,13 +92,8 @@ namespace Graphics
 
     void GraphicsHello()
     {
-        std::cout << "hello from graphics kunish!" << std::endl;
-        std::cout << "hello from graphics tom austin" << std::endl;
-        std::cout << "hello from graphics michal" << std::endl;
-        std::cout << "hello from graphics hamzah" << std::endl;
-        std::cout << "hello from graphics shawn" << std::endl;
-        std::cout << "hello from graphics team member 6" << std::endl;
         InitWindow(480,600);
+        loadImage("../Graphics/Images/image1.png");
         while (1)
         {
             AddSheet("TestSheet.png", false);

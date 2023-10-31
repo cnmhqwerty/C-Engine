@@ -18,6 +18,20 @@ assetwindow::assetwindow()
     if (ImGui::Begin("Asset Window"))
     {
         ImGui::SeparatorText("Folders");
+
+        if (ImGui::BeginPopupContextWindow())
+        {
+            if (ImGui::MenuItem("Add Folder"))
+                folders.emplace_back("folder");
+
+            if (ImGui::MenuItem("Import..."))
+            {
+                std::cout << "Import" << std::endl; // This bit needs modifying -> When clicking Import, a window needs to open from the pc so the user can import stuff.
+            }
+
+            ImGui::EndPopup();
+        }
+
         for (unsigned int i = 0; i < fSize; i++)
         {
             if (ImGui::TreeNode((folders[i].name + std::to_string(i)).c_str()))
@@ -25,7 +39,8 @@ assetwindow::assetwindow()
                 ImGui::TreePop();
             }
         }
-        //ImGui::SeparatorText("Tools");
+
+        // Buttons that appear in the window to add folders, files and then remove them.
         if (ImGui::Button("Add Folder"))
             folders.emplace_back("folder");
         if (ImGui::Button("Add File"))
@@ -33,9 +48,6 @@ assetwindow::assetwindow()
 
         if (ImGui::Button("Remove last item"))
             folders.pop_back();
-
-
-
 
     }
     ImGui::End();
@@ -45,6 +57,7 @@ assetwindow::~assetwindow()
 {
 
 }
+
 
 
 

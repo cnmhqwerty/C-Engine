@@ -422,7 +422,7 @@ bool Editor::ShortcutHandler::keyCharPressed(char keyChar) {
     ImGuiIO& io = ImGui::GetIO();
     for (const auto& mapping : keyMap) {
         if (mapping.second == keyChar) {
-            // Check if the corresponding ImGuiKey is pressed
+
             if (io.KeysDown[mapping.first]) {
                 return true;
             }

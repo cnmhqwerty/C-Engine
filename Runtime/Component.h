@@ -5,6 +5,7 @@ using namespace std;
 namespace Runtime
 {
 	class GameObject;
+
 	class Component
 	{
 	public:

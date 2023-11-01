@@ -8,10 +8,13 @@ std::set<string> Runtime::GameObject::usedNames;
 Runtime::GameObject::GameObject()
 {
 	name = "";
+	parent = nullptr;
 }
+
 Runtime::GameObject::GameObject(string name)
 {
-	name = name;
+	this->name = name;
+	parent = nullptr;
 }
 
 void Runtime::GameObject::ChangeName(string name)
@@ -48,3 +51,13 @@ void Runtime::GameObject::Update()
 	}
 }
 
+void Runtime::GameObject::SetParent(GameObject* parent)
+{
+	this->parent = parent;
+	this->parent->children.push_back(this);
+}
+
+GameObject* Runtime::GameObject::GetParent()
+{
+	return parent;
+}

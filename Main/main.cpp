@@ -36,10 +36,15 @@ int main(int argc, char* argv[])
 	Runtime::GameObject test = Runtime::GameObject("test");
 	cout << "GameObject: " << test.name << endl;
 
+	Runtime::GameObject testChild = Runtime::GameObject("child");
+	cout << "GameObject: " << testChild.name << endl;
+
+	testChild.SetParent(&test);
+	cout << "Parent: " << testChild.GetParent()->name << endl;
+
 	Runtime::TestComponent testComp = Runtime::TestComponent();
 
 	test.AddComponent(&testComp);
-	test.GetComponent<Runtime::TestComponent>();
 	cout << "Components owner: " << (test.GetComponent<Runtime::TestComponent>())->owner->name << endl;
 
 #ifdef _ENGINE_TEST

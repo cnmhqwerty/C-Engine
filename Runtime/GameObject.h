@@ -13,6 +13,8 @@ namespace Runtime
 		std::string name;
 		std::string tag;
 
+		std::vector<GameObject*> children;
+
 		GameObject();
 		GameObject(string name);
 		void ChangeName(string name);
@@ -24,8 +26,11 @@ namespace Runtime
 
 
 	private:
+		GameObject* parent;
+
 		std::vector<Component*> components;
 		static std::set<string> usedNames;
+
 		int seperateNumberFromString(string& name)
 		{
 			string number;
@@ -69,5 +74,8 @@ namespace Runtime
 
 			return nullptr;
 		}
+
+		void SetParent(GameObject* parent);
+		GameObject* GetParent();
 	};
 }

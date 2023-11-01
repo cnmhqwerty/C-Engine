@@ -9,5 +9,11 @@ namespace Editor
 		virtual ~Audio();
 
 		bool isMuted;
+		bool isLooped;
+		bool playOnAwake;
+		int  priority;
+		int  pitch;
+		int  reverb;
+		float volume;
 	};
 }

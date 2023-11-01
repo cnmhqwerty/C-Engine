@@ -25,13 +25,8 @@ void Editor::EditShortcuts::DisplayEditShortcuts() {
         EditHelp();
         EditOther();
 
-        if (ImGui::Button("Reset All")) {
-            ResetAll();
-        }
+        BottomOptions();
 
-        if (ImGui::Button("Sync")) {
-            UpdateValues(-1);
-        }
 
     }
 
@@ -94,7 +89,7 @@ void Editor::EditShortcuts::EditEdit() {
 
 void Editor::EditShortcuts::EditAssets() {
 
-    ImGui::SeparatorText("Assets: ");
+    //ImGui::SeparatorText("Assets: ");
     if (ImGui::BeginTable("Assets", 7, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg)){
 
         ImGui::EndTable();
@@ -117,7 +112,7 @@ void Editor::EditShortcuts::EditSettings() {
 
 void Editor::EditShortcuts::EditView() {
 
-    ImGui::SeparatorText("View: ");
+    //ImGui::SeparatorText("View: ");
     if (ImGui::BeginTable("View", 7, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg)) {
 
         ImGui::EndTable();
@@ -139,11 +134,32 @@ void Editor::EditShortcuts::EditHelp() {
 
 void Editor::EditShortcuts::EditOther() {
 
-    ImGui::SeparatorText("Other: ");
+    //ImGui::SeparatorText("Other: ");
     if (ImGui::BeginTable("Other", 7, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg)) {
 
         ImGui::EndTable();
     }
+
+}
+
+void Editor::EditShortcuts::BottomOptions() {
+
+    //if (ImGui::BeginTable("Bottom Options", 7, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg))
+    //{
+        
+        if (ImGui::Button("Reset All")) {
+            ResetAll();
+        }
+
+        //ImGui::TableNextColumn();
+        if (ImGui::Button("Sync")) {
+            UpdateValues(-1);
+        }
+
+        ImGui::SeparatorText("");
+
+    //}
+
 
 }
 

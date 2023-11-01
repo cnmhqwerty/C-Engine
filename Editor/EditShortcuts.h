@@ -67,6 +67,8 @@ namespace Editor {
 		void ResetToDefault(int optionID);
 		void ResetAll();
 
+		void BottomOptions();
+
 	};
 
 }

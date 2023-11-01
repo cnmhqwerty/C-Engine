@@ -6,11 +6,12 @@ namespace Editor {
 
 	class ShortcutHandler {
 	public:
-		//ShortcutHandler();
+		ShortcutHandler();
 		bool CheckShortcut(int optionID);
 		void ManageShortcuts();
 
 	private:
+
 		Preferences preferences;
 		//ImGuiIO io2;
 
@@ -33,6 +34,8 @@ namespace Editor {
 		void SCHOther();
 
 		bool getSavedShortcut(int optionID);
+		bool keyCharPressed(char keyChar);
+		//ImGuiKey GetKeyCode(char character);
 	};
 
 }

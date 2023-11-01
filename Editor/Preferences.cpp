@@ -4,6 +4,7 @@
 #include <iostream>
 #include "EditShortcuts.h"
 
+
 /*
 
 originally, editShortcuts was declared in header file
@@ -38,12 +39,18 @@ void Editor::Preferences::DisplayPreferences() {
     if (isOpen) {
 
         if (ImGui::Begin("Preferences"))
-        {
+        { 
+
             ImGui::Text("User Preferences & Settings");
             
-
             editShortcuts.DisplayEditShortcuts();
 
+            if (ImGui::CollapsingHeader("Graphics Settings")) {
+            }
+            if (ImGui::CollapsingHeader("Audio Settings")) {
+            }
+            if (ImGui::CollapsingHeader("Colors")) {
+            }
             if (ImGui::CollapsingHeader("hiiiii :3")){
             }
 

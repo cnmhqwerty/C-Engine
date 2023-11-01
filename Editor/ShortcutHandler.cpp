@@ -3,11 +3,16 @@
 #include "Preferences.h"
 #include <fstream>
 #include <string>
+#include <map>
 
 /*
 todo:
 - fix constructor
 - define 'ImGuiIO& io' in constructor once
+- rebuild keyboard input system - mapping isnt ideal
+- check that the same shortcut hasnt been created twice
+- functions are being called every frame bc CheckShortcuts() is checked every frame
+        - need to make sure the function is only called once. even with a new library it would still check every frame
 */
 
 /*
@@ -15,6 +20,14 @@ Editor::ShortcutHandler::ShortcutHandler() : io2(ImGui::GetIO()) {
 
 }
 */
+
+//temporary map
+std::map<ImGuiKey, char> keyMap;
+
+
+Editor::ShortcutHandler::ShortcutHandler() {
+
+}
 
 
 void Editor::ShortcutHandler::ManageShortcuts() {
@@ -32,9 +45,14 @@ void Editor::ShortcutHandler::ManageShortcuts() {
     SCHHelp();
     SCHOther();
 
-    if (CheckShortcut(7)) {
+    /*CHECKSHORTCUT: Actual shortcut code
+    * Checks if the correct keys for each
+    * shortcut are currently being pressed
+    * 
+    * IF TRUE - call shortcut functions or
+    * whatever you want the shortcut to do
+    * */
 
-    }
 
 }
 
@@ -124,12 +142,17 @@ bool Editor::ShortcutHandler::Alt() {
 void Editor::ShortcutHandler::SCHFile() {
     ImGuiIO& io = ImGui::GetIO();
 
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_N)) {
-        printf("NEW\n");
+    if (CheckShortcut(0)) { //new
+        std::cout << "keyboard shortcut: new" << std::endl;
     }
-
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_O)) {
-        printf("OPEN\n");
+    if (CheckShortcut(1)) { //open
+        std::cout << "keyboard shortcut: open" << std::endl;
+    }
+    if (CheckShortcut(2)) { //save
+        std::cout << "keyboard shortcut: save" << std::endl;
+    }
+    if (CheckShortcut(3)) { //save as
+        std::cout << "keyboard shortcut: save as" << std::endl;
     }
 
                     //open recent:
@@ -173,45 +196,33 @@ void Editor::ShortcutHandler::SCHFile() {
                         printf("PROJECT 10\n");
                     }
 
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_S)) {
-        printf("SAVE\n");
-    }
 
-    if (CtrlShift() && ImGui::IsKeyPressed(ImGuiKey_S)) {
-        printf("SAVE AS\n");
-    }
 
 }
 
 void Editor::ShortcutHandler::SCHEdit() {
     ImGuiIO& io = ImGui::GetIO();
 
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_Z)) {
-        printf("UNDO\n");
+    if (CheckShortcut(4)) { //undo
+        std::cout << "keyboard shortcut: undo" << std::endl;
     }
-
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_Y)) {
-        printf("REDO\n");
+    if (CheckShortcut(5)) { //redo
+        std::cout << "keyboard shortcut: redo" << std::endl;
     }
-
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_A)) {
-        printf("SELECT ALL\n");
+    if (CheckShortcut(6)) { //select all
+        std::cout << "keyboard shortcut: select all" << std::endl;
     }
-
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_D)) {
-        printf("DESELECT ALL\n");
+    if (CheckShortcut(7)) { //deselect all
+        std::cout << "keyboard shortcut: deselect all" << std::endl;
     }
-
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_X)) {
-        printf("CUT\n");
+    if (CheckShortcut(8)) { //cut
+        std::cout << "keyboard shortcut: cut" << std::endl;
     }
-
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_C)) {
-        printf("COPY\n");
+    if (CheckShortcut(9)) { //copy
+        std::cout << "keyboard shortcut: copy" << std::endl;
     }
-
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_V)) {
-        printf("PASTE\n");
+    if (CheckShortcut(10)) { //paste
+        std::cout << "keyboard shortcut: paste" << std::endl;
     }
 }
 
@@ -225,13 +236,13 @@ void Editor::ShortcutHandler::SCHAssets() {
 void Editor::ShortcutHandler::SCHSettings() {
     ImGuiIO& io = ImGui::GetIO();
 
-    if (Ctrl() && ImGui::IsKeyPressed(ImGuiKey_P)) {
+    if (CheckShortcut(11)) { // preferences
         preferences.TogglePreferences();
-        printf("PREFERENCES\n");
+        std::cout << "keyboard shortcut: preferences" << std::endl;
     }
 
-    if (CtrlShift() && ImGui::IsKeyPressed(ImGuiKey_P)) {
-        printf("PROJECT SETTINGS\n");
+    if (CheckShortcut(12)) { //project settings
+        std::cout << "keyboard shortcut: project settings" << std::endl;
     }
 }
 
@@ -242,8 +253,8 @@ void Editor::ShortcutHandler::SCHView() {
 void Editor::ShortcutHandler::SCHHelp() {
     ImGuiIO& io = ImGui::GetIO();
 
-    if (CtrlAlt() && ImGui::IsKeyPressed(ImGuiKey_H)) {
-        printf("HELP\n");
+    if (CheckShortcut(13)) { // help
+        std::cout << "help" << std::endl;
     }
 }
 
@@ -251,7 +262,10 @@ void Editor::ShortcutHandler::SCHOther() {
     ImGuiIO& io = ImGui::GetIO();
 }
 
+/*
 bool Editor::ShortcutHandler::getSavedShortcut(int optionID) {
+
+
 
     std::ifstream inputFile("shortcuts.txt");
     std::string content;
@@ -268,34 +282,47 @@ bool Editor::ShortcutHandler::getSavedShortcut(int optionID) {
     }
 
     //update characters
-    /*
+    
     content[(optionID * 14)] = ctrl ? '1' : '0';
     content[(optionID * 14) + 1] = shift ? '1' : '0';
     content[(optionID * 14) + 2] = alt ? '1' : '0';
     content[(optionID * 14) + 3] = 'n';
-    */
+    
     return 0;
 }
+*/
+
 
 bool Editor::ShortcutHandler::CheckShortcut(int optionID) {
-    
-    bool CSA = false;
+    ImGuiIO& io = ImGui::GetIO();
 
-    std::ifstream boolContent("shortcuts.txt");
-    std::ifstream keyCharContent("shortcuts.txt");
+    /*
+    
+    Check if a shortcut is being pressed
+    
+    */
+
+    bool CSA = false; //is correct ctrl/shift/alt combination pressed
+
+    std::ifstream boolContent("shortcuts.txt"); //file to read for CSA bool
+    std::ifstream keyCharContent("shortcuts.txt"); //file to read for shortcut key character
+    //strings to write files to
     std::string boolString;
     std::string keyCharString;
+    //char for individual character so it can be compared properly
     char keyChar;
 
     if (boolContent.is_open()) {
 
         int startPosition = optionID * 14;
 
+        //change start position
         boolContent.seekg(startPosition);
 
         char boolCharArray[4];
         boolContent.read(boolCharArray, 3);
 
+        //
         if (boolContent.gcount() == 3) {
             boolCharArray[3] = '\0';
             boolString = boolCharArray;
@@ -304,16 +331,17 @@ bool Editor::ShortcutHandler::CheckShortcut(int optionID) {
 
     if (keyCharContent.is_open()) {
 
+        //set keyChar
         keyCharContent >> keyCharString;
-        keyChar = keyCharString[(optionID * 14)+ 3];
-
+        keyChar = keyCharString[(optionID * 14) + 3];
+        
         keyCharContent.close();
 
     }
 
-    std::cout << keyChar << std::endl;
+    //std::cout << keyChar << std::endl;
 
-    
+    //set CSA to true if correct combination of ctrl/shift/alt is pressed:
     if (boolString == "000") {
         CSA = true;
     }
@@ -340,12 +368,66 @@ bool Editor::ShortcutHandler::CheckShortcut(int optionID) {
     }
 
 
-    if (CSA) {
-        printf("CSA TRUE\n");
 
-    }
+        keyMap[ImGuiKey_1] = '1';
+        keyMap[ImGuiKey_2] = '2';
+        keyMap[ImGuiKey_3] = '3';
+        keyMap[ImGuiKey_4] = '4';
+        keyMap[ImGuiKey_5] = '5';
+        keyMap[ImGuiKey_6] = '6';
+        keyMap[ImGuiKey_7] = '7';
+        keyMap[ImGuiKey_8] = '8';
+        keyMap[ImGuiKey_9] = '9';
+        keyMap[ImGuiKey_0] = '0';
 
-    //std::cout << boolString << std::endl;
+        keyMap[ImGuiKey_Q] = 'q';
+        keyMap[ImGuiKey_W] = 'w';
+        keyMap[ImGuiKey_E] = 'e';
+        keyMap[ImGuiKey_R] = 'r';
+        keyMap[ImGuiKey_T] = 't';
+        keyMap[ImGuiKey_Y] = 'y';
+        keyMap[ImGuiKey_U] = 'u';
+        keyMap[ImGuiKey_I] = 'i';
+        keyMap[ImGuiKey_O] = 'o';
+        keyMap[ImGuiKey_P] = 'p';
+
+        keyMap[ImGuiKey_A] = 'a';
+        keyMap[ImGuiKey_S] = 's';
+        keyMap[ImGuiKey_D] = 'd';
+        keyMap[ImGuiKey_F] = 'f';
+        keyMap[ImGuiKey_G] = 'g';
+        keyMap[ImGuiKey_H] = 'h';
+        keyMap[ImGuiKey_J] = 'j';
+        keyMap[ImGuiKey_K] = 'k';
+        keyMap[ImGuiKey_L] = 'l';
+
+        keyMap[ImGuiKey_Z] = 'z';
+        keyMap[ImGuiKey_X] = 'x';
+        keyMap[ImGuiKey_C] = 'c';
+        keyMap[ImGuiKey_V] = 'v';
+        keyMap[ImGuiKey_B] = 'b';
+        keyMap[ImGuiKey_N] = 'n';
+        keyMap[ImGuiKey_M] = 'm';
+
+        if (CSA && keyCharPressed(keyChar)) {
+            //std::cout << keyChar << std::endl;
+            return true;
+        }
     
     return 0;
 }
+
+
+bool Editor::ShortcutHandler::keyCharPressed(char keyChar) {
+    ImGuiIO& io = ImGui::GetIO();
+    for (const auto& mapping : keyMap) {
+        if (mapping.second == keyChar) {
+            // Check if the corresponding ImGuiKey is pressed
+            if (io.KeysDown[mapping.first]) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+

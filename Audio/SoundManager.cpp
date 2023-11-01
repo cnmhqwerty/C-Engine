@@ -1,5 +1,6 @@
 #include "SoundManager.h"
 #include "SDL_mixer.h"
+#include "test.cpp"
 
 SoundManager* SoundManager::s_Instance = nullptr;
 
@@ -21,8 +22,9 @@ void SoundManager::LoadMusic(std::string id, std::string source)
 	if (music != nullptr)
 		m_MusicMap[id] = music;
 	else
-		std::cerr << Mix_GetError() << ":" << source << std::endl;
+		std::cerr << "Failed to load music from file: " << source << " - " << Mix_GetError() << std::endl;
 }
+
 //sfx
 void SoundManager::PlayEffect(std::string id)
 {
@@ -36,8 +38,9 @@ void SoundManager::LoadEffect(std::string id, std::string source)
 	if (effect != nullptr)
 		m_EffectMap[id] = effect;
 	else
-		std::cerr << Mix_GetError() << ":" << source << std::endl;
+		std::cerr << "Failed to load sound effect from file: " << source << " - " << Mix_GetError() << std::endl;
 }
+
 
 void SoundManager::Clean()
 {

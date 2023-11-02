@@ -19,7 +19,7 @@ assetwindow::assetwindow()
     {
         ImGui::Separator();
 
-        if (ImGui::BeginPopupContextWindow())
+        if (ImGui::BeginPopupContextWindow()) // Right click options 
         {
             if (ImGui::MenuItem("Add Folder"))
             {
@@ -34,6 +34,8 @@ assetwindow::assetwindow()
             ImGui::EndPopup();
         }
 
+
+
         //Tree node to display folder information
         for (unsigned int i = 0; i < fSize; i++)
         {
@@ -43,6 +45,8 @@ assetwindow::assetwindow()
                 ImGui::TreePop();
             }
         }
+
+
 
         // Popup for adding a new folder
         if (ImGui::BeginPopup("Add Folder Popup"))
@@ -63,8 +67,10 @@ assetwindow::assetwindow()
             ImGui::EndPopup();
         }
 
+
+
         //Buttons
-        if (ImGui::Button("Add Folder"))
+        if (ImGui::Button("New Folder"))
         {
             ImGui::OpenPopup("Add Folder Popup");
         }

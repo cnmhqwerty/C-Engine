@@ -15,6 +15,7 @@
 #include "ui.h"
 #include "docking.h"
 #include "EditVariables.h"
+#include <Hierarchy.h>
 
 Editor::EditVariables editVar;
 
@@ -23,6 +24,7 @@ Editor::EditVariables editVar;
 int main(int argc, char* argv[])
 {
 	std::cout << "hello, world\n my name Thomas The Thnak Enghyne\n Gis a quid";
+	//Editor::Hierarchy hierarchy;
 
 #ifdef _ENGINE_TEST
 	// engine test configuration

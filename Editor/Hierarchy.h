@@ -9,6 +9,7 @@ namespace Editor
         void runHierarchy();
         virtual ~Hierarchy();
         void save();
+        void open();
     };
 
     class hierarchy_objects

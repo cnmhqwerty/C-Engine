@@ -39,7 +39,8 @@ void Hierarchy::runHierarchy()
                             node_flags |= ImGuiTreeNodeFlags_Selected;
                             bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, objects[n].name.c_str(), n);
                             if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen())
-                                node_clicked = n; if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                                node_clicked = n;
+                            if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
                                 {
                                     ImGui::Text("This a popup for \"%s\"!", objects[n].name.c_str());
                                     if (ImGui::Button("Remove Object"))
@@ -87,6 +88,18 @@ void Hierarchy::save() {
     if (outputFile.is_open()) {
         outputFile << content;
         outputFile.close();
+    }
+
+}
+
+void Hierarchy::open() {
+
+    std::ofstream inputFile("objects.txt");
+    std::string content;
+
+    if (inputFile.is_open()) {
+        inputFile >> content;
+        inputFile.close();
     }
 
 }

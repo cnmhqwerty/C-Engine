@@ -132,6 +132,7 @@
     <ClInclude Include="Audio.h" />
     <ClInclude Include="Demo.h" />
     <ClInclude Include="Docking.h" />
+    <ClInclude Include="EditColours.h" />
     <ClInclude Include="Editor.h" />
     <ClInclude Include="EditShortcuts.h" />
     <ClInclude Include="EditVariables.h" />
@@ -152,6 +153,7 @@
     <ClCompile Include="Audio.cpp" />
     <ClCompile Include="Demo.cpp" />
     <ClCompile Include="Docking.cpp" />
+    <ClCompile Include="EditColours.cpp" />
     <ClCompile Include="EditorHello.cpp" />
     <ClCompile Include="EditShortcuts.cpp" />
     <ClCompile Include="EditVariables.cpp" />

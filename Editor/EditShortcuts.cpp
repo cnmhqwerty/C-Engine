@@ -8,6 +8,15 @@ char inputBuffer[1];
 
 void Editor::EditShortcuts::DisplayEditShortcuts() {
 
+
+
+
+
+
+
+
+
+
     //std::cout << newChar << std::endl;
 
     input = 0;

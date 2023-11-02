@@ -1,4 +1,5 @@
 #pragma once
+/*
 #include "SDL.h"
 #include "SDL_keyboard.h"
 #include "SDL_joystick.h"
@@ -21,3 +22,4 @@ namespace Input
 
 	void InputHello(); // placeholder
 }
+*/

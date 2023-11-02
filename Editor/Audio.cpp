@@ -5,7 +5,10 @@
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
+#include <iostream>
+#include <string.h>
 
+using namespace std;
 
 Editor::Audio::Audio(AudioValues& values, EditVariables& inputBox)
 {
@@ -14,10 +17,24 @@ Editor::Audio::Audio(AudioValues& values, EditVariables& inputBox)
 		ImGui::Checkbox("Mute",&values.isMuted);
 		ImGui::Checkbox("Loop", &values.isLooped);
 		ImGui::Checkbox("Play On Awake", &values.playOnAwake);
-		inputBox.InputVar();//calling for prio
+		inputBox.InputVar();
 		ImGui::SliderInt("Pitch", &values.pitch, 0, 10);
 		ImGui::SliderInt("Reverb", &values.reverb, 0, 10);
 		ImGui::SliderInt("% Volume", &values.volume, 0, 100);
+		if (ImGui::Button(&values.buttonDisplay))
+		{
+			string s;
+			if (values.unstarted) 
+			{
+				s = "Pause";
+			}
+			else 
+			{
+				s = "Play";
+			}
+			values.buttonDisplay = s.c_str();
+			cout << values.unstarted;
+		}
 	}ImGui::End();
 }
 

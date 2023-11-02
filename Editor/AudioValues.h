@@ -12,6 +12,8 @@ namespace Editor
         bool isMuted;
         bool isLooped;
         bool playOnAwake;
+        bool unstarted;
+        char buttonDisplay;
         int  priority;
         int  pitch;
         int  reverb;

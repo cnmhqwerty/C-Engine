@@ -14,9 +14,9 @@
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
 
 #include "Hierarchy.h"
-
-using namespace Editor;
 #include "AudioValues.h"
+using namespace Editor;
+
 extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 

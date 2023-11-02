@@ -20,19 +20,15 @@ Editor::EditVariables editVar;
 
 int main(int argc, char* argv[])
 {
-	std::cout << "hello, world\n my name Thomas The Thnak Enghyne\n Gis a quid";
+	std::cout << "hello, world\n my name Thomas The snacc engine\n Gis a quid";
 
 #ifdef _ENGINE_TEST
 	// engine test configuration
-	Audio::AudioHello();
-	Input::InputHello();
-	Physics::PhysicsHello();
-	Runtime::RuntimeHello();
-	Scripting::ScriptingHello();
-	UI::UIHello();
-	Graphics::GraphicsHello();
+	Audio::AudioPlay();
 #elif _ENGINE
 	// engine configuration
+
+
 #elif _EDITOR
 	// editor configuration
 	editVar.SetupVariableInput();

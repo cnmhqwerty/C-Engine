@@ -1,11 +1,16 @@
-#include "PhysicsWorld.h"
+#include "Physics.h"
+
+#include <b2_world.h>
+#include <b2_body.h>
+#include <b2_polygon_shape.h>
+#include <b2_fixture.h>
 
 namespace Physics
 {
 	void PhysicsWorld()
 	{
 		//Create Physics World
-		b2Vec2 gravity(0, -9.8);
+		b2Vec2 gravity(0.0f, -9.8f);
 		b2World myWorld(gravity);
 
 		//Create Ground Box
@@ -28,5 +33,18 @@ namespace Physics
 		fixtureDef.density = 1.0f;
 		fixtureDef.friction = 0.3f;
 		body->CreateFixture(&fixtureDef);
+
+		//Simulate Physics World
+		float timeStep = 1.0f / 60.0f;
+		int32 velocityIterations = 6;
+		int32 positionIterations = 2;
+
+		for (int32 i = 0; i < 60; ++i)
+		{
+			myWorld.Step(timeStep, velocityIterations, positionIterations);
+			b2Vec2 position = body->GetPosition();
+			float angle = body->GetAngle();
+			std::cout << "%4.2f %4.2f %4.2f\n" << position.x << position.y << angle << std::endl;
+		}
 	}
 }

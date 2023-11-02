@@ -99,6 +99,28 @@ namespace Runtime
 		}
 
 		template<class T>
+		Component* GetComponentsInParent()
+		{
+			std::vector<Component*> parentsComponents;
+
+			if (parent != nullptr)
+			{
+				Component* component = parent->GetComponent<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					parentsComponents.push_back(component);
+				}
+
+				component = parent->GetComponentInParent<T>();
+				if (dynamic_cast<T*>(component))
+				{
+					parentsComponents.push_back(component);
+				}
+			}
+			return parentsComponents;
+		}
+
+		template<class T>
 		Component* GetComponentInChild()
 		{
 			for (auto gameObjectAuto : children)

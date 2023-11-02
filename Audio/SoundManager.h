@@ -15,6 +15,11 @@ using MusicMap = std::map<std::string, Mix_Music*>;
 
 class SoundManager
 {
+private:
+	SoundManager();
+	MusicMap m_MusicMap;
+	EffectMap m_EffectMap;
+	static SoundManager* s_Instance;
 public:
 	void Clean();
 
@@ -26,11 +31,6 @@ public:
 
 	inline static SoundManager* Instance() { return s_Instance = (s_Instance != nullptr) ? s_Instance : new SoundManager();}
 
-private:
-	SoundManager();
-	MusicMap m_MusicMap;
-	EffectMap m_EffectMap;
-	static SoundManager* s_Instance;
 };
 
 #endif

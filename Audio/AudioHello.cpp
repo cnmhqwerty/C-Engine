@@ -4,7 +4,7 @@
 #include "SoundManager.h"
 #include "SDL.h"
 #include <string>
-
+#include "windows.h"
 // placeholder file with a single function which says hello
 
 namespace Audio
@@ -23,6 +23,7 @@ namespace Audio
 
 	int AudioPlay() 
 	{
+
 		// Initialize SDL and SDL_mixer
 		if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) != 0) {
 			std::cerr << "SDL initialization failed: " << SDL_GetError() << std::endl;
@@ -35,29 +36,31 @@ namespace Audio
 		}
 
 		// Create an instance of the SoundManager
-		SoundManager soundManager();
+		//SoundManager soundManager();
 
-		SoundManager::Instance()->LoadMusic("Sound1", "Path TO File Goes In Here");
-		SoundManager::Instance()->LoadEffect("Sound2", "Path TO File Goes In Here");
+		SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\RorysFaveMusic.wav");
+		//SoundManager::Instance()->LoadEffect("Sound2", "Path TO File Goes In Here");
 		// Load audio files
 		//soundManager.LoadMusic("Sound1", "Path TO File Goes In Here");
 		//soundManager.LoadEffect("Sound2", "path to file goes in here ");
 
 		// Play the loaded music and sound effect
 		SoundManager::Instance()->PlayMusic("Sound1");
-		SoundManager::Instance()->PlayEffect("Sound2");
+		//SoundManager::Instance()->PlayEffect("Sound2");
 		//soundManager.PlayMusic("Sound1");
 		//soundManager.PlayEffect("Sound2");
 
 		// Wait for a while to hear the audio (you can add a delay here)
 
 		// Clean up resources when testing is done
-		soundManager().Clean();
+		
+		//soundManager().Clean();
 
 		// Clean up SDL and SDL_mixer
-		Mix_CloseAudio();
-		SDL_Quit();
-
+//		Mix_CloseAudio();
+//		SDL_Quit();
+		while (1)
+			Sleep(10);
 		return 0;
 	}
 }

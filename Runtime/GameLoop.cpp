@@ -21,6 +21,7 @@ void GameLoop::render()
 void GameLoop::clean()
 {}
 
+//stinky
 
 bool isGameRunning = true;
 

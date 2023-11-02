@@ -190,7 +190,6 @@ void Editor::RunDemo()
         //Audio
         Audio::Audio(audioValues, *audioPriorityBox);
         Hierarchy:hierarchy();
-
         
         // Rendering
         ImGui::Render();

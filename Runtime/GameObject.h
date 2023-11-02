@@ -78,7 +78,25 @@ namespace Runtime
 		void SetParent(GameObject* parent);
 		GameObject* GetParent();
 
+		template<class T>
+		Component* GetComponentInParent()
+		{
+			if (parent != nullptr)
+			{
+				Component* component = parent->GetComponent<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					return component;
+				}
 
+				component = parent->GetComponentInParent<T>();
+				if (dynamic_cast<T*>(component))
+				{
+					return component;
+				}
+			}
+			return nullptr;
+		}
 
 		template<class T>
 		Component* GetComponentInChild()

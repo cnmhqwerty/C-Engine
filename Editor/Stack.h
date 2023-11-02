@@ -5,14 +5,17 @@
 #include <vector>
 #include <string>
 
-#include "Commands.h"
+//#include "Commands.h"
+
+class Editor::Commands;
+
 
 namespace Editor
 {
+
     class stack_object
     {
         Editor::Commands command;
-
     public:
 
         //template <typename T> stack_object(T  object)
@@ -26,16 +29,16 @@ namespace Editor
 	class Stack
 	{
         int stackSize = 0;
-        std::vector<Editor::Commands> stack;
+        std::vector<Commands> stack;
 
 	public:
 
-        void Add(Editor::Commands obj);
+        void Add(Commands obj);
         void RemoveTop();
-        Editor::Commands* ReturnTop();
-        std::vector<Editor::Commands> ReturnStack();
+        Commands* ReturnTop();
+        std::vector<Commands> ReturnStack();
         int ReturnSize();
 		bool IsEmpty();
-        Editor::Commands* ReturnAndRemove();
+        Commands* ReturnAndRemove();
 	};
 }

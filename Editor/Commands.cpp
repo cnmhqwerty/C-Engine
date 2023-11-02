@@ -30,9 +30,9 @@ void Editor::CheckboxCommand::Redo()
 }
 
 
-Commands::Commands()
-{
-}
+//Editor::Commands::Commands()
+//{
+//}
 
 void Commands::Execute(){
 	//stack.Add(*new CheckboxCommand());

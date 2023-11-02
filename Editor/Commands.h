@@ -1,14 +1,15 @@
 #pragma once
-
+#include "imgui.h"
 #include <iostream>
 #include "Stack.h"
+
 namespace Editor {
 
 	class Commands
 	{
 
 	public:
-		Commands();
+		//Commands();
 		virtual ~Commands() {}
 		virtual void Execute();
 		virtual void Undo();
@@ -34,8 +35,8 @@ namespace Editor {
 	class checkTestWindow
 	{
 		bool muted = false;
-		Stack* undoStack;
-		Stack* redoStack;
+		Stack *undoStack;
+		Stack *redoStack;
 
 
 		public:

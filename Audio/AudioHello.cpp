@@ -34,23 +34,36 @@ namespace Audio
 			std::cerr << "SDL_mixer initialization failed: " << Mix_GetError() << std::endl;
 			return 1;
 		}
+		int x;
+		std::cout << "Do you want audio to loop? 1 for yes, 0 for no" << std::endl;
+
+		std::cin >> x;
 
 		// Create an instance of the SoundManager
 		//SoundManager soundManager();
 
 		//Sound effect plays once 
 		//Music loops
-
+		if (x == 1) 
+		{
+			SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\explosion.wav");
+			SoundManager::Instance()->PlayMusic("Sound1");
+		}
+		else if (x == 0) 
+		{
+			SoundManager::Instance()->LoadEffect("Sound2", "..\\Assets\\explosion.wav");
+			SoundManager::Instance()->PlayEffect("Sound2");
+		}
 		//SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\RorysFaveMusic.wav");
-		//SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\RorysFavouriteSong.wav");
-		SoundManager::Instance()->LoadEffect("Sound2", "..\\Assets\\explosion.wav");
+		//SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\WaterfallLoop.ogg");
+		//SoundManager::Instance()->LoadEffect("Sound2", "..\\Assets\\explosion.wav");
 		// Load audio files
 		//soundManager.LoadMusic("Sound1", "Path TO File Goes In Here");
 		//soundManager.LoadEffect("Sound2", "path to file goes in here ");
 
 		// Play the loaded music and sound effect
 		//SoundManager::Instance()->PlayMusic("Sound1");
-		SoundManager::Instance()->PlayEffect("Sound2");
+		//SoundManager::Instance()->PlayEffect("Sound2");
 		//soundManager.PlayMusic("Sound1");
 		//soundManager.PlayEffect("Sound2");
 

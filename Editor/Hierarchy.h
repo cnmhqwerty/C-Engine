@@ -3,11 +3,12 @@
 
 namespace Editor
 {
-    class hierarchy
+    class Hierarchy
     {
     public:
-        hierarchy();
-        virtual ~hierarchy();
+        void runHierarchy();
+        virtual ~Hierarchy();
+        void save();
     };
 
     class hierarchy_objects

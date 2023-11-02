@@ -14,7 +14,6 @@
 #include <GLES2/gl2.h>
 #endif
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
-
 #include "Hierarchy.h"
 
 using namespace Editor;
@@ -23,6 +22,7 @@ extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
+Editor::Hierarchy eHierarchy;
 
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
 // To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
@@ -197,7 +197,7 @@ void Editor::RunDemo()
 
         //Audio
         Audio::Audio();
-        Hierarchy:hierarchy();
+        eHierarchy.runHierarchy();
 
         
         // Rendering

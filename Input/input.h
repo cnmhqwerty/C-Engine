@@ -1,5 +1,5 @@
 #pragma once
-#include "SDL.h"
+/*#include "SDL.h"
 #include "SDL_keyboard.h"
 #include "SDL_joystick.h"
 // main header file for the input library which exposes the API for the input system
@@ -20,4 +20,4 @@ namespace Input
 	} SDL_KeyboardEvent;
 
 	void InputHello(); // placeholder
-}
+}*/

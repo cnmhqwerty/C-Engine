@@ -5,6 +5,7 @@
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 #include <iostream>
+#include <fstream>
 
 using namespace Editor;
 
@@ -12,7 +13,7 @@ std::vector<hierarchy_objects> objects;
 std::vector<hierarchy_objects> tempObjects;
 int count = 0;
 
-hierarchy::hierarchy()
+void Hierarchy::runHierarchy()
 {
     if (ImGui::Begin("Hierarchy"))
     {
@@ -21,14 +22,12 @@ hierarchy::hierarchy()
             count++;
             objects.emplace_back("object" + std::to_string(count));
         }
-
-        unsigned int obSize = objects.size();
         
         ImGui::SeparatorText("Objects");
         static int selected = -1;
         static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;
         tempObjects = objects;
-        for (unsigned int n = 0; n < obSize; n++)
+        for (unsigned int n = 0; n < objects.size(); n++)
         {                
                     static int selection_mask = (1 << 2);
                     int node_clicked = -1;
@@ -68,6 +67,26 @@ hierarchy::hierarchy()
         ImGui::End();
 }
 
-hierarchy::~hierarchy()
+Hierarchy::~Hierarchy()
 {
+}
+
+void Hierarchy::save() {
+
+    std::ofstream outputFile("objects.txt");
+    std::string content;
+
+    //update characters
+    for (unsigned int n = 0; n < objects.size(); n++)
+    {
+        content += objects[n].name.c_str();
+    }
+
+    std::cout << content << std::endl;
+
+    if (outputFile.is_open()) {
+        outputFile << content;
+        outputFile.close();
+    }
+
 }

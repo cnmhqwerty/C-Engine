@@ -1,8 +1,9 @@
 #include "stdafx.h"
 #include <iostream>
-
-#include "../Graphics/SDL2/include/SDL.h"
-#include "../Graphics/SDL_TTF/include/SDL_ttf.h"
+#define SDL_MAIN_HANDLED
+#include "SDL.h"
+#include "SDL_ttf.h"
+#include "../graphics/graphics.h"
 namespace UI
 {
 	SDL_Renderer* renderer = NULL;
@@ -10,6 +11,12 @@ namespace UI
 	void UIHello()
 	{
 		std::cout << "hello from UI" << std::endl;
+		Graphics::InitGraphics();
+		while (1)
+		{
+			Graphics::StartRender();
+			Graphics::EndRender();
+		}
 	}
 	
 

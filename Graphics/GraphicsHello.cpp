@@ -1,7 +1,7 @@
 #include "stdafx.h"
+#include "Graphics.h"
 #include <iostream>
 #include <fstream>
-#include <SDL.h>
 
 #include <string>
 #include <vector>
@@ -15,6 +15,7 @@ namespace Graphics
     SDL_Texture* sprite;
     std::vector<SDL_Surface*> images;
     
+    SDL_Renderer* GetRenderer() { return Graphics::renderer;  }
     void ManageImages() 
     {
         int imageIndex = 1;

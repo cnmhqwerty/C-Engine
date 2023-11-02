@@ -25,6 +25,9 @@ using namespace Editor;
 extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 
+Editor::stackTestWindow stackWind;
+Editor::checkTestWindow checkWind;
+
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
 // To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
 // Your own project should not be affected, as you are likely to link with a newer binary of GLFW that is adequate for your version of Visual Studio.
@@ -127,7 +130,12 @@ void Editor::RunDemo()
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
-    Stack* stack = new Stack();
+    Stack undoStack = *new Stack();
+    Stack redoStack = *new Stack();
+
+
+    stackWind = *new stackTestWindow(undoStack,redoStack);
+    checkWind = *new checkTestWindow(undoStack,redoStack);
 
     // Main loop
 #ifdef __EMSCRIPTEN__
@@ -193,9 +201,12 @@ void Editor::RunDemo()
         editVar.InputVar();
         //Audio
         Audio::Audio();
-        Hierarchy:hierarchy();
-        CheckboxCommand* cmd = new CheckboxCommand();
-        cmd->CheckboxCommands(*stack, *stack);
+    Hierarchy:hierarchy();
+
+        checkWind.Window();
+        stackWind.OpenWindow();
+        /*CheckboxCommand* cmd = new CheckboxCommand();
+        cmd->CheckboxCommands(*stack, *stack);*/
 
         /*stack->Add(*(new stack_object("b", )));
         stack->Add(*(new stack_object("c", )));

@@ -5,26 +5,23 @@
 #include <vector>
 #include <string>
 
+#include "Commands.h"
+
 namespace Editor
 {
-    class Commands;
-    /*class stack_object
+    class stack_object
     {
-        void* obj;
+        Editor::Commands command;
 
     public:
 
-        std::string name;
-        Commands object;
-
-        
-        //template <typename T> stack_object(T  object);
-        template <typename T> stack_object(std::string nam, T object)
+        //template <typename T> stack_object(T  object)
+        stack_object(Commands obj)
         {
-            obj = object;
-            name = nam;
+            //obj = object;
+            command = obj;
         }
-    };*/
+    };
 
 	class Stack
 	{

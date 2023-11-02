@@ -3,30 +3,41 @@
 #include <imgui.h>
 using namespace Editor;
 
-Commands *cmd = new CheckboxCommand();
+//Commands *cmd = new CheckboxCommand();
 
-void Editor::CheckboxCommand::CheckboxCommands(Editor::Stack &undoStack, Editor::Stack& redoStack) {
-	//Exists soleley to test the undo button
-	if (ImGui::Begin("Command Test"))
-	{
-		if (ImGui::Button("Add")){
-			cmd->Execute(undoStack);
-		}
-		if (ImGui::Button("Undo")) {
-			cmd->Undo(undoStack);
-		}
-	}ImGui::End();
+Editor::CheckboxCommand::CheckboxCommand(bool& check) {
+	pChecked = &check;
+	////Exists soleley to test the undo button
+	//if (ImGui::Begin("Command Test"))
+	//{
+	//	if (ImGui::Button("Add")){
+	//		cmd->Execute();
+	//	}
+	//	if (ImGui::Button("Undo")) {
+	//		cmd->Undo();
+	//	}
+	//}ImGui::End();
 }
+
+void Editor::CheckboxCommand::Undo()
+{
+	*pChecked = !*pChecked;
+}
+
+void Editor::CheckboxCommand::Redo()
+{
+	*pChecked = !*pChecked;
+}
+
 
 Commands::Commands()
 {
 }
 
-void Commands::Execute(Stack& stack){
-	stack.Add(*new CheckboxCommand());
+void Commands::Execute(){
+	//stack.Add(*new CheckboxCommand());
 }
 
-void Commands::Undo(Stack& stack)
+void Commands::Undo()
 {
-	Commands* command = stack.ReturnAndRemove();
 }

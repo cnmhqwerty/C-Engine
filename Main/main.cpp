@@ -38,10 +38,14 @@ int main(int argc, char* argv[])
 
 
 #elif _EDITOR
+	// Runtime call
+	Runtime::RuntimeHello();
+
 	// editor configuration
 	editVar.SetupVariableInput();
 	Editor::RunDemo();
 	Editor::Docking();
+
 #endif
 	return 0;
 }

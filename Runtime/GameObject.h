@@ -1,5 +1,6 @@
 #pragma once
 #include "stdafx.h"
+#include <iostream>
 #include <string>
 #include <vector>
 #include "Component.h"
@@ -34,9 +35,10 @@ namespace Runtime
 		int seperateNumberFromString(string& name)
 		{
 			string number;
-			for (int i = name.length(); i < 0; i--)
+			for (int i = name.length(); i > 0; i--)
 			{
-				if (isdigit(name[name.length()-1]))
+				//cout << name << endl;
+				if (isdigit(name[name.length() - 1]))
 				{
 					number = name[name.length() - 1] + number;
 					name.erase(name.length() - 1);
@@ -51,7 +53,7 @@ namespace Runtime
 	public:
 		void Start();
 		void Update();
-		
+
 		/*template<class T>*/
 		void AddComponent(Component* c)
 		{

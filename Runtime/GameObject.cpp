@@ -1,36 +1,46 @@
 #include "stdafx.h"
 #include "GameObject.h"
 #include "Component.h"
+#include <iostream>
 
 using namespace Runtime;
 std::set<string> Runtime::GameObject::usedNames;
 
 Runtime::GameObject::GameObject()
 {
-	name = "";
+	ChangeName("Object");
 	parent = nullptr;
 }
 
 Runtime::GameObject::GameObject(string name)
 {
-	this->name = name;
+	ChangeName(name);
 	parent = nullptr;
 }
 
 void Runtime::GameObject::ChangeName(string name)
 {
+	cout << "original: " << name << endl;
 	if (this->name != "")
 	{
 		set<string>::iterator previousName = usedNames.find(this->name);
 		usedNames.erase(previousName);
 	}
-	if (usedNames.count(name) > 0)
+	if (usedNames.find(name) != usedNames.end())
 	{
 		int number = seperateNumberFromString(name);
 		number++;
+		cout << number << endl;
 		name = name + std::to_string(number);
+		ChangeName(name);
 	}
-	usedNames.insert(name);
+	else
+	{
+		cout << "new: " << name << endl << endl;
+		this->name = name;
+		usedNames.insert(this->name);
+	}
+	
 }
 
 

@@ -3,9 +3,9 @@
 
 void Runtime::HierachyManager::AddObject()
 {
-	GameObject newObject = GameObject();
+	GameObject *newObject = new GameObject();
 
-	objects.push_back(&newObject);
+	objects.push_back(newObject);
 }
 void Runtime::HierachyManager::Start()
 {

@@ -104,7 +104,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>.\imgui-docking;.\imgui-docking\backends;.\imgui-docking\libs\glfw\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.\imgui-docking;.\imgui-docking\libs\glfw\include;.\imgui-docking\backends</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -119,6 +119,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>.\imgui-docking;.\imgui-docking\libs\glfw\include;.\imgui-docking\backends</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -128,9 +129,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="AssetList.h" />
     <ClInclude Include="Audio.h" />
     <ClInclude Include="AudioValues.h" />
     <ClInclude Include="Demo.h" />
+    <ClInclude Include="Docking.h" />
     <ClInclude Include="Editor.h" />
     <ClInclude Include="EditVariables.h" />
     <ClInclude Include="Hierarchy.h" />
@@ -144,9 +147,11 @@
     <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AssetList.cpp" />
     <ClCompile Include="Audio.cpp" />
     <ClCompile Include="AudioValues.cpp" />
     <ClCompile Include="Demo.cpp" />
+    <ClCompile Include="Docking.cpp" />
     <ClCompile Include="EditorHello.cpp" />
     <ClCompile Include="EditVariables.cpp" />
     <ClCompile Include="Hierarchy.cpp" />

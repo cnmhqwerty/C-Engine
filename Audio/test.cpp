@@ -17,13 +17,17 @@ int main(int argc, char* argv[])
 	// Create an instance of the SoundManager
 	SoundManager soundManager();
 
+	SoundManager::Instance()->LoadMusic("Sound1", "Path TO File Goes In Here");
+	SoundManager::Instance()->LoadEffect("Sound2", "Path TO File Goes In Here");
 	// Load audio files
-	soundManager.LoadMusic("Sound1", "Path TO File Goes In Here");
-	soundManager.LoadEffect("Sound2", "path to file goes in here ");
+	//soundManager.LoadMusic("Sound1", "Path TO File Goes In Here");
+	//soundManager.LoadEffect("Sound2", "path to file goes in here ");
 
 	// Play the loaded music and sound effect
-	soundManager.PlayMusic("Sound1");
-	soundManager.PlayEffect("Sound2");
+	SoundManager::Instance()->PlayMusic("Sound1");
+	SoundManager::Instance()->PlayEffect("Sound2");
+	//soundManager.PlayMusic("Sound1");
+	//soundManager.PlayEffect("Sound2");
 
 	// Wait for a while to hear the audio (you can add a delay here)
 

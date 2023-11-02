@@ -81,11 +81,59 @@ namespace Runtime
 		GameObject* GetParent();
 
 		template<class T>
+		Component* GetComponentInParent()
+		{
+			if (parent != nullptr)
+			{
+				Component* component = parent->GetComponent<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					return component;
+				}
+
+				component = parent->GetComponentInParent<T>();
+				if (dynamic_cast<T*>(component))
+				{
+					return component;
+				}
+			}
+			return nullptr;
+		}
+
+		template<class T>
+		Component* GetComponentsInParent()
+		{
+			std::vector<Component*> parentsComponents;
+
+			if (parent != nullptr)
+			{
+				Component* component = parent->GetComponent<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					parentsComponents.push_back(component);
+				}
+
+				component = parent->GetComponentInParent<T>();
+				if (dynamic_cast<T*>(component))
+				{
+					parentsComponents.push_back(component);
+				}
+			}
+			return parentsComponents;
+		}
+
+		template<class T>
 		Component* GetComponentInChild()
 		{
 			for (auto gameObjectAuto : children)
 			{
 				Component* component = gameObjectAuto->GetComponent<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					return component;
+				}
+
+				component = gameObjectAuto->GetComponentInChild<T>();
 				if (dynamic_cast<T*>(component) != nullptr)
 				{
 					return component;
@@ -102,6 +150,12 @@ namespace Runtime
 			for (auto gameObjectAuto : children)
 			{
 				Component* component = gameObjectAuto->GetComponent<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					childsComponents.push_back(component);
+				}
+
+				component = gameObjectAuto->GetComponentInChild<T>();
 				if (dynamic_cast<T*>(component) != nullptr)
 				{
 					childsComponents.push_back(component);

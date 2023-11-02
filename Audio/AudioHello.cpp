@@ -38,15 +38,15 @@ namespace Audio
 		// Create an instance of the SoundManager
 		//SoundManager soundManager();
 
-		SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\RorysFaveMusic.wav");
-		//SoundManager::Instance()->LoadEffect("Sound2", "Path TO File Goes In Here");
+		//SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\RorysFaveMusic.wav");
+		SoundManager::Instance()->LoadEffect("Sound2", "..\\Assets\\WaterfallLoop.ogg");
 		// Load audio files
 		//soundManager.LoadMusic("Sound1", "Path TO File Goes In Here");
 		//soundManager.LoadEffect("Sound2", "path to file goes in here ");
 
 		// Play the loaded music and sound effect
-		SoundManager::Instance()->PlayMusic("Sound1");
-		//SoundManager::Instance()->PlayEffect("Sound2");
+		//SoundManager::Instance()->PlayMusic("Sound1");
+		SoundManager::Instance()->PlayEffect("Sound2");
 		//soundManager.PlayMusic("Sound1");
 		//soundManager.PlayEffect("Sound2");
 

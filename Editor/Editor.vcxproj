@@ -130,6 +130,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="AssetList.h" />
+    <ClInclude Include="AssetWindow.h" />
     <ClInclude Include="Audio.h" />
     <ClInclude Include="AudioValues.h" />
     <ClInclude Include="Demo.h" />
@@ -148,6 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AssetList.cpp" />
+    <ClCompile Include="AssetWindow.cpp" />
     <ClCompile Include="Audio.cpp" />
     <ClCompile Include="AudioValues.cpp" />
     <ClCompile Include="Demo.cpp" />

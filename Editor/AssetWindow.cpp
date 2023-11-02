@@ -69,7 +69,7 @@ assetwindow::assetwindow()
 
 
 
-        //Buttons 
+        //Buttons
         if (ImGui::Button("New Folder"))
         {
             ImGui::OpenPopup("Add Folder Popup");
@@ -96,3 +96,4 @@ assetwindow::~assetwindow()
 
 // Have pre-made folders when running the code (E.G. Image folders, audio folders...)
 // PNG, WAV, LUA (IMAGES, AUDIOS, SCRIPTS)...
+// 3 - Being able to drag and move files & folders around in the asset window.

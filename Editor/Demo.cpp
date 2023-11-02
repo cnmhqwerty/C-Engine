@@ -3,6 +3,7 @@
 #include "EditVariables.h"
 #include "Editor.h"
 #include "Audio.h"
+#include "AssetWindow.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
@@ -190,7 +191,10 @@ void Editor::RunDemo()
         //Audio
         Audio::Audio(audioValues, *audioPriorityBox);
         Hierarchy:hierarchy();
+    assetwindow:assetwindow();
         
+
+
         // Rendering
         ImGui::Render();
         int display_w, display_h;

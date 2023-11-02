@@ -121,17 +121,6 @@ namespace Graphics
 		}
 	}
 
-	void AddSheet(std::string FileName, bool isSpriteSheet)
-	{
-		if (isSpriteSheet)
-		{
-			spriteSheetname = std::fstream(FileName);
-		}
-		else
-		{
-			textureSheetname = std::fstream(FileName);
-		}
-	}
 
 	void InitWindow(int Height, int Width)
 	{
@@ -185,8 +174,6 @@ namespace Graphics
 					HandleMouseHover(mouseX, mouseY);
 				}
 			}
-
-			AddSheet("TestSheet.png", false);
 			UpdateWindow();
 		}
 	}

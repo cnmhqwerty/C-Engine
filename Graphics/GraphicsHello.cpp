@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "SheetManager.h"
 #include <iostream>
 #include <fstream>
 #include <SDL.h>
@@ -9,10 +10,47 @@
 
 namespace Graphics
 {
-	std::fstream spriteSheetname, textureSheetname;
-	SDL_Window* window = NULL;
-	SDL_Renderer* renderer = NULL;
-	SDL_Texture* sprite;
+    SDL_Window* window = NULL;
+    SDL_Renderer* renderer = NULL;
+    SDL_Texture* sprite;
+    SheetManager* sheetmanager;
+    std::vector<SDL_Surface*> images;
+    
+    void ManageImages() 
+    {
+        int imageIndex = 1;
+        //putting images into array and loading
+        std::string filename = "image" + std::to_string(imageIndex) + ".bmp";
+        SDL_Surface* image = SDL_LoadBMP(filename.c_str());
+
+        if (image) {
+            images.push_back(image);
+            imageIndex++;
+        }
+    }
+
+    void AddSheet(std::string FileName, bool isSpriteSheet) 
+    {
+        if (isSpriteSheet) 
+        {
+            if (sheetmanager->addspritesheet(FileName) == 0) {
+                std::cout << "SpriteSheet already exists" << std::endl;
+            }
+            else {
+                std::cout << "SpriteSheet " + FileName + " added" << std::endl;
+            }
+        }
+        else 
+        {
+            if (sheetmanager->addtexturesheet(FileName) == 0) {
+                std::cout << "textureSheet already exists" << std::endl;
+            }
+            else {
+                std::cout << "textureSheet " + FileName + " added" << std::endl;
+            }
+        }
+    }
+
 
 	struct Image 
 	{
@@ -83,11 +121,6 @@ namespace Graphics
 		}
 	}
 
-	void Sprite()//will need Texture() first 
-	{
-		//take a texture and create multiple instances of it
-	}
-
 	void AddSheet(std::string FileName, bool isSpriteSheet)
 	{
 		if (isSpriteSheet)
@@ -126,7 +159,6 @@ namespace Graphics
 
 			SDL_RenderCopy(renderer, image.texture, &image.sourceRect, &destinationRect);
 		}
-		//SDL_RenderCopy(renderer, image, NULL, NULL); -causes compile error
 		SDL_RenderPresent(renderer);
 	}
 

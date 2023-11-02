@@ -3,4 +3,5 @@
 namespace Audio
 {
 	void AudioHello(); // placeholder
+	int AudioPlay();
 }

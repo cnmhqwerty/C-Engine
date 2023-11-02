@@ -10,7 +10,7 @@ Editor::AudioValues::AudioValues()
     isLooped=false;
     playOnAwake=false;
     unstarted = true;
-    buttonDisplay = 'Play';
+    strcpy_s(buttonDisplay, "Play");
     pitch=0;
     reverb=0;
     volume=0;

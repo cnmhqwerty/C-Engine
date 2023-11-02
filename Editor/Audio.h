@@ -13,9 +13,5 @@ namespace Editor
 	public:
 		Audio(AudioValues& values, EditVariables& inputBox);
 		virtual ~Audio();
-
-		const static int MAX_SIZE = 20;
-
-		char input[MAX_SIZE];
 	};
 }

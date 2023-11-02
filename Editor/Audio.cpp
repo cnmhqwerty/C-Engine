@@ -7,6 +7,7 @@
 #include "imgui_impl_opengl3.h"
 #include <iostream>
 #include <string.h>
+#include <Windows.h>
 
 using namespace std;
 
@@ -21,18 +22,20 @@ Editor::Audio::Audio(AudioValues& values, EditVariables& inputBox)
 		ImGui::SliderInt("Pitch", &values.pitch, 0, 10);
 		ImGui::SliderInt("Reverb", &values.reverb, 0, 10);
 		ImGui::SliderInt("% Volume", &values.volume, 0, 100);
-		if (ImGui::Button(&values.buttonDisplay))
+		if (ImGui::Button(values.buttonDisplay))
 		{
 			string s;
 			if (values.unstarted) 
 			{
 				s = "Pause";
+				values.unstarted=false;
 			}
 			else 
 			{
 				s = "Play";
+				values.unstarted=true;
 			}
-			values.buttonDisplay = s.c_str();
+			strcpy_s(values.buttonDisplay, (const char*)s.c_str());
 			cout << values.unstarted;
 		}
 	}ImGui::End();

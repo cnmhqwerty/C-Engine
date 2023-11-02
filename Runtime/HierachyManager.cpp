@@ -24,6 +24,19 @@ void Runtime::HierachyManager::Update()
 
 void Runtime::HierachyManager::RemoveObject(string name)
 {
+	auto it = objects.begin();
+	while (it != objects.end())
+	{
+		if ((*it)->name == name)
+		{
+			it = objects.erase(it);
+			delete* it;
+			break;
+		}
+		++it;
+	}
+
+/*
 	for (auto object : objects)
 	{
 		if (object->name == name)
@@ -34,4 +47,5 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		}
 
 	}
+	*/
 }

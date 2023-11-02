@@ -39,6 +39,7 @@ namespace Editor {
 			static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;
 			objects = objectManager.objects;
 			//tempObjects = objects;
+
 			for (unsigned int n = 0; n < obSize; n++)
 			{
 				static int selection_mask = (1 << 2);
@@ -55,6 +56,10 @@ namespace Editor {
 				{
 					ImGui::Text("This a popup for \"%s\"!", objects[n]->name.c_str());
 					if (ImGui::Button("Remove Object"))
+					{
+						objects.erase(objects.begin() + n);
+						objectManager.RemoveObject((*(objects.begin() + n))->name);
+					}
 						//tempObjects.erase(tempObjects.begin() + n);/////////////////
 					ImGui::EndPopup();
 				}

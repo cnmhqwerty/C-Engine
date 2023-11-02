@@ -1,18 +1,37 @@
 #pragma once
 #include "Event.h"
 
-class EventQueue {
-public:
-    EventNode* head;
+namespace Runtime
+{
+	class EventQueue
+	{
+	private:
+		int head;
+		int tail;
+		static const int MAX_QUEUE = 16;
+		Event* queue[MAX_QUEUE];
 
-    EventNode() 
-    {
-        this->head = nullptr;
-    }
+	public:
+		EventQueue();
+		virtual ~EventQueue();
 
-    void AddEvent(int data) {
-        EventNode* newEvent = new EventNode(data);
-        newEvent->next = this->head;
-        this->head = newEvent;
-    }
-};
+		void init() 
+		{
+			head = 0;
+			tail = 0;
+		}
+		
+		void AppendEvent(Event* Event);
+		void RemoveEvent();
+		void ReadEvent();
+
+		// Creating event functions
+		void CreateMouseDownEvent(uint32_t mouseButton, uint32_t mouseX, uint32_t mouseY);
+		void CreateMouseUpEvent(uint32_t mouseButton, uint32_t mouseX, uint32_t mouseY);
+		void CreateMouseScrollEvent(uint32_t mouseWheelY);
+		void CreateKeyDownEvent(uint32_t keyCode);
+		void CreateKeyUpEvent(uint32_t keyCode);
+		void CreatePhysicsEvent(uint32_t object1, uint32_t object2);
+		void CreateCollisionEvent(uint32_t object1, uint32_t object2);
+	};
+}

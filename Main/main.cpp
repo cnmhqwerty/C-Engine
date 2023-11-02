@@ -13,31 +13,33 @@
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
-
+#include "docking.h"
 #include "EditVariables.h"
 
 Editor::EditVariables editVar;
 
+//UH OH. STINKY. POOPY. FUNNY!!!!
+
 int main(int argc, char* argv[])
 {
 	std::cout << "hello, world\n my name Thomas The Thnak Enghyne\n Gis a quid";
+
+#ifdef _ENGINE_TEST
+	// engine test configuration
 	Audio::AudioHello();
-	//Editor::EditorHello();
-	Graphics::GraphicsHello();
 	Input::InputHello();
 	Physics::PhysicsHello();
 	Runtime::RuntimeHello();
 	Scripting::ScriptingHello();
 	UI::UIHello();
-
-#ifdef _ENGINE_TEST
-	// engine test configuration
+	Graphics::GraphicsHello();
 #elif _ENGINE
 	// engine configuration
 #elif _EDITOR
 	// editor configuration
 	editVar.SetupVariableInput();
 	Editor::RunDemo();
+	Editor::Docking();
 #endif
 
 }

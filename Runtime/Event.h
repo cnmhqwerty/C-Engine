@@ -1,20 +1,19 @@
 #pragma once
-#include "stdafx.h"
+#include <iostream>
+#include <cstdint>
+#include <string>
+#include "EventType.h"
 
-namespace Runtime
-{
-	class EventNode
-	{
-	public:
-		int data;
-		EventNode* next;
+/// <summary> Events: </summary>
+/// <remarks> Stores an event type and allocates some memory for the payload </remarks>
 
-		EventNode(int data) 
-		{
-			this->data = data;
-			this->next = nullptr;
-		}
+namespace Runtime {
+	struct Event {
+		EventType m_eventType;
+		uint32_t m_payload[8];
+
+		Event();
+		Event(EventType _eventType);
+		virtual ~Event() = default;
 	};
-
-
 }

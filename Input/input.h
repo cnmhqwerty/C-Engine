@@ -5,6 +5,7 @@
 // main header file for the input library which exposes the API for the input system
 namespace Input
 {
+	/*
 	int SDL_EnableUNICODE(int Enable);
 	typedef struct {
 		Uint8 scancode;
@@ -18,6 +19,6 @@ namespace Input
 		Uint8 state;
 		SDL_keysym keysym;
 	} SDL_KeyboardEvent;
-
+	*/ // fix this before committing to main branch. Include path fixed, but SDLKey is not found
 	void InputHello(); // placeholder
 }

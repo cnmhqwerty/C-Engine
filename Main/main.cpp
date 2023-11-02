@@ -18,7 +18,6 @@
 
 Editor::EditVariables editVar;
 
-//UH OH. STINKY. POOPY. FUNNY!!!!
 
 int main(int argc, char* argv[])
 {
@@ -41,5 +40,5 @@ int main(int argc, char* argv[])
 	Editor::RunDemo();
 	Editor::Docking();
 #endif
-
+	return 0;
 }

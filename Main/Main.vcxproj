@@ -268,7 +268,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;_EDITOR;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui;..\graphics\SDL2\include;</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -284,7 +284,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;_ENGINE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui;..\graphics\SDL2\include;</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -299,7 +299,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;_ENGINE_TEST;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui;..\graphics\SDL2\include;</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -316,7 +316,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;_EDITOR;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui;..\graphics\SDL2\include;</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -335,7 +335,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;_ENGINE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui;..\graphics\SDL2\include;</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -354,7 +354,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;_ENGINE_TEST;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui;..\graphics\SDL2\include;</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>

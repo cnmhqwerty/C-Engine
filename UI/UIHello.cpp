@@ -1,12 +1,22 @@
 #include "stdafx.h"
 #include <iostream>
-
-#include "../Graphics/SDL2/include/SDL.h"
+#define SDL_MAIN_HANDLED
+#include "SDL.h"
+#include "SDL_ttf.h"
+#include "../graphics/graphics.h"
 namespace UI
 {
+	SDL_Renderer* renderer = NULL;
+	//int x, y;
 	void UIHello()
 	{
 		std::cout << "hello from UI" << std::endl;
+		Graphics::InitGraphics();
+		while (1)
+		{
+			Graphics::StartRender();
+			Graphics::EndRender();
+		}
 	}
 	
 
@@ -56,6 +66,23 @@ namespace UI
 		//can be used in button maker code to label buttons
 
 		//link to key press(TEMP)
+		SDL_Color White = { 255,255,255 };
+
+		TTF_Font* Sans = TTF_OpenFont("Sans.ttf", 24);
+
+		SDL_Surface* surfText = TTF_RenderText_Solid(Sans, "is this text working?", White);
+
+		SDL_Texture* Message = SDL_CreateTextureFromSurface(renderer, surfText);
+
+
+		
+		//Uint32 SDL_GetMouseState(int* x,int* y);
+
+		SDL_Rect Message_rect;
+		Message_rect.x = 100;   
+		Message_rect.y = 100; 
+		Message_rect.w = 100; 
+		Message_rect.h = 100;
 	}
 
 	void CanvasMaker()

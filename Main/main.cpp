@@ -25,12 +25,6 @@ int main(int argc, char* argv[])
 
 #ifdef _ENGINE_TEST
 	// engine test configuration
-	Audio::AudioHello();
-	Audio::AudioPlay();
-	Input::InputHello();
-	Physics::PhysicsHello();
-	Runtime::RuntimeHello();
-	Scripting::ScriptingHello();
 	UI::UIHello();
 	//Graphics::GraphicsHello();
 #elif _ENGINE

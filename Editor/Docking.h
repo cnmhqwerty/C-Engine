@@ -5,7 +5,7 @@ namespace Editor
 {
 	void Docking();
 	void DefaultLayout();
-	
+	void PreDockTest();
 	
 }
 

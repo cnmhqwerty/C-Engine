@@ -39,6 +39,8 @@ int main(int argc, char* argv[])
 	//editVar.SetupVariableInput();
 	Editor::RunDemo();
 	Editor::Docking();
+	Editor::PreDockTest();
+	Editor::DefaultLayout();
 #endif
 
 }

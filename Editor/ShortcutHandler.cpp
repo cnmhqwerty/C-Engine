@@ -4,7 +4,7 @@
 #include <fstream>
 #include <string>
 #include <map>
-#include "Hierarchy.h"
+#include "Editor.h"
 /*
 todo:
 - fix constructor
@@ -23,7 +23,7 @@ Editor::ShortcutHandler::ShortcutHandler() : io2(ImGui::GetIO()) {
 
 //temporary map
 std::map<ImGuiKey, char> keyMap;
-Editor::Hierarchy hierarchy;
+//static Editor::Hierarchy hierarchy;
 
 Editor::ShortcutHandler::ShortcutHandler() {
 

@@ -1,7 +1,7 @@
 #include "imgui.h"
 #include "MenuBar.h"
 #include <iostream>
-#include "Hierarchy.h"
+#include "Editor.h"
 
 void Editor::MenuBar::RenderMenuBar(){
 
@@ -18,7 +18,6 @@ void Editor::MenuBar::RenderMenuBar(){
     }
 }
 
-Editor::Hierarchy mbHierarchy;
 
 void Editor::MenuBar::FileDropdown() {
 
@@ -103,7 +102,7 @@ void Editor::MenuBar::FileDropdown() {
 
         //Save
         if (ImGui::MenuItem("Save", "Ctrl + S")) {
-            mbHierarchy.save();
+            hierarchy.save();
             printf("SAVE!\n");
         }
 

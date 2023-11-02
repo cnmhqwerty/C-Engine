@@ -98,7 +98,7 @@ void Hierarchy::open() {
     std::string content;
 
     if (inputFile.is_open()) {
-        inputFile >> content;
+        //inputFile >> content;
         inputFile.close();
     }
 

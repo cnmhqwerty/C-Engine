@@ -8,43 +8,40 @@ SheetManager::~SheetManager()
 {
 }
 
-int SheetManager::addspritesheet(std::string Sheetname)
+int SheetManager::addspritesheet(const char* FileName)
 {
-	for (int i = 0; i < spriteFiles.size(); i++) {
-		if (spriteFiles[i] == Sheetname) {
+	if (spriteFiles.find(FileName) == spriteFiles.end())
+	{
+		SDL_Surface* surface = IMG_Load(FileName);
+		if (surface == nullptr) {
 			return 0;
 		}
+		spriteFiles[FileName] = surface;
 	}
-	spriteFiles.push_back(Sheetname);
 	return 1;
 }
 
-int SheetManager::addtexturesheet(std::string Sheetname)
+int SheetManager::addtexturesheet(const char* FileName)
 {
-	for (int i = 0; i < textureFiles.size(); i++) {
-		if (textureFiles[i] == Sheetname) {
+	if (textureFiles.find(FileName) == textureFiles.end())
+	{
+		SDL_Surface* surface = IMG_Load(FileName);
+		if (surface == nullptr) {
 			return 0;
 		}
+		textureFiles[FileName] = surface;
 	}
-	textureFiles.push_back(Sheetname);
 	return 1;
 }
 
-std::string SheetManager::getSheet(std::string Sheetname, bool isSpriteSheet)
+SDL_Surface* SheetManager::getSheet(const char* Sheetname, bool isSpriteSheet)
 {
-	if (isSpriteSheet) {
-		for (int i = 0; i < spriteFiles.size(); i++) {
-			if (spriteFiles[i] == Sheetname) {
-				return spriteFiles[i];
-			}
-		}
+	if (isSpriteSheet) 
+	{
+		return spriteFiles.find(Sheetname)->second;
 	}
-	else {
-		for (int i = 0; i < textureFiles.size(); i++) {
-			if (textureFiles[i] == Sheetname) {
-				return textureFiles[i];
-			}
-		}
+	else 
+	{
+		return textureFiles.find(Sheetname)->second;
 	}
-	return "Sheet not found";
 }

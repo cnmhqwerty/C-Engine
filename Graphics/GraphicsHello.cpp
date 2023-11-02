@@ -29,24 +29,18 @@ namespace Graphics
         }
     }
 
-    void AddSheet(std::string FileName, bool isSpriteSheet) 
+    void AddSheet(const char* FileName, bool isSpriteSheet) 
     {
         if (isSpriteSheet) 
         {
             if (sheetmanager->addspritesheet(FileName) == 0) {
                 std::cout << "SpriteSheet already exists" << std::endl;
             }
-            else {
-                std::cout << "SpriteSheet " + FileName + " added" << std::endl;
-            }
         }
         else 
         {
             if (sheetmanager->addtexturesheet(FileName) == 0) {
                 std::cout << "textureSheet already exists" << std::endl;
-            }
-            else {
-                std::cout << "textureSheet " + FileName + " added" << std::endl;
             }
         }
     }

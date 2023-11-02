@@ -2,16 +2,17 @@
 #include "stdafx.h"
 #include <fstream>
 #include <string>
-#include <vector>
+#include <map>
+#include "SDL2_Image/include/SDL_image.h"
 
 class SheetManager
 {
 private:
-	std::vector<std::string> spriteFiles, textureFiles;
+	std::map<std::string, SDL_Surface*> spriteFiles, textureFiles;
 public:
 	SheetManager();
 	~SheetManager();
-	int addspritesheet(std::string Sheetname);
-	int addtexturesheet(std::string Sheetname);
-	std::string getSheet(std::string Sheetname, bool isSpriteSheet);
+	int addspritesheet(const char* FileName);
+	int addtexturesheet(const char* FileName);
+	SDL_Surface* getSheet(const char* Sheetname, bool isSpriteSheet);
 };

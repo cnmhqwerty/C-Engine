@@ -8,7 +8,7 @@
 #include "audio.h"
 #include "editor.h"
 #include "graphics.h"
-#include "input.h"
+//#include "input.h"
 #include "physics.h"
 #include "runtime.h"
 #include "scripting.h"
@@ -36,10 +36,15 @@ int main(int argc, char* argv[])
 #elif _ENGINE
 	// engine configuration
 #elif _EDITOR
+
+	Runtime::RuntimeHello();
+
+
 	// editor configuration
 	editVar.SetupVariableInput();
 	Editor::RunDemo();
 	Editor::Docking();
+
 #endif
 
 }

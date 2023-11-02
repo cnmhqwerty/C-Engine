@@ -19,6 +19,9 @@
     <Filter Include="Header Files\Event System\Events">
       <UniqueIdentifier>{5270d957-2fb3-408f-8fd7-8e3a7e2dfb97}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\GameLoop">
+      <UniqueIdentifier>{346127e3-8986-4947-bc2c-c2a56484dd7a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h">
@@ -54,6 +57,12 @@
     <ClInclude Include="EventType.h">
       <Filter>Header Files\Event System</Filter>
     </ClInclude>
+    <ClInclude Include="GameLoop.h">
+      <Filter>Header Files\GameLoop</Filter>
+    </ClInclude>
+    <ClInclude Include="Timer.h">
+      <Filter>Header Files\GameLoop</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="RuntimeHello.cpp">
@@ -63,6 +72,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Event.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GameLoop.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

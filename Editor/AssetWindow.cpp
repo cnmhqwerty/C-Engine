@@ -5,11 +5,20 @@
 #include "imgui_impl_opengl3.h"
 #include <iostream>
 #include <vector>
+#include <windows.h>
+#include <Commdlg.h> 
 
 using namespace Editor;
 
 std::vector<asset_folders> folders;
 char newFolderNameBuffer[256] = "";
+
+
+OPENFILENAME ofn;
+
+WCHAR szFile[100] ;
+
+
 
 assetwindow::assetwindow()
 {
@@ -29,6 +38,23 @@ assetwindow::assetwindow()
             if (ImGui::MenuItem("Import..."))
             {
                 std::cout << "Import" << std::endl;
+                //system("explorer C:\\");
+                //OPENFILENAMEA fileDetails;
+                //bool returnVal = GetOpenFileNameA(&fileDetails);
+                ZeroMemory( &ofn , sizeof( ofn));
+                ofn.lStructSize = sizeof ( ofn );
+                ofn.hwndOwner = NULL  ;
+                ofn.lpstrFile = szFile ;
+                ofn.lpstrFile[0] = '\0';
+                ofn.nMaxFile = sizeof( szFile );
+                ofn.lpstrFilter = __TEXT("All\0*.*\0Text\0*.TXT\0");
+                ofn.nFilterIndex =1;
+                ofn.lpstrFileTitle = NULL ;
+                ofn.nMaxFileTitle = 0 ;
+                ofn.lpstrInitialDir=NULL ;
+                ofn.Flags = OFN_PATHMUSTEXIST|OFN_FILEMUSTEXIST ;
+
+                GetOpenFileName( &ofn );
             }
 
             ImGui::EndPopup();
@@ -82,6 +108,12 @@ assetwindow::assetwindow()
     ImGui::End();
 }
 
+wchar_t *convertCharArrayToLPCWSTR(const char* charArray)
+{
+    wchar_t* wString=new wchar_t[4096];
+    MultiByteToWideChar(CP_ACP, 0, charArray, -1, wString, 4096);
+    return wString;
+}
 assetwindow::~assetwindow()
 {
 

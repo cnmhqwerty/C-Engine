@@ -1,5 +1,7 @@
 ﻿#include "Editor.h"
 #include "Hierarchy.h"
+
+#include <iostream>
 #include <vector>
 #include "imgui.h"
 #include "imgui_impl_glfw.h"

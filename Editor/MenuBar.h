@@ -1,4 +1,6 @@
 #pragma once
+#include "Preferences.h"
+
 namespace Editor {
 
 	class MenuBar {
@@ -6,6 +8,8 @@ namespace Editor {
 		void RenderMenuBar();
 
 	private:
+		Preferences preferences;
+
 		void FileDropdown();
 		void EditDropdown();
 		void AssetsDropdown();
@@ -13,5 +17,5 @@ namespace Editor {
 		void ViewDropdown();
 		void HelpDropdown();
 	};
-	
+
 }

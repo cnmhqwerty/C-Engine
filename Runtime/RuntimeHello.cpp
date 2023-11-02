@@ -1,19 +1,22 @@
 #include "stdafx.h"
 #include <iostream>
 
+#include "EventQueue.h"
+#include "EventHandler.h"
+#include "Event.h"
+
 // placeholder file with a single function which says hello
 
 namespace Runtime
 {
 	void RuntimeHello()
 	{
-		std::cout << "hello from architecture team member Mike Cooke" << std::endl;
-		std::cout << "hello from architecture team member 2" << std::endl;
-		std::cout << "hello from architecture team member 3" << std::endl;
-		std::cout << "hello from architecture team member 4" << std::endl;
-		std::cout << "hello from architecture team member: Jacob Daniels" << std::endl;
-		std::cout << "hello from architecture team member: James Ellicott" << std::endl;
-		std::cout << "hello from architecture team member: Maya" << std::endl;
-		std::cout << "hello from architecture team member: Juan-Luke!!!!!" << std::endl;
+		// Create event queue
+		EventQueue* eventQueue = new EventQueue();
+
+		eventQueue->CreateMouseUpEvent(14, 53, 3287190);
+
+		eventQueue->ReadEvent();
+
 	}
 }

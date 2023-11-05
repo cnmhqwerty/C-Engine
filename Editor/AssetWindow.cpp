@@ -20,6 +20,7 @@ WCHAR szFile[100] ;
 
 
 
+
 assetwindow::assetwindow()
 {
     unsigned int fSize = folders.size();
@@ -38,9 +39,6 @@ assetwindow::assetwindow()
             if (ImGui::MenuItem("Import..."))
             {
                 std::cout << "Import" << std::endl;
-                //system("explorer C:\\");
-                //OPENFILENAMEA fileDetails;
-                //bool returnVal = GetOpenFileNameA(&fileDetails);
                 ZeroMemory( &ofn , sizeof( ofn));
                 ofn.lStructSize = sizeof ( ofn );
                 ofn.hwndOwner = NULL  ;
@@ -54,7 +52,27 @@ assetwindow::assetwindow()
                 ofn.lpstrInitialDir=NULL ;
                 ofn.Flags = OFN_PATHMUSTEXIST|OFN_FILEMUSTEXIST ;
 
-                GetOpenFileName( &ofn );
+                if (GetSaveFileNameW(&ofn))
+                {
+                    std::wstring selectedFilePath(szFile);
+
+                    std::wstring destinationFolder = L"C:\\GithubReps\\GamesEngines2324\\Assets\\";
+
+                    std::wstring destinationPath = destinationFolder + selectedFilePath.substr(selectedFilePath.find_last_of(L"\\") + 1);
+
+                    if (CopyFile(selectedFilePath.c_str(), destinationPath.c_str(), FALSE))
+                    {
+                        wprintf(L"File saved to: %s\n", destinationPath.c_str());
+                    }
+                    else
+                    {
+                        std::cout << "Failed to save" << std::endl;
+                    }
+                }
+                else 
+                {
+                }
+
             }
 
             ImGui::EndPopup();

@@ -22,7 +22,7 @@ namespace Editor {
 
 	hierarchy::hierarchy()
 	{
-		
+
 		if (ImGui::Begin("Hierarchy"))
 		{
 			ImGui::SeparatorText("Tools");
@@ -39,6 +39,8 @@ namespace Editor {
 			static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;
 			objects = objectManager.objects;
 			//tempObjects = objects;
+
+			auto markedForRemoval = objects.end();
 
 			for (unsigned int n = 0; n < obSize; n++)
 			{
@@ -57,10 +59,11 @@ namespace Editor {
 					ImGui::Text("This a popup for \"%s\"!", objects[n]->name.c_str());
 					if (ImGui::Button("Remove Object"))
 					{
-						objects.erase(objects.begin() + n);
-						objectManager.RemoveObject((*(objects.begin() + n))->name);
+						markedForRemoval = objects.begin() + n;
+						//objects.erase(objects.begin() + n);
+						//objectManager.RemoveObject((*(objects.begin() + n))->name);
 					}
-						//tempObjects.erase(tempObjects.begin() + n);/////////////////
+					//tempObjects.erase(tempObjects.begin() + n);/////////////////
 					ImGui::EndPopup();
 				}
 				ImGui::SetItemTooltip("Right-click to open popup");
@@ -80,6 +83,10 @@ namespace Editor {
 
 			}
 			//objects = tempObjects;
+
+			//objects.erase(markedForRemoval);
+			if (markedForRemoval != objects.end())
+				objectManager.RemoveObject((*markedForRemoval)->name);
 		}
 		ImGui::End();
 	}

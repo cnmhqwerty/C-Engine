@@ -4,13 +4,6 @@
 
 namespace Editor
 {
-    class assetwindow
-    {
-    public:
-        assetwindow();
-        virtual ~assetwindow();
-    };
-
     class asset_folders
     {
     public:
@@ -25,8 +18,16 @@ namespace Editor
         }
     };
 
-
+    class assetwindow
+    {
+    public:
+        assetwindow();
+        virtual ~assetwindow();
+    };
 }
+
+
+
 
 
 

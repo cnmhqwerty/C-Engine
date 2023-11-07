@@ -11,6 +11,10 @@ Editor::Audio::Audio(AudioValues& values, EditVariables& inputBox)
 {
 	if (ImGui::Begin("Audio Source")) 
 	{
+		//Search bar
+		static char searchBuffer[256] = "";
+		ImGui::InputText("Search", searchBuffer, sizeof(searchBuffer));
+
 		ImGui::Checkbox("Mute",&values.isMuted);
 		ImGui::Checkbox("Loop", &values.isLooped);
 		ImGui::Checkbox("Play On Awake", &values.playOnAwake);

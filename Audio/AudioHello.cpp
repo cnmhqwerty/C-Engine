@@ -5,6 +5,7 @@
 #include "SDL.h"
 #include <string>
 #include "windows.h"
+#include "TestEditor.h"
 // placeholder file with a single function which says hello
 
 namespace Audio
@@ -24,16 +25,9 @@ namespace Audio
 	int AudioPlay() 
 	{
 
-		// Initialize SDL and SDL_mixer
-		if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) != 0) {
-			std::cerr << "SDL initialization failed: " << SDL_GetError() << std::endl;
-			return 1;
-		}
 
-		if (Mix_OpenAudio(FREQ, MIX_DEFAULT_FORMAT, 2, CHUNK_SIZE) < 0) {
-			std::cerr << "SDL_mixer initialization failed: " << Mix_GetError() << std::endl;
-			return 1;
-		}
+		// Initialize SDL and SDL_mixer
+		
 		int x;
 		std::cout << "Do you want audio to loop? 1 for yes, 0 for no" << std::endl;
 
@@ -54,6 +48,9 @@ namespace Audio
 			SoundManager::Instance()->LoadEffect("Sound2", "..\\Assets\\explosion.wav");
 			SoundManager::Instance()->PlayEffect("Sound2");
 		}
+
+		
+		
 		//SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\RorysFaveMusic.wav");
 		//SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\WaterfallLoop.ogg");
 		//SoundManager::Instance()->LoadEffect("Sound2", "..\\Assets\\explosion.wav");
@@ -79,6 +76,32 @@ namespace Audio
 		while (1)
 			Sleep(10);
 		//Mix_CloseAudio();
+		return 0;
+		
+	}
+
+	int AudioMain() 
+	{
+		char const* music = "..\\Assets\\RorysFaveMusic.mp3";
+		char const* sound = "..\\Assets\\explosion.wav";
+
+		testEditor::init();
+		SoundManager::Instance()->InitMixer();
+		SoundManager::Instance()->LoadMusic("Sound1", music);
+		SoundManager::Instance()->LoadEffect("Sound2", sound);
+		SoundManager::Instance()->PlayMusic("Sound1");
+		while (testEditor::running) {
+			testEditor::loop();
+			testEditor::begin_render();
+			testEditor::end_render();
+			if (testEditor::keystates[SDL_SCANCODE_Q]) SoundManager::Instance()->PlayEffect("Sound2");
+			if (testEditor::keystates[SDL_SCANCODE_P]) SoundManager::Instance()->TogglePlay();
+			//if (testEditor::keystates[SDL_SCANCODE_V]) SoundManager::Instance()->SetVolume(5);
+			
+		}
+		
+		testEditor::quit();
+
 		return 0;
 	}
 }

@@ -25,7 +25,7 @@ int main(int argc, char* argv[])
 #ifdef _ENGINE_TEST
 	// engine test configuration
 	Audio::AudioHello();
-	Audio::AudioPlay();
+	Audio::AudioMain();
 	Input::InputHello();
 	Physics::PhysicsHello();
 	Runtime::RuntimeHello();

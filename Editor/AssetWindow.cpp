@@ -66,11 +66,30 @@ assetwindow::assetwindow()
                     }
                     else
                     {
-                        std::cout << "Failed to save" << std::endl;
+                        DWORD error = GetLastError();
+                        LPVOID errorMessage;
+                        FormatMessage(
+                            FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
+                            NULL,
+                            error,
+                            0,
+                            (LPWSTR)&errorMessage,
+                            0,
+                            NULL);
                     }
                 }
-                else 
+                else
                 {
+                    // cancel or error in GetSaveFileNameW
+                    DWORD error = CommDlgExtendedError();
+                    if (error != 0)
+                    {
+                        wprintf(L"GetSaveFileNameW Error %d\n", error);
+                    }
+                    else
+                    {
+                        wprintf(L"User canceled the Save As dialog.\n");
+                    }
                 }
 
             }

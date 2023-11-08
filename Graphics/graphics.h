@@ -3,4 +3,8 @@
 namespace Graphics
 {
 	void GraphicsHello(); // placeholder
+
+	void InitGraphics();
+	void StartRender();
+	void EndRender();
 }

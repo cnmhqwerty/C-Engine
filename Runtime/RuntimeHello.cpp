@@ -1,9 +1,11 @@
 #include "stdafx.h"
 #include <iostream>
+#include <thread>
 
 #include "EventQueue.h"
 #include "EventHandler.h"
 #include "Event.h"
+#include "GameLoop.h"
 
 // placeholder file with a single function which says hello
 
@@ -11,6 +13,8 @@ namespace Runtime
 {
 	void RuntimeHello()
 	{
+		#pragma region Event System
+
 		// Create event queue
 		EventQueue* eventQueue = new EventQueue();
 
@@ -18,5 +22,27 @@ namespace Runtime
 
 		eventQueue->ReadEvent();
 
+		#pragma endregion
+
+		#pragma region Game Loop
+
+		GameLoop* gameLoop = new GameLoop();
+		gameLoop->RunLoop();
+		
+
+		//bool isGameRunning = true;
+		//// Starts game loop in  separate thread
+		//std::thread gameThread(GameLoop);
+
+		//// Waits for user input to exit game
+		//std::cout << "Press Enter to exit the game..." << std::endl;
+		//std::cin.get();
+
+		//// Set  to exit the game loop
+		//isGameRunning = false;
+
+		// Join the game loop thread to ensure it has finished
+		//gameThread.join();
+		#pragma endregion
 	}
 }

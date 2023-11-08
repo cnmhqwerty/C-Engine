@@ -18,18 +18,14 @@
 
 Editor::EditVariables editVar;
 
+
 int main(int argc, char* argv[])
 {
 	std::cout << "hello, world\n my name Thomas The snacc engine\n Gis a quid";
 
 #ifdef _ENGINE_TEST
 	// engine test configuration
-	Audio::AudioHello();
-	Audio::AudioMain();
-	Input::InputHello();
-	Physics::PhysicsHello();
-	Runtime::RuntimeHello();
-	Scripting::ScriptingHello();
+
 	UI::UIHello();
 	//Graphics::GraphicsHello();
 #elif _ENGINE
@@ -37,10 +33,14 @@ int main(int argc, char* argv[])
 
 
 #elif _EDITOR
+	// Runtime call
+	Runtime::RuntimeHello();
+
 	// editor configuration
 	editVar.SetupVariableInput();
 	Editor::RunDemo();
 	Editor::Docking();
-#endif
 
+#endif
+	return 0;
 }

@@ -1,7 +1,8 @@
 #pragma once
-#include "imgui.h"
+
 #include <iostream>
 #include "Stack.h"
+#include "imgui.h"
 
 namespace Editor {
 
@@ -13,6 +14,7 @@ namespace Editor {
 		virtual ~Commands() {}
 		virtual void Execute();
 		virtual void Undo();
+		void Redo();
 	};
 
 	class CheckboxCommand : public Commands
@@ -23,12 +25,28 @@ namespace Editor {
 		CheckboxCommand(bool& check);
 		CheckboxCommand(bool* v);
 		virtual ~CheckboxCommand() {}
-		void Execute() {};
-		void Undo() {};
-		void Redo() {};
+		void Execute();
+		void Undo();
+		void Redo();
 
 		bool* wasBool;
 		bool isBool;
+
+	};
+
+	class InputCommand : public Commands 
+	{
+		char* prevVal;
+		char* curVal;
+		char* nextVal;
+
+	public:
+		InputCommand(char &prev, char &cur);
+		virtual ~InputCommand() {}
+
+		void Execute();
+		void Undo();
+		void Redo();
 
 	};
 
@@ -40,6 +58,8 @@ namespace Editor {
 
 
 		public:
+
+		checkTestWindow() {}
 
 		checkTestWindow(Stack &undo,Stack &redo)
 		{
@@ -66,6 +86,8 @@ namespace Editor {
 		Stack* redoStack;
 
 		public:
+
+		stackTestWindow() {}
 
 		stackTestWindow(Stack& undo, Stack& redo) 
 		{

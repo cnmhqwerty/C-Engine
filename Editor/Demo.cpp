@@ -133,9 +133,8 @@ void Editor::RunDemo()
     Stack undoStack = *new Stack();
     Stack redoStack = *new Stack();
 
-
-    stackWind = *new stackTestWindow(undoStack,redoStack);
     checkWind = *new checkTestWindow(undoStack,redoStack);
+    stackWind = *new stackTestWindow(undoStack,redoStack);
 
     // Main loop
 #ifdef __EMSCRIPTEN__
@@ -203,8 +202,8 @@ void Editor::RunDemo()
         Audio::Audio();
     Hierarchy:hierarchy();
 
-        checkWind.Window();
-        stackWind.OpenWindow();
+        //checkWind.Window();
+        //stackWind.OpenWindow();
         /*CheckboxCommand* cmd = new CheckboxCommand();
         cmd->CheckboxCommands(*stack, *stack);*/
 

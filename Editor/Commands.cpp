@@ -1,10 +1,16 @@
 #include "Commands.h"
 #include "Stack.h"
-#include <imgui.h>
 using namespace Editor;
 
-//Commands *cmd = new CheckboxCommand();
+//--- Commands General ---
+void Commands::Execute() {}
 
+void Commands::Undo() {}
+
+void Commands::Redo() {}
+
+
+//--- Checkbox ---
 Editor::CheckboxCommand::CheckboxCommand(bool& check) {
 	pChecked = &check;
 	////Exists soleley to test the undo button
@@ -30,14 +36,23 @@ void Editor::CheckboxCommand::Redo()
 }
 
 
-//Editor::Commands::Commands()
-//{
-//}
-
-void Commands::Execute(){
-	//stack.Add(*new CheckboxCommand());
+//--- Input ---
+Editor::InputCommand::InputCommand(char &prev, char &cur) 
+{
+	prevVal = &prev;
+	curVal = &cur;
 }
 
-void Commands::Undo()
+void Editor::InputCommand::Undo() 
 {
+	*nextVal = *curVal;
+	*curVal = *prevVal;
+	prevVal = 0;
+}
+
+void Editor::InputCommand::Redo() 
+{
+	*prevVal = *curVal;
+	*curVal = *nextVal;
+	nextVal = 0;
 }

@@ -146,6 +146,7 @@ void Editor::ShortcutHandler::SCHFile() {
         std::cout << "keyboard shortcut: new" << std::endl;
     }
     if (CheckShortcut(1)) { //open
+        hierarchy.open();
         std::cout << "keyboard shortcut: open" << std::endl;
     }
     if (CheckShortcut(2)) { //save

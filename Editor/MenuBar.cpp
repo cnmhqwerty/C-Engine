@@ -31,6 +31,7 @@ void Editor::MenuBar::FileDropdown() {
 
         //Open
         if (ImGui::MenuItem("Open", "Ctrl + O")) {
+            hierarchy.open();
             printf("OPEN!\n");
         }
 

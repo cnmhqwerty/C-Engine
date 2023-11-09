@@ -7,12 +7,12 @@
 
 namespace Physics
 {
-	void PhysicsWorld()
-	{
-		//Create Physics World
-		b2Vec2 gravity(0.0f, -9.8f);
-		b2World myWorld(gravity);
+	//Create Physics World
+	b2Vec2 gravity(0.0f, -9.8f);
+	b2World myWorld(gravity);
 
+	void PhysicsWorld()
+	{	
 		////Create Ground Box
 		//b2BodyDef groundBodyDef;
 		//groundBodyDef.position.Set(0.0f, -10.0f);
@@ -69,6 +69,24 @@ namespace Physics
 		polygonShape.SetAsBox(1, 20, b2Vec2(-20, 20), 0);//left wall
 		staticBody->CreateFixture(&myFixtureDef);
 		polygonShape.SetAsBox(1, 20, b2Vec2(20, 20), 0);//right wall
-		staticBody->CreateFixture(&myFixtureDef);
+		staticBody->CreateFixture(&myFixtureDef);		
+	}
+
+	void CreateShape(float height, float width, float posX, float posY)
+	{
+		b2BodyDef myBodyDef;
+		myBodyDef.type = b2_dynamicBody;
+		myBodyDef.position.Set(posX, posY);
+		myBodyDef.angle = 0;
+
+		b2Body* dynamicBody = myWorld.CreateBody(&myBodyDef);
+
+		b2PolygonShape boxShape;
+		boxShape.SetAsBox(height, width);
+
+		b2FixtureDef boxFixtureDef;
+		boxFixtureDef.shape = &boxShape;
+		boxFixtureDef.density = 1;
+		dynamicBody->CreateFixture(&boxFixtureDef);
 	}
 }

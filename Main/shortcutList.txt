@@ -1,0 +1,27 @@
+File
+Edit
+Assets
+Settings
+View
+Help
+
+File:
+	- New 0
+	- Open 1
+	- Save 2
+	- Save As 3
+Edit:
+	- Undo 4
+	- Redo 5
+	- Select All 6
+	- Deselect All 7
+	- Cut 8
+	- Copy 9
+	- Paste 10
+Assets:
+Settings:
+	- Preferences 11
+	- Project Settings 12
+View:
+Help:
+	- Help 13

@@ -1,9 +1,12 @@
-﻿#include "Demo.h"
+#include "Demo.h"
 #include "MenuBar.h"
+#include "ShortcutHandler.h"
+#include "Preferences.h"
 #include "EditVariables.h"
 #include "Editor.h"
 #include "Commands.h"
 #include "Audio.h"
+#include "AssetWindow.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
@@ -17,13 +20,15 @@
 #include <GLES2/gl2.h>
 #endif
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
-
 #include "Hierarchy.h"
 
 using namespace Editor;
-
-extern Editor::EditVariables editVar;
+#include "AudioValues.h"
+//extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
+ShortcutHandler shortcutHandler;
+Preferences preferences;
+Editor::Hierarchy Editor::hierarchy;
 
 Editor::stackTestWindow stackWind;
 Editor::checkTestWindow checkWind;
@@ -136,6 +141,8 @@ void Editor::RunDemo()
     checkWind = checkTestWindow(undoStack,redoStack);
     stackWind = stackTestWindow(undoStack,redoStack);
 
+    AudioValues audioValues;
+    EditVariables* audioPriorityBox = new EditVariables("Priority");
     // Main loop
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
@@ -159,6 +166,8 @@ void Editor::RunDemo()
         ImGui::NewFrame();
 
         menuBar.RenderMenuBar();
+        shortcutHandler.ManageShortcuts();
+        preferences.DisplayPreferences();
 
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)
@@ -197,38 +206,16 @@ void Editor::RunDemo()
             ImGui::End();
         }
 
-        editVar.InputVar();
-        //Audio
-        Audio::Audio();
-        Hierarchy:hierarchy();
+        //editVar.InputVar();
 
         stackWind.OpenWindow();
         checkWind.Window();
+        //Editor::InputVar();
 
-        //checkWind.Window();
-        //stackWind.OpenWindow();
-        /*CheckboxCommand* cmd = new CheckboxCommand();
-        cmd->CheckboxCommands(*stack, *stack);*/
-
-        /*stack->Add(*(new stack_object("b", )));
-        stack->Add(*(new stack_object("c", )));
-        stack->Add(*(new stack_object("d", )));
-        stack->Add(*(new stack_object("e", )));
-        stack->Add(*(new sta
-        ck_object("f", )));*/
-
-        //stack->RemoveTop();
-
-        //stack->Add(*(new stack_object("g")));
-
-        //std::vector<stack_object> check = stack->ReturnStack();
-
-        //std::cout << "-----------------------------------------------------------------------------" << std::endl;
-
-        /*for (int i = 0; i < check.size(); i++)
-        {
-            std::cout << check.at(i).name << std::endl;
-        }*/
+        //Audio
+        hierarchy.runHierarchy();
+        Audio::Audio(audioValues, *audioPriorityBox);
+        assetwindow:assetwindow();
         
         // Rendering
         ImGui::Render();
@@ -266,3 +253,4 @@ void Editor::RunDemo()
 
     return;
 }
+ 

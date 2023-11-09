@@ -1,6 +1,22 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <ClCompile Include="EventQueue.cpp" />
+    <ClCompile Include="RuntimeHello.cpp" />
+    <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="HierachyManager.cpp" />
+    <ClCompile Include="FileManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Component.h" />
+    <ClInclude Include="Event.h" />
+    <ClInclude Include="EventQueue.h" />
+    <ClInclude Include="Runtime.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="GameObject.h" />
+    <ClInclude Include="HierachyManager.h" />
     <Filter Include="Source Files">
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
@@ -13,6 +29,24 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Header Files\Event System">
+      <UniqueIdentifier>{78c60757-bd3f-44f1-b584-bce01e94e5e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Event System\Events">
+      <UniqueIdentifier>{5270d957-2fb3-408f-8fd7-8e3a7e2dfb97}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\GameLoop">
+      <UniqueIdentifier>{346127e3-8986-4947-bc2c-c2a56484dd7a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\FileManagement">
+      <UniqueIdentifier>{248b339d-98c2-4764-bd11-e8f9ab9185d4}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="FileManager.h">
+      <Filter>Header Files\FileManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="SaveFormat.h">
+      <Filter>Header Files\FileManagement</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h">
@@ -22,10 +56,37 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Event.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Event System</Filter>
     </ClInclude>
     <ClInclude Include="EventQueue.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Event System</Filter>
+    </ClInclude>
+    <ClInclude Include="Observer.h">
+      <Filter>Header Files\Event System</Filter>
+    </ClInclude>
+    <ClInclude Include="Subject.h">
+      <Filter>Header Files\Event System</Filter>
+    </ClInclude>
+    <ClInclude Include="MouseEventPayload.h">
+      <Filter>Header Files\Event System\Events</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysicsEventPayload.h">
+      <Filter>Header Files\Event System\Events</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionEventPayload.h">
+      <Filter>Header Files\Event System\Events</Filter>
+    </ClInclude>
+    <ClInclude Include="KeyEventPayload.h">
+      <Filter>Header Files\Event System\Events</Filter>
+    </ClInclude>
+    <ClInclude Include="EventType.h">
+      <Filter>Header Files\Event System</Filter>
+    </ClInclude>
+    <ClInclude Include="GameLoop.h">
+      <Filter>Header Files\GameLoop</Filter>
+    </ClInclude>
+    <ClInclude Include="Timer.h">
+      <Filter>Header Files\GameLoop</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -35,5 +96,13 @@
     <ClCompile Include="EventQueue.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Event.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="File Format Plan.txt">
+      <Filter>Header Files</Filter>
+    </Text>
   </ItemGroup>
 </Project>

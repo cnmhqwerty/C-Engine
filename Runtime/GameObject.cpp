@@ -43,8 +43,6 @@ void Runtime::GameObject::ChangeName(string name)
 	
 }
 
-
-
 void Runtime::GameObject::Start()
 {
 	for (auto component : components)

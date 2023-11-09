@@ -12,7 +12,7 @@ SoundManager::SoundManager()
 
 int volume;
 void SoundManager::SetVolume(int v) {
-	volume = ((MIX_MAX_VOLUME * (20 + v)) / 100);
+	volume = ((MIX_MAX_VOLUME * (v)) / 100);
 	std::cout << volume;
 }
 //music
@@ -73,13 +73,19 @@ void SoundManager::TogglePlay() {
 }
 
 int SoundManager::InitMixer() {
+	Mix_Init(MIX_INIT_OGG);
 	Mix_Init(MIX_INIT_MP3);
+	Mix_Init(MIX_INIT_MOD);
+	Mix_Init(MIX_INIT_OPUS);
+	Mix_Init(MIX_INIT_FLAC);
+	Mix_Init(MIX_INIT_MP3);
+
 	SDL_Init(SDL_INIT_AUDIO);
 	if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
 		printf("SDL_Mixer couldnt init. Err: %s\n", Mix_GetError());
 		return -1;
 	}
-	//SetVolume(0);
+	
 	return 0;
 }
 

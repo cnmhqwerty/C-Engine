@@ -9,8 +9,12 @@ namespace Runtime
 {
 	class HierachyManager
 	{
-	public:
 		std::vector < GameObject* > objects;
+	public:
+		std::vector < GameObject* > GetObjects()
+		{
+			return objects;
+		}
 
 		void AddObject();
 		void AddObject(string name);

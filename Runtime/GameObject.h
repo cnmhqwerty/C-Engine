@@ -99,7 +99,7 @@ namespace Runtime
 		}
 
 		template<class T>
-		Component* GetComponentsInParent()
+		std::vector<Component*> GetComponentsInParent()
 		{
 			std::vector<Component*> parentsComponents;
 

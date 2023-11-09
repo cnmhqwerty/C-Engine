@@ -133,7 +133,9 @@ class ScriptComponent {
 public:
 	ScriptComponent(const std::string& scriptText) : scriptText(scriptText) {}
 	void Initialize() {
-		ExecuteLuaCode(scriptText);
+		//get a unique object name from the game object...
+		string scriptWithObjectName = "object =" + scriptText;
+		ExecuteLuaCode(scriptWithObjectName);
 
 		lua_getglobal(luaState, "object");
 		if (lua_istable(luaState, -1)) {

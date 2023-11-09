@@ -83,7 +83,7 @@ namespace Physics
 
 		b2Body* myBody = myWorld.CreateBody(&myBodyDef);
 
-		//Shape types
+		///Shape types
 		//Box
 		b2PolygonShape shapeBox;
 		shapeBox.SetAsBox(height, width);

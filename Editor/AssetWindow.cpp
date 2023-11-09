@@ -56,7 +56,7 @@ assetwindow::assetwindow()
                 {
                     std::wstring selectedFilePath(szFile);
 
-                    std::wstring destinationFolder = L"C:\\GithubReps\\GamesEngines2324\\Assets\\";
+                    std::wstring destinationFolder = L"D:\\GameEngine\\GamesEngines2324\\Assets\\";
 
                     std::wstring destinationPath = destinationFolder + selectedFilePath.substr(selectedFilePath.find_last_of(L"\\") + 1);
 

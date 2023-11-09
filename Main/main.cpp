@@ -13,33 +13,39 @@
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
-#include "docking.h"
+#include "Docking.h"
 #include "EditVariables.h"
+#include <Hierarchy.h>
 
-Editor::EditVariables editVar;
+//Editor::EditVariables editVar;
 
-//UH OH. STINKY. POOPY. FUNNY!!!!
 
 int main(int argc, char* argv[])
 {
-	std::cout << "hello, world\n my name Thomas The Thnak Enghyne\n Gis a quid";
+	std::cout << "hello, world\n my name Thomas The snacc engine\n Gis a quid";
 
 #ifdef _ENGINE_TEST
 	// engine test configuration
-	Audio::AudioHello();
-	Input::InputHello();
-	Physics::PhysicsHello();
-	Runtime::RuntimeHello();
-	Scripting::ScriptingHello();
+
 	UI::UIHello();
-	Graphics::GraphicsHello();
+	//Graphics::GraphicsHello();
 #elif _ENGINE
 	// engine configuration
+
+
 #elif _EDITOR
+	// Runtime call
+	Runtime::RuntimeHello();
+
 	// editor configuration
-	editVar.SetupVariableInput();
+	//editVar.SetupVariableInput();
 	Editor::RunDemo();
 	Editor::Docking();
+	Editor::PreDockTest();
+	Editor::DefaultLayout();
+	//Editor::SaveLayout(bool*p_open);
 #endif
 
+#endif
+	return 0;
 }

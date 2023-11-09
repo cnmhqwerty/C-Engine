@@ -21,6 +21,7 @@ void Editor::MenuBar::RenderMenuBar(){
     }
 }
 
+
 void Editor::MenuBar::FileDropdown() {
 
     //File >
@@ -33,6 +34,7 @@ void Editor::MenuBar::FileDropdown() {
 
         //Open
         if (ImGui::MenuItem("Open", SetShortcutText(1).c_str())) {
+            hierarchy.open();
             printf("OPEN!\n");
         }
 
@@ -104,6 +106,7 @@ void Editor::MenuBar::FileDropdown() {
 
         //Save
         if (ImGui::MenuItem("Save", SetShortcutText(2).c_str())) {
+            hierarchy.save();
             printf("SAVE!\n");
         }
 

@@ -133,6 +133,7 @@
     <ClInclude Include="Event.h" />
     <ClInclude Include="EventQueue.h" />
     <ClInclude Include="EventType.h" />
+    <ClInclude Include="GameLoop.h" />
     <ClInclude Include="KeyEventPayload.h" />
     <ClInclude Include="MouseEventPayload.h" />
     <ClInclude Include="Observer.h" />
@@ -140,10 +141,12 @@
     <ClInclude Include="Runtime.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Subject.h" />
+    <ClInclude Include="Timer.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Event.cpp" />
     <ClCompile Include="EventQueue.cpp" />
+    <ClCompile Include="GameLoop.cpp" />
     <ClCompile Include="RuntimeHello.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

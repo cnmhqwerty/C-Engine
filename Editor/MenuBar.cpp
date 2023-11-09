@@ -1,6 +1,7 @@
 #include "imgui.h"
 #include "MenuBar.h"
 #include <iostream>
+#include "Editor.h"
 
 void Editor::MenuBar::RenderMenuBar(){
 
@@ -17,6 +18,7 @@ void Editor::MenuBar::RenderMenuBar(){
     }
 }
 
+
 void Editor::MenuBar::FileDropdown() {
 
     //File >
@@ -29,6 +31,7 @@ void Editor::MenuBar::FileDropdown() {
 
         //Open
         if (ImGui::MenuItem("Open", "Ctrl + O")) {
+            hierarchy.open();
             printf("OPEN!\n");
         }
 
@@ -38,17 +41,59 @@ void Editor::MenuBar::FileDropdown() {
 
             if (ImGui::MenuItem("Project 1"))
             {
-                //PROJECT 1
+                printf("PROJECT 1!\n");
             }
 
             if (ImGui::MenuItem("Project 2"))
             {
-                //PROJECT 2
+                printf("PROJECT 2!\n");
             }
 
             if (ImGui::MenuItem("Project 3"))
             {
-                //PROJECT 3
+                printf("PROJECT 3!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 4"))
+            {
+                printf("PROJECT 4!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 5"))
+            {
+                printf("PROJECT 5!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 6"))
+            {
+                printf("PROJECT 6!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 7"))
+            {
+                printf("PROJECT 7!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 8"))
+            {
+                printf("PROJECT 8!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 9"))
+            {
+                printf("PROJECT 9!\n");
+            }
+
+
+            if (ImGui::MenuItem("Project 10"))
+            {
+                printf("PROJECT 10!\n");
             }
 
             ImGui::EndMenu();
@@ -58,19 +103,20 @@ void Editor::MenuBar::FileDropdown() {
 
         //Save
         if (ImGui::MenuItem("Save", "Ctrl + S")) {
-
+            hierarchy.save();
+            printf("SAVE!\n");
         }
 
         //Save As
         if (ImGui::MenuItem("Save As", "Ctrl + Shift + S")) {
-
+            printf("SAVE AS!\n");
         }
 
         ImGui::Separator(); //SEPARATOR
 
         //Exit
         if (ImGui::MenuItem("Exit", "Alt + F4")) {
-
+            printf("EXIT!\n");
         }
 
         ImGui::EndMenu();
@@ -95,46 +141,46 @@ void Editor::MenuBar::EditDropdown() {
 
         //Undo
         if (ImGui::MenuItem("Undo History")) {
-
+            printf("UNDO HISTORY!\n");
         }
 
         ImGui::Separator(); //SEPARATOR
 
         //Select All (Hierarchy)
         if (ImGui::MenuItem("Select All", "Ctrl + A")) {
-
+            printf("SELECT ALL!\n");
         }
 
         //Deselect All (Hierarchy)
         if (ImGui::MenuItem("Deselect All", "Ctrl + D")) {
-
+            printf("DESELECT ALL!\n");
         }
 
         //Collapse All (Hierarchy)
         if (ImGui::MenuItem("Collapse All")) {
-
+            printf("COLLAPSE ALL!\n");
         }
 
         //Minimise All (Hierarchy)
         if (ImGui::MenuItem("Minimise All")) {
-
+            printf("MINIMISE ALL!\n");
         }
 
         ImGui::Separator(); //SEPARATOR
 
         //Cut
         if (ImGui::MenuItem("Cut", "Ctrl + X")) {
-
+            printf("CUT!\n");
         }
 
         //Copy
         if (ImGui::MenuItem("Copy", "Ctrl + C")) {
-
+            printf("COPY!\n");
         }
 
         //Paste
         if (ImGui::MenuItem("Paste", "Ctrl + V")) {
-
+            printf("PASTE!\n");
         }
 
         ImGui::EndMenu();
@@ -180,12 +226,13 @@ void Editor::MenuBar::SettingsDropdown() {
     if (ImGui::BeginMenu("Settings")) {
 
         //Preferences
-        if (ImGui::MenuItem("Preferences")) {
+        if (ImGui::MenuItem("Preferences", "Ctrl + P")) {
+            preferences.TogglePreferences();
             printf("PREFERENCES!\n");
         }
 
         //Project Settings
-        if (ImGui::MenuItem("Project Settings")) {
+        if (ImGui::MenuItem("Project Settings", "Ctrl + Shift + P")) {
             printf("PROJECT SETTINGS!\n");
         }
 
@@ -220,7 +267,7 @@ void Editor::MenuBar::HelpDropdown() {
     if (ImGui::BeginMenu("Help")) {
 
         //Help
-        if (ImGui::MenuItem("Help")) {
+        if (ImGui::MenuItem("Help", "Ctrl + Alt + H")) {
             printf("HELP!\n");
         }
 
@@ -239,5 +286,3 @@ void Editor::MenuBar::HelpDropdown() {
     }
 
 }
-
-

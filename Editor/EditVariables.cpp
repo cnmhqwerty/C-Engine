@@ -10,6 +10,8 @@ using namespace Editor;
 {
     //input = "";
     //storedInput = "0";
+    input = 5;
+    storedInput = '0';
 }*/
 
 void EditVariables::InputVar()

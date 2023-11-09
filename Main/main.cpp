@@ -15,23 +15,26 @@
 #include "ui.h"
 #include "Docking.h"
 #include "EditVariables.h"
+#include <Hierarchy.h>
 
 //Editor::EditVariables editVar;
+
+//UH OH. STINKY. POOPY. FUNNY!!!!
 
 int main(int argc, char* argv[])
 {
 	std::cout << "hello, world\n my name Thomas The Thnak Enghyne\n Gis a quid";
+	//Editor::Hierarchy hierarchy;
+
+#ifdef _ENGINE_TEST
+	// engine test configuration
 	Audio::AudioHello();
-	//Editor::EditorHello();
-	Graphics::GraphicsHello();
 	Input::InputHello();
 	Physics::PhysicsHello();
 	Runtime::RuntimeHello();
 	Scripting::ScriptingHello();
 	UI::UIHello();
-
-#ifdef _ENGINE_TEST
-	// engine test configuration
+	Graphics::GraphicsHello();
 #elif _ENGINE
 	// engine configuration
 #elif _EDITOR

@@ -29,8 +29,9 @@ void Runtime::HierachyManager::RemoveObject(string name)
 	{
 		if ((*it)->name == name)
 		{
-			it = objects.erase(it);
 			delete* it;
+			it = objects.erase(it);
+			
 			break;
 		}
 		++it;

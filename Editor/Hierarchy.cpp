@@ -32,12 +32,11 @@ namespace Editor {
 				//objects.emplace_back("object" + std::to_string(count));
 			}
 
-			unsigned int obSize = objects.size();
-
 			ImGui::SeparatorText("Objects");
 			static int selected = -1;
 			static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;
 			objects = objectManager.objects;
+			unsigned int obSize = objects.size();
 			//tempObjects = objects;
 
 			auto markedForRemoval = objects.end();

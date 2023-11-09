@@ -6,6 +6,7 @@
 #include "SDL2_Image\include\SDL_image.h"
 #include <string>
 #include <vector>
+#include "graphics.h"
 // placeholder file with a single function which says hello
 
 //refactor 
@@ -15,6 +16,7 @@
 
 namespace Graphics
 {
+	/*
     SDL_Window* window = NULL;
     SDL_Renderer* renderer = NULL;
     SDL_Texture* sprite;
@@ -157,14 +159,15 @@ namespace Graphics
 		SDL_DestroyWindow(window);
 		SDL_Quit();
 	}
-
+	*/
 	void GraphicsHello()
 	{
-		InitWindow(600, 800);
-		loadImage("../Graphics/Images/image1.png", 50, 50, 10, 10);
-		AddSheet("../Graphics/Images/image1.png", true);
+		Graphics* pGraphics = new Graphics(800, 600);
 		while (1)
 		{
+			pGraphics->StartRender();
+			pGraphics->FinishRender();
+			/*
 			SDL_Event event;
 			while (SDL_PollEvent(&event)) 
 			{
@@ -175,7 +178,7 @@ namespace Graphics
 					HandleMouseHover(mouseX, mouseY);
 				}
 			}
-			UpdateWindow();
+			*/
 		}
 	}
 }

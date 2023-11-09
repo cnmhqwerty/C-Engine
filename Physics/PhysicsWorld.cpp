@@ -94,7 +94,8 @@ namespace Physics
 
 		//Fixture
 		b2FixtureDef boxFixtureDef;
-		boxFixtureDef.shape = (height == 0) ? &shapeCircle : &shapeBox;
+		if (height == 0) boxFixtureDef.shape = &shapeCircle;
+		else boxFixtureDef.shape = &shapeBox;
 		boxFixtureDef.density = 1;
 		myBody->CreateFixture(&boxFixtureDef);
 	}

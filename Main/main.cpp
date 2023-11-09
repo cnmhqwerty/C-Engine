@@ -5,22 +5,32 @@
 // this file should stay small, just a skeleton to manage the different entry points and no actual functionality
 //
 #include <iostream>
-#include "audio.h"
+//#include "audio.h"
 #include "editor.h"
 #include "graphics.h"
-#include "input.h"
+//#include "input.h"
 #include "physics.h"
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
-#include "docking.h"
-#include "EditVariables.h"
 
-Editor::EditVariables editVar;
+
+#include "GameObject.h"
+#include "Component.h"
+
+
+
+#include "Docking.h"
+
+#include "EditVariables.h"
+#include <Hierarchy.h>
+
+//Editor::EditVariables editVar;
 
 
 int main(int argc, char* argv[])
 {
+
 	std::cout << "hello, world\n my name Thomas The snacc engine\n Gis a quid";
 
 #ifdef _ENGINE_TEST
@@ -28,19 +38,23 @@ int main(int argc, char* argv[])
 	Audio::AudioMain();
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
+
 #elif _ENGINE
 	// engine configuration
 
 
 #elif _EDITOR
 	// Runtime call
-	Runtime::RuntimeHello();
-
+	//Runtime::RuntimeHello();
 	// editor configuration
-	editVar.SetupVariableInput();
+	//editVar.SetupVariableInput();
 	Editor::RunDemo();
 	Editor::Docking();
-
+	Editor::PreDockTest();
+	Editor::DefaultLayout();
+	//Editor::SaveLayout(bool*p_open);
 #endif
+
 	return 0;
+
 }

@@ -3,6 +3,7 @@
 #include "Preferences.h"
 #include <iostream>
 #include "EditShortcuts.h"
+#include "EditColours.h"
 
 
 /*
@@ -18,6 +19,7 @@ need to fix by putting it in constructor
 
 bool isOpen = false;
 Editor::EditShortcuts editShortcuts;
+Editor::EditColours editColours;
 //bool test = true;
 int a = 1;
 
@@ -33,10 +35,16 @@ void Editor::Preferences::TogglePreferences() {
 
 void Editor::Preferences::DisplayPreferences() {
 
-    static ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable | ImGuiTableFlags_ContextMenuInBody | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoHostExtendX;
 
     //printf("%d", storedInput);
     if (isOpen) {
+
+
+        //ImGuiCol_Tex
+        //ImGuiCol_WindowBg
+
+        //ImVec4(1.0f, 0.0f, 0.0f, 1.0f)
+        ImGui::PushStyleColor(ImGuiCol_Header, ImVec4(0.10f, 0.10f, 0.75f, 1.0f));
 
         if (ImGui::Begin("Preferences"))
         { 
@@ -50,6 +58,11 @@ void Editor::Preferences::DisplayPreferences() {
             if (ImGui::CollapsingHeader("Audio Settings")) {
             }
             if (ImGui::CollapsingHeader("Colors")) {
+
+                editColours.DisplayEditColours();
+
+
+
             }
             if (ImGui::CollapsingHeader("hiiiii :3")){
             }
@@ -58,7 +71,9 @@ void Editor::Preferences::DisplayPreferences() {
             }
 
         }
+        ImGui::PopStyleColor();
         ImGui::End();
+
         /*
         ImGui::Begin("Preferences", nullptr);
         ImGui::SetNextWindowPos(ImVec2(ImGui::GetIO().DisplaySize.x -300, 200), ImGuiCond_Always, ImVec2(1.0f, 0.0f));

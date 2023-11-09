@@ -4,7 +4,7 @@
 #include <fstream>
 #include <string>
 #include <map>
-
+#include "Editor.h"
 /*
 todo:
 - fix constructor
@@ -23,7 +23,7 @@ Editor::ShortcutHandler::ShortcutHandler() : io2(ImGui::GetIO()) {
 
 //temporary map
 std::map<ImGuiKey, char> keyMap;
-
+//static Editor::Hierarchy hierarchy;
 
 Editor::ShortcutHandler::ShortcutHandler() {
 
@@ -146,9 +146,11 @@ void Editor::ShortcutHandler::SCHFile() {
         std::cout << "keyboard shortcut: new" << std::endl;
     }
     if (CheckShortcut(1)) { //open
+        hierarchy.open();
         std::cout << "keyboard shortcut: open" << std::endl;
     }
     if (CheckShortcut(2)) { //save
+        hierarchy.save();
         std::cout << "keyboard shortcut: save" << std::endl;
     }
     if (CheckShortcut(3)) { //save as

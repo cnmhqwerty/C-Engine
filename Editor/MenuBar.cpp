@@ -1,6 +1,7 @@
 #include "imgui.h"
 #include "MenuBar.h"
 #include <iostream>
+#include "Editor.h"
 
 void Editor::MenuBar::RenderMenuBar(){
 
@@ -17,6 +18,7 @@ void Editor::MenuBar::RenderMenuBar(){
     }
 }
 
+
 void Editor::MenuBar::FileDropdown() {
 
     //File >
@@ -29,6 +31,7 @@ void Editor::MenuBar::FileDropdown() {
 
         //Open
         if (ImGui::MenuItem("Open", "Ctrl + O")) {
+            hierarchy.open();
             printf("OPEN!\n");
         }
 
@@ -100,6 +103,7 @@ void Editor::MenuBar::FileDropdown() {
 
         //Save
         if (ImGui::MenuItem("Save", "Ctrl + S")) {
+            hierarchy.save();
             printf("SAVE!\n");
         }
 

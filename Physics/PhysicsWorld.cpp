@@ -9,7 +9,7 @@
 namespace Physics
 {
 	//Create Physics World
-	b2Vec2 gravity(0.0f, -9.8f);
+	b2Vec2 gravity(0.0f, 0.0f);
 	b2World myWorld(gravity);
 
 	void PhysicsWorld()

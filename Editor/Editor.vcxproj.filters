@@ -60,9 +60,6 @@
     <ClInclude Include="AudioValues.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="AssetList.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="AssetWindow.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -99,9 +96,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="imgui-docking\imgui_widgets.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="AssetList.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Audio.cpp">

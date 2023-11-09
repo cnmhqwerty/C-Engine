@@ -1,14 +1,31 @@
 #include "stdafx.h"
 #include <iostream>
-#include <SDL3\SDL.h>
+#include <fstream>
+#include <SDL.h>
 
+#include <string>
+#include <vector>
 // placeholder file with a single function which says hello
 
 namespace Graphics
 {
-    void Texture()//will need Manageimages() first
+    std::fstream spriteSheetname, textureSheetname;
+    SDL_Window* window = NULL;
+    SDL_Renderer* renderer = NULL;
+    SDL_Texture* sprite;
+    std::vector<SDL_Surface*> images;
+    
+    void ManageImages() 
     {
-        //load a texture from a tilesheet that can be represented on the screen
+        int imageIndex = 1;
+        //putting images into array and loading
+        std::string filename = "image" + std::to_string(imageIndex) + ".bmp";
+        SDL_Surface* image = SDL_LoadBMP(filename.c_str());
+
+        if (image) {
+            images.push_back(image);
+            imageIndex++;
+        }
     }
 
     void Sprite()//will need Texture() first 
@@ -18,31 +35,70 @@ namespace Graphics
 
     void Manageimages() 
     {
-    //create a cache to store tilesheets
-    //will need to be able to store a new tilesheets and avoid duplicate tilesheets
+        sprite = SDL_CreateTextureFromSurface(renderer, images[0]);
+
     }
 
-	void RunWindow()//create a temp gameloop until editor team has there own
-	{
-        const int WIDTH = 640;
-        const int HEIGHT = 480;
-        SDL_Window* window = NULL;
-        SDL_Renderer* renderer = NULL;
+    void AddSheet(std::string FileName, bool isSpriteSheet) 
+    {
+        if (isSpriteSheet) 
+        {
+            spriteSheetname = std::fstream(FileName);
+        }
+        else 
+        {
+            textureSheetname = std::fstream(FileName);
+        }
+    }
 
-        SDL_Init(SDL_INIT_VIDEO);
-        window = SDL_CreateWindow("Hello SDL", WIDTH, HEIGHT, 0);
+    void InitWindow(int Height, int Width) 
+    {
+        SDL_Init(SDL_INIT_EVERYTHING);
+        window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, 0);
         renderer = SDL_CreateRenderer(window, NULL, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+    }
+
+    void StartRender()
+    {
+        SDL_RenderClear(renderer);
+    }
+
+    void EndRender()
+    {
+        SDL_RenderPresent(renderer);
+    }
+
+    void UpdateWindow() //where graphics loop will go
+    {
+        StartRender();
+        EndRender();
+        //SDL_RenderCopy(renderer, image, NULL, NULL); -causes compile error
+    }
+
+	void QuitWIndow()
+	{
         SDL_DestroyRenderer(renderer);
         SDL_DestroyWindow(window);
         SDL_Quit();
 	}
-	void GraphicsHello()
-	{
+
+    void InitGraphics()
+    {
+        InitWindow(480, 600);
+    }
+    void GraphicsHello()
+    {
         std::cout << "hello from graphics kunish!" << std::endl;
         std::cout << "hello from graphics tom austin" << std::endl;
-		std::cout << "hello from graphics michal" << std::endl;
+        std::cout << "hello from graphics michal" << std::endl;
         std::cout << "hello from graphics hamzah" << std::endl;
-		std::cout << "hello from graphics shawn" << std::endl;
-		std::cout << "hello from graphics team member 6" << std::endl;
+        std::cout << "hello from graphics shawn" << std::endl;
+        std::cout << "hello from graphics team member 6" << std::endl;
+        InitGraphics();
+        while (1)
+        {
+            AddSheet("TestSheet.png", false);
+            UpdateWindow();
+        }
 	}
 }

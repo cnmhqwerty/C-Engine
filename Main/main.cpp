@@ -13,11 +13,11 @@
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
-#include "docking.h"
+#include "Docking.h"
 #include "EditVariables.h"
 #include <Hierarchy.h>
 
-Editor::EditVariables editVar;
+//Editor::EditVariables editVar;
 
 //UH OH. STINKY. POOPY. FUNNY!!!!
 
@@ -39,9 +39,12 @@ int main(int argc, char* argv[])
 	// engine configuration
 #elif _EDITOR
 	// editor configuration
-	editVar.SetupVariableInput();
+	//editVar.SetupVariableInput();
 	Editor::RunDemo();
 	Editor::Docking();
+	Editor::PreDockTest();
+	Editor::DefaultLayout();
+	//Editor::SaveLayout(bool*p_open);
 #endif
 
 }

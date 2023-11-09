@@ -1,19 +1,14 @@
 #pragma once
+#include "EditVariables.h"
 
 namespace Editor
 {
+	class AudioValues;
+	class EditVariables;
 	class Audio
 	{
 	public:
-		Audio();
+		Audio(AudioValues& values, EditVariables& inputBox);
 		virtual ~Audio();
-
-		bool isMuted;
-		bool isLooped;
-		bool playOnAwake;
-		int  priority;
-		int  pitch;
-		int  reverb;
-		float volume;
 	};
 }

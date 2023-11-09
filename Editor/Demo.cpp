@@ -1,10 +1,11 @@
-﻿#include "Demo.h"
+#include "Demo.h"
 #include "MenuBar.h"
 #include "ShortcutHandler.h"
 #include "Preferences.h"
 #include "EditVariables.h"
 #include "Editor.h"
 #include "Audio.h"
+#include "AssetWindow.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
@@ -17,7 +18,7 @@
 #include "Hierarchy.h"
 
 using namespace Editor;
-
+#include "AudioValues.h"
 extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
@@ -127,6 +128,8 @@ void Editor::RunDemo()
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
 
+    AudioValues audioValues;
+    EditVariables* audioPriorityBox = new EditVariables("Priority");
     // Main loop
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
@@ -190,15 +193,14 @@ void Editor::RunDemo()
             ImGui::End();
         }
 
-
         editVar.InputVar();
 
         //Editor::InputVar();
 
         //Audio
-        Audio::Audio();
         hierarchy.runHierarchy();
-
+        Audio::Audio(audioValues, *audioPriorityBox);
+        assetwindow:assetwindow();
         
         // Rendering
         ImGui::Render();

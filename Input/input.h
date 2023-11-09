@@ -1,4 +1,8 @@
 #pragma once
+#include <SDL.h>
+#include "SDL_keyboard.h"
+#include "SDL_keycode.h"
+
 /*
 #include "SDL.h"
 #include "SDL_keyboard.h"
@@ -33,3 +37,44 @@ namespace Input
 	void InputHello(); // placeholder
 }
 */
+
+#include <cinttypes>
+
+namespace Input
+{
+	class Input
+	{
+		uint8_t* keyStates;
+		Input()
+		{
+			int numKeyTypes = SDL_KeyCode::SDLK_ENDCALL;
+			keyStates = new uint8_t[numKeyTypes];
+			for (int i = 0; i < numKeyTypes; i++)
+				keyStates[i] = 0;
+		}
+
+		void UpdateInput()
+		{
+			// in here, poll events, set the keys 1 or 0 
+		}
+
+		bool IsKeyDown(SDL_KeyCode key)
+		{
+			return keyStates[key];
+		}
+
+		void UpdateInput() 
+		{
+			SDL_Event e;
+			while (SDL_PollEvent(&e) != 0);
+			{
+				if (e.type == SDL_KEYDOWN)
+					keyStates[e.key.keysym.sym] = 1;
+				else if (e.type == SDL_KEYUP)
+					keyStates[e.key.keysym.sym] = 0;
+
+			}
+		}
+		
+	};
+}

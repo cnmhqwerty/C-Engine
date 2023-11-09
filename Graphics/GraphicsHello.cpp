@@ -163,10 +163,16 @@ namespace Graphics
 	void GraphicsHello()
 	{
 		Graphics* pGraphics = new Graphics(800, 600);
+		pGraphics->AddSheet("../Graphics/Images/image1.png", true);
+		float x, y;
+		x = 0; y = 0;
 		while (1)
 		{
 			pGraphics->StartRender();
+			pGraphics->DrawSprite("../Graphics/Images/image1.png", x, y, 150, 150);
 			pGraphics->FinishRender();
+			++x; ++y;
+			//pGraphics->FinishRender();
 			/*
 			SDL_Event event;
 			while (SDL_PollEvent(&event)) 

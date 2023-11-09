@@ -2,6 +2,7 @@
 #define SDL_MAIN_HANDLED
 
 #include <SDL.h>
+#include "SheetManager.h"
 // main header file for the graphics library which exposes the API for the graphics system
 namespace Graphics
 {
@@ -13,12 +14,14 @@ namespace Graphics
 		int windowW, windowH;
 		SDL_Window* window = NULL;
 		SDL_Renderer* renderer = NULL;
+		SheetManager* sheetmanager;
 
 		void InitWindow(int Width, int Height)
 		{
 			SDL_Init(SDL_INIT_EVERYTHING);
 			window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, 0);
 			renderer = SDL_CreateRenderer(window, NULL, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+			sheetmanager = new SheetManager(renderer);
 		}
 	public:
 		Graphics(int w, int h)
@@ -26,6 +29,15 @@ namespace Graphics
 			InitWindow(w, h);
 			windowW = w;
 			windowH = h;
+		}
+
+		void AddSheet(const char* FileName, bool IsSpriteSheet) {
+			if (IsSpriteSheet) {
+				sheetmanager->addspritesheet(FileName);
+			}
+			else {
+				sheetmanager->addtexturesheet(FileName);
+			}
 		}
 
 		void QuitWIndow()
@@ -38,6 +50,20 @@ namespace Graphics
 		void StartRender()
 		{
 			SDL_RenderClear(renderer);
+		}
+
+		void DrawSprite(const char* Filename, int X, int Y, int W, int H) {
+			SDL_Texture* txt{};
+			if (sheetmanager->getSheet(Filename, true)) {
+				txt = sheetmanager->getSheet(Filename, true);
+				std::cout << "loaded image" << std::endl;
+			}
+			SDL_Rect rect{};
+			rect.x = X;
+			rect.y = Y;
+			rect.w = W;
+			rect.h = H;
+			SDL_RenderCopy(renderer, txt, NULL, &rect);
 		}
 
 		void FinishRender()

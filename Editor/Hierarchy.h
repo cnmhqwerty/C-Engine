@@ -3,6 +3,7 @@
 
 namespace Editor
 {
+
     class hierarchy_objects
     {
     public:

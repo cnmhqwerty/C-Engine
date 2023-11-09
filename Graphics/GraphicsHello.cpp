@@ -57,10 +57,8 @@ namespace Graphics
         SDL_Init(SDL_INIT_EVERYTHING);
         window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 640, 480, SDL_WINDOW_RESIZABLE);
         renderer = SDL_CreateRenderer(window, NULL, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
-        if (!window) {
-            SDL_Quit();
-            return -1;
-        }
+        int windowWidth, windowHeight;
+        SDL_GetWindowSize(window, &windowWidth, &windowHeight);
     }
 
     void StartRender()

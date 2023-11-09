@@ -13,17 +13,34 @@ namespace UI
 		std::cout << "hello from UI" << std::endl;
 		Graphics::InitGraphics();
 		TTF_Init();
-		TTF_Font* font = TTF_OpenFont("fonts\\MouldyCheese.ttf", 24);
-
+		TTF_Font* font = TTF_OpenFont("fonts\\MouldYCheese.ttf", 24);
+		TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
 		// this is the color in rgb format,
 		// maxing out all would give you the color white,
 		// and it will be your text's color
 		SDL_Color White = { 255, 255, 255 };
+		SDL_Color Red = { 255, 0, 0 };
+		SDL_Color Green = { 0, 255, 0 };
+		SDL_Color Blue = { 0, 0, 255 };
+		/*
+			TTF_STYLE_NORMAL
+			No application of a certain style
 
+			TTF_STYLE_BOLD
+			Set a bold style
+
+			TTF_STYLE_ITALIC
+			Set letters in italics
+
+			TTF_STYLE_UNDERLINE
+			Have the text underlined
+
+			TTF_STYLE_STRIKETHROUGH
+			Have the text stroken through
+		*/
+		SDL_Surface* surfaceMessage = TTF_RenderText_Solid(font, "gay rights", Green);
 		// as TTF_RenderText_Solid could only be used on
 			// SDL_Surface then you have to create the surface first
-		SDL_Surface* surfaceMessage =TTF_RenderText_Solid(font, "santa ain't the only one sleighing", White);
-
 		// now you can convert it into a texture
 		SDL_Texture* Message = SDL_CreateTextureFromSurface(Graphics::GetRenderer(), surfaceMessage);
 

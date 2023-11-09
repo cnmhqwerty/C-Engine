@@ -22,8 +22,7 @@ namespace UI
 
 		// as TTF_RenderText_Solid could only be used on
 			// SDL_Surface then you have to create the surface first
-		SDL_Surface* surfaceMessage =
-			TTF_RenderText_Solid(font, "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh", White);
+		SDL_Surface* surfaceMessage =TTF_RenderText_Solid(font, "santa ain't the only one sleighing", White);
 
 		// now you can convert it into a texture
 		SDL_Texture* Message = SDL_CreateTextureFromSurface(Graphics::GetRenderer(), surfaceMessage);

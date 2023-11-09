@@ -2,57 +2,34 @@
 #include "Stack.h"
 using namespace Editor;
 
-//--- Commands General ---
-void Commands::Execute() {}
-
-void Commands::Undo() {}
-
-void Commands::Redo() {}
-
 
 //--- Checkbox ---
-Editor::CheckboxCommand::CheckboxCommand(bool& check) {
-	pChecked = &check;
-	////Exists soleley to test the undo button
-	//if (ImGui::Begin("Command Test"))
-	//{
-	//	if (ImGui::Button("Add")){
-	//		cmd->Execute();
-	//	}
-	//	if (ImGui::Button("Undo")) {
-	//		cmd->Undo();
-	//	}
-	//}ImGui::End();
-}
+Editor::CheckboxCommand::CheckboxCommand(bool& check) : pChecked(check) {}
 
 void Editor::CheckboxCommand::Undo()
 {
-	*pChecked = !*pChecked;
+	pChecked = !pChecked;
 }
 
 void Editor::CheckboxCommand::Redo()
 {
-	*pChecked = !*pChecked;
+	pChecked = !pChecked;
 }
 
 
 //--- Input ---
-Editor::InputCommand::InputCommand(char &prev, char &cur) 
-{
-	prevVal = &prev;
-	curVal = &cur;
-}
+Editor::InputCommand::InputCommand(std::string &prev, std::string &cur) : prevVal(prev), curVal(cur), nextVal(cur){}
 
 void Editor::InputCommand::Undo() 
 {
-	*nextVal = *curVal;
-	*curVal = *prevVal;
-	prevVal = 0;
+	nextVal = curVal;
+	curVal = prevVal;
+	prevVal = "";
 }
 
 void Editor::InputCommand::Redo() 
 {
-	*prevVal = *curVal;
-	*curVal = *nextVal;
-	nextVal = 0;
+	prevVal = curVal;
+	curVal = nextVal;
+	nextVal = "";
 }

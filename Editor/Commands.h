@@ -12,22 +12,22 @@ namespace Editor {
 	public:
 		//Commands();
 		virtual ~Commands() {}
-		virtual void Execute();
-		virtual void Undo();
-		void Redo();
+		//virtual void Execute();
+		virtual void Undo() {}
+		virtual void Redo() {}
 	};
 
 	class CheckboxCommand : public Commands
 	{
-		static bool* pChecked;
+		bool& pChecked;
 
 	public:
 		CheckboxCommand(bool& check);
 		CheckboxCommand(bool* v);
 		virtual ~CheckboxCommand() {}
-		void Execute();
-		void Undo();
-		void Redo();
+		//void Execute();
+		virtual void Undo() override;
+		virtual void Redo() override;
 
 		bool* wasBool;
 		bool isBool;
@@ -36,17 +36,17 @@ namespace Editor {
 
 	class InputCommand : public Commands 
 	{
-		char* prevVal;
-		char* curVal;
-		char* nextVal;
+		std::string& prevVal;
+		std::string& curVal;
+		std::string& nextVal;
 
 	public:
-		InputCommand(char &prev, char &cur);
+		InputCommand(std::string &prev, std::string &cur);
 		virtual ~InputCommand() {}
 
-		void Execute();
-		void Undo();
-		void Redo();
+		//void Execute();
+		virtual void Undo() override;
+		virtual void Redo() override;
 
 	};
 
@@ -59,22 +59,18 @@ namespace Editor {
 
 		public:
 
-		checkTestWindow() {}
+		checkTestWindow() : undoStack(nullptr), redoStack(nullptr){}
 
-		checkTestWindow(Stack &undo,Stack &redo)
-		{
-			undoStack = &undo;
-			redoStack = &redo;
-		}
+		checkTestWindow(Stack *undo,Stack *redo) : undoStack(undo), redoStack(redo){}
 
 		void Window() 
 		{
-			if (ImGui::Begin("Audio"))
+			if (ImGui::Begin("Audio2"))
 			{
 				if (ImGui::Checkbox("Mute", &muted)) 
 				{
-					muted = !muted;
-					undoStack->Add(*new CheckboxCommand(muted));
+					std::cout << "1" << std::endl;
+					undoStack->Add(new CheckboxCommand(muted));
 				}
 			}ImGui::End();
 		}
@@ -82,18 +78,14 @@ namespace Editor {
 
 	class stackTestWindow 
 	{
-		Stack* undoStack;
-		Stack* redoStack;
+		Stack *undoStack;
+		Stack *redoStack;
 
 		public:
 
-		stackTestWindow() {}
+		stackTestWindow() : undoStack(nullptr), redoStack(nullptr) {}
 
-		stackTestWindow(Stack& undo, Stack& redo) 
-		{
-			undoStack = &undo;
-			redoStack = &redo;
-		}
+		stackTestWindow(Stack *undo, Stack *redo) : undoStack(undo), redoStack(redo) {}
 
 		void OpenWindow() 
 		{
@@ -106,7 +98,8 @@ namespace Editor {
 						undoStack->ReturnAndRemove()->Undo();
 					}
 				}
-			}
+			}ImGui::End();
+
 		}
 	};
 }

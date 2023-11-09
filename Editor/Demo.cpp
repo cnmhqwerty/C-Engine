@@ -130,11 +130,11 @@ void Editor::RunDemo()
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
-    Stack undoStack = *new Stack();
-    Stack redoStack = *new Stack();
+    Stack* undoStack = new Stack();
+    Stack* redoStack = new Stack();
 
-    checkWind = *new checkTestWindow(undoStack,redoStack);
-    stackWind = *new stackTestWindow(undoStack,redoStack);
+    checkWind = checkTestWindow(undoStack,redoStack);
+    stackWind = stackTestWindow(undoStack,redoStack);
 
     // Main loop
 #ifdef __EMSCRIPTEN__
@@ -200,7 +200,10 @@ void Editor::RunDemo()
         editVar.InputVar();
         //Audio
         Audio::Audio();
-    Hierarchy:hierarchy();
+        Hierarchy:hierarchy();
+
+        stackWind.OpenWindow();
+        checkWind.Window();
 
         //checkWind.Window();
         //stackWind.OpenWindow();
@@ -211,7 +214,8 @@ void Editor::RunDemo()
         stack->Add(*(new stack_object("c", )));
         stack->Add(*(new stack_object("d", )));
         stack->Add(*(new stack_object("e", )));
-        stack->Add(*(new stack_object("f", )));*/
+        stack->Add(*(new sta
+        ck_object("f", )));*/
 
         //stack->RemoveTop();
 

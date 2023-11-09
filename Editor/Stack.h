@@ -14,14 +14,19 @@ namespace Editor
 	class Stack
 	{
         int stackSize = 0;
-        std::vector<Commands> stack;
+        std::vector<Commands*> stack;
 
 	public:
 
-        void Add(Commands obj);
+        Stack() 
+        {
+            //stack = std::vector<Commands>();
+        };
+
+        void Add(Commands *obj);
         void RemoveTop();
         Commands* ReturnTop();
-        std::vector<Commands> ReturnStack();
+        std::vector<Commands*> ReturnStack();
         int ReturnSize();
 		bool IsEmpty();
         Commands* ReturnAndRemove();

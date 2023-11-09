@@ -5,9 +5,9 @@
 #include "Commands.h"
 using namespace Editor;
 
-void Editor::Stack::Add(Commands obj)
+void Editor::Stack::Add(Commands *obj)
 {
-	std::vector<Commands> stackTemp;
+	std::vector<Commands*> stackTemp = std::vector<Commands*>();
 	stackTemp.push_back(obj);
 
 	for (int i = 0;i < stack.size();i++) 
@@ -20,9 +20,9 @@ void Editor::Stack::Add(Commands obj)
 
 void Editor::Stack::RemoveTop()
 {
-	Commands front = stack.front();
+	Commands* front = stack.front();
 
-	std::vector<Commands> stackTemp;
+	std::vector<Commands*> stackTemp = std::vector<Commands*>();
 
 	for (int i = 1;i < stack.size();i++)
 	{
@@ -36,7 +36,7 @@ void Editor::Stack::RemoveTop()
 
 Commands* Editor::Stack::ReturnTop()
 {
-	return &(stack.front());
+	return stack.front();
 }
 
 Commands* Editor::Stack::ReturnAndRemove()
@@ -46,7 +46,7 @@ Commands* Editor::Stack::ReturnAndRemove()
 	return toReturn;
 }
 
-std::vector<Commands> Editor::Stack::ReturnStack()
+std::vector<Commands*> Editor::Stack::ReturnStack()
 {
 	return stack;
 }

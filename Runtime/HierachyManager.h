@@ -11,6 +11,8 @@ namespace Runtime
 		std::vector < GameObject* > objects;
 
 		void AddObject();
+		void AddObject(string name);
+		GameObject* FindObject(string name);
 		void RemoveObject(string name);
 		void Start();
 		void Update();

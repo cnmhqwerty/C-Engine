@@ -8,6 +8,7 @@ namespace Editor{
 		void DisplayEditColors();
 		ImVec4 barColor;
 		ImVec4 windowBgColor;
+		ImVec4 textColor;
 
 		float red = 64.0f;
 		float green = 27;
@@ -15,6 +16,6 @@ namespace Editor{
 		float alpha = 179.0f;
 
 	private:
-		void CreateColorPicker();
+		void WriteToColors(int optionID, ImVec4 updatedColor);
 	};
 }

@@ -3,6 +3,7 @@
 #include "ShortcutHandler.h"
 #include "Preferences.h"
 #include "EditVariables.h"
+#include "EditColors.h"
 #include "Editor.h"
 #include "Commands.h"
 #include "Audio.h"
@@ -29,6 +30,7 @@ Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
 Editor::Hierarchy Editor::hierarchy;
+EditColors editColors2;
 
 Editor::stackTestWindow stackWind;
 Editor::checkTestWindow checkWind;
@@ -53,6 +55,7 @@ static void glfw_error_callback(int error, const char* description)
 // Main code
 void Editor::RunDemo()
 {
+
     glfwSetErrorCallback(glfw_error_callback);
     if (!glfwInit())
         return;
@@ -250,6 +253,8 @@ void Editor::RunDemo()
 
     glfwDestroyWindow(window);
     glfwTerminate();
+
+
 
     return;
 }

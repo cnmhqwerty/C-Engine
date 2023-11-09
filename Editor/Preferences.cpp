@@ -26,6 +26,9 @@ int a = 1;
 
 
 void Editor::Preferences::TogglePreferences() {
+    editColors.barColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
+    editColors.windowBgColor = ImVec4(240.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
+    editColors.textColor = ImVec4(200.0f / 255.0f, 250.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
     printf("TOGGLE PREFERENCES CALLED");
     isOpen = !isOpen;
     input = 0;
@@ -45,8 +48,9 @@ void Editor::Preferences::DisplayPreferences() {
 
         //ImVec4(1.0f, 0.0f, 0.0f, 1.0f)
         
-        ImGui::PushStyleColor(ImGuiCol_Header, editColors.barColor);
+        ImGui::PushStyleColor(ImGuiCol_Header, editColors.barColor); //put these in main (push and pop styles)
         ImGui::PushStyleColor(ImGuiCol_WindowBg, editColors.windowBgColor);
+        ImGui::PushStyleColor(ImGuiCol_Text, editColors.textColor);
 
         if (ImGui::Begin("Preferences"))
         { 
@@ -73,6 +77,7 @@ void Editor::Preferences::DisplayPreferences() {
             }
 
         }
+        ImGui::PopStyleColor();
         ImGui::PopStyleColor();
         ImGui::PopStyleColor();
         ImGui::End();

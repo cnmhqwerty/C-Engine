@@ -73,33 +73,29 @@ namespace Physics
 		staticBody->CreateFixture(&myFixtureDef);		
 	}
 
-	void CreateBox(float height, float width, float posX, float posY)
+	void CreateShape(float posX, float posY, bool dynamic, float width, float height = 0)
 	{
+		//Body type
 		b2BodyDef myBodyDef;
-		myBodyDef.type = b2_dynamicBody;
+		myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
 		myBodyDef.position.Set(posX, posY);
 		myBodyDef.angle = 0;
 
-		b2Body* dynamicBody = myWorld.CreateBody(&myBodyDef);
+		b2Body* myBody = myWorld.CreateBody(&myBodyDef);
 
-		b2PolygonShape boxShape;
-		boxShape.SetAsBox(height, width);
+		//Shape types
+		//Box
+		b2PolygonShape shapeBox;
+		shapeBox.SetAsBox(height, width);
+		//Circle
+		b2CircleShape shapeCircle;
+		shapeCircle.m_p.Set(posX, posY);
+		shapeCircle.m_radius = width;
 
+		//Fixture
 		b2FixtureDef boxFixtureDef;
-		boxFixtureDef.shape = &boxShape;
+		boxFixtureDef.shape = (height == 0) ? &shapeCircle : &shapeBox;
 		boxFixtureDef.density = 1;
-		dynamicBody->CreateFixture(&boxFixtureDef);
-	}
-
-	void CreateCircle(float radius, float posX, float posY)
-	{
-		b2CircleShape circle;
-		circle.m_p.Set(posX, posY);
-		circle.m_radius = radius;		
-
-		b2FixtureDef circleFixtureDef;
-		circleFixtureDef.shape = &circle;
-		circleFixtureDef.density = 1;
-		
+		myBody->CreateFixture(&boxFixtureDef);
 	}
 }

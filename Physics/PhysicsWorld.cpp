@@ -73,7 +73,7 @@ namespace Physics
 		staticBody->CreateFixture(&myFixtureDef);		
 	}
 
-	void CreateShape(float posX, float posY, bool dynamic, float width, float height = 0)
+	void CreateShape(float posX, float posY, bool dynamic, float width, float height)
 	{
 		//Body type
 		b2BodyDef myBodyDef;
@@ -89,7 +89,7 @@ namespace Physics
 		shapeBox.SetAsBox(height, width);
 		//Circle
 		b2CircleShape shapeCircle;
-		shapeCircle.m_p.Set(posX, posY);
+		shapeCircle.m_p.Set(0, 0);
 		shapeCircle.m_radius = width;
 
 		//Fixture

@@ -4,15 +4,17 @@
 #include <fstream>
 #include <string>
 #include <map>
+#include "Hierarchy.h"
 #include "Editor.h"
 /*
 todo:
 - fix constructor
-- define 'ImGuiIO& io' in constructor once
+- define 'ImGuiIO& io' in constructor once (not that important anymore)
 - rebuild keyboard input system - mapping isnt ideal
 - check that the same shortcut hasnt been created twice
 - functions are being called every frame bc CheckShortcuts() is checked every frame
         - need to make sure the function is only called once. even with a new library it would still check every frame
+        - still need to compare keyboard input to char
 */
 
 /*
@@ -256,7 +258,7 @@ void Editor::ShortcutHandler::SCHHelp() {
     ImGuiIO& io = ImGui::GetIO();
 
     if (CheckShortcut(13)) { // help
-        std::cout << "help" << std::endl;
+        std::cout << "keyboard shortcut: help" << std::endl;
     }
 }
 
@@ -370,7 +372,7 @@ bool Editor::ShortcutHandler::CheckShortcut(int optionID) {
     }
 
 
-
+        
         keyMap[ImGuiKey_1] = '1';
         keyMap[ImGuiKey_2] = '2';
         keyMap[ImGuiKey_3] = '3';

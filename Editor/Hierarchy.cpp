@@ -36,9 +36,9 @@ namespace Editor {
 			static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;
 			//objects = objectManager.objects;
 
-			auto markedForRemoval = objectManager.objects.end();
+			auto markedForRemoval = objectManager.GetObjects().end();
 
-			for (unsigned int n = 0; n < objectManager.objects.size(); n++)
+			for (unsigned int n = 0; n < objectManager.GetObjects().size(); n++)
 			{
 				static int selection_mask = (1 << 2);
 				int node_clicked = -1;
@@ -48,16 +48,16 @@ namespace Editor {
 				const bool is_selected = (selection_mask & (1 << n)) != 0;
 				if (is_selected)
 					node_flags |= ImGuiTreeNodeFlags_Selected;//allows for right click popup box
-				bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, objectManager.objects[n]->name.c_str(), n);//actually adds the node
+				bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, objectManager.GetObjects()[n]->name.c_str(), n);//actually adds the node
 
 				if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen())
 					node_clicked = n;//opens node children
 
 				if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 				{
-					ImGui::Text("This a popup for \"%s\"!", objectManager.objects[n]->name.c_str());
+					ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
 					if (ImGui::Button("Remove Object"))
-						markedForRemoval = objectManager.objects.begin() + n;
+						markedForRemoval = objectManager.GetObjects().begin() + n;
 					ImGui::EndPopup();
 				}
 				ImGui::SetItemTooltip("Right-click to open popup");//right click opens popup
@@ -69,7 +69,7 @@ namespace Editor {
 						selected = n;
 					}node_clicked = n; if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 					{
-						ImGui::Text("This a popup for \"%s\"!", objectManager.objects[n]->name.c_str());
+						ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
 						if (ImGui::Button("Remove Object"))
 							std::cout << "removed" << std::endl;
 						ImGui::EndPopup();
@@ -78,8 +78,9 @@ namespace Editor {
 				}
 
 			}
-			if (markedForRemoval != objectManager.objects.end())
-				objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
+			// Maya needs to fix this - crashes when object list empty
+			//if (markedForRemoval != objectManager.GetObjects().end())
+			//	objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
 		}
 		ImGui::End();
 	}
@@ -99,9 +100,9 @@ namespace Editor {
 		std::string contentOut;
 
 		//update characters
-		for (unsigned int n = 0; n < objectManager.objects.size(); n++)
+		for (unsigned int n = 0; n < objectManager.GetObjects().size(); n++)
 		{
-			contentOut += objectManager.objects[n]->name.c_str(); //writes name
+			contentOut += objectManager.GetObjects()[n]->name.c_str(); //writes name
 			contentOut += ','; //adds , as delimiter
 		}
 

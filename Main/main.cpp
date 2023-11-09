@@ -13,7 +13,9 @@
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
-
+#include "docking.h"
+#include "Commands.h"
+#include "EditVariables.h"
 
 #include "GameObject.h"
 #include "Component.h"

@@ -1,6 +1,6 @@
 #include "SheetManager.h"
 
-SheetManager::SheetManager()
+SheetManager::SheetManager(SDL_Renderer* renderer) : Renderer(renderer)
 {
 }
 
@@ -16,10 +16,11 @@ int SheetManager::addspritesheet(const char* FileName)
 		if (surface == nullptr) {
 			return 0;
 		}
-		spriteFiles[FileName] = surface;
+		spriteFiles[FileName] = SDL_CreateTextureFromSurface(Renderer, surface);
 	}
 	return 1;
 }
+
 
 int SheetManager::addtexturesheet(const char* FileName)
 {
@@ -29,12 +30,12 @@ int SheetManager::addtexturesheet(const char* FileName)
 		if (surface == nullptr) {
 			return 0;
 		}
-		textureFiles[FileName] = surface;
+		textureFiles[FileName] = SDL_CreateTextureFromSurface(Renderer, surface);
 	}
 	return 1;
 }
 
-SDL_Surface* SheetManager::getSheet(const char* Sheetname, bool isSpriteSheet)
+SDL_Texture* SheetManager::getSheet(const char* Sheetname, bool isSpriteSheet)
 {
 	if (isSpriteSheet) 
 	{

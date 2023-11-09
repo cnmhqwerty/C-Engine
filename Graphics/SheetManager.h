@@ -8,11 +8,12 @@
 class SheetManager
 {
 private:
-	std::map<std::string, SDL_Surface*> spriteFiles, textureFiles;
+	std::map<std::string, SDL_Texture*> spriteFiles, textureFiles;
+	SDL_Renderer* Renderer;
 public:
-	SheetManager();
+	SheetManager(SDL_Renderer* renderer);
 	~SheetManager();
 	int addspritesheet(const char* FileName);
 	int addtexturesheet(const char* FileName);
-	SDL_Surface* getSheet(const char* Sheetname, bool isSpriteSheet);
+	SDL_Texture* getSheet(const char* Sheetname, bool isSpriteSheet);
 };

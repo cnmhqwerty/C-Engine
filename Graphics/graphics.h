@@ -31,7 +31,7 @@ namespace Graphics
 			windowH = h;
 		}
 
-		void AddSheet(const char* FileName, bool IsSpriteSheet) {
+		void AddSheet(const char* FileName, bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
 			if (IsSpriteSheet) {
 				sheetmanager->addspritesheet(FileName);
 			}
@@ -52,11 +52,14 @@ namespace Graphics
 			SDL_RenderClear(renderer);
 		}
 
-		void DrawSprite(const char* Filename, int X, int Y, int W, int H) {
+		void DrawSprite(const char* Filename, int X, int Y, int W, int H) {// give the filepath and the start x,y position and the size on the screen
 			SDL_Texture* txt{};
 			if (sheetmanager->getSheet(Filename, true)) {
 				txt = sheetmanager->getSheet(Filename, true);
-				std::cout << "loaded image" << std::endl;
+			}
+			else {//failsafe if sprite image isnt added
+				sheetmanager->addspritesheet(Filename);
+				DrawSprite(Filename, X, Y, W, H);
 			}
 			SDL_Rect rect{};
 			rect.x = X;

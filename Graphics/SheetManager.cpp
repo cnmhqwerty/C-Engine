@@ -9,7 +9,7 @@ SheetManager::~SheetManager()
 {
 }
 
-int SheetManager::addspritesheet(const char* FileName)
+int SheetManager::addspritesheet(const char* FileName)//use this to add a sprite image
 {
 	if (spriteFiles.find(FileName) == spriteFiles.end())
 	{
@@ -24,7 +24,7 @@ int SheetManager::addspritesheet(const char* FileName)
 }
 
 
-int SheetManager::addtexturesheet(const char* FileName)
+int SheetManager::addtexturesheet(const char* FileName)//use this to add a texture image
 {
 	if (textureFiles.find(FileName) == textureFiles.end())
 	{
@@ -38,7 +38,7 @@ int SheetManager::addtexturesheet(const char* FileName)
 	return 1;
 }
 
-SDL_Texture* SheetManager::getSheet(const char* Sheetname, bool isSpriteSheet)
+SDL_Texture* SheetManager::getSheet(const char* Sheetname, bool isSpriteSheet)//looks for a defined sheetname
 {
 	if (isSpriteSheet) 
 	{

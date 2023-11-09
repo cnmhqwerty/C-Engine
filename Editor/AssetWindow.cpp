@@ -10,7 +10,7 @@
 
 using namespace Editor;
 
-std::vector<asset_folders> folders;
+//std::vector<asset_folders> folders;
 char newFolderNameBuffer[256] = "";
 
 
@@ -19,7 +19,7 @@ OPENFILENAME ofn;
 WCHAR szFile[100];
 
 
-
+std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audios"), asset_folders("Scripts") };
 
 assetwindow::assetwindow()
 {
@@ -31,10 +31,7 @@ assetwindow::assetwindow()
 
         if (ImGui::BeginPopupContextWindow()) // Right click options 
         {
-            if (ImGui::MenuItem("Add Folder"))
-            {
-                ImGui::OpenPopup("Add Folder Popup");
-            }
+
 
             if (ImGui::MenuItem("Import..."))
             {
@@ -111,35 +108,11 @@ assetwindow::assetwindow()
 
 
 
-        // Popup for adding a new folder
-        if (ImGui::BeginPopup("Add Folder Popup"))
+        // Interactable box
+        if (ImGui::Button("Search"))
         {
-            ImGui::Text("Enter folder name:");
-            ImGui::InputText("##newname", newFolderNameBuffer, IM_ARRAYSIZE(newFolderNameBuffer),
-                ImGuiInputTextFlags_EnterReturnsTrue |
-                ImGuiInputTextFlags_AutoSelectAll);
-
-            if (ImGui::Button("Add"))
-            {
-                folders.emplace_back(newFolderNameBuffer);
-                ImGui::CloseCurrentPopup();
-                // Clear the buffer for the next use
-                memset(newFolderNameBuffer, 0, sizeof(newFolderNameBuffer));
-            }
-
-            ImGui::EndPopup();
+            std::cout << "Button clicked!" << std::endl;
         }
-
-
-
-        //Buttons
-        if (ImGui::Button("New Folder"))
-        {
-            ImGui::OpenPopup("Add Folder Popup");
-        }
-
-        if (ImGui::Button("Remove last item") && !folders.empty())
-            folders.pop_back();
     }
 
     ImGui::End();

@@ -37,7 +37,7 @@ int main(int argc, char* argv[])
 	// engine test configuration
 	//Audio::AudioMain();
 	//UI::UIHello();
-	//Graphics::GraphicsHello();
+	Graphics::GraphicsHello();
 
 #elif _ENGINE
 	// engine configuration

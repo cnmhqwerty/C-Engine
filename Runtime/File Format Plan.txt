@@ -9,4 +9,6 @@ int					- int
 string				- string or ascii numbers?
 images				- file path
 sounds				- file path
+vector				- [value, value, value,]
+
 

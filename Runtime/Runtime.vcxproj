@@ -129,9 +129,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="CollisionEventPayload.h" />
+    <ClInclude Include="Component.h" />
     <ClInclude Include="Event.h" />
     <ClInclude Include="EventQueue.h" />
+    <ClInclude Include="FileManager.h" />
+    <ClInclude Include="GameObject.h" />
+    <ClInclude Include="HierachyManager.h" />
+    <ClInclude Include="CollisionEventPayload.h" />
     <ClInclude Include="EventType.h" />
     <ClInclude Include="GameLoop.h" />
     <ClInclude Include="KeyEventPayload.h" />
@@ -139,6 +143,7 @@
     <ClInclude Include="Observer.h" />
     <ClInclude Include="PhysicsEventPayload.h" />
     <ClInclude Include="Runtime.h" />
+    <ClInclude Include="SaveFormat.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Subject.h" />
     <ClInclude Include="Timer.h" />
@@ -146,8 +151,13 @@
   <ItemGroup>
     <ClCompile Include="Event.cpp" />
     <ClCompile Include="EventQueue.cpp" />
-    <ClCompile Include="GameLoop.cpp" />
+    <ClCompile Include="FileManager.cpp" />
+    <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="HierachyManager.cpp" />
     <ClCompile Include="RuntimeHello.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="File Format Plan.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

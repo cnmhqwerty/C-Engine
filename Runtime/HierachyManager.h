@@ -2,13 +2,19 @@
 #include "stdafx.h"
 #include "GameObject.h"
 #include <vector>
+#include <string>
+#include <set>
 
 namespace Runtime
 {
 	class HierachyManager
 	{
-	public:
 		std::vector < GameObject* > objects;
+	public:
+		std::vector < GameObject* > GetObjects()
+		{
+			return objects;
+		}
 
 		void AddObject();
 		void AddObject(string name);
@@ -16,11 +22,8 @@ namespace Runtime
 		void RemoveObject(string name);
 		void Start();
 		void Update();
+
+		std::set<string> usedNames;
 	};
-
-
-
-
-
 }
 

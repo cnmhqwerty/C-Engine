@@ -10,7 +10,7 @@
 
 using namespace Editor;
 
-std::vector<asset_folders> folders;
+std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audios"), asset_folders("Scripts") };
 char newFolderNameBuffer[256] = "";
 
 
@@ -28,6 +28,20 @@ assetwindow::assetwindow()
     if (ImGui::Begin("Asset Window"))
     {
         ImGui::Separator();
+
+        // Tree node to display folder information
+        for (unsigned int i = 0; i < fSize; i++)
+        {
+            if (ImGui::TreeNode((folders[i].name + "##" + std::to_string(i)).c_str()))
+            {
+                ImGui::Text("Folder Name: %s", folders[i].name.c_str());
+                ImGui::TreePop();
+            }
+        }
+        if (ImGui::Button("Search"))
+        {
+            std::cout << "Button clicked!" << std::endl;
+        }
 
         if (ImGui::BeginPopupContextWindow()) // Right click options 
         {
@@ -97,49 +111,6 @@ assetwindow::assetwindow()
             ImGui::EndPopup();
         }
 
-
-
-        //Tree node to display folder information
-        for (unsigned int i = 0; i < fSize; i++)
-        {
-            if (ImGui::TreeNode((folders[i].name + "##" + std::to_string(i)).c_str()))
-            {
-                ImGui::Text("Folder Name: %s", folders[i].name.c_str());
-                ImGui::TreePop();
-            }
-        }
-
-
-
-        // Popup for adding a new folder
-        if (ImGui::BeginPopup("Add Folder Popup"))
-        {
-            ImGui::Text("Enter folder name:");
-            ImGui::InputText("##newname", newFolderNameBuffer, IM_ARRAYSIZE(newFolderNameBuffer),
-                ImGuiInputTextFlags_EnterReturnsTrue |
-                ImGuiInputTextFlags_AutoSelectAll);
-
-            if (ImGui::Button("Add"))
-            {
-                folders.emplace_back(newFolderNameBuffer);
-                ImGui::CloseCurrentPopup();
-                // Clear the buffer for the next use
-                memset(newFolderNameBuffer, 0, sizeof(newFolderNameBuffer));
-            }
-
-            ImGui::EndPopup();
-        }
-
-
-
-        //Buttons
-        if (ImGui::Button("New Folder"))
-        {
-            ImGui::OpenPopup("Add Folder Popup");
-        }
-
-        if (ImGui::Button("Remove last item") && !folders.empty())
-            folders.pop_back();
     }
 
     ImGui::End();

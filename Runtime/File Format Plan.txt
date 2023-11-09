@@ -9,4 +9,13 @@ int					- int
 string				- string or ascii numbers?
 images				- file path
 sounds				- file path
+vector				- [value, value, value,]
 
+
+Obj1[PhysRigid{0,12,564,}, PhysColider{0,2,3,4,5}, ChildObj1[SpriteRender{12314}]]
+
+switch{
+	PhysRigid{}
+	PhysColider{}
+	Default{} - code for detecting square brackets then creating child obj
+}

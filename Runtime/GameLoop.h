@@ -17,6 +17,7 @@ private:
 	void HandleEvents();
 	void Update();
 	void Render();
+	void Start();
 
 	// Time variables
 	Timer m_timer;

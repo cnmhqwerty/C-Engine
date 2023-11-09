@@ -129,9 +129,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="AssetWindow.h" />
     <ClInclude Include="Audio.h" />
+    <ClInclude Include="AudioValues.h" />
     <ClInclude Include="Demo.h" />
     <ClInclude Include="Docking.h" />
+    <ClInclude Include="EditColors.h" />
     <ClInclude Include="Editor.h" />
     <ClInclude Include="EditShortcuts.h" />
     <ClInclude Include="EditVariables.h" />
@@ -148,10 +151,12 @@
     <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="AssetList.cpp" />
+    <ClCompile Include="AssetWindow.cpp" />
     <ClCompile Include="Audio.cpp" />
+    <ClCompile Include="AudioValues.cpp" />
     <ClCompile Include="Demo.cpp" />
     <ClCompile Include="Docking.cpp" />
+    <ClCompile Include="EditColors.cpp" />
     <ClCompile Include="EditorHello.cpp" />
     <ClCompile Include="EditShortcuts.cpp" />
     <ClCompile Include="EditVariables.cpp" />

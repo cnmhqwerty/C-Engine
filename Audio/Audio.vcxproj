@@ -140,6 +140,7 @@
     <ClInclude Include="Audio.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="stdafx.h" />
+    <ClInclude Include="TestEditor.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AudioHello.cpp" />

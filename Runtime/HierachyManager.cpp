@@ -3,14 +3,14 @@
 
 void Runtime::HierachyManager::AddObject()
 {
-	GameObject* newObject = new GameObject();
+	GameObject* newObject = new GameObject(this);
 
 	objects.push_back(newObject);
 }
 
 void Runtime::HierachyManager::AddObject(string name)
 {
-	GameObject* newObject = new GameObject(name);
+	GameObject* newObject = new GameObject(name,this);
 
 	objects.push_back(newObject);
 }

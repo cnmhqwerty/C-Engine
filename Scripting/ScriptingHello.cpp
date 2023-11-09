@@ -132,11 +132,13 @@ string objectScript =
 
 class ScriptComponent {
 public:
-	ScriptComponent(const std::string& scriptText) : scriptText(scriptText) {}
+	ScriptComponent(const std::string& scriptText, const std::string& objectName) : scriptText(scriptText), objectName(objectName) {}
 	void Initialize() {
 		//get a unique object name from the game object...
-		string scriptWithObjectName = "object =" + scriptText;
+		string scriptWithObjectName = objectName + " = " + scriptText;
 		ExecuteLuaCode(scriptWithObjectName);
+
+		ExecuteLuaCode(objectName + ":initialize()");
 
 		lua_getglobal(luaState, "object");
 		if (lua_istable(luaState, -1)) {
@@ -149,12 +151,14 @@ public:
 	}
 	void Update(float deltaTime) {
 		stringstream ss;
-		ss << "object:update(" << deltaTime << ")";
+//		ss << "object:update(" << deltaTime << ")";
+		ss << objectName << ":update(" << deltaTime << ")";
 		ExecuteLuaCode(ss.str());
 	}
 
 private:
 	std::string scriptText;
+	std::string objectName;
 };
 
 
@@ -168,8 +172,8 @@ namespace Scripting
 
 		InitLua();   // start the VM    
 
-
-		ScriptComponent scriptComponent(objectScript);
+		objectManager.AddObject("MyObject");
+		ScriptComponent scriptComponent(objectScript, "MyObject");
 		scriptComponent.Initialize();
 
 		for (int frame = 0; frame < 3; frame++) {

@@ -4,15 +4,16 @@
 #include <fstream>
 #include <string>
 #include <map>
-
+#include "Editor.h"
 /*
 todo:
 - fix constructor
-- define 'ImGuiIO& io' in constructor once
+- define 'ImGuiIO& io' in constructor once (not that important anymore)
 - rebuild keyboard input system - mapping isnt ideal
 - check that the same shortcut hasnt been created twice
 - functions are being called every frame bc CheckShortcuts() is checked every frame
         - need to make sure the function is only called once. even with a new library it would still check every frame
+        - still need to compare keyboard input to char
 */
 
 /*
@@ -23,7 +24,8 @@ Editor::ShortcutHandler::ShortcutHandler() : io2(ImGui::GetIO()) {
 
 //temporary map
 std::map<ImGuiKey, char> keyMap;
-
+bool pauseInput = false;
+//static Editor::Hierarchy hierarchy;
 
 Editor::ShortcutHandler::ShortcutHandler() {
 
@@ -146,9 +148,11 @@ void Editor::ShortcutHandler::SCHFile() {
         std::cout << "keyboard shortcut: new" << std::endl;
     }
     if (CheckShortcut(1)) { //open
+        hierarchy.open();
         std::cout << "keyboard shortcut: open" << std::endl;
     }
     if (CheckShortcut(2)) { //save
+        hierarchy.save();
         std::cout << "keyboard shortcut: save" << std::endl;
     }
     if (CheckShortcut(3)) { //save as
@@ -254,7 +258,7 @@ void Editor::ShortcutHandler::SCHHelp() {
     ImGuiIO& io = ImGui::GetIO();
 
     if (CheckShortcut(13)) { // help
-        std::cout << "help" << std::endl;
+        std::cout << "keyboard shortcut: help" << std::endl;
     }
 }
 
@@ -368,7 +372,7 @@ bool Editor::ShortcutHandler::CheckShortcut(int optionID) {
     }
 
 
-
+        
         keyMap[ImGuiKey_1] = '1';
         keyMap[ImGuiKey_2] = '2';
         keyMap[ImGuiKey_3] = '3';
@@ -419,15 +423,39 @@ bool Editor::ShortcutHandler::CheckShortcut(int optionID) {
 
 
 bool Editor::ShortcutHandler::keyCharPressed(char keyChar) {
+
+    /*
+    
+    
+    Check if a key is pressed.
+    If input is not paused, then return true.
+    Once it has been pressed once, pause input.
+    When the key is released then unpause input.
+    
+    
+    */
+
     ImGuiIO& io = ImGui::GetIO();
     for (const auto& mapping : keyMap) {
         if (mapping.second == keyChar) {
+            if (!pauseInput) { //KEY PRESSED -> PAUSE INPUT AND RETURN TRUE
+                if (ImGui::IsKeyPressed(mapping.first)) {
+                    pauseInput = true;
+                    return true;
+                    
+                    
+                }
+            }
 
-            if (io.KeysDown[mapping.first]) {
-                return true;
+            if (ImGui::IsKeyReleased(mapping.first)) { //KEY RELEASED -> UNPAUSE INPUT
+                std::cout << "RELEASED ------------------" << std::endl;
+                std::cout << "" << std::endl;
+                pauseInput = false;
             }
         }
     }
+
+
     return false;
 }
 

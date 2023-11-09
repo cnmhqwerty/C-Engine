@@ -7,14 +7,14 @@
 
 namespace Physics
 {
-	void CreateBox(float height, float width, int posX, int posY )
+	void CreateBox(float height, float width, float posX, float posY )
 	{
 		b2BodyDef myBodyDef;
 		myBodyDef.type = b2_dynamicBody;
 		myBodyDef.position.Set(posX, posY);
 		myBodyDef.angle = 0;
 
-		//b2Body* dynamicBody = myWorld->CreateBody(&myBodyDef);
+		//b2Body* dynamicBody = myWorld.CreateBody(&myBodyDef);
 
 		b2PolygonShape boxShape;
 		boxShape.SetAsBox(height, width);

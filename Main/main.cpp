@@ -35,8 +35,7 @@ int main(int argc, char* argv[])
 
 #elif _EDITOR
 	// Runtime call
-	Runtime::RuntimeHello();
-
+	//Runtime::RuntimeHello();
 	// editor configuration
 	//editVar.SetupVariableInput();
 	Editor::RunDemo();
@@ -44,8 +43,6 @@ int main(int argc, char* argv[])
 	Editor::PreDockTest();
 	Editor::DefaultLayout();
 	//Editor::SaveLayout(bool*p_open);
-#endif
-
 #endif
 	return 0;
 }

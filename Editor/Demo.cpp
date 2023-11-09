@@ -19,7 +19,7 @@
 
 using namespace Editor;
 #include "AudioValues.h"
-extern Editor::EditVariables editVar;
+//extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
@@ -193,7 +193,7 @@ void Editor::RunDemo()
             ImGui::End();
         }
 
-        editVar.InputVar();
+        //editVar.InputVar();
 
         //Editor::InputVar();
 

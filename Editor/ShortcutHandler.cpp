@@ -4,7 +4,6 @@
 #include <fstream>
 #include <string>
 #include <map>
-#include "Hierarchy.h"
 #include "Editor.h"
 /*
 todo:

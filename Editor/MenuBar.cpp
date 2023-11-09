@@ -3,6 +3,7 @@
 #include <iostream>
 #include <fstream>
 #include <String>
+#include "Editor.h"
 
 std::string testString = "hie";
 

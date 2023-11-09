@@ -88,13 +88,13 @@ void Hierarchy::save() {
     //update characters
     for (unsigned int n = 0; n < objects.size(); n++)
     {
-        contentOut += objects[n].name.c_str(); //writes name with , delimiter
-        contentOut += ',';
+        contentOut += objects[n].name.c_str(); //writes name
+        contentOut += ','; //adds , as delimiter
     }
 
     std::cout << contentOut << std::endl;
 
-    if (outputFile.is_open()) {
+    if (outputFile.is_open()) { //checks and opens if not open
         outputFile << contentOut; //writes out to the file
         outputFile.close();
     }

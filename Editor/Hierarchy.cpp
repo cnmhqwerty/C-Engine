@@ -175,9 +175,15 @@ void Hierarchy::save() {
 
     if (outputFile.is_open()) { //checks and opens if not open
         outputFile << contentOut; //writes out to the file
+
+        // serialisation
+
+
         outputFile.close();
     }
-
+    else {
+        // Create new file and serialize data into it
+    }
 }
 
 void Hierarchy::open() {

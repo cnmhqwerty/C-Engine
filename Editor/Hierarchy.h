@@ -3,12 +3,6 @@
 
 namespace Editor
 {
-    class hierarchy
-    {
-    public:
-        hierarchy();
-        virtual ~hierarchy();
-    };
 
     class hierarchy_objects
     {
@@ -23,4 +17,15 @@ namespace Editor
             name = Name;
         }
     };
+
+    class Hierarchy
+    {
+    public:
+        void runHierarchy();
+        virtual ~Hierarchy();
+        void save();
+        void open();
+        void AddToHierarchy(std::string name);
+    };
+
 }

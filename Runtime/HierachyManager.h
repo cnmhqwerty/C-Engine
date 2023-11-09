@@ -17,10 +17,5 @@ namespace Runtime
 		void Start();
 		void Update();
 	};
-
-
-
-
-
 }
 

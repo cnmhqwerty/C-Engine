@@ -15,7 +15,7 @@ int main(int argc, char* argv[])
 	}
 
 	// Create an instance of the SoundManager
-	SoundManager soundManager();
+	//SoundManager soundManager();
 
 	SoundManager::Instance()->LoadMusic("Sound1", "Path TO File Goes In Here");
 	SoundManager::Instance()->LoadEffect("Sound2", "Path TO File Goes In Here");
@@ -32,7 +32,7 @@ int main(int argc, char* argv[])
 	// Wait for a while to hear the audio (you can add a delay here)
 
 	// Clean up resources when testing is done
-	soundManager().Clean();
+	//soundManager().Clean();
 
 	// Clean up SDL and SDL_mixer
 	Mix_CloseAudio();

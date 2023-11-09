@@ -58,11 +58,21 @@ namespace Graphics
         renderer = SDL_CreateRenderer(window, NULL, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
     }
 
-    void UpdateWindow() //where graphics loop will go
+    void StartRender()
     {
         SDL_RenderClear(renderer);
-        //SDL_RenderCopy(renderer, image, NULL, NULL); -causes compile error
+    }
+
+    void EndRender()
+    {
         SDL_RenderPresent(renderer);
+    }
+
+    void UpdateWindow() //where graphics loop will go
+    {
+        StartRender();
+        EndRender();
+        //SDL_RenderCopy(renderer, image, NULL, NULL); -causes compile error
     }
 
 	void QuitWIndow()
@@ -72,6 +82,10 @@ namespace Graphics
         SDL_Quit();
 	}
 
+    void InitGraphics()
+    {
+        InitWindow(480, 600);
+    }
     void GraphicsHello()
     {
         std::cout << "hello from graphics kunish!" << std::endl;
@@ -80,7 +94,7 @@ namespace Graphics
         std::cout << "hello from graphics hamzah" << std::endl;
         std::cout << "hello from graphics shawn" << std::endl;
         std::cout << "hello from graphics team member 6" << std::endl;
-        InitWindow(480,600);
+        InitGraphics();
         while (1)
         {
             AddSheet("TestSheet.png", false);

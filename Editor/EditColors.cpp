@@ -1,12 +1,12 @@
-#include "EditColours.h"
-#include "imgui.h"
+#include "EditColors.h"
 
 static ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable | ImGuiTableFlags_ContextMenuInBody | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoHostExtendX;
-static ImVec4 color = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
+static ImVec4 barColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
+static ImVec4 windowBgColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static bool ref_color = false;
 static ImVec4 ref_color_v(1.0f, 0.0f, 1.0f, 0.5f);
 
-void Editor::EditColours::DisplayEditColours() {
+void Editor::EditColors::DisplayEditColors() {
 
     if (ImGui::CollapsingHeader("COLOURS 1")) {
     }
@@ -26,6 +26,7 @@ void Editor::EditColours::DisplayEditColours() {
     flags |= ImGuiColorEditFlags_AlphaBar;
     flags |= ImGuiColorEditFlags_PickerHueBar;
     flags |= ImGuiColorEditFlags_DisplayHex;
-    ImGui::ColorPicker4("Window Colour", (float*)&color, flags, ref_color ? &ref_color_v.x : NULL);
+    ImGui::ColorPicker4("Window Bar Colour", (float*)&barColor, flags, ref_color ? &ref_color_v.x : NULL);
+    ImGui::ColorPicker4("Window Background Colour", (float*)&windowBgColor, flags, ref_color ? &ref_color_v.x : NULL);
 
 }

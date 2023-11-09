@@ -3,7 +3,7 @@
 #include "Preferences.h"
 #include <iostream>
 #include "EditShortcuts.h"
-#include "EditColours.h"
+#include "EditColors.h"
 
 
 /*
@@ -19,7 +19,7 @@ need to fix by putting it in constructor
 
 bool isOpen = false;
 Editor::EditShortcuts editShortcuts;
-Editor::EditColours editColours;
+Editor::EditColors editColors;
 //bool test = true;
 int a = 1;
 
@@ -44,7 +44,9 @@ void Editor::Preferences::DisplayPreferences() {
         //ImGuiCol_WindowBg
 
         //ImVec4(1.0f, 0.0f, 0.0f, 1.0f)
-        ImGui::PushStyleColor(ImGuiCol_Header, ImVec4(0.10f, 0.10f, 0.75f, 1.0f));
+        
+        ImGui::PushStyleColor(ImGuiCol_Header, editColors.barColor);
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, editColors.windowBgColor);
 
         if (ImGui::Begin("Preferences"))
         { 
@@ -59,7 +61,7 @@ void Editor::Preferences::DisplayPreferences() {
             }
             if (ImGui::CollapsingHeader("Colors")) {
 
-                editColours.DisplayEditColours();
+                editColors.DisplayEditColors();
 
 
 
@@ -71,6 +73,7 @@ void Editor::Preferences::DisplayPreferences() {
             }
 
         }
+        ImGui::PopStyleColor();
         ImGui::PopStyleColor();
         ImGui::End();
 

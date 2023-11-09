@@ -10,12 +10,12 @@ namespace UI
 	//int x, y;
 	void UIHello()
 	{
+		Graphics::Graphics* pGraphics = new Graphics::Graphics(800,600);
 		std::cout << "hello from UI" << std::endl;
-		Graphics::InitGraphics();
 		while (1)
 		{
-			Graphics::StartRender();
-			Graphics::EndRender();
+			pGraphics->StartRender();
+			pGraphics->FinishRender();
 		}
 	}
 	

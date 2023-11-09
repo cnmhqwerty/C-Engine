@@ -2,6 +2,8 @@
 #include "stdafx.h"
 #include "GameObject.h"
 #include <vector>
+#include <string>
+#include <set>
 
 namespace Runtime
 {
@@ -16,6 +18,8 @@ namespace Runtime
 		void RemoveObject(string name);
 		void Start();
 		void Update();
+
+		std::set<string> usedNames;
 	};
 }
 

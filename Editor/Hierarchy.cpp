@@ -14,7 +14,7 @@
 #include <fstream>
 
 namespace Editor {
-	std::vector<Runtime::GameObject*> objects;
+	//std::vector<Runtime::GameObject*> objects;
 	Runtime::HierachyManager objectManager = Runtime::HierachyManager();
 	/*std::vector<hierarchy_objects> objects;
 	std::vector<hierarchy_objects> tempObjects;*/
@@ -34,11 +34,11 @@ namespace Editor {
 			ImGui::SeparatorText("Objects");
 			static int selected = -1;
 			static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;
-			objects = objectManager.objects;
+			//objects = objectManager.objects;
 
-			auto markedForRemoval = objects.end();
+			auto markedForRemoval = objectManager.objects.end();
 
-			for (unsigned int n = 0; n < objects.size(); n++)
+			for (unsigned int n = 0; n < objectManager.objects.size(); n++)
 			{
 				static int selection_mask = (1 << 2);
 				int node_clicked = -1;
@@ -48,16 +48,16 @@ namespace Editor {
 				const bool is_selected = (selection_mask & (1 << n)) != 0;
 				if (is_selected)
 					node_flags |= ImGuiTreeNodeFlags_Selected;//allows for right click popup box
-				bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, objects[n]->name.c_str(), n);//actually adds the node
+				bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, objectManager.objects[n]->name.c_str(), n);//actually adds the node
 
 				if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen())
 					node_clicked = n;//opens node children
 
 				if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 				{
-					ImGui::Text("This a popup for \"%s\"!", objects[n]->name.c_str());
+					ImGui::Text("This a popup for \"%s\"!", objectManager.objects[n]->name.c_str());
 					if (ImGui::Button("Remove Object"))
-						markedForRemoval = objects.begin() + n;
+						markedForRemoval = objectManager.objects.begin() + n;
 					ImGui::EndPopup();
 				}
 				ImGui::SetItemTooltip("Right-click to open popup");//right click opens popup
@@ -69,7 +69,7 @@ namespace Editor {
 						selected = n;
 					}node_clicked = n; if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 					{
-						ImGui::Text("This a popup for \"%s\"!", objects[n]->name.c_str());
+						ImGui::Text("This a popup for \"%s\"!", objectManager.objects[n]->name.c_str());
 						if (ImGui::Button("Remove Object"))
 							std::cout << "removed" << std::endl;
 						ImGui::EndPopup();
@@ -78,7 +78,7 @@ namespace Editor {
 				}
 
 			}
-			if (markedForRemoval != objects.end())
+			if (markedForRemoval != objectManager.objects.end())
 				objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
 		}
 		ImGui::End();
@@ -90,6 +90,7 @@ namespace Editor {
 
 	void Hierarchy::AddToHierarchy(std::string name) {
 		//objects.emplace_back(name);
+		objectManager.AddObject(name);
 	}
 
 	void Hierarchy::save() {
@@ -98,9 +99,9 @@ namespace Editor {
 		std::string contentOut;
 
 		//update characters
-		for (unsigned int n = 0; n < objects.size(); n++)
+		for (unsigned int n = 0; n < objectManager.objects.size(); n++)
 		{
-			contentOut += objects[n]->name.c_str(); //writes name
+			contentOut += objectManager.objects[n]->name.c_str(); //writes name
 			contentOut += ','; //adds , as delimiter
 		}
 
@@ -118,7 +119,7 @@ namespace Editor {
 		std::string contentIn;
 
 		if (inputFile.is_open()) {
-			objects.clear(); //empties current hierarchy
+			objectManager = Runtime::HierachyManager(); //empties current hierarchy
 			inputFile >> contentIn;
 			std::string delimiter = ",";
 			size_t pos = 0;
@@ -128,8 +129,8 @@ namespace Editor {
 				std::cout << token << std::endl;
 				contentIn.erase(0, pos + delimiter.length());
 				std::cout << contentIn << std::endl;
-				objectManager.AddObject(token);
-				//AddToHierarchy(token); //adds each object from file back to hiierarchy
+				//objectManager.AddObject(token);
+				AddToHierarchy(token); //adds each object from file back to hierarchy
 			}
 			if (contentIn.length() > 0) { objectManager.AddObject(contentIn); /*AddToHierarchy(contentIn); */}//adds last from file if it isnt empty
 			inputFile.close();

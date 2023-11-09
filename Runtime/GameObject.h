@@ -1,0 +1,167 @@
+#pragma once
+#include "stdafx.h"
+#include <iostream>
+#include <string>
+#include <vector>
+#include "Component.h"
+#include <set>
+
+namespace Runtime
+{
+	class GameObject
+	{
+	public:
+		std::string name;
+		std::string tag;
+
+		std::vector<GameObject*> children;
+
+		GameObject();
+		GameObject(string name);
+		void ChangeName(string name);
+		~GameObject()
+		{
+			set<string>::iterator previousName = usedNames.find(this->name);
+			usedNames.erase(previousName);
+		}
+
+
+	private:
+		GameObject* parent;
+
+		std::vector<Component*> components;
+		static std::set<string> usedNames;
+
+		int seperateNumberFromString(string& name)
+		{
+			string number;
+			for (int i = name.length(); i > 0; i--)
+			{
+				//cout << name << endl;
+				if (isdigit(name[name.length() - 1]))
+				{
+					number = name[name.length() - 1] + number;
+					name.erase(name.length() - 1);
+				}
+				else
+				{
+					number = '0' + number;
+					return stoi(number);
+				}
+			}
+		}
+	public:
+		void Start();
+		void Update();
+
+		/*template<class T>*/
+		void AddComponent(Component* c)
+		{
+			c->SetOwner(this);
+			components.push_back(c);
+			//dynamic_cast<Component*>(new T(this))
+		}
+
+		template<class T>
+		Component* GetComponent(/*const T& comp*/)
+		{
+			for (auto componentAuto : components)
+			{
+				Component* component = componentAuto;
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					return component;
+				}
+			}
+
+			return nullptr;
+		}
+
+		void SetParent(GameObject* parent);
+		GameObject* GetParent();
+
+		template<class T>
+		Component* GetComponentInParent()
+		{
+			if (parent != nullptr)
+			{
+				Component* component = parent->GetComponent<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					return component;
+				}
+
+				component = parent->GetComponentInParent<T>();
+				if (dynamic_cast<T*>(component))
+				{
+					return component;
+				}
+			}
+			return nullptr;
+		}
+
+		template<class T>
+		Component* GetComponentsInParent()
+		{
+			std::vector<Component*> parentsComponents;
+
+			if (parent != nullptr)
+			{
+				Component* component = parent->GetComponent<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					parentsComponents.push_back(component);
+				}
+
+				component = parent->GetComponentInParent<T>();
+				if (dynamic_cast<T*>(component))
+				{
+					parentsComponents.push_back(component);
+				}
+			}
+			return parentsComponents;
+		}
+
+		template<class T>
+		Component* GetComponentInChild()
+		{
+			for (auto gameObjectAuto : children)
+			{
+				Component* component = gameObjectAuto->GetComponent<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					return component;
+				}
+
+				component = gameObjectAuto->GetComponentInChild<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					return component;
+				}
+			}
+			return nullptr;
+		}
+
+		template<class T>
+		std::vector<Component*> GetComponentsInChild()
+		{
+			std::vector<Component*> childsComponents;
+
+			for (auto gameObjectAuto : children)
+			{
+				Component* component = gameObjectAuto->GetComponent<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					childsComponents.push_back(component);
+				}
+
+				component = gameObjectAuto->GetComponentInChild<T>();
+				if (dynamic_cast<T*>(component) != nullptr)
+				{
+					childsComponents.push_back(component);
+				}
+			}
+			return childsComponents;
+		}
+	};
+}

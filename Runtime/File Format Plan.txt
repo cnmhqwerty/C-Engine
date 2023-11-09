@@ -1,0 +1,12 @@
+Text-based or Binary
+
+leaning towards Text-based. Binary seems unessecary as its more effecient for larger numbers but not for smaller. Maybe better for the file paths but dont want to mix and match.
+
+How to store differnt data types
+
+data type to store	- how to store
+int					- int
+string				- string or ascii numbers?
+images				- file path
+sounds				- file path
+

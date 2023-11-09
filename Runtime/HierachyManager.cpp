@@ -1,0 +1,73 @@
+#include "stdafx.h"
+#include "HierachyManager.h"
+
+void Runtime::HierachyManager::AddObject()
+{
+	GameObject* newObject = new GameObject();
+
+	objects.push_back(newObject);
+}
+
+void Runtime::HierachyManager::AddObject(string name)
+{
+	GameObject* newObject = new GameObject(name);
+
+	objects.push_back(newObject);
+}
+
+void Runtime::HierachyManager::Start()
+{
+	for (auto object : objects)
+	{
+		object->Start();
+	}
+}
+void Runtime::HierachyManager::Update()
+{
+	for (auto object : objects)
+	{
+		object->Update();
+	}
+}
+
+Runtime::GameObject* Runtime::HierachyManager::FindObject(string name)
+{
+	auto it = objects.begin();
+	while (it != objects.end())
+	{
+		if ((*it)->name == name)
+		{
+			return *it;
+		}
+		++it;
+	}
+}
+
+void Runtime::HierachyManager::RemoveObject(string name)
+{
+	auto it = objects.begin();
+	while (it != objects.end())
+	{
+		if ((*it)->name == name)
+		{
+			delete* it;
+			it = objects.erase(it);
+
+			break;
+		}
+		++it;
+	}
+
+	/*
+		for (auto object : objects)
+		{
+			if (object->name == name)
+			{
+
+				delete object;
+				break;
+			}
+
+		}
+		*/
+}

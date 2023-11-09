@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include <iostream>
 #include <sstream>
+#include "../Runtime/HierachyManager.h"
 
 extern "C"
 {
@@ -159,6 +160,8 @@ private:
 
 namespace Scripting
 {
+	Runtime::HierachyManager objectManager = Runtime::HierachyManager();
+
 	void ScriptingHello()
 	{
 		// a quick demo of using embedded Lua

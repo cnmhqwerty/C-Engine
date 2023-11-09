@@ -4,6 +4,7 @@
 #include <b2_body.h>
 #include <b2_polygon_shape.h>
 #include <b2_fixture.h>
+#include <b2_circle_shape.h>
 
 namespace Physics
 {
@@ -72,21 +73,30 @@ namespace Physics
 		staticBody->CreateFixture(&myFixtureDef);		
 	}
 
-	void CreateShape(float height, float width, float posX, float posY)
+	void CreateShape(float posX, float posY, bool dynamic, float width, float height)
 	{
+		//Body type
 		b2BodyDef myBodyDef;
-		myBodyDef.type = b2_dynamicBody;
+		myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
 		myBodyDef.position.Set(posX, posY);
 		myBodyDef.angle = 0;
 
-		b2Body* dynamicBody = myWorld.CreateBody(&myBodyDef);
+		b2Body* myBody = myWorld.CreateBody(&myBodyDef);
 
-		b2PolygonShape boxShape;
-		boxShape.SetAsBox(height, width);
+		//Shape types
+		//Box
+		b2PolygonShape shapeBox;
+		shapeBox.SetAsBox(height, width);
+		//Circle
+		b2CircleShape shapeCircle;
+		shapeCircle.m_p.Set(0, 0);
+		shapeCircle.m_radius = width;
 
+		//Fixture
 		b2FixtureDef boxFixtureDef;
-		boxFixtureDef.shape = &boxShape;
+		if (height == 0) boxFixtureDef.shape = &shapeCircle;
+		else boxFixtureDef.shape = &shapeBox;
 		boxFixtureDef.density = 1;
-		dynamicBody->CreateFixture(&boxFixtureDef);
+		myBody->CreateFixture(&boxFixtureDef);
 	}
 }

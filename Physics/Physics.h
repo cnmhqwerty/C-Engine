@@ -8,5 +8,5 @@ namespace Physics
 {
 	void PhysicsHello(); // placeholder
 	void PhysicsWorld();
-	void CreateShape(float height, float width, float posX, float posY);
+	void CreateShape(float posX, float posY, bool dynamic, float width, float height);
 }

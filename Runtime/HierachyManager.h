@@ -25,10 +25,5 @@ namespace Runtime
 
 		std::set<string> usedNames;
 	};
-
-
-
-
-
 }
 

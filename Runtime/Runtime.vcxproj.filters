@@ -5,6 +5,9 @@
     <ClCompile Include="RuntimeHello.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="HierachyManager.cpp" />
+    <ClCompile Include="FileManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Component.h" />
@@ -35,6 +38,15 @@
     <Filter Include="Header Files\GameLoop">
       <UniqueIdentifier>{346127e3-8986-4947-bc2c-c2a56484dd7a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\FileManagement">
+      <UniqueIdentifier>{248b339d-98c2-4764-bd11-e8f9ab9185d4}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="FileManager.h">
+      <Filter>Header Files\FileManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="SaveFormat.h">
+      <Filter>Header Files\FileManagement</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h">
@@ -85,9 +97,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Event.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="GameLoop.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

@@ -40,43 +40,7 @@ namespace Editor {
 
 			for (unsigned int n = 0; n < objectManager.GetObjects().size(); n++)
 			{
-				static int selection_mask = (1 << 2);
-				int node_clicked = -1;
-				// Disable the default "open on single-click behavior" + set Selected flag according to our selection.
-				// To alter selection we use IsItemClicked() && !IsItemToggledOpen(), so clicking on an arrow doesn't alter selection.
-				ImGuiTreeNodeFlags node_flags = base_flags;
-				const bool is_selected = (selection_mask & (1 << n)) != 0;
-				if (is_selected)
-					node_flags |= ImGuiTreeNodeFlags_Selected;//allows for right click popup box
-				bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, objectManager.GetObjects()[n]->name.c_str(), n);//actually adds the node
-
-				if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen())
-					node_clicked = n;//opens node children
-
-				if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
-				{
-					ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
-					if (ImGui::Button("Remove Object"))
-						markedForRemoval = objectManager.GetObjects().begin() + n;
-					ImGui::EndPopup();
-				}
-				ImGui::SetItemTooltip("Right-click to open popup");//right click opens popup
-
-
-				if (node_open) //here adds child variables
-				{
-					if (ImGui::Selectable("Blah blah\nBlah Blah"), selected == n) {
-						selected = n;
-					}node_clicked = n; if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
-					{
-						ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
-						if (ImGui::Button("Remove Object"))
-							std::cout << "removed" << std::endl;
-						ImGui::EndPopup();
-					}
-					ImGui::TreePop();
-				}
-
+				LoadIntoHierarchy(n, base_flags, markedForRemoval);
 			}
 			// Maya needs to fix this - crashes when object list empty
 			//if (markedForRemoval != objectManager.GetObjects().end())
@@ -92,6 +56,59 @@ namespace Editor {
 	void Hierarchy::AddToHierarchy(std::string name) {
 		//objects.emplace_back(name);
 		objectManager.AddObject(name);
+	}
+
+	void Hierarchy::LoadIntoHierarchy(int n, ImGuiTreeNodeFlags base_flags, std::vector<Runtime::GameObject*>::iterator markedForRemoval) {
+		static int selection_mask = (1 << 2);
+		int node_clicked = -1;
+		bool hasChildren = !objectManager.GetObjects()[n]->children.empty();
+		// Disable the default "open on single-click behavior" + set Selected flag according to our selection.
+		// To alter selection we use IsItemClicked() && !IsItemToggledOpen(), so clicking on an arrow doesn't alter selection.
+		ImGuiTreeNodeFlags node_flags = base_flags;
+
+		//If there are children, load a tree node
+		if (hasChildren) {
+			const bool is_selected = (selection_mask & (1 << n)) != 0;
+			if (is_selected)
+				node_flags |= ImGuiTreeNodeFlags_Selected;//allows for right click popup box
+			bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, objectManager.GetObjects()[n]->name.c_str(), n);//actually adds the node
+
+			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen() && hasChildren)
+				node_clicked = n; //opens node children
+
+			if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+			{
+				ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
+				if (ImGui::Button("Remove Object"))
+					markedForRemoval = objectManager.GetObjects().begin() + n;
+				ImGui::EndPopup();
+			}
+			ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+
+
+			if (node_open) //here loads child variables if there are any
+			{
+				auto markedForRemoval = objectManager.GetObjects()[n]->children.end();
+
+				for (unsigned int i = 0; i < objectManager.GetObjects()[i]->children.size(); i++)
+				{
+					LoadIntoHierarchy(i, base_flags, markedForRemoval);
+				}
+			}
+		}
+		//if there are no children load a text node
+		else {
+			ImGui::Selectable(objectManager.GetObjects()[n]->name.c_str(), n);
+			
+			if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+			{
+				ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
+				if (ImGui::Button("Remove Object"))
+					markedForRemoval = objectManager.GetObjects().begin() + n;
+				ImGui::EndPopup();
+			}
+			ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+		}
 	}
 
 	void Hierarchy::save() {
@@ -133,7 +150,7 @@ namespace Editor {
 				//objectManager.AddObject(token);
 				AddToHierarchy(token); //adds each object from file back to hierarchy
 			}
-			if (contentIn.length() > 0) { objectManager.AddObject(contentIn); /*AddToHierarchy(contentIn); */}//adds last from file if it isnt empty
+			if (contentIn.length() > 0) { objectManager.AddObject(contentIn); /*AddToHierarchy(contentIn); */ }//adds last from file if it isnt empty
 			inputFile.close();
 		}
 	}

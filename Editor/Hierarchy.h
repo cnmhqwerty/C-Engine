@@ -1,5 +1,8 @@
 ﻿#pragma once
 #include <string>
+#include "imgui.h"
+#include "../Runtime/Component.h"
+#include <vector>
 
 namespace Editor
 {
@@ -26,6 +29,7 @@ namespace Editor
         void save();
         void open();
         void AddToHierarchy(std::string name);
+        void LoadIntoHierarchy(int n, ImGuiTreeNodeFlags base_flags, std::vector<Runtime::GameObject*>::iterator markedForRemoval);
     };
 
 }

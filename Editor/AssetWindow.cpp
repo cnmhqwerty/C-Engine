@@ -8,11 +8,13 @@
 #include <windows.h>
 #include <Commdlg.h> 
 
+
 using namespace Editor;
 
 std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audios"), asset_folders("Scripts") };
 char newFolderNameBuffer[256] = "";
 
+std::wstring getFileExtension(const std::wstring& filePath);
 
 OPENFILENAME ofn;
 
@@ -72,48 +74,63 @@ assetwindow::assetwindow()
 
                     GetModuleFileName(NULL, projectPath, MAX_PATH);
 
-                    wprintf(L"Original Project Path: %s\n", projectPath);
 
                     std::wstring searchString = L"\\x64\\Editor Debug\\Main.exe";
+
                     size_t position = std::wstring(projectPath).find(searchString);
+
                     if (position != std::wstring::npos)
                     {
-                        projectPath[position] = L'\0';  // Null-terminate at the position
+                        projectPath[position] = L'\0';  
                     }
 
-                    // Print the modified project path
-                    wprintf(L"Modified Project Path: %s\n", projectPath);
-
                     std::wstring destinationFolder = projectPath;
+
                     if (destinationFolder.back() != L'\\')
                     {
                         destinationFolder += L"\\";
                     }
-                    destinationFolder += L"Assets\\";
+                    std::wstring fileExtension = getFileExtension(selectedFilePath);
+                    bool isSupported = false;
 
-                    // Print the modified destination folder
-                    wprintf(L"Modified Destination Folder: %s\n", destinationFolder.c_str());
-
-                    std::wstring destinationPath = destinationFolder + selectedFilePath.substr(selectedFilePath.find_last_of(L"\\") + 1);
-
-                    wprintf(L"Destination Path: %s\n", destinationPath.c_str());
-
-                    if (CopyFile(selectedFilePath.c_str(), destinationPath.c_str(), FALSE))
-                    {
-                        wprintf(L"File saved to: %s\n", destinationPath.c_str());
+                    if (fileExtension == L"png") {
+                        destinationFolder += L"Assets\\Images\\";
+                        isSupported = true;
                     }
-                    else
+                    else if (fileExtension == L"wav") {
+                        destinationFolder += L"Assets\\Audio\\";
+                        isSupported = true;
+                    }
+                    else if (fileExtension == L"lua") {
+                        destinationFolder += L"Assets\\Scripts\\";
+                        isSupported = true;
+                    }
+                    
+                    if (isSupported) 
                     {
-                        DWORD error = GetLastError();
-                        LPVOID errorMessage;
-                        FormatMessage(
-                            FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
-                            NULL,
-                            error,
-                            0,
-                            (LPWSTR)&errorMessage,
-                            0,
-                            NULL);
+                        std::wstring destinationPath = destinationFolder + selectedFilePath.substr(selectedFilePath.find_last_of(L"\\") + 1);
+
+                        if (CopyFile(selectedFilePath.c_str(), destinationPath.c_str(), FALSE))
+                        {
+                            wprintf(L"File saved to: %s\n", destinationPath.c_str());
+                        }
+                        else
+                        {
+                            DWORD error = GetLastError();
+                            LPVOID errorMessage;
+                            FormatMessage(
+                                FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
+                                NULL,
+                                error,
+                                0,
+                                (LPWSTR)&errorMessage,
+                                0,
+                                NULL);
+                        }
+                    }
+                    else 
+                    {
+                        wprintf(L"Unsupported file type.\n");
                     }
                 }
                 else
@@ -138,6 +155,14 @@ assetwindow::assetwindow()
     }
 
     ImGui::End();
+}
+
+std::wstring getFileExtension(const std::wstring& filePath) {
+    size_t dotPosition = filePath.find_last_of(L'.');
+    if (dotPosition != std::wstring::npos) {
+        return filePath.substr(dotPosition + 1);
+    }
+    return L"";
 }
 
 wchar_t *convertCharArrayToLPCWSTR(const char* charArray)

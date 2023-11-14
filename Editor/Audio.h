@@ -1,5 +1,8 @@
 #pragma once
 #include "EditVariables.h"
+#include <iostream>
+
+using namespace std;
 
 namespace Editor
 {

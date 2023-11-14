@@ -4,15 +4,16 @@
 #include <b2_body.h>
 #include <b2_polygon_shape.h>
 #include <b2_fixture.h>
+#include <b2_circle_shape.h>
 
 namespace Physics
 {
-	void PhysicsWorld()
-	{
-		//Create Physics World
-		b2Vec2 gravity(0.0f, -9.8f);
-		b2World myWorld(gravity);
+	//Create Physics World
+	b2Vec2 gravity(0.0f, 0.0f);
+	b2World myWorld(gravity);
 
+	void PhysicsWorld()
+	{	
 		////Create Ground Box
 		//b2BodyDef groundBodyDef;
 		//groundBodyDef.position.Set(0.0f, -10.0f);
@@ -69,6 +70,33 @@ namespace Physics
 		polygonShape.SetAsBox(1, 20, b2Vec2(-20, 20), 0);//left wall
 		staticBody->CreateFixture(&myFixtureDef);
 		polygonShape.SetAsBox(1, 20, b2Vec2(20, 20), 0);//right wall
-		staticBody->CreateFixture(&myFixtureDef);
+		staticBody->CreateFixture(&myFixtureDef);		
+	}
+
+	void CreateShape(float posX, float posY, bool dynamic, float width, float height)
+	{
+		//Body type
+		b2BodyDef myBodyDef;
+		myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
+		myBodyDef.position.Set(posX, posY);
+		myBodyDef.angle = 0;
+
+		b2Body* myBody = myWorld.CreateBody(&myBodyDef);
+
+		///Shape types
+		//Box
+		b2PolygonShape shapeBox;
+		shapeBox.SetAsBox(height, width);
+		//Circle
+		b2CircleShape shapeCircle;
+		shapeCircle.m_p.Set(0, 0);
+		shapeCircle.m_radius = width;
+
+		//Fixture
+		b2FixtureDef boxFixtureDef;
+		if (height == 0) boxFixtureDef.shape = &shapeCircle;
+		else boxFixtureDef.shape = &shapeBox;
+		boxFixtureDef.density = 1;
+		myBody->CreateFixture(&boxFixtureDef);
 	}
 }

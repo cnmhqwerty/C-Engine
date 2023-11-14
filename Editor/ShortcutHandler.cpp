@@ -24,6 +24,7 @@ Editor::ShortcutHandler::ShortcutHandler() : io2(ImGui::GetIO()) {
 
 //temporary map
 std::map<ImGuiKey, char> keyMap;
+bool pauseInput = false;
 //static Editor::Hierarchy hierarchy;
 
 Editor::ShortcutHandler::ShortcutHandler() {
@@ -422,15 +423,39 @@ bool Editor::ShortcutHandler::CheckShortcut(int optionID) {
 
 
 bool Editor::ShortcutHandler::keyCharPressed(char keyChar) {
+
+    /*
+    
+    
+    Check if a key is pressed.
+    If input is not paused, then return true.
+    Once it has been pressed once, pause input.
+    When the key is released then unpause input.
+    
+    
+    */
+
     ImGuiIO& io = ImGui::GetIO();
     for (const auto& mapping : keyMap) {
         if (mapping.second == keyChar) {
+            if (!pauseInput) { //KEY PRESSED -> PAUSE INPUT AND RETURN TRUE
+                if (ImGui::IsKeyPressed(mapping.first)) {
+                    pauseInput = true;
+                    return true;
+                    
+                    
+                }
+            }
 
-            if (io.KeysDown[mapping.first]) {
-                return true;
+            if (ImGui::IsKeyReleased(mapping.first)) { //KEY RELEASED -> UNPAUSE INPUT
+                std::cout << "RELEASED ------------------" << std::endl;
+                std::cout << "" << std::endl;
+                pauseInput = false;
             }
         }
     }
+
+
     return false;
 }
 

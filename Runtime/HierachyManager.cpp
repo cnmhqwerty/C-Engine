@@ -3,10 +3,18 @@
 
 void Runtime::HierachyManager::AddObject()
 {
-	GameObject *newObject = new GameObject();
+	GameObject* newObject = new GameObject(this);
 
 	objects.push_back(newObject);
 }
+
+void Runtime::HierachyManager::AddObject(string name)
+{
+	GameObject* newObject = new GameObject(name,this);
+
+	objects.push_back(newObject);
+}
+
 void Runtime::HierachyManager::Start()
 {
 	for (auto object : objects)
@@ -22,6 +30,19 @@ void Runtime::HierachyManager::Update()
 	}
 }
 
+Runtime::GameObject* Runtime::HierachyManager::FindObject(string name)
+{
+	auto it = objects.begin();
+	while (it != objects.end())
+	{
+		if ((*it)->name == name)
+		{
+			return *it;
+		}
+		++it;
+	}
+}
+
 void Runtime::HierachyManager::RemoveObject(string name)
 {
 	auto it = objects.begin();
@@ -31,22 +52,22 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		{
 			delete* it;
 			it = objects.erase(it);
-			
+
 			break;
 		}
 		++it;
 	}
 
-/*
-	for (auto object : objects)
-	{
-		if (object->name == name)
+	/*
+		for (auto object : objects)
 		{
-			
-			delete object;
-			break;
-		}
+			if (object->name == name)
+			{
 
-	}
-	*/
+				delete object;
+				break;
+			}
+
+		}
+		*/
 }

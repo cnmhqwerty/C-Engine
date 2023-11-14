@@ -13,7 +13,9 @@
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
-
+#include "docking.h"
+#include "Commands.h"
+#include "EditVariables.h"
 
 #include "GameObject.h"
 #include "Component.h"
@@ -35,7 +37,7 @@ int main(int argc, char* argv[])
 
 #ifdef _ENGINE_TEST
 	// engine test configuration
-	Audio::AudioMain();
+	//Audio::AudioMain();
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
 

@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include <iostream>
+#include <sstream>
+#include "../Runtime/HierachyManager.h"
 
 extern "C"
 {
@@ -26,7 +28,15 @@ void CloseLua()
 
 int ExecuteLuaCode(const std::string& code)
 {
-	return luaL_loadstring(luaState, code.c_str()) || lua_pcall(luaState, 0, 0, 0);
+	int error = luaL_loadstring(luaState, code.c_str()) || lua_pcall(luaState, 0, 0, 0);
+
+	if (error) {
+		const char* errorMessage = lua_tostring(luaState, -1);
+		cerr << "Lua error: " << errorMessage << endl;
+		lua_pop(luaState, 1);
+	}
+	return error;
+	//return luaL_loadstring(luaState, code.c_str()) || lua_pcall(luaState, 0, 0, 0);
 }
 
 double GetGlobalNumberValue(const std::string& varName)
@@ -106,15 +116,77 @@ string sampleScript =
 "	end                              \n"
 "}                                   \n";
 
+string objectScript =
+"{                                    \n"
+"x = 0,                               \n"
+"y = 0,                               \n"
+"initialize = function(self)          \n"
+"--Initialization code for the object \n"
+"end,                                 \n"
+"update = function(self, dt)          \n"
+"--Update code for the object         \n"
+"self.x = self.x + 1                  \n"
+"self.y = self.y + 1                  \n"
+"end                                  \n"
+"}                                    \n";
+
+class ScriptComponent {
+public:
+	ScriptComponent(const std::string& scriptText, const std::string& objectName) : scriptText(scriptText), objectName(objectName) {}
+	void Initialize() {
+		//get a unique object name from the game object...
+		string scriptWithObjectName = objectName + " = " + scriptText;
+		ExecuteLuaCode(scriptWithObjectName);
+
+		ExecuteLuaCode(objectName + ":initialize()");
+
+		lua_getglobal(luaState, "object");
+		if (lua_istable(luaState, -1)) {
+			ExecuteLuaCode("object:initialize()");
+		}
+		else {
+			cerr << "'object' is not a table in the Lua script." << endl;
+		}
+		lua_pop(luaState, 1);
+	}
+	void Update(float deltaTime) {
+		stringstream ss;
+//		ss << "object:update(" << deltaTime << ")";
+		ss << objectName << ":update(" << deltaTime << ")";
+		ExecuteLuaCode(ss.str());
+	}
+
+private:
+	std::string scriptText;
+	std::string objectName;
+};
 
 
 namespace Scripting
 {
+	Runtime::HierachyManager objectManager = Runtime::HierachyManager();
+
 	void ScriptingHello()
 	{
 		// a quick demo of using embedded Lua
 
 		InitLua();   // start the VM    
+
+		objectManager.AddObject("MyObject");
+		ScriptComponent scriptComponent(objectScript, "MyObject");
+		scriptComponent.Initialize();
+
+		for (int frame = 0; frame < 3; frame++) {
+			float deltaTime = 0.016;
+
+			scriptComponent.Update(deltaTime);
+
+			double objectXPosition = GetNumberValueFromTable("object", "x");
+			double objectYPosition = GetNumberValueFromTable("object", "y");
+
+			cout << "Frame " << frame + 1 << ": Object position (x, y) = (" << objectXPosition << ", " << objectYPosition << ")" << endl;
+		}
+
 		int ret = 0; // return value, 0 means success, non-zero is a failure.
 		// run some lua code
 		ret = ExecuteLuaCode("print(\"hello, world\")"); // run a single line of Lua

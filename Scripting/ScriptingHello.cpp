@@ -109,7 +109,13 @@ extern "C" {
 		{
 			string objName = lua_tostring(L, 1);
 			float x = lua_tonumber(L, 2);
-			float y = lua_tonumber(L, 2);
+			float y = lua_tonumber(L, 3);
+			Runtime::GameObject* obj = scene->FindObject(objName);
+			if (obj != nullptr)
+			{
+				obj->x = x;
+				obj->y = y;
+			}
 		}
 
 		// no return value

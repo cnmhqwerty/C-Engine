@@ -17,7 +17,7 @@ char newFolderNameBuffer[256] = "";
 OPENFILENAME ofn;
 
 WCHAR szFile[100] ;
-
+wchar_t projectPath[MAX_PATH];
 
 
 
@@ -70,9 +70,33 @@ assetwindow::assetwindow()
                 {
                     std::wstring selectedFilePath(szFile);
 
-                    std::wstring destinationFolder = L"D:\\GameEngine\\GamesEngines2324\\Assets\\";
+                    GetModuleFileName(NULL, projectPath, MAX_PATH);
+
+                    wprintf(L"Original Project Path: %s\n", projectPath);
+
+                    std::wstring searchString = L"\\x64\\Editor Debug\\Main.exe";
+                    size_t position = std::wstring(projectPath).find(searchString);
+                    if (position != std::wstring::npos)
+                    {
+                        projectPath[position] = L'\0';  // Null-terminate at the position
+                    }
+
+                    // Print the modified project path
+                    wprintf(L"Modified Project Path: %s\n", projectPath);
+
+                    std::wstring destinationFolder = projectPath;
+                    if (destinationFolder.back() != L'\\')
+                    {
+                        destinationFolder += L"\\";
+                    }
+                    destinationFolder += L"Assets\\";
+
+                    // Print the modified destination folder
+                    wprintf(L"Modified Destination Folder: %s\n", destinationFolder.c_str());
 
                     std::wstring destinationPath = destinationFolder + selectedFilePath.substr(selectedFilePath.find_last_of(L"\\") + 1);
+
+                    wprintf(L"Destination Path: %s\n", destinationPath.c_str());
 
                     if (CopyFile(selectedFilePath.c_str(), destinationPath.c_str(), FALSE))
                     {

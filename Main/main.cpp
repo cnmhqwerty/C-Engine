@@ -51,8 +51,8 @@ int main(int argc, char* argv[])
 	scene->AddObject("testObject"); // maybe this could return a pointer to the object to save having to find it immediately afterwards?
 	// add a script to it
 	Runtime::GameObject* obj = scene->FindObject("testObject"); 
-	obj->AddComponent(new Scripting::ScriptComponent("assets\\scripts\\test.lua", "testObject"));
-	obj->AddComponent(new Graphics::SpriteComponent(graphics,"./Assets/Textures/test.png",64,64));
+	obj->AddComponent(new Scripting::ScriptComponent("../assets/scripts/test.lua", "testObject"));
+	obj->AddComponent(new Graphics::SpriteComponent(graphics,"../assets/textures/test.png",64,64));
 	// need to call Start on all components after adding to hierarchy
 	obj->Start();
 

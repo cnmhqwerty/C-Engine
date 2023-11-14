@@ -39,14 +39,12 @@ int main(int argc, char* argv[])
 #ifdef _ENGINE_TEST
 	// engine test configuration
 	Graphics::Graphics* graphics = new Graphics::Graphics(1024, 768);
-
 	// create a hierarchy
 	Runtime::HierachyManager* scene = new Runtime::HierachyManager();
 	// input manager
 	Input::KeyboardInput* kb = new Input::KeyboardInput();
 	// initialize scriping
 	Scripting::InitScripting(scene, kb);
-
 	// create an object
 	scene->AddObject("testObject"); // maybe this could return a pointer to the object to save having to find it immediately afterwards?
 	// add a script to it

@@ -6,7 +6,7 @@
 	Update = function(self, dt)
 		dx = 0
 		dy = 0
-		speed = 30
+		speed = 300
 
 		if get_key_down("left") then
 			dx = dx - speed * dt
@@ -15,15 +15,14 @@
 			dx = dx + speed * dt
 		end
 		if get_key_down("up") then
-			dy = dx - speed * dt
+			dy = dy - speed * dt
 		end
 		if get_key_down("down") then
-			dy = dx + speed * dt
+			dy = dy + speed * dt
 		end
 
 		self.x = self.x + dx
 		self.y = self.y + dy
 		set_object_position( self._name, self.x, self.y)
-        print(self.x, self.y)
     end
 }

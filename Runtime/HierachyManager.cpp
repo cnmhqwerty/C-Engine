@@ -35,7 +35,7 @@ void Runtime::HierachyManager::DrawSprites()
 {
 	for (auto object : objects)
 	{
-		Graphics::SpriteComponent* spr = dynamic_cast<Graphics::SpriteComponent*>((object->GetComponent<Graphics::SpriteComponent>()));
+		Graphics::SpriteComponent* spr = static_cast<Graphics::SpriteComponent*>((object->GetComponent<Graphics::SpriteComponent>()));
 		if (spr != nullptr)
 			spr->Draw();
 	}

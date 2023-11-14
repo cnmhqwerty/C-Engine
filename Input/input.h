@@ -1,35 +1,67 @@
 #pragma once
-/*
 #include "SDL.h"
 #include "SDL_keyboard.h"
 #include "SDL_joystick.h"
-=======
+#include <map>
+
 #define SDL_MAIN_HANDLED
-//#include "SDL.h"
-//#include "SDL_keyboard.h"
-/*#include "SDL_joystick.h"
->>>>>>> Stashed changes
-// main header file for the input library which exposes the API for the input system
 namespace Input
 {
-	int SDL_EnableUNICODE(int Enable);
-	typedef struct {
-		Uint8 scancode;
-		SDLKey sym;
-		SDLMod mod;
-		Uint16 unicode;
-	} SDL_keysym;
-	
-	typedef struct {
-		Uint8 type;
-		Uint8 state;
-		SDL_keysym keysym;
-	} SDL_KeyboardEvent;
-<<<<<<< Updated upstream
-
-=======
-	// fix this before committing to main branch. Include path fixed, but SDLKey is not found
->>>>>>> Stashed changes
 	void InputHello(); // placeholder
+
+
+	class KeyboardInput
+	{
+		bool* keyStates; 
+		const int numKeys = SDL_KeyCode::SDLK_ENDCALL;
+		std::map<std::string, SDL_KeyCode> keyMap;
+	public:
+		KeyboardInput()
+		{
+			keyStates = new bool[numKeys];
+			for (int i = 0; i < numKeys; i++)
+				keyStates[i] = 0;
+
+			// a simple key map, optional to use, maybe easier for scripts
+			keyMap["left"] = SDLK_LEFT;
+			keyMap["right"] = SDLK_RIGHT;
+			keyMap["up"] = SDLK_UP;
+			keyMap["down"] = SDLK_DOWN;
+
+		}
+		~KeyboardInput()
+		{
+			delete[] keyStates;
+		}
+		void Update()
+		{
+			SDL_Event event;
+			while (SDL_PollEvent(&event)) {
+				/* We are only worried about SDL_KEYDOWN and SDL_KEYUP events */
+				switch (event.type) {
+				case SDL_KEYDOWN:
+					keyStates[event.key.keysym.sym] = 1;
+					break;
+
+				case SDL_KEYUP:
+					keyStates[event.key.keysym.sym] = 0;
+					break;
+
+				default:
+					break;
+				}
+			}
+		}
+		bool IsKeyDown(SDL_KeyCode key)
+		{
+			return keyStates[key];
+		}
+		bool IsKeyDown(const std::string& name)
+		{
+			if (keyMap.find(name) == keyMap.end())
+				return 0;
+			return keyStates[keyMap[name]];
+		}
+
+	};
 }
-*/

@@ -3,6 +3,9 @@
 
 #include <SDL.h>
 #include "SheetManager.h"
+#include "../Runtime/Component.h"
+#include "../Runtime/GameObject.h"
+
 // main header file for the graphics library which exposes the API for the graphics system
 namespace Graphics
 {
@@ -73,5 +76,32 @@ namespace Graphics
 		{
 			SDL_RenderPresent(renderer);
 		}
+
+
 	};
+
+	class SpriteComponent : public Runtime::Component
+	{
+	public:
+		SpriteComponent(Graphics* graphics, const std::string& fileName, float w, float h) : Component(), graphics(graphics), fileName(fileName), w(w), h(h)
+		{
+		}
+		virtual void Start()
+		{
+			graphics->AddSheet(fileName.c_str(),true);
+		};
+		virtual void Update(float deltaTime) {};
+		void Draw()
+		{
+			float x, y;
+			x = owner->x; y = owner->y;
+			graphics->DrawSprite(fileName.c_str(), x, y, w, h);
+		}
+
+	private:
+		std::string fileName;
+		Graphics* graphics;
+		float w, h;
+	};
+
 }

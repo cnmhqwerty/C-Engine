@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "HierachyManager.h"
+#include "..\Graphics\graphics.h"
 
 void Runtime::HierachyManager::AddObject()
 {
@@ -22,16 +23,25 @@ void Runtime::HierachyManager::Start()
 		object->Start();
 	}
 }
-void Runtime::HierachyManager::Update()
+void Runtime::HierachyManager::Update(float deltaTime)
 {
 	for (auto object : objects)
 	{
-		object->Update();
+		object->Update(deltaTime);
 	}
 }
 
-Runtime::GameObject* Runtime::HierachyManager::FindObject(string name)
+void Runtime::HierachyManager::DrawSprites()
 {
+	for (auto object : objects)
+	{
+		Graphics::SpriteComponent* spr = dynamic_cast<Graphics::SpriteComponent*>((object->GetComponent<Graphics::SpriteComponent>()));
+		if (spr != nullptr)
+			spr->Draw();
+	}
+}
+Runtime::GameObject* Runtime::HierachyManager::FindObject(string name)
+{	
 	auto it = objects.begin();
 	while (it != objects.end())
 	{

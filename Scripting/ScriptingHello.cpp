@@ -2,7 +2,7 @@
 #include <iostream>
 #include <sstream>
 #include "../Runtime/HierachyManager.h"
-
+#include "scripting.h"
 extern "C"
 {
 #include "lua.h"
@@ -14,6 +14,9 @@ using namespace std;
 
 // global lua state
 lua_State* luaState;
+// globals
+Runtime::HierachyManager* scene;
+Input::KeyboardInput* input;
 
 void InitLua()
 {
@@ -92,6 +95,75 @@ extern "C" {
 	}
 }
 
+extern "C" {
+	static int SetObjectPosition(lua_State* L)
+	{
+		// expects three paramters, object name, x, y
+		int n = lua_gettop(L);
+		if (n != 3 || !(lua_isstring(L, 1) && lua_isnumber(L, 2) && lua_isnumber(L, 3)))
+		{
+			lua_pushliteral(L, "incorrect arguments");
+			lua_error(L);
+		}
+		else
+		{
+			string objName = lua_tostring(L, 1);
+			float x = lua_tonumber(L, 2);
+			float y = lua_tonumber(L, 2);
+		}
+
+		// no return value
+		return 0;
+	}
+}
+
+extern "C" {
+	static int GetObjectPosition(lua_State* L)
+	{
+		// expects one paramter, object name
+		int n = lua_gettop(L);
+		double x = 0;
+		double y = 0;
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments");
+			lua_error(L);
+		}
+		else
+		{
+			string objName = lua_tostring(L, 1);
+			Runtime::GameObject* obj = scene->FindObject(objName);
+			if (obj != nullptr)
+			{
+				x = obj->x;
+				y = obj->y;
+			}
+		}
+		// put the two return values on the stack
+		lua_pushnumber(L, x);
+		lua_pushnumber(L, y);
+		return 2;
+	}
+}
+
+extern "C" {
+	int GetKeyPressed(lua_State* L)
+	{
+		// expects a single string argument (name of the key)
+		// queries global engine state for input, and returns a boolean
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments");
+			lua_error(L);
+		}
+		string argument = lua_tostring(L, 1);
+		bool result = input->IsKeyDown(argument);
+		lua_pushboolean(L, result);        // push the result to the Lua stack
+		return 1;						// return the number of results 
+	}
+}
+
 // add a C function to the Lua VM, and bind it to a global name.
 void BindFunction(lua_CFunction func, const string& luaName)
 {
@@ -130,44 +202,39 @@ string objectScript =
 "end                                  \n"
 "}                                    \n";
 
-class ScriptComponent {
-public:
-	ScriptComponent(const std::string& scriptText, const std::string& objectName) : scriptText(scriptText), objectName(objectName) {}
-	void Initialize() {
-		//get a unique object name from the game object...
-		string scriptWithObjectName = objectName + " = " + scriptText;
-		ExecuteLuaCode(scriptWithObjectName);
+void Scripting::ScriptComponent::Start() {
+	//get a unique object name from the game object...
+	string scriptWithObjectName = objectName + " = " + scriptText + "\n";
+	ExecuteLuaCode(scriptWithObjectName);
+	// make sure each script table has a _name member
+	ExecuteLuaCode(objectName+"._name = \""+objectName+"\"");
+	ExecuteLuaCode(objectName + ":Start()");
+}
 
-		ExecuteLuaCode(objectName + ":initialize()");
+void Scripting::ScriptComponent::Update(float deltaTime) {
+	stringstream ss;
+	ss << objectName << ":Update(" << deltaTime << ")";
+	ExecuteLuaCode(ss.str());
+}
 
-		lua_getglobal(luaState, "object");
-		if (lua_istable(luaState, -1)) {
-			ExecuteLuaCode("object:initialize()");
-		}
-		else {
-			cerr << "'object' is not a table in the Lua script." << endl;
-		}
-		lua_pop(luaState, 1);
-	}
-	void Update(float deltaTime) {
-		stringstream ss;
-//		ss << "object:update(" << deltaTime << ")";
-		ss << objectName << ":update(" << deltaTime << ")";
-		ExecuteLuaCode(ss.str());
-	}
-
-private:
-	std::string scriptText;
-	std::string objectName;
-};
-
+void Scripting::InitScripting(Runtime::HierachyManager *hm, Input::KeyboardInput* kb )
+{
+	scene = hm;
+	InitLua();   // start the VM    
+	// bind the engine functions
+	BindFunction(SetObjectPosition, "set_object_position");
+	BindFunction(GetObjectPosition, "get_object_position");
+	BindFunction(GetKeyPressed, "get_key_down");
+	input = kb;
+}
 
 namespace Scripting
 {
-	Runtime::HierachyManager objectManager = Runtime::HierachyManager();
+	//Runtime::HierachyManager objectManager = Runtime::HierachyManager();
 
 	void ScriptingHello()
 	{
+		/*
 		// a quick demo of using embedded Lua
 
 		InitLua();   // start the VM    
@@ -208,7 +275,7 @@ namespace Scripting
 		cout << "object2.time is " << GetNumberValueFromTable("object2", "time") << endl;
 
 		CloseLua();
-
+		*/
 
 	}
 }

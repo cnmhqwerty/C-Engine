@@ -18,6 +18,8 @@ namespace Runtime
 		std::string name;
 		std::string tag;
 
+		// transform 
+		float x, y;
 		std::vector<GameObject*> children;
 
 		GameObject(HierachyManager* owner);
@@ -50,7 +52,7 @@ namespace Runtime
 		}
 	public:
 		void Start();
-		void Update();
+		void Update(float deltaTime);
 
 		/*template<class T>*/
 		void AddComponent(Component* c)

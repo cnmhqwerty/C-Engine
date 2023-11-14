@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include <iostream>
-
+#include "input.h"
 // placeholder file with a single function which says hello
 
 namespace Input

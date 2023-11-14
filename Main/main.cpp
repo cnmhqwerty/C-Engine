@@ -26,7 +26,8 @@
 
 #include "EditVariables.h"
 #include <Hierarchy.h>
-
+#include "HierachyManager.h"
+#include "input.h"
 //Editor::EditVariables editVar;
 
 
@@ -37,7 +38,41 @@ int main(int argc, char* argv[])
 
 #ifdef _ENGINE_TEST
 	// engine test configuration
-	Scripting::ScriptingHello();
+	Graphics::Graphics* graphics = new Graphics::Graphics(1024, 768);
+
+	// create a hierarchy
+	Runtime::HierachyManager* scene = new Runtime::HierachyManager();
+	// input manager
+	Input::KeyboardInput* kb = new Input::KeyboardInput();
+	// initialize scriping
+	Scripting::InitScripting(scene, kb);
+
+	// create an object
+	scene->AddObject("testObject"); // maybe this could return a pointer to the object to save having to find it immediately afterwards?
+	// add a script to it
+	Runtime::GameObject* obj = scene->FindObject("testObject"); 
+	obj->AddComponent(new Scripting::ScriptComponent("assets\\scripts\\test.lua", "testObject"));
+	obj->AddComponent(new Graphics::SpriteComponent(graphics,"./Assets/Textures/test.png",64,64));
+	// need to call Start on all components after adding to hierarchy
+	obj->Start();
+
+
+	// now something like a game loop
+	while (1)
+	{
+		kb->Update();
+		scene->Update(1.0 / 60.0);
+		if (kb->IsKeyDown(SDLK_ESCAPE))
+			break;
+		// render the scene
+		graphics->StartRender();
+		scene->DrawSprites();
+		graphics->FinishRender();
+	}
+	graphics->QuitWIndow();
+
+
+
 #elif _ENGINE
 	// engine configuration
 

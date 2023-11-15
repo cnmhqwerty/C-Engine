@@ -77,6 +77,8 @@ namespace Runtime
 
 		void SetParent(GameObject* parent);
 		GameObject* GetParent();
+		void SetChild(GameObject* child);
+		std::vector<GameObject*> GetChildren();
 
 		template<class T>
 		Component* GetComponentInParent()

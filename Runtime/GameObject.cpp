@@ -76,3 +76,14 @@ GameObject* Runtime::GameObject::GetParent()
 {
 	return parent;
 }
+
+void Runtime::GameObject::SetChild(GameObject* child)
+{
+	this->children.push_back(child); //adds a new child
+	this->children.back()->parent = this; //sets that child's parent to this object
+}
+
+std::vector<GameObject*> Runtime::GameObject::GetChildren()
+{
+	return children;
+}

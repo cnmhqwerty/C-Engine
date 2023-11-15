@@ -16,7 +16,7 @@ using namespace std;
 lua_State* luaState;
 // globals
 Runtime::HierachyManager* scene;
-Input::KeyboardInput* input;
+Input::Input* input;
 
 void InitLua()
 {
@@ -224,7 +224,7 @@ void Scripting::ScriptComponent::Update(float deltaTime) {
 	ExecuteLuaCode(ss.str());
 }
 
-void Scripting::InitScripting(Runtime::HierachyManager *hm, Input::KeyboardInput* kb )
+void Scripting::InitScripting(Runtime::HierachyManager *hm, Input::Input* inp )
 {
 	scene = hm;
 	InitLua();   // start the VM    
@@ -232,7 +232,7 @@ void Scripting::InitScripting(Runtime::HierachyManager *hm, Input::KeyboardInput
 	BindFunction(SetObjectPosition, "set_object_position");
 	BindFunction(GetObjectPosition, "get_object_position");
 	BindFunction(GetKeyPressed, "get_key_down");
-	input = kb;
+	input = inp;
 }
 
 namespace Scripting

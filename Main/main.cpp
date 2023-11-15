@@ -42,9 +42,9 @@ int main(int argc, char* argv[])
 	// create a hierarchy
 	Runtime::HierachyManager* scene = new Runtime::HierachyManager();
 	// input manager
-	Input::KeyboardInput* kb = new Input::KeyboardInput();
+	Input::Input* inp = new Input::Input();
 	// initialize scriping
-	Scripting::InitScripting(scene, kb);
+	Scripting::InitScripting(scene, inp);
 	// create an object
 	scene->AddObject("testObject"); // maybe this could return a pointer to the object to save having to find it immediately afterwards?
 	// add a script to it
@@ -58,9 +58,9 @@ int main(int argc, char* argv[])
 	// now something like a game loop
 	while (1)
 	{
-		kb->Update();
+		inp->UpdateInput();
 		scene->Update(1.0 / 60.0);
-		if (kb->IsKeyDown(SDLK_ESCAPE))
+		if (inp->IsKeyDown(SDLK_ESCAPE))
 			break;
 		// render the scene
 		graphics->StartRender();

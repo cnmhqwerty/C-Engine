@@ -35,7 +35,7 @@ namespace Scripting
 		std::string objectName;
 	};
 
-	void InitScripting(Runtime::HierachyManager *, Input::KeyboardInput *);
+	void InitScripting(Runtime::HierachyManager *, Input::Input *);
 
 }
 

@@ -20,8 +20,9 @@ void EditVariables::InputVar()
 
     ImGui::InputTextWithHint("##inputVariable", storedInput, input, 8);
 
-    if (input[0] != 0)
+    if (input[0] != 0&&ImGui::IsWindowFocused()&&ImGui::IsKeyPressed(ImGuiKey_Enter))
     {
+        undoStack->Add(new InputCommand(&storedInput[0], &input[0], MAX_SIZE, std::strlen(storedInput), std::strlen(input)));
         strcpy_s(storedInput, input);
         input[0] = 0;
     }

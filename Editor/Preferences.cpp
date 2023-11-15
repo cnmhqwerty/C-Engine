@@ -70,7 +70,7 @@ void Editor::Preferences::DisplayPreferences() {
 
 
             }
-            if (ImGui::CollapsingHeader("hiiiii :3")){
+            if (ImGui::CollapsingHeader("hiiiiSTEVE :3")){
             }
 
             if (ImGui::CollapsingHeader("hii hi hiiiii =3")) {

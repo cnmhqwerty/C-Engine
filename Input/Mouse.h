@@ -38,3 +38,4 @@ enum
 	INPUT_MOUSE_X2 = 5,
 	INPUT_MOUSE_LAST = 5
 };
+

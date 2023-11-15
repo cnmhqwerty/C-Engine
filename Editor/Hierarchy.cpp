@@ -31,20 +31,24 @@ namespace Editor {
 				objectManager.AddObject();
 			}
 
-			ImGui::SeparatorText("Objects");
-			static int selected = -1;
-			static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;
-			//objects = objectManager.objects;
-
-			auto markedForRemoval = objectManager.GetObjects().end();
-
-			for (unsigned int n = 0; n < objectManager.GetObjects().size(); n++)
+			if (ImGui::TreeNode("Objects"))
 			{
-				LoadIntoHierarchy(n, base_flags, markedForRemoval);
+				static int selected = -1;
+				static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;
+				//objects = objectManager.objects;
+
+				auto markedForRemoval = objectManager.GetObjects().end();
+
+				for (unsigned int n = 0; n < objectManager.GetObjects().size(); n++)
+				{
+					LoadIntoHierarchy(n, objectManager.GetObjects()[n], base_flags, markedForRemoval);
+				}
+				// Maya needs to fix this - crashes when object list empty
+				//if (markedForRemoval != objectManager.GetObjects().end())
+					//objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
+
+				ImGui::TreePop();
 			}
-			// Maya needs to fix this - crashes when object list empty
-			if (markedForRemoval != objectManager.GetObjects().end())
-				objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
 		}
 		ImGui::End();
 	}
@@ -58,29 +62,34 @@ namespace Editor {
 		objectManager.AddObject(name);
 	}
 
-	void Hierarchy::LoadIntoHierarchy(int n, ImGuiTreeNodeFlags base_flags, std::vector<Runtime::GameObject*>::iterator markedForRemoval) {
+	void Hierarchy::LoadIntoHierarchy(int n, Runtime::GameObject* obj, ImGuiTreeNodeFlags base_flags, std::vector<Runtime::GameObject*>::iterator markedForRemoval) {
 		static int selection_mask = (1 << 2);
 		int node_clicked = -1;
-		bool hasChildren = !objectManager.GetObjects()[n]->children.empty();
+		bool hasChildren = !obj->children.empty();
 		// Disable the default "open on single-click behavior" + set Selected flag according to our selection.
 		// To alter selection we use IsItemClicked() && !IsItemToggledOpen(), so clicking on an arrow doesn't alter selection.
 		ImGuiTreeNodeFlags node_flags = base_flags;
 
 		//If there are children, load a tree node
 		if (hasChildren) {
-			const bool is_selected = (selection_mask & (1 << n)) != 0;
+			const bool is_selected = (selection_mask & (1 << n) != 0);
 			if (is_selected)
 				node_flags |= ImGuiTreeNodeFlags_Selected;//allows for right click popup box
-			bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, objectManager.GetObjects()[n]->name.c_str(), n);//actually adds the node
+			bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, obj->name.c_str(), n);//actually adds the node
 
 			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen() && hasChildren)
 				node_clicked = n; //opens node children
 
 			if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 			{
-				ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
-				if (ImGui::Button("Remove Object"))
-					markedForRemoval = objectManager.GetObjects().begin() + n;
+				ImGui::Text("This a popup for \"%s\"!", obj->name.c_str());
+
+				//if (ImGui::Button("Remove Object"))
+					//markedForRemoval = objectManager.GetObjects().begin() + n;
+
+				if (ImGui::Button("Add New Child"))
+					obj->SetChild(new Runtime::GameObject(&objectManager));
+
 				ImGui::EndPopup();
 			}
 			ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
@@ -88,28 +97,36 @@ namespace Editor {
 
 			if (node_open) //here loads child variables if there are any
 			{
-				auto markedForRemoval = objectManager.GetObjects()[n]->children.end();
+				auto markedForRemoval = obj->children.end();
 
 				for (unsigned int i = 0; i < objectManager.GetObjects()[i]->children.size(); i++)
 				{
-					LoadIntoHierarchy(i, base_flags, markedForRemoval);
+					LoadIntoHierarchy(i, obj->children[i], base_flags, markedForRemoval);
 				}
+				ImGui::TreePop();
 			}
 		}
 
-		//if there are no children load a text node
+		//if there are no children load a leaf node
 		else {
-			ImGui::Selectable(objectManager.GetObjects()[n]->name.c_str(), n);
+			node_flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen; // ImGuiTreeNodeFlags_Bullet
+
+			bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, obj->name.c_str(), n);
+
+			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen())
+				node_clicked = n;
 			
 			if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 			{
 				ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
 
-				if (ImGui::Button("Remove Object"))
-					markedForRemoval = objectManager.GetObjects().begin() + n;
+				if (ImGui::Button("Remove Object")) {
+					//markedForRemoval = objectManager.GetObjects().begin() + n;
+				}
 
-				if (ImGui::Button("Add New Child"))
+				if (ImGui::Button("Add New Child")) {
 					objectManager.GetObjects()[n]->SetChild(new Runtime::GameObject(&objectManager));
+				}
 
 				ImGui::EndPopup();
 			}

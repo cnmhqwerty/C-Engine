@@ -16,8 +16,8 @@ namespace Runtime
 			return objects;
 		}
 
-		void AddObject();
-		void AddObject(string name);
+		GameObject* AddObject();
+		GameObject* AddObject(string name);
 		GameObject* FindObject(string name);
 		void RemoveObject(string name);
 		void Start();

@@ -1,5 +1,7 @@
+
 #include "Mouse.h"
 #include "SDL_log.h"
+
 #include <algorithm>
 #include "SDL_mouse.h"
 
@@ -87,5 +89,7 @@ namespace Input
 		}
 		return false;
 	}
+
 	
 }
+

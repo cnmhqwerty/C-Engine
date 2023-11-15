@@ -1,18 +1,20 @@
-/*#include "mouse.h"
-//#include "SDL_log.h"
+
+#include "Mouse.h"
+#include "SDL_log.h"
+
 #include <algorithm>
 #include "SDL_mouse.h"
 
-namespace Input 
+namespace Input
 {
 	int Mouse::x = 0;
 	int Mouse::lastX = 0;
 	int Mouse::y = 0;
 	int Mouse::lastY = 0;
 
-	std::array<bool, ButtonCount> Mouse::buttons;
-	std::array<bool, ButtonCount> Mouse::buttonsDown;
-	std::array<bool, ButtonCount> Mouse::buttonsUp;
+	std::array<bool, Mouse::ButtonCount> Mouse::buttons;
+	std::array<bool, Mouse::ButtonCount> Mouse::buttonsDown;
+	std::array<bool, Mouse::ButtonCount> Mouse::buttonsUp;
 
 	void Mouse::Init() 
 	{
@@ -54,7 +56,7 @@ namespace Input
 
 		if (button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST) 
 		{
-			return buttons[button];
+			return buttons[button -1];
 
 		}
 		return false;
@@ -68,7 +70,7 @@ namespace Input
 
 		if (button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST)
 		{
-			return buttonsDown[button];
+			return buttonsDown[button - 1];
 
 		}
 		return false;
@@ -82,9 +84,12 @@ namespace Input
 
 		if (button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST)
 		{
-			return buttonsUp[button];
+			return buttonsUp[button - 1];
 
 		}
 		return false;
 	}
-}*/
+
+	
+}
+

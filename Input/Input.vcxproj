@@ -22,6 +22,7 @@
     <ClInclude Include="input.h" />
     <ClInclude Include="Mouse.h" />
     <ClInclude Include="stdafx.h" />
+    <ClInclude Include="Tester.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="InputHello.cpp" />

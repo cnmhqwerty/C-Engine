@@ -8,7 +8,7 @@
 //#include "audio.h"
 #include "editor.h"
 #include "graphics.h"
-//#include "input.h"
+#include "input.h"
 #include "physics.h"
 #include "runtime.h"
 #include "scripting.h"
@@ -41,7 +41,7 @@ int main(int argc, char* argv[])
 	//Audio::AudioMain();
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
-
+	Input::InputMain();
 
 #elif _ENGINE
 	// engine configuration

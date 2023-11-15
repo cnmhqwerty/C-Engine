@@ -29,7 +29,6 @@
 
 //Editor::EditVariables editVar;
 
-
 int main(int argc, char* argv[])
 {
 
@@ -42,14 +41,14 @@ int main(int argc, char* argv[])
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
 	Input::InputMain();
-
+  
+  // Runtime call
+	//Runtime::RuntimeHello();
 #elif _ENGINE
 	// engine configuration
 
 
 #elif _EDITOR
-	// Runtime call
-	//Runtime::RuntimeHello();
 	// editor configuration
 	//editVar.SetupVariableInput();
 	Editor::RunDemo();

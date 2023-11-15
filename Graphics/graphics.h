@@ -52,21 +52,25 @@ namespace Graphics
 			SDL_RenderClear(renderer);
 		}
 
-		void DrawSprite(const char* Filename, int X, int Y, int W, int H) {// give the filepath and the start x,y position and the size on the screen
+		void DrawSprite(const char* Filename, int X, int Y, int W, int H, double angle = 0.0) {// give the filepath and the start x,y position and the size on the screen
 			SDL_Texture* txt{};
 			if (sheetmanager->getSheet(Filename, true)) {
 				txt = sheetmanager->getSheet(Filename, true);
 			}
 			else {//failsafe if sprite image isnt added
 				sheetmanager->addspritesheet(Filename);
-				DrawSprite(Filename, X, Y, W, H);
+				DrawSprite(Filename, X, Y, W, H, angle);
 			}
 			SDL_Rect rect{};
 			rect.x = X;
 			rect.y = Y;
 			rect.w = W;
 			rect.h = H;
-			SDL_RenderCopy(renderer, txt, NULL, &rect);
+
+			SDL_Point center = { W / 2, H / 2 }; // rotation center is the center of the sprite
+
+			SDL_RenderCopyEx(renderer, txt, NULL, &rect, angle, &center, SDL_FLIP_NONE);
+			//SDL_RenderCopy(renderer, txt, NULL, &rect);
 		}
 
 		void FinishRender()

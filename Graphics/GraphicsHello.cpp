@@ -166,13 +166,37 @@ namespace Graphics
 		pGraphics->AddSheet("../Graphics/Images/image1.png", true);
 		float x, y, angle;
 		x = 0; y = 0; angle = 0;
+		//checked if user has clicked for the switch/case statement that rotates image
+		bool clicked = false;
 		while (1)
 		{
-			pGraphics->StartRender();
-			pGraphics->DrawSprite("../Graphics/Images/image1.png", x, y, 150, 150, angle);
-			pGraphics->FinishRender();
-			++x; ++y;
-			angle += 1.0;
+			SDL_Event event;
+			while (SDL_PollEvent(&event))
+			{
+				switch (event.type)
+				{
+				case SDL_MOUSEBUTTONDOWN:
+					//check if user has clicked
+					clicked = true;
+					break;
+				case SDL_MOUSEBUTTONUP:
+					//check if user has let go
+					clicked = false;
+					break;
+				case SDL_MOUSEMOTION:
+					if (clicked)
+					{
+						//rotation angle based on mouse movement
+						double angleIncrement = 0.1; //rotation speed
+						angle += angleIncrement * (event.motion.xrel + event.motion.yrel);
+					}
+					break;
+				}
+				pGraphics->StartRender();
+				pGraphics->DrawSprite("../Graphics/Images/image1.png", x, y, 150, 150, angle);
+				pGraphics->FinishRender();
+				++x; ++y;
+			}
 			//pGraphics->FinishRender();
 			/*
 			SDL_Event event;

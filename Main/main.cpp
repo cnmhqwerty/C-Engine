@@ -8,7 +8,7 @@
 //#include "audio.h"
 #include "editor.h"
 #include "graphics.h"
-//#include "input.h"
+#include "input.h"
 #include "physics.h"
 #include "runtime.h"
 #include "scripting.h"
@@ -36,12 +36,14 @@ int main(int argc, char* argv[])
 
 #ifdef _ENGINE_TEST
 	// engine test configuration
+
 	//Audio::AudioMain();
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
-	// Runtime call
-	Runtime::RuntimeHello();
-
+	Input::InputMain();
+  
+  // Runtime call
+	//Runtime::RuntimeHello();
 #elif _ENGINE
 	// engine configuration
 

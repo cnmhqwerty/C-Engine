@@ -2,7 +2,6 @@
 #include "Editor.h"
 #include <string>
 
-
 namespace Editor
 {
     class assetwindow

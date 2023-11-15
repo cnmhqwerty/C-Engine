@@ -1,18 +1,22 @@
 #include "stdafx.h"
 #include "HierachyManager.h"
 
-void Runtime::HierachyManager::AddObject()
+Runtime::GameObject* Runtime::HierachyManager::AddObject()
 {
 	GameObject* newObject = new GameObject(this);
 
 	objects.push_back(newObject);
+
+	return newObject;
 }
 
-void Runtime::HierachyManager::AddObject(string name)
+Runtime::GameObject* Runtime::HierachyManager::AddObject(string name)
 {
 	GameObject* newObject = new GameObject(name,this);
 
 	objects.push_back(newObject);
+
+	return newObject;
 }
 
 void Runtime::HierachyManager::Start()

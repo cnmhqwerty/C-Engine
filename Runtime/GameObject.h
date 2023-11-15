@@ -60,6 +60,13 @@ namespace Runtime
 			//dynamic_cast<Component*>(new T(this))
 		}
 
+		void AddChild(GameObject* newChild) {
+			// Assign parent (Child is set in SetParent() Function)
+			newChild->SetParent(this);
+		}
+		
+		GameObject* GetChildByIndex(int index) { return children[index]; }
+
 		template<class T>
 		Component* GetComponent(/*const T& comp*/)
 		{

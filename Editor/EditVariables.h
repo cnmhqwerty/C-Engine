@@ -1,24 +1,31 @@
 #pragma once
 #include "Editor.h"
+#include <cstring>
 #include <string>
+#include <cstdio>
+#include <string.h>
+
 
 namespace Editor
 {
 	class EditVariables
 	{
-		 //std::string input;
-		 //std::string storedInput;
+		 const static int MAX_SIZE=20;
 
-		 char input;
-		 char storedInput;
+		 char input[MAX_SIZE];
+		 char storedInput[MAX_SIZE];
 
-		 char dispInput;
-		 char dispStoredInput;
+		std::string labName;
 
 	public:
-
-		void SetupVariableInput();
+		
+		EditVariables(std::string name)
+		{
+			input[0] = 0;
+			strcpy_s(storedInput, "0");
+			labName = name;
+		}
+		
 		void InputVar();
-
 	};
 }

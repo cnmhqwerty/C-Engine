@@ -9,12 +9,14 @@ SoundManager::SoundManager()
 	if (Mix_OpenAudio(FREQ, MIX_DEFAULT_FORMAT, 2, CHUNK_SIZE) < 0)
 		std::cerr << Mix_GetError() << std::endl;
 }
-//music
-void SoundManager::PlayMusic(std::string id) 
-{
-	if(Mix_PlayMusic(m_MusicMap[id], -1)== -1)
-		std::cerr << Mix_GetError() << ":" << id << std::endl;
+
+int volume;
+void SoundManager::SetVolume(int v) {
+	volume = ((MIX_MAX_VOLUME * (v)) / 100);
+	std::cout << volume;
 }
+//music
+
 
 void SoundManager::LoadMusic(std::string id, std::string source) 
 {
@@ -25,13 +27,12 @@ void SoundManager::LoadMusic(std::string id, std::string source)
 		std::cerr << "Failed to load music from file: " << source << " - " << Mix_GetError() << std::endl;
 }
 
-//sfx
-void SoundManager::PlayEffect(std::string id)
+void SoundManager::PlayMusic(std::string id) 
 {
-	if (Mix_PlayChannel(-1, m_EffectMap[id], 0) == -1)
+	if(Mix_PlayMusic(m_MusicMap[id], -1)== -1)
 		std::cerr << Mix_GetError() << ":" << id << std::endl;
 }
-
+//sfx
 void SoundManager::LoadEffect(std::string id, std::string source)
 {
 	Mix_Chunk* effect = Mix_LoadWAV(source.c_str());
@@ -41,6 +42,58 @@ void SoundManager::LoadEffect(std::string id, std::string source)
 		std::cerr << "Failed to load sound effect from file: " << source << " - " << Mix_GetError() << std::endl;
 }
 
+void SoundManager::PlayEffect(std::string id)
+{
+	if (Mix_PlayChannel(-1, m_EffectMap[id], 0) == -1)
+		std::cerr << Mix_GetError() << ":" << id << std::endl;
+}
+
+
+/*
+* File types
+MUS_CMD,
+MUS_WAV,
+MUS_MOD,
+MUS_MID,
+MUS_OGG,
+MUS_MP3,
+MUS_MP3_MAD_UNUSED,
+MUS_FLAC,
+MUS_MODPLUG_UNUSED,
+MUS_OPUS
+*/
+
+void SoundManager::TogglePlay() {
+	if (Mix_PausedMusic() == 1) {
+		Mix_ResumeMusic();
+	}
+	else {
+		Mix_PauseMusic();
+	}
+}
+
+int SoundManager::InitMixer() {
+	Mix_Init(MIX_INIT_OGG);
+	Mix_Init(MIX_INIT_MP3);
+	Mix_Init(MIX_INIT_MOD);
+	Mix_Init(MIX_INIT_OPUS);
+	Mix_Init(MIX_INIT_FLAC);
+	Mix_Init(MIX_INIT_MP3);
+
+	SDL_Init(SDL_INIT_AUDIO);
+	if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+		printf("SDL_Mixer couldnt init. Err: %s\n", Mix_GetError());
+		return -1;
+	}
+	
+	return 0;
+}
+
+void SoundManager::Looping() 
+{
+
+
+}
 
 void SoundManager::Clean()
 {

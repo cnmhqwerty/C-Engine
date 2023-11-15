@@ -1,28 +1,39 @@
-﻿#include "Demo.h"
+#include "Demo.h"
 #include "MenuBar.h"
 #include "ShortcutHandler.h"
 #include "Preferences.h"
 #include "EditVariables.h"
+#include "EditColors.h"
 #include "Editor.h"
+#include "Commands.h"
 #include "Audio.h"
+#include "AssetWindow.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 #include <stdio.h>
+#include <string>
+//---
+#include "Stack.h"
+//---
 #define GL_SILENCE_DEPRECATION
 #if defined(IMGUI_IMPL_OPENGL_ES2)
 #include <GLES2/gl2.h>
 #endif
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
-
 #include "Hierarchy.h"
 
 using namespace Editor;
-
-extern Editor::EditVariables editVar;
+#include "AudioValues.h"
+//extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
+Editor::Hierarchy Editor::hierarchy;
+EditColors editColors2;
+
+Editor::stackTestWindow stackWind;
+Editor::checkTestWindow checkWind;
 
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
 // To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
@@ -44,6 +55,7 @@ static void glfw_error_callback(int error, const char* description)
 // Main code
 void Editor::RunDemo()
 {
+
     glfwSetErrorCallback(glfw_error_callback);
     if (!glfwInit())
         return;
@@ -126,7 +138,14 @@ void Editor::RunDemo()
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
+    Stack* undoStack = new Stack();
+    Stack* redoStack = new Stack();
 
+    checkWind = checkTestWindow(undoStack,redoStack);
+    stackWind = stackTestWindow(undoStack,redoStack);
+
+    AudioValues audioValues;
+    EditVariables* audioPriorityBox = new EditVariables("Priority");
     // Main loop
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
@@ -190,15 +209,16 @@ void Editor::RunDemo()
             ImGui::End();
         }
 
+        //editVar.InputVar();
 
-        editVar.InputVar();
-
+        stackWind.OpenWindow();
+        checkWind.Window();
         //Editor::InputVar();
 
         //Audio
-        Audio::Audio();
-        Hierarchy:hierarchy();
-
+        hierarchy.runHierarchy();
+        Audio::Audio(audioValues, *audioPriorityBox);
+        assetwindow:assetwindow();
         
         // Rendering
         ImGui::Render();
@@ -233,6 +253,8 @@ void Editor::RunDemo()
 
     glfwDestroyWindow(window);
     glfwTerminate();
+
+
 
     return;
 }

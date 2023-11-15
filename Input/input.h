@@ -44,7 +44,7 @@ namespace Input
 			return keyStates[key];
 		}
 
-		void UpdateInput()
+		/*void UpdateInput()
 		{
 			SDL_Event e;
 			while (SDL_PollEvent(&e) != 0);
@@ -55,7 +55,7 @@ namespace Input
 					keyStates[e.key.keysym.sym] = 0;
 
 			}
-		}
+		}*/
 
 	};
 };

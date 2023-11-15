@@ -1,7 +1,7 @@
 #pragma once
 #include <array>
 
-/*namespace Input
+namespace Input
 {
 	class Mouse 
 	{

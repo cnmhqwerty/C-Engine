@@ -5,7 +5,7 @@ namespace Input
 	void InputMain();
 }
 
-
+// : https://github.com/SonarSystems/SDL-2-Tutorials/blob/master/Tutorial%20007_Mouse%20Events/main.cpp This has both code for the mouse and keyboard stuff. 
 /*#include <SDL.h>
 #include "SDL_keyboard.h"
 #include "SDL_keycode.h"

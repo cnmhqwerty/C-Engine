@@ -23,7 +23,8 @@ namespace Input
 			Tester::begin_render();
 			Tester::end_render();
 			
-			std::cout << "x:" << Mouse::X() << "y:" << Mouse::Y() << std::endl;
+			std::cout << "x:" << Mouse::X() << "y:" << Mouse::Y() << "left:" << Mouse::Button(INPUT_MOUSE_LEFT)<< "middle:" << Mouse::Button(INPUT_MOUSE_MIDDLE) << "right:" << Mouse::Button(INPUT_MOUSE_RIGHT) << "x1:" << Mouse::Button(INPUT_MOUSE_X1) << "x2:" << Mouse::Button(INPUT_MOUSE_X2) << std::endl;
+
 				/*Mouse::Button(INPUT_MOUSE_LEFT),
 				Mouse::Button(INPUT_MOUSE_MIDDLE),
 				Mouse::Button(INPUT_MOUSE_RIGHT),

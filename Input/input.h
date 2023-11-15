@@ -1,8 +1,14 @@
 #pragma once
-#include <SDL.h>
+namespace Input
+{
+	void InputHello(); // placeholder
+	void InputMain();
+}
+
+
+/*#include <SDL.h>
 #include "SDL_keyboard.h"
 #include "SDL_keycode.h"
-
 #include "stdafx.h"
 #include "stdafx.h"
 
@@ -13,50 +19,17 @@
 /*
 #include "SDL.h"
 #include "SDL_keyboard.h"
-
+@@ -32,4 +36,45 @@ namespace Input
+>>>>>>> Stashed changes
 	void InputHello(); // placeholder
 }
 */
 
 
-#include <cinttypes>
+/*#include <cinttypes>
 
 namespace Input
 {
-=======
-#include "SDL_joystick.h"
-
-#define SDL_MAIN_HANDLED
-//#include "SDL.h"
-//#include "SDL_keyboard.h"
-/*#include "SDL_joystick.h"
-
-// main header file for the input library which exposes the API for the input system
-namespace Input
-{
-	int SDL_EnableUNICODE(int Enable);
-	typedef struct {
-		Uint8 scancode;
-		SDLKey sym;
-		SDLMod mod;
-		Uint16 unicode;
-	} SDL_keysym;
-	
-	typedef struct {
-		Uint8 type;
-		Uint8 state;
-		SDL_keysym keysym;
-	} SDL_KeyboardEvent;
-
-	void InputHello(); // placeholder
-}
-*/
-
-#include <cinttypes>
-
-namespace Input
-{
-
 	class Input
 	{
 		uint8_t* keyStates;
@@ -78,9 +51,7 @@ namespace Input
 			return keyStates[key];
 		}
 
-
-		/*void UpdateInput()
-
+		void UpdateInput()
 		{
 			SDL_Event e;
 			while (SDL_PollEvent(&e) != 0);
@@ -91,9 +62,7 @@ namespace Input
 					keyStates[e.key.keysym.sym] = 0;
 
 			}
-
-		}*/
+		}
 
 	};
-};
-
+};*/

@@ -30,25 +30,21 @@ namespace Editor {
 			if (ImGui::Button("Add Object")) {
 				objectManager.AddObject();
 			}
+			ImGui::SeparatorText("Objects");
+			static int selected = -1;
+			static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;
+			//objects = objectManager.objects;
 
-			if (ImGui::TreeNode("Objects"))
+			auto markedForRemoval = objectManager.GetObjects().end();
+
+			for (unsigned int n = 0; n < objectManager.GetObjects().size(); n++)
 			{
-				static int selected = -1;
-				static ImGuiTreeNodeFlags base_flags = ImGuiTreeNodeFlags_OpenOnDoubleClick;
-				//objects = objectManager.objects;
-
-				auto markedForRemoval = objectManager.GetObjects().end();
-
-				for (unsigned int n = 0; n < objectManager.GetObjects().size(); n++)
-				{
-					LoadIntoHierarchy(n, objectManager.GetObjects()[n], base_flags, markedForRemoval);
-				}
-				// Maya needs to fix this - crashes when object list empty
-				//if (markedForRemoval != objectManager.GetObjects().end())
-					//objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
-
-				ImGui::TreePop();
+				LoadIntoHierarchy(n, objectManager.GetObjects()[n], base_flags, markedForRemoval);
 			}
+			// Maya needs to fix this - crashes when object list empty
+			//if (markedForRemoval != objectManager.GetObjects().end())
+				//objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
+
 		}
 		ImGui::End();
 	}
@@ -99,10 +95,12 @@ namespace Editor {
 			{
 				auto markedForRemoval = obj->children.end();
 
-				for (unsigned int i = 0; i < objectManager.GetObjects()[i]->children.size(); i++)
+				for (unsigned int i = 0; i < obj->children.size(); i++)
 				{
 					LoadIntoHierarchy(i, obj->children[i], base_flags, markedForRemoval);
+					//cout << obj->children[i]->name.c_str() << endl;
 				}
+				
 				ImGui::TreePop();
 			}
 		}

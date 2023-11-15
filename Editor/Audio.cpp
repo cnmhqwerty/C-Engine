@@ -6,66 +6,65 @@
 
 namespace Editor
 {
-	Editor::Audio::Audio()
-	{
-		if (ImGui::Begin("Audio Source"))
-		{
-			static char searchBuffer[256] = "";
-			ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
-			ImGui::SameLine();
+    Audio::Audio()
+    {
+        if (ImGui::Begin("Audio Source"))
+        {
+            static char searchBuffer[256] = "";
+            ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
+            
+            // Check if mouse is on the search box. Then check if right button is clicked. If it has, open context menu.
+            if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+                ImGui::OpenPopup("SearchBarContextMenu");
 
-			if (ImGui::Button("Search"))
-			{
-				std::cout << "Searching..." << std::endl;
-			}
+            ImGui::SameLine();
 
-			if (ImGui::BeginPopupContextItem("SearchBarContextMenu"))
-			{
-				if (ImGui::BeginMenu("WAV/AUDIO"))
-				{
-					if (ImGui::MenuItem("Option 1"))
-					{
+            if (ImGui::Button("Search"))
+            {
+                std::cout << "Searching for: " << searchBuffer << std::endl;
 
-					}
-
-					if (ImGui::MenuItem("Option 2"))
-					{
-
-					}
-
-					if (ImGui::MenuItem("Option 3"))
-					{
-
-					}
-
-					ImGui::EndMenu();
-				}
-
-				ImGui::EndPopup();
-			}
+            }
 
 
 
-			// Check if mouse is on the search box. Then check if right button is clicked. If it has, open context menu.  
-			if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
-				ImGui::OpenPopup("SearchBarContextMenu");
+            // Always show the context menu (even if not right-clicked) if it's open
+            if (ImGui::BeginPopup("SearchBarContextMenu"))
+            {
+                if (ImGui::BeginMenu("WAV/AUDIO"))
+                {
+                    if (ImGui::MenuItem("Option 1"))
+                    {
+                        
+                    }
 
-			ImGui::Checkbox("Mute", &isMuted);
-			ImGui::Checkbox("Loop", &isLooped);
-			ImGui::Checkbox("Play On Awake", &playOnAwake);
-			//ImGui::InputInt("Priority", &priority);
-			ImGui::SliderInt("Pitch", &pitch, 0, 10);
-			ImGui::SliderInt("Reverb", &reverb, 0, 10);
-		}ImGui::End();
+                    if (ImGui::MenuItem("Option 2"))
+                    {
+                        
+                    }
 
-	}
+                    if (ImGui::MenuItem("Option 3"))
+                    {
+                        
+                    }
+
+                    ImGui::EndMenu();
+                }
+
+                ImGui::EndPopup();
+            }
+
+            ImGui::Checkbox("Mute", &isMuted);
+            ImGui::Checkbox("Loop", &isLooped);
+            ImGui::Checkbox("Play On Awake", &playOnAwake);
+            // ImGui::InputInt("Priority", &priority);
+            ImGui::SliderInt("Pitch", &pitch, 0, 10);
+            ImGui::SliderInt("Reverb", &reverb, 0, 10);
+        }
+        ImGui::End();
+    }
 }
 
 
 Editor::Audio::~Audio()
 {
-
 }
-
-
-//So far if I add the search button next to the search box, the right click function stops working for some reason.  

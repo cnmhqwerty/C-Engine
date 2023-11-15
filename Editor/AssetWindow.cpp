@@ -36,6 +36,8 @@ assetwindow::assetwindow()
             if (ImGui::MenuItem("Import..."))
             {
                 std::cout << "Import" << std::endl;
+
+                // Use GetOpenFileNameW for importing files
                 ZeroMemory(&ofn, sizeof(ofn));
                 ofn.lStructSize = sizeof(ofn);
                 ofn.hwndOwner = NULL;
@@ -49,46 +51,25 @@ assetwindow::assetwindow()
                 ofn.lpstrInitialDir = NULL;
                 ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
 
-                if (GetSaveFileNameW(&ofn))
+                if (GetOpenFileNameW(&ofn))
                 {
+                    // Handle the selected file (import it or perform other actions)
                     std::wstring selectedFilePath(szFile);
-
-                    std::wstring destinationFolder = L"D:\\GameEngine\\GamesEngines2324\\Assets\\";
-
-                    std::wstring destinationPath = destinationFolder + selectedFilePath.substr(selectedFilePath.find_last_of(L"\\") + 1);
-
-                    if (CopyFile(selectedFilePath.c_str(), destinationPath.c_str(), FALSE))
-                    {
-                        wprintf(L"File saved to: %s\n", destinationPath.c_str());
-                    }
-                    else
-                    {
-                        DWORD error = GetLastError();
-                        LPVOID errorMessage;
-                        FormatMessage(
-                            FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
-                            NULL,
-                            error,
-                            0,
-                            (LPWSTR)&errorMessage,
-                            0,
-                            NULL);
-                    }
+                    std::wcout << L"Selected File: " << selectedFilePath << std::endl;
                 }
                 else
                 {
-                    // cancel or error in GetSaveFileNameW
+                    // Cancel or error in GetOpenFileNameW
                     DWORD error = CommDlgExtendedError();
                     if (error != 0)
                     {
-                        wprintf(L"GetSaveFileNameW Error %d\n", error);
+                        wprintf(L"GetOpenFileNameW Error %d\n", error);
                     }
                     else
                     {
-                        wprintf(L"User canceled the Save As dialog.\n");
+                        wprintf(L"User canceled the Open File dialog.\n");
                     }
                 }
-
             }
 
             ImGui::EndPopup();
@@ -96,23 +77,52 @@ assetwindow::assetwindow()
 
 
 
-        //Tree node to display folder information
+        // Tree node to display folder information
         for (unsigned int i = 0; i < fSize; i++)
         {
             if (ImGui::TreeNode((folders[i].name + "##" + std::to_string(i)).c_str()))
             {
                 ImGui::Text("Folder Name: %s", folders[i].name.c_str());
+
+                // Right-click on a folder to show options
+                if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+                    ImGui::OpenPopup("FolderContextMenu");
+
+                // Context menu for folders
+                if (ImGui::BeginPopup("FolderContextMenu"))
+                {
+                    // Add sub-folder option
+                    if (ImGui::MenuItem("Add Sub-Folder"))
+                    {
+                        
+                        
+                        std::string newSubFolderName = "New Sub-Folder"; // Replace with user input
+                        folders[i].subFolders.push_back(asset_folders(newSubFolderName));
+                    }
+
+                    ImGui::EndPopup();
+                }
+
+                // Recursively display sub-folders
+                DisplaySubFolders(folders[i]);
+
                 ImGui::TreePop();
             }
         }
 
 
 
+
+        static char searchBuffer[256] = "";
+        ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
+
         // Interactable box
         if (ImGui::Button("Search"))
         {
-            std::cout << "Button clicked!" << std::endl;
+            std::cout << "Button clicked! Searching for: " << searchBuffer << std::endl;
         }
+
+        
     }
 
     ImGui::End();
@@ -124,6 +134,43 @@ wchar_t* convertCharArrayToLPCWSTR(const char* charArray)
     MultiByteToWideChar(CP_ACP, 0, charArray, -1, wString, 4096);
     return wString;
 }
+
+void assetwindow::DisplaySubFolders(asset_folders& folder)
+{
+    for (unsigned int i = 0; i < folder.subFolders.size(); i++)
+    {
+        if (ImGui::TreeNode((folder.subFolders[i].name + "##" + std::to_string(i)).c_str()))
+        {
+            ImGui::Text("Folder Name: %s", folder.subFolders[i].name.c_str());
+
+            // Right-click on a sub-folder to show options
+            if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+                ImGui::OpenPopup("SubFolderContextMenu");
+
+            
+            if (ImGui::BeginPopup("SubFolderContextMenu"))
+            {
+                // Add sub-folder option
+                if (ImGui::MenuItem("Add Sub-Folder"))
+                {
+                    
+                    
+                    std::string newSubFolderName = "New Sub-Folder"; // Replace with user input
+                    folder.subFolders[i].subFolders.push_back(asset_folders(newSubFolderName));
+                }
+
+                ImGui::EndPopup();
+            }
+
+            
+            DisplaySubFolders(folder.subFolders[i]);
+
+            ImGui::TreePop();
+        }
+    }
+}
+
+
 assetwindow::~assetwindow()
 {
 
@@ -131,40 +178,3 @@ assetwindow::~assetwindow()
 
 
 
-
-
-
-
-
-
-
-
-/*
-std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audios"), asset_folders("Scripts") };
-
-
-assetwindow::assetwindow()
-{
-    unsigned int fSize = folders.size();
-
-    if (ImGui::Begin("Asset Window"))
-    {
-        // Tree node to display folder information
-        for (unsigned int i = 0; i < fSize; i++)
-        {
-            if (ImGui::TreeNode((folders[i].name + "##" + std::to_string(i)).c_str()))
-            {
-                ImGui::Text("Folder Name: %s", folders[i].name.c_str());
-                ImGui::TreePop();
-            }
-        }
-
-        // Interactable box
-        if (ImGui::Button("Search"))
-        {
-            std::cout << "Button clicked!" << std::endl;
-        }
-
-        ImGui::End();
-    }
-}*/

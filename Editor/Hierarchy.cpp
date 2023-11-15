@@ -43,8 +43,8 @@ namespace Editor {
 				LoadIntoHierarchy(n, base_flags, markedForRemoval);
 			}
 			// Maya needs to fix this - crashes when object list empty
-			//if (markedForRemoval != objectManager.GetObjects().end())
-			//	objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
+			if (markedForRemoval != objectManager.GetObjects().end())
+				objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
 		}
 		ImGui::End();
 	}
@@ -96,6 +96,7 @@ namespace Editor {
 				}
 			}
 		}
+
 		//if there are no children load a text node
 		else {
 			ImGui::Selectable(objectManager.GetObjects()[n]->name.c_str(), n);
@@ -103,8 +104,13 @@ namespace Editor {
 			if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 			{
 				ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
+
 				if (ImGui::Button("Remove Object"))
 					markedForRemoval = objectManager.GetObjects().begin() + n;
+
+				if (ImGui::Button("Add New Child"))
+					objectManager.GetObjects()[n]->SetChild(new Runtime::GameObject(&objectManager));
+
 				ImGui::EndPopup();
 			}
 			ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup

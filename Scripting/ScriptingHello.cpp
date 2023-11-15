@@ -210,6 +210,7 @@ string objectScript =
 
 void Scripting::ScriptComponent::Start() {
 	//get a unique object name from the game object...
+	objectName = owner->name;
 	string scriptWithObjectName = objectName + " = " + scriptText + "\n";
 	ExecuteLuaCode(scriptWithObjectName);
 	// make sure each script table has a _name member

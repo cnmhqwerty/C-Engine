@@ -12,7 +12,7 @@ namespace Scripting
 	class ScriptComponent : public Runtime::Component
 	{
 	public:
-		ScriptComponent(const std::string& fileName, const std::string& objectName) : Component(), scriptText(scriptText), objectName(objectName) 
+		ScriptComponent(const std::string& fileName) : Component(), scriptText(scriptText) 
 		{
 			std::ifstream in_file(fileName);
 			if (in_file.is_open())

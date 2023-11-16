@@ -1,8 +1,10 @@
 #include "stdafx.h"
 #include <iostream>
 #include <sstream>
+#include <regex>
 #include "../Runtime/HierachyManager.h"
 #include "scripting.h"
+
 extern "C"
 {
 #include "lua.h"
@@ -17,6 +19,27 @@ lua_State* luaState;
 // globals
 Runtime::HierachyManager* scene;
 Input::Input* input;
+
+std::map<std::string, std::string>
+ExtractScriptVariables(const std::string& script) {
+	std::map<std::string, std::string> variables;
+
+	std::regex pattern("-- var:\\s*(\\w+)\\s*(\\w+)");
+	std::smatch match;
+
+	auto lines = std::sregex_iterator(script.begin(), script.end(), pattern);
+	auto end = std::sregex_iterator();
+
+	for (auto it = lines; it != end; ++it) {
+		std::smatch match = *it;
+		if (match.size() == 3) {
+			std::string varName = match[1];
+			std::string varType = match[2];
+			variables[varName] = varType;
+		}
+	}
+	return variables;
+}
 
 void InitLua()
 {
@@ -177,6 +200,45 @@ void BindFunction(lua_CFunction func, const string& luaName)
 	lua_setglobal(luaState, luaName.c_str());
 }
 
+void SetVariableInScript(const std::string& varName, const std::string& value) {
+	lua_getglobal(luaState, varName.c_str());
+	lua_pushstring(luaState, value.c_str());
+	lua_setglobal(luaState, varName.c_str());
+}
+
+
+void SetVariableInScript(const std::string& varName, double value) {
+	lua_getglobal(luaState, varName.c_str());
+	lua_pushnumber(luaState, value);
+	lua_setglobal(luaState, varName.c_str());
+}
+
+void SetVariableInScript(const std::string& varName, bool value) {
+	lua_getglobal(luaState, varName.c_str());
+	lua_pushboolean(luaState, value);
+	lua_setglobal(luaState, varName.c_str());
+}
+
+std::map<std::string, std::string> GetVariables() {
+	std::map<std::string, std::string> variables;
+
+	lua_pushglobaltable(luaState);
+	lua_pushnil(luaState); 
+
+	while (lua_next(luaState, -2) != 0) {
+		const char* varName = lua_tostring(luaState, -2);
+		const char* varType = lua_typename(luaState, lua_type(luaState, -1));
+
+		variables[varName] = varType;
+
+		lua_pop(luaState, 1);
+	}
+
+	lua_pop(luaState, 1);
+
+	return variables;
+}
+
 // a sample script. you would load this from a file, rather than have in in the code.
 // it is stored as a single string with newlines. The approach I have taken here (not the only
 // possible approach) is to make a script a lua table, and for functions in the script 
@@ -212,9 +274,26 @@ void Scripting::ScriptComponent::Start() {
 	//get a unique object name from the game object...
 	objectName = owner->name;
 	string scriptWithObjectName = objectName + " = " + scriptText + "\n";
+
+	std::map<std::string, std::string> variables = ExtractScriptVariables(scriptText);
+	for (const auto& entry : variables) {
+		const std::string& varName = entry.first;
+		const std::string& varType = entry.second;
+
+		if (varType == "string") {
+			SetVariableInScript(varName, std::string()); // a default value for string variables
+		}
+		else if (varType == "number") {
+			SetVariableInScript(varName, 0.0); // a default value for number variables
+		}
+		else if (varType == "bool") {
+			SetVariableInScript(varName, false); // a default value for bool variables
+		}
+	}
+
 	ExecuteLuaCode(scriptWithObjectName);
 	// make sure each script table has a _name member
-	ExecuteLuaCode(objectName+"._name = \""+objectName+"\"");
+	ExecuteLuaCode(objectName + "._name = \"" + objectName + "\"");
 	ExecuteLuaCode(objectName + ":Start()");
 }
 
@@ -224,7 +303,7 @@ void Scripting::ScriptComponent::Update(float deltaTime) {
 	ExecuteLuaCode(ss.str());
 }
 
-void Scripting::InitScripting(Runtime::HierachyManager *hm, Input::Input* inp )
+void Scripting::InitScripting(Runtime::HierachyManager* hm, Input::Input* inp)
 {
 	scene = hm;
 	InitLua();   // start the VM    
@@ -244,7 +323,7 @@ namespace Scripting
 		/*
 		// a quick demo of using embedded Lua
 
-		InitLua();   // start the VM    
+		InitLua();   // start the VM
 
 		objectManager.AddObject("MyObject");
 		ScriptComponent scriptComponent(objectScript, "MyObject");

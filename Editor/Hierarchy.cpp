@@ -60,7 +60,7 @@ namespace Editor {
 
 	void Hierarchy::LoadIntoHierarchy(int n, Runtime::GameObject* obj, ImGuiTreeNodeFlags base_flags, std::vector<Runtime::GameObject*>::iterator markedForRemoval) {
 		static int selection_mask = (1 << 2);
-		int node_clicked = -1;
+		Runtime::GameObject* node_clicked;
 		bool hasChildren = !obj->children.empty();
 		// Disable the default "open on single-click behavior" + set Selected flag according to our selection.
 		// To alter selection we use IsItemClicked() && !IsItemToggledOpen(), so clicking on an arrow doesn't alter selection.
@@ -73,8 +73,10 @@ namespace Editor {
 				node_flags |= ImGuiTreeNodeFlags_Selected;//allows for right click popup box
 			bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, obj->name.c_str(), n);//actually adds the node
 
-			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen() && hasChildren)
-				node_clicked = n; //opens node children
+			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
+				node_clicked = obj; //opens node
+				cout << node_clicked->name.c_str() << endl;
+			}
 
 			if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 			{
@@ -100,7 +102,7 @@ namespace Editor {
 					LoadIntoHierarchy(i, obj->children[i], base_flags, markedForRemoval);
 					//cout << obj->children[i]->name.c_str() << endl;
 				}
-				
+
 				ImGui::TreePop();
 			}
 		}
@@ -108,22 +110,26 @@ namespace Editor {
 		//if there are no children load a leaf node
 		else {
 			node_flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen; // ImGuiTreeNodeFlags_Bullet
-
+			const bool is_selected = (selection_mask & (1 << n) != 0);
+			if (is_selected)
+				node_flags |= ImGuiTreeNodeFlags_Selected; //allows for right click popup box
 			bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, obj->name.c_str(), n);
 
-			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen())
-				node_clicked = n;
-			
+			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
+				node_clicked = obj; //opens node
+				cout << node_clicked->name.c_str() << endl;
+			}
+
 			if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 			{
-				ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
+				ImGui::Text("This a popup for \"%s\"!", obj->name.c_str());
 
 				if (ImGui::Button("Remove Object")) {
 					//markedForRemoval = objectManager.GetObjects().begin() + n;
 				}
 
 				if (ImGui::Button("Add New Child")) {
-					objectManager.GetObjects()[n]->SetChild(new Runtime::GameObject(&objectManager));
+					obj->SetChild(new Runtime::GameObject(&objectManager));
 				}
 
 				ImGui::EndPopup();

@@ -54,28 +54,8 @@ namespace Graphics
 		{
 			SDL_RenderClear(renderer);
 		}
-		void save_texture(const char* file_name, SDL_Renderer* renderer, SDL_Texture* texture);
-		SDL_Texture* clipTexture(SDL_Rect rect, SDL_Renderer* renderer, SDL_Texture* source);
-
-		int main(int argc, const char* argv[])
-		{
-
-			SDL_Init(SDL_INIT_VIDEO);
-
-			IMG_Init(IMG_INIT_PNG);
-			SDL_Surface* surface = IMG_Load("test.png");
-			SDL_Renderer* renderer = SDL_CreateSoftwareRenderer(surface);
-
-			SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
-			SDL_Rect frame_rect = { 189, 243,115, 50 };
-			SDL_Texture* tex_clip = clipTexture(frame_rect, renderer, texture);
-
-			save_texture("test1.png", renderer, tex_clip);
-
-			SDL_FreeSurface(surface);
-
-			return 0;
-		}
+		
+		
 
 		// return a new texture that is a part of the original texture.
 

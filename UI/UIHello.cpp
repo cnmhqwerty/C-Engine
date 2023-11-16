@@ -1,4 +1,4 @@
-#include "stdafx.h"\
+#include "stdafx.h"
 #include <iostream>
 #define SDL_MAIN_HANDLED
 #include "SDL.h"
@@ -18,29 +18,32 @@ namespace UI
 		std::cout << "\n";
 
 
-		int x;
+		int FontChoice;
 		std::cout << "(1) Pixel,(2) Cheese: ";
-		std::cin >> x;
+		std::cin >> FontChoice;
 
-		int y;
+		int ColourChoice;
 		std::cout << "(1) White,(2) Red,(3) Green,(4) Blue: ";
-		std::cin >> y;
+		std::cin >> ColourChoice;
 
+		int AnchorChoice;
+		std::cout << "(1)Top Left,(2)Top Right,(3)Bottom Left,(4)Bottom Right: ";
+		std::cin >> AnchorChoice;
 		bool quit = false;
 
-		Graphics::Graphics *graphics = new Graphics::Graphics(1024,768);
+		Graphics::Graphics *graphics = new Graphics::Graphics(1910,200);
 		//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
 		// this is the color in rgb format,
 		// maxing out all would give you the color white,
 		// and it will be your text's color
 		SDL_Color Colour = { 0, 0, 0 };
-		if (y == 1) {
+		if (ColourChoice == 1) {
 			Colour = { 255, 255, 255 };
 		}
-		else if (y == 2) {
+		else if (ColourChoice == 2) {
 			Colour = { 255, 0, 0 };
 		}
-		else if (y == 3) {
+		else if (ColourChoice == 3) {
 			Colour = { 0, 255, 0 };
 		}
 		else {
@@ -64,7 +67,7 @@ namespace UI
 		*/
 
 		SDL_Surface* surfaceMessage = nullptr;
-		if (x == 1) 
+		if (FontChoice == 1) 
 		{
 			surfaceMessage = TTF_RenderText_Solid(font, "AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz123456789", Colour);
 		}
@@ -84,16 +87,30 @@ namespace UI
 			SDL_GetWindowSize(graphics->GetWindow(), &max_width, &max_height);
 
 
-
 			SDL_Rect Message_rect; //create a rect
 			Message_rect.w = 1915; // controls the width of the rect
 			Message_rect.h = 100; // controls the height of the rect
-			SDL_Point topLeft = { 0,0 }; //anchors to top left
-			SDL_Point topRight = { max_width,Message_rect.h };//anchors to top right
-			SDL_Point bottomLeft = { Message_rect.w,max_height };//anchors to bottom left
-			SDL_Point bottomRight = { max_width,max_height };// anchors to bottom right
-			Message_rect.x = topRight.x - Message_rect.w;  //controls the rect's x coordinate 
-			Message_rect.y = topRight.y - Message_rect.h;  // controls the rect's y coordinte
+			//SDL_Point topLeft = { 0,0 }; //anchors to top left
+			//SDL_Point topRight = { max_width,Message_rect.h };//anchors to top right
+			//SDL_Point bottomLeft = { Message_rect.w,max_height };//anchors to bottom left
+			//SDL_Point bottomRight = { max_width,max_height };// anchors to bottom right
+
+			SDL_Point anchor = { 0 };
+			if (AnchorChoice == 1) {
+				anchor = { Message_rect.w,Message_rect.h }; //anchors to top left
+			}
+			else if (AnchorChoice == 2) {
+				anchor = { max_width,Message_rect.h };//anchors to top right
+			}
+			else if (AnchorChoice == 3) {
+				anchor = { Message_rect.w,max_height };//anchors to bottom left
+			}
+			else {
+				anchor = { max_width,max_height };// anchors to bottom right
+			}
+
+			Message_rect.x = anchor.x - Message_rect.w;  //controls the rect's x coordinate 
+			Message_rect.y = anchor.y - Message_rect.h;  // controls the rect's y coordinte
 
 			// (0,0) is on the top left of the window/screen,
 			// think a rect as the text's box,

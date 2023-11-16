@@ -11,9 +11,9 @@ namespace UI
 	void UIHello()
 	{
 		std::cout << "hello from UI" << std::endl;
-		Graphics::InitGraphics();
+		Graphics::Graphics *graphics = new Graphics::Graphics(1024,768);
 		TTF_Init();
-		TTF_Font* font = TTF_OpenFont("fonts\\MouldYCheese.ttf", 24);
+		TTF_Font* font = TTF_OpenFont("fonts\\MouldyCheese.ttf", 24);
 		TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
 		// this is the color in rgb format,
 		// maxing out all would give you the color white,
@@ -38,15 +38,15 @@ namespace UI
 			TTF_STYLE_STRIKETHROUGH
 			Have the text stroken through
 		*/
-		SDL_Surface* surfaceMessage = TTF_RenderText_Solid(font, "gay rights", Green);
+		SDL_Surface* surfaceMessage = TTF_RenderText_Solid(font, "gay rights", White);
 		// as TTF_RenderText_Solid could only be used on
 			// SDL_Surface then you have to create the surface first
 		// now you can convert it into a texture
-		SDL_Texture* Message = SDL_CreateTextureFromSurface(Graphics::GetRenderer(), surfaceMessage);
+		SDL_Texture* Message = SDL_CreateTextureFromSurface(graphics->GetRenderer(), surfaceMessage);
 
 		while (1)
 		{
-			Graphics::StartRender();
+			graphics->StartRender();
 
 			SDL_Rect Message_rect; //create a rect
 			Message_rect.x = 0;  //controls the rect's x coordinate 
@@ -65,9 +65,9 @@ namespace UI
 			// the crop size (you can ignore this if you don't want
 			// to dabble with cropping), and the rect which is the size
 			// and coordinate of your texture
-			SDL_RenderCopy(Graphics::GetRenderer(), Message, NULL, &Message_rect);
+			SDL_RenderCopy(graphics->GetRenderer(), Message, NULL, &Message_rect);
 
-			Graphics::EndRender();
+			graphics->FinishRender();
 		}
 		// Don't forget to free your surface and texture
 		SDL_FreeSurface(surfaceMessage);

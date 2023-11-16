@@ -30,7 +30,7 @@ namespace Graphics
 			windowW = w;
 			windowH = h;
 		}
-
+		SDL_Renderer* GetRenderer() { return renderer; }
 		void AddSheet(const char* FileName, bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
 			if (IsSpriteSheet) {
 				sheetmanager->addspritesheet(FileName);

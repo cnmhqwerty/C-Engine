@@ -33,11 +33,13 @@ int main(int argc, char* argv[])
 
 	std::cout << "hello, world\n my name Thomas The snacc engine\n Gis a quid";
 
+
 #ifdef _ENGINE_TEST
 	// engine test configuration
 	//Audio::AudioMain();
-	//UI::UIHello();
+	UI::UIHello();
 	Graphics::GraphicsHello();
+	//UI::UIHello();
 
 #elif _ENGINE
 	// engine configuration

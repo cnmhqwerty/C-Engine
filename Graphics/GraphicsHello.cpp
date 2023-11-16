@@ -1,4 +1,5 @@
 #include "stdafx.h"
+
 #include "SheetManager.h"
 #include <iostream>
 #include <fstream>
@@ -9,10 +10,6 @@
 #include "graphics.h"
 // placeholder file with a single function which says hello
 
-//refactor 
-//make a class for graphics to start and finish render 
-//draw sprite function - takes in height width filepath
-//communicates with sheetmanager
 
 namespace Graphics
 {
@@ -160,6 +157,7 @@ namespace Graphics
 		SDL_Quit();
 	}
 	*/
+
 	void GraphicsHello()
 	{
 		Graphics* pGraphics = new Graphics(800, 600);

@@ -8,29 +8,27 @@
 
 namespace Runtime
 {
+	class HierachyManager;
 	class GameObject
 	{
+	private:
+		HierachyManager* owner;
+		GameObject* parent;
 	public:
 		std::string name;
 		std::string tag;
 
 		std::vector<GameObject*> children;
 
-		GameObject();
-		GameObject(string name);
+		GameObject(HierachyManager* owner);
+		GameObject(string name, HierachyManager* owner);
 		void ChangeName(string name);
-		~GameObject()
-		{
-			set<string>::iterator previousName = usedNames.find(this->name);
-			usedNames.erase(previousName);
-		}
-
-
+		~GameObject();
 	private:
-		GameObject* parent;
+		
 
 		std::vector<Component*> components;
-		static std::set<string> usedNames;
+		//static std::set<string> usedNames;
 
 		int seperateNumberFromString(string& name)
 		{

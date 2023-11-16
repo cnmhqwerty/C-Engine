@@ -56,12 +56,6 @@ namespace Editor
                 ImGui::EndPopup();
             }
 
-            // Text next to the search box
-            ImGui::InputText("Search", searchBuffer, sizeof(searchBuffer));
-
-            // Check if mouse is on the search box. Then check if right button is clicked. If it has, open context menu.  
-            if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
-                ImGui::OpenPopup("SearchBarContextMenu");
 
             ImGui::Checkbox("Mute", &values.isMuted);
             ImGui::Checkbox("Loop", &values.isLooped);

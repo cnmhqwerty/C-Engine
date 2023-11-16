@@ -5,7 +5,7 @@
 // this file should stay small, just a skeleton to manage the different entry points and no actual functionality
 //
 #include <iostream>
-//#include "audio.h"
+#include "audio.h"
 #include "editor.h"
 #include "graphics.h"
 #include "input.h"
@@ -37,10 +37,10 @@ int main(int argc, char* argv[])
 #ifdef _ENGINE_TEST
 	// engine test configuration
 
-	//Audio::AudioMain();
+	Audio::AudioMain();
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
-	Input::InputMain();
+	//Input::InputMain();
   
   // Runtime call
 	//Runtime::RuntimeHello();

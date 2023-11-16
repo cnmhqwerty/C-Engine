@@ -7,6 +7,7 @@ namespace Editor{
 	public:
 		void DisplayEditColors();
 		void SyncColors(int optionID);
+		void ResetDefaultColors(int optionID);
 		ImVec4 barColor;
 		ImVec4 windowBgColor;
 		ImVec4 textColor;

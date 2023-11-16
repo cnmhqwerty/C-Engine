@@ -19,6 +19,7 @@ void Editor::EditColors::DisplayEditColors() {
         SyncColors(0);
         SyncColors(1);
         SyncColors(2);
+
     }
 
     static bool alpha_preview = true;
@@ -42,8 +43,13 @@ void Editor::EditColors::DisplayEditColors() {
     ImGui::ColorPicker4("Window Bar Colour", (float*)&barColor, flags, ref_color ? &ref_color_v.x : NULL);
     ImGui::SameLine();
     if (ImGui::Button("Save##saveColor000")) {
-        //std::cout << barColor.w << std::endl;
         WriteToColors(0, barColor);
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("ResetTo Default##resetColor000")) {
+        ResetDefaultColors(0);
+        SyncColors(0);
+        std::cout << "STEEV" << std::endl;
     }
 
     ImGui::SetNextItemWidth(w);
@@ -52,6 +58,11 @@ void Editor::EditColors::DisplayEditColors() {
     if (ImGui::Button("Save##saveColor001")) {
         WriteToColors(1, windowBgColor);
     }
+    ImGui::SameLine();
+    if (ImGui::Button("Reset To Default##resetColor001")) {
+        ResetDefaultColors(1);
+        SyncColors(1);
+    }
 
     ImGui::SetNextItemWidth(w);
     ImGui::ColorPicker4("Text Colour", (float*)&textColor, flags, ref_color ? &ref_color_v.x : NULL);
@@ -59,16 +70,16 @@ void Editor::EditColors::DisplayEditColors() {
     if (ImGui::Button("Save##saveColor002")) {
         WriteToColors(2, textColor);
     }
-
-    //ImGui::ColorEdit4("##windowBgColor", (float*)&windowBgColor, flags);
-    //ImGui::ColorEdit4("##textColor", (float*)&textColor, flags);
-
+    ImGui::SameLine();
+    if (ImGui::Button("Reset To Default##resetColor002")) {
+        ResetDefaultColors(2);
+        SyncColors(2);
+    }
 
 }
 
 
 void Editor::EditColors::WriteToColors(int optionID, ImVec4 updatedColor) {
-
     std::ifstream inputFile("colors.txt");
     std::string updatedColorContent;
     std::string content;
@@ -118,7 +129,7 @@ void Editor::EditColors::SyncColors(int optionID) {
     std::string contentFull;
     inputFile >> contentFull;
 
-    if (inputFile) {
+    if (inputFile.is_open()) {
 
         if (contentFull.length() >= (optionID * 8) + 8) {
             std::string contentR = contentFull.substr(optionID * 42, 8); //ASSIGN FIRST 8 CHARACTERS
@@ -126,11 +137,11 @@ void Editor::EditColors::SyncColors(int optionID) {
             std::string contentB = contentFull.substr(optionID * 42 + 16, 8);
             std::string contentA = contentFull.substr(optionID * 42 + 24, 8);
 
-            std::cout << "CONTENT RED: " + contentR << std::endl;
-            std::cout << "CONTENT GREEN: " + contentG << std::endl;
-            std::cout << "CONTENT BLUE: " + contentB << std::endl;
-            std::cout << "CONTENT ALPHA: " + contentA << std::endl;
-            std::cout << "" << std::endl;
+            //std::cout << "CONTENT RED: " + contentR << std::endl;
+            //std::cout << "CONTENT GREEN: " + contentG << std::endl;
+            //std::cout << "CONTENT BLUE: " + contentB << std::endl;
+            //std::cout << "CONTENT ALPHA: " + contentA << std::endl;
+            //std::cout << "" << std::endl;
 
             switch (optionID) {
             case 0:
@@ -159,4 +170,34 @@ void Editor::EditColors::SyncColors(int optionID) {
     } else {
         std::cout << "CANT OPEN FILE" << std::endl;
     }
+}
+
+void Editor::EditColors::ResetDefaultColors(int optionID) {
+
+    std::ifstream inputFile("colorsDefault.txt");
+    std::string defaultContent;
+    std::string defaultContentFull;
+    if (inputFile.is_open()) {
+        
+        inputFile >> defaultContentFull;
+        defaultContent = defaultContentFull.substr(optionID * 42, 32);
+
+    }
+
+    std::ifstream readOutputFile("colors.txt");
+    std::string colorsContentFull;
+    if (readOutputFile.is_open()) {
+        readOutputFile >> colorsContentFull;
+    }
+
+    std::ofstream outputFile("colors.txt");
+    if (outputFile.is_open()) {
+
+        for (int i = 0; i < 32; i++) {
+            int start = optionID * 42;
+            colorsContentFull[start + i] = defaultContent[i];
+        }
+        outputFile << colorsContentFull;
+    }
+    SyncColors(optionID);
 }

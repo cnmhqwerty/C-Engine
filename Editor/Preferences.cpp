@@ -17,18 +17,27 @@ need to fix by putting it in constructor
 
 */
 
-bool isOpen = false;
+
+bool isOpen;
 Editor::EditShortcuts editShortcuts;
 Editor::EditColors editColors;
-//bool test = true;
-int a = 1;
 
 
+Editor::Preferences::Preferences() {
+
+    isOpen = false;
+    std::cout << "preferences constructor ..." << std::endl;
+    editColors.barColor = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+    editColors.windowBgColor = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+    editColors.textColor = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+    editColors.SyncColors(0);
+    editColors.SyncColors(1);
+    editColors.SyncColors(2);
+
+}
 
 void Editor::Preferences::TogglePreferences() {
-    editColors.barColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
-    editColors.windowBgColor = ImVec4(240.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
-    editColors.textColor = ImVec4(200.0f / 255.0f, 250.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
+
     printf("TOGGLE PREFERENCES CALLED");
     isOpen = !isOpen;
     input = 0;
@@ -39,14 +48,8 @@ void Editor::Preferences::TogglePreferences() {
 void Editor::Preferences::DisplayPreferences() {
 
 
-    //printf("%d", storedInput);
     if (isOpen) {
 
-
-        //ImGuiCol_Tex
-        //ImGuiCol_WindowBg
-
-        //ImVec4(1.0f, 0.0f, 0.0f, 1.0f)
         
         ImGui::PushStyleColor(ImGuiCol_Header, editColors.barColor); //put these in main (push and pop styles)
         ImGui::PushStyleColor(ImGuiCol_WindowBg, editColors.windowBgColor);
@@ -82,15 +85,6 @@ void Editor::Preferences::DisplayPreferences() {
         ImGui::PopStyleColor();
         ImGui::End();
 
-        /*
-        ImGui::Begin("Preferences", nullptr);
-        ImGui::SetNextWindowPos(ImVec2(ImGui::GetIO().DisplaySize.x -300, 200), ImGuiCond_Always, ImVec2(1.0f, 0.0f));
-        if (ImGui::Button("X", ImVec2(20, 20))) {
-            isOpen = false;
-        }
-        ImGui::Text("hi");
-        ImGui::End();
-        */
     }
     else {
         

@@ -36,5 +36,8 @@ namespace Editor
 		}
 
 		void InputVar();
+		int ReturnInt();
+		std::string ReturnString();
+		float ReturnFloat();
 	};
 }

@@ -87,6 +87,9 @@
     <ClInclude Include="EditPhysics.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="EditCheckboxes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EditorHello.cpp">
@@ -159,6 +162,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="EditPhysics.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EditCheckboxes.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

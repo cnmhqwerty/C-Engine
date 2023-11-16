@@ -29,3 +29,41 @@ void EditVariables::InputVar()
     }
 }
 
+int EditVariables::ReturnInt() 
+{
+    try
+    {
+        return atoi(storedInput);
+        throw (storedInput);
+    }
+    catch(char storedInput)
+    {
+        std::cout << "can't return, not a number" << std::endl;
+    }
+}
+
+std::string EditVariables::ReturnString()
+{
+    try
+    {
+        return storedInput;
+        throw (storedInput);
+    }
+    catch (char storedInput)
+    {
+        std::cout << "can't return, not a string" << std::endl;
+    }
+}
+
+float EditVariables::ReturnFloat()
+{
+    try
+    {
+        return atof(storedInput);
+        throw (storedInput);
+    }
+    catch (char storedInput)
+    {
+        std::cout << "can't return, not a float" << std::endl;
+    }
+}

@@ -16,22 +16,74 @@ namespace Runtime {
 			// Delete this function once fully working - USED FOR TESTING
 
 			// Create a file
-			std::fstream newFile(fileName);
+			std::fstream newFile(fileName, std::fstream::out);
 			newFile << "Object1[Component1{ComponentData1,ComponentData1}ChildObject1[Component2{ComponentData2,ComponentData2}]ChildObject2[Component3{ComponentData3,ComponentData3}]]\nObject2[Component1{ComponentData1,ComponentData1}ChildObject2-1[Component2{ComponentData2,ComponentData2}]ChildObject2-2[Component3{ComponentData3,ComponentData3}]]" << std::endl;
 			newFile.close();
 		}
 
-		static void Serialise() {
+	public:
+		static void Serialise(HierachyManager& hierarchy, string fileName) {
 			// Use std::ofstream - Writing to file
+
+			// Find / Create a file on the name
+			if (fileName == "") { fileName = "TTE_Project.txt"; }
+			std::ofstream file(fileName);
+			
+			// Delimiter
+			const char* delimiter = new char[6] { "[]{}," };
+
+			// Loop all objects within the Hierarchy
+			string currentLine = "";
+			for (int i = 0; i < hierarchy.GetObjects().size(); i++) {
+				// Serialise Object
+				currentLine.clear();
+				
+				// Pass in object (It will recurse through all its children and their components)
+				WriteObjectToLine(currentLine, *hierarchy.GetObjects()[i]);
+				file << currentLine << std::endl;
+			}
+		}
+	private:
+		static void WriteObjectToLine(string& currentLine, GameObject& currentObject) {
+			// Add child to line
+			currentLine += currentObject.name + "[";
+			// Add components of child to line
+			/* LOOP ALL COMPOENTS
+			*	For each component - Write name and loop its data (write data and seperate with ',' delimiter)
+			*/
+			for (int i = 0; i < 2; i++) {
+				currentLine += "ComponentName" + to_string(i) + "{";
+				// Add component data
+				currentLine += "ComponentData" + to_string(0) + ",";
+				currentLine += "ComponentData" + to_string(1);
+				// Close off component
+				currentLine += '}';
+			}
+
+			// Check if object has child (enter function if it does)
+			/* TEST / TEMP CODE :
+			* for (int chid = 0; child < childObj.children.count; chid++) {
+			*	ENTER FUNCTION WITH CHILD OBJECT
+			* }
+			*/
+			for (int i = 0; i < currentObject.GetChildren().size(); i++) {
+				// Enter function
+				WriteObjectToLine(currentLine, *currentObject.GetChildByIndex(i));
+			}
+			// Close off object with delimiter ']'
+			currentLine += ']';
+			return;
 		}
 
-		static void Deserialise(string fileName)
+	public:
+		static HierachyManager Deserialise(string fileName)
 		{
+			// Create Hierarchy
+			HierachyManager objectManager = HierachyManager();
 			// Create and open file
 			std::ifstream readonlyFile(fileName);
 			if (readonlyFile.is_open()) {
 				// Read over file
-				HierachyManager objectManager = HierachyManager(); // Create Hierarchy
 				const char* delimiter = new char[6] { "[]{}," }; // Create delimiter
 
 				string currentLine;
@@ -45,39 +97,7 @@ namespace Runtime {
 			
 			// Close file
 			readonlyFile.close();
-			return;
-
-			#pragma region Working / Old DESERIALISED CODE
-			Runtime::HierachyManager objectManager = Runtime::HierachyManager();
-			std::ifstream inputFile("objects.txt");
-			std::string contentIn;
-
-			std::cout << "\nDESERIALISE METHOD" << std::endl;
-
-			if (inputFile.is_open()) {
-				objectManager = Runtime::HierachyManager(); //empties current hierarchy
-				inputFile >> contentIn;
-				std::string delimiter = ", { } [ ]";
-				size_t pos = 0;
-				std::string token;
-				//need to find delimiters
-
-
-				while ((pos = contentIn.find("]") != std::string::npos)) { // loops file contents, separating by delimiter
-					token = contentIn.substr(0, pos); //makes substring for game object
-					std::cout << token << std::endl; //print string for first game object
-					contentIn.erase(0, pos + delimiter.length()); //remove gameobject from file input
-					std::cout << contentIn << std::endl; //prints whats left of folder input
-
-
-					//objectManager.AddObject(token);
-					//AddToHierarchy(token); //adds each object from file back to hierarchy
-				}
-				if (contentIn.length() > 0) { objectManager.AddObject(contentIn); /*AddToHierarchy(contentIn); */ }//adds last from file if it isnt empty
-				inputFile.close();
-			}
-			#pragma endregion
-
+			return objectManager;
 		}
 	private:
 		static bool ReadLine(const char* delimiter, HierachyManager& objectManager, GameObject* currentObject, string& const currentLine, size_t& currentIndex)

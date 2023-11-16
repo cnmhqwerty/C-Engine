@@ -66,6 +66,11 @@ void Runtime::GameObject::Update()
 	}
 }
 
+std::vector<Component*> Runtime::GameObject::GetComponents()
+{
+	return components;
+}
+
 void Runtime::GameObject::SetParent(GameObject* parent)
 {
 	this->parent = parent;

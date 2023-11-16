@@ -6,6 +6,7 @@ class Box2dComponent : public Runtime::Component
 public:
     TestComponent() : Component() {}
     
+	//Input
     float posX;
     float posY;
     bool dynamic;

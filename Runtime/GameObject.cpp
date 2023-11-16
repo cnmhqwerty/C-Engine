@@ -58,11 +58,11 @@ void Runtime::GameObject::Start()
 	}
 }
 
-void Runtime::GameObject::Update()
+void Runtime::GameObject::Update(float deltaTime)
 {
 	for (auto component : components)
 	{
-		component->Update();
+		component->Update(deltaTime);
 	}
 }
 

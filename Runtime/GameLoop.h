@@ -11,7 +11,6 @@ public:
 	GameLoop();
 	~GameLoop();
 	void RunLoop();
-
 private:
 	// Loop Functions
 	void HandleEvents();

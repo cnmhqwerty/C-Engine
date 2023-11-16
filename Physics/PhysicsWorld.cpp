@@ -5,6 +5,9 @@
 #include <b2_polygon_shape.h>
 #include <b2_fixture.h>
 #include <b2_circle_shape.h>
+#include <b2_contact.h>
+#include <b2_contact_manager.h>
+#include <b2_settings.h>
 
 namespace Physics
 {
@@ -73,30 +76,80 @@ namespace Physics
 		staticBody->CreateFixture(&myFixtureDef);		
 	}
 
-	void CreateShape(float posX, float posY, bool dynamic, float width, float height)
+	//void CreateShape(float posX, float posY, bool dynamic, float width, float height)
+	//{
+	//	//Body type
+	//	b2BodyDef myBodyDef;
+	//	myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
+	//	myBodyDef.position.Set(posX, posY);
+	//	myBodyDef.angle = 0;
+
+	//	b2Body* myBody = myWorld.CreateBody(&myBodyDef);
+
+	//	///Shape types
+	//	//Box
+	//	b2PolygonShape shapeBox;
+	//	shapeBox.SetAsBox(height, width);
+	//	//Circle
+	//	b2CircleShape shapeCircle;
+	//	shapeCircle.m_p.Set(0, 0);
+	//	shapeCircle.m_radius = width;
+
+	//	//Fixture
+	//	b2FixtureDef boxFixtureDef;
+	//	if (height == 0) boxFixtureDef.shape = &shapeCircle;
+	//	else boxFixtureDef.shape = &shapeBox;
+	//	boxFixtureDef.density = 1;
+	//	myBody->CreateFixture(&boxFixtureDef);
+	//}
+
+	class CreateShape
 	{
-		//Body type
-		b2BodyDef myBodyDef;
-		myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
-		myBodyDef.position.Set(posX, posY);
-		myBodyDef.angle = 0;
+	public:
+		//member variables
+		b2BodyDef myBodyDef;		
+		bool m_contacting;
 
-		b2Body* myBody = myWorld.CreateBody(&myBodyDef);
+	public:
+		CreateShape(float posX, float posY, bool dynamic, float width, float height)
+		{
+			m_contacting = false;
 
-		///Shape types
-		//Box
-		b2PolygonShape shapeBox;
-		shapeBox.SetAsBox(height, width);
-		//Circle
-		b2CircleShape shapeCircle;
-		shapeCircle.m_p.Set(0, 0);
-		shapeCircle.m_radius = width;
+			myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
+			myBodyDef.position.Set(posX, posY);
+			myBodyDef.angle = 0;
 
-		//Fixture
-		b2FixtureDef boxFixtureDef;
-		if (height == 0) boxFixtureDef.shape = &shapeCircle;
-		else boxFixtureDef.shape = &shapeBox;
-		boxFixtureDef.density = 1;
-		myBody->CreateFixture(&boxFixtureDef);
-	}
+			b2Body* myBody = myWorld.CreateBody(&myBodyDef);			
+
+		    //Shape types
+		    //Box
+			b2PolygonShape shapeBox;
+			shapeBox.SetAsBox(height, width);
+			//Circle
+			b2CircleShape shapeCircle;
+			shapeCircle.m_p.Set(0, 0);
+			shapeCircle.m_radius = width;
+
+			//Fixture
+			b2FixtureDef boxFixtureDef;
+			if (height == 0) boxFixtureDef.shape = &shapeCircle;
+			else boxFixtureDef.shape = &shapeBox;
+			boxFixtureDef.density = 1;
+			myBody->CreateFixture(&boxFixtureDef);	
+			
+			//myBody->SetUserData(this);
+		}
+		~CreateShape(){}	
+
+		void startContact() { m_contacting = true; }
+		void endContact() { m_contacting = false; }
+	};
+
+	class MyContactListener :public b2ContactListener
+	{
+		void BeginContact(b2Contact* contact)
+		{
+			//void* bodyUserData = contact->GetFixtureA()->GetBody()->GetUserData();
+		}
+	};
 }

@@ -1,9 +1,13 @@
 #include "stdafx.h"
 #include <iostream>
+#include <string>
 #define SDL_MAIN_HANDLED
 #include "SDL.h"
 #include "SDL_ttf.h"
 #include "../graphics/graphics.h"
+
+using namespace std;
+
 namespace UI
 {
 	SDL_Renderer* renderer = NULL;
@@ -15,27 +19,42 @@ namespace UI
 		TTF_Font* font = TTF_OpenFont("fonts\\Pixel Font.ttf", 24);
 		TTF_Font* font2 = TTF_OpenFont("fonts\\MouldyCheese.ttf", 24);
 
-		std::cout << "\n";
+		cout << "\n";
 
 
 		int FontChoice;
-		std::cout << "(1) Pixel,(2) Cheese: ";
-		std::cin >> FontChoice;
+		cout << "(1) Pixel,(2) Cheese: ";
+		cin >> FontChoice;
 
 		int ColourChoice;
-		std::cout << "(1) White,(2) Red,(3) Green,(4) Blue: ";
-		std::cin >> ColourChoice;
+		cout << "(1) White,(2) Red,(3) Green,(4) Blue: ";
+		cin >> ColourChoice;
 
 		int AnchorChoice;
-		std::cout << "(1)Top Left,(2)Top Right,(3)Bottom Left,(4)Bottom Right: ";
-		std::cin >> AnchorChoice;
+		cout << "(1)Top Left,(2)Top Right,(3)Bottom Left,(4)Bottom Right: ";
+		cin >> AnchorChoice;
+
+		int OffsetChoiceX;
+		cout << "Anchor X Offset? ";
+		cin >> OffsetChoiceX;
+
+		int OffsetChoiceY;
+		cout << "Anchor Y Offset? ";
+		cin >> OffsetChoiceY;
+
+		string textToDraw;
+
+		cout << "Text to display? ";
+		cin >> textToDraw;
+
 		bool quit = false;
 
-		Graphics::Graphics *graphics = new Graphics::Graphics(1910,200);
+		Graphics::Graphics *graphics = new Graphics::Graphics(1910,800);
 		//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
 		// this is the color in rgb format,
 		// maxing out all would give you the color white,
 		// and it will be your text's color
+
 		SDL_Color Colour = { 0, 0, 0 };
 		if (ColourChoice == 1) {
 			Colour = { 255, 255, 255 };
@@ -67,13 +86,15 @@ namespace UI
 		*/
 
 		SDL_Surface* surfaceMessage = nullptr;
+
 		if (FontChoice == 1) 
 		{
-			surfaceMessage = TTF_RenderText_Solid(font, "AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz123456789", Colour);
+			surfaceMessage = TTF_RenderText_Solid(font, textToDraw.c_str(), Colour);
 		}
 		else {
-			surfaceMessage = TTF_RenderText_Solid(font2, "AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz123456789", Colour);
+			surfaceMessage = TTF_RenderText_Solid(font2, textToDraw.c_str(), Colour);
 		}
+
 		// as TTF_RenderText_Solid could only be used on
 			// SDL_Surface then you have to create the surface first
 		// now you can convert it into a texture
@@ -109,8 +130,8 @@ namespace UI
 				anchor = { max_width,max_height };// anchors to bottom right
 			}
 
-			Message_rect.x = anchor.x - Message_rect.w;  //controls the rect's x coordinate 
-			Message_rect.y = anchor.y - Message_rect.h;  // controls the rect's y coordinte
+			Message_rect.x = (anchor.x-OffsetChoiceX) - Message_rect.w;  //controls the rect's x coordinate 
+			Message_rect.y = (anchor.y-OffsetChoiceY) - Message_rect.h;  // controls the rect's y coordinte
 
 			// (0,0) is on the top left of the window/screen,
 			// think a rect as the text's box,
@@ -123,6 +144,9 @@ namespace UI
 			// the crop size (you can ignore this if you don't want
 			// to dabble with cropping), and the rect which is the size
 			// and coordinate of your texture
+
+			
+
 			SDL_RenderCopy(graphics->GetRenderer(), Message, NULL, &Message_rect);
 
 			graphics->FinishRender();

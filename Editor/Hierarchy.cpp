@@ -13,14 +13,14 @@
 #include "imgui_impl_opengl3.h"
 #include <iostream>
 #include <fstream>
+#include <windows.h>
+#include <commdlg.h>
 
 namespace Editor {
 	//std::vector<Runtime::GameObject*> objects;
 	Runtime::HierachyManager objectManager = Runtime::HierachyManager();
 	/*std::vector<hierarchy_objects> objects;
 	std::vector<hierarchy_objects> tempObjects;*/
-
-
 
 	void Hierarchy::runHierarchy()
 	{
@@ -140,6 +140,28 @@ namespace Editor {
 			ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
 		}
 	}
+	
+	std::wstring getOpenFileName() {
+		OPENFILENAMEW ofn;
+		wchar_t szFileName[MAX_PATH] = { 0 };
+
+		ZeroMemory(&ofn, sizeof(ofn));
+		ofn.lStructSize = sizeof(ofn);
+		ofn.hwndOwner = NULL; // If you have a window, set its handle here
+		ofn.lpstrFilter = __TEXT("All\0*.*\0Text\0*.TXT\0");
+		ofn.lpstrFile = szFileName;
+		ofn.nMaxFile = sizeof(szFileName) / sizeof(*szFileName);
+		ofn.lpstrTitle = L"Select a File";
+		ofn.Flags = OFN_DONTADDTORECENT | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
+
+		if (GetOpenFileNameW(&ofn) == TRUE) {
+			// The selected file name is in szFileName as a wstring
+			return std::wstring(szFileName);
+		}
+
+		// Return an empty string if no file is selected
+		return L"";
+	}
 
 	void Hierarchy::save() {
 
@@ -183,7 +205,8 @@ namespace Editor {
 			if (contentIn.length() > 0) { objectManager.AddObject(contentIn); AddToHierarchy(contentIn); }//adds last from file if it isnt empty
 			inputFile.close();
 		}*/
-
-		objectManager = Runtime::FileManager::Deserialise("objects.txt");
+		std::wstring str = getOpenFileName();
+		wprintf(str.c_str());
+		objectManager = Runtime::FileManager::Deserialise(str);
 	}
 }

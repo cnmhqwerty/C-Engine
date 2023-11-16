@@ -76,7 +76,7 @@ namespace Runtime {
 		}
 
 	public:
-		static HierachyManager Deserialise(string fileName)
+		static HierachyManager Deserialise(wstring fileName)
 		{
 			// Create Hierarchy
 			HierachyManager objectManager = HierachyManager();

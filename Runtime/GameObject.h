@@ -82,6 +82,8 @@ namespace Runtime
 			return nullptr;
 		}
 
+		std::vector<Component*> GetComponents();
+
 		void SetParent(GameObject* parent);
 		GameObject* GetParent();
 		void SetChild(GameObject* child);

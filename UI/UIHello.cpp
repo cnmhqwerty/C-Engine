@@ -10,18 +10,37 @@ namespace UI
 	//int x, y;
 	void UIHello()
 	{
-		std::cout << "hello from UI" << std::endl;
-		Graphics::Graphics *graphics = new Graphics::Graphics(1024,768);
+
 		TTF_Init();
-		TTF_Font* font = TTF_OpenFont("fonts\\Pixel Millennium.ttf", 24);
+		TTF_Font* font = TTF_OpenFont("fonts\\Pixel Font.ttf", 24);
+		TTF_Font* font2 = TTF_OpenFont("fonts\\MouldyCheese.ttf", 24);
+		int x;
+		std::cout << "(1) Pixel,(2) Cheese: ";
+		std::cin >> x;
+
+		int y;
+		std::cout << "(1) White,(2) Red,(3) Green,(4) Blue: ";
+		std::cin >> y;
+
+
+		Graphics::Graphics *graphics = new Graphics::Graphics(1024,768);
 		//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
 		// this is the color in rgb format,
 		// maxing out all would give you the color white,
 		// and it will be your text's color
-		SDL_Color White = { 255, 255, 255 };
-		SDL_Color Red = { 255, 0, 0 };
-		SDL_Color Green = { 0, 255, 0 };
-		SDL_Color Blue = { 0, 0, 255 };
+		SDL_Color Colour = { 0, 0, 0 };
+		if (y == 1) {
+			Colour = { 255, 255, 255 };
+		}
+		else if (y == 2) {
+			Colour = { 255, 0, 0 };
+		}
+		else if (y == 3) {
+			Colour = { 0, 255, 0 };
+		}
+		else {
+			Colour = { 0, 0, 255 };
+		}
 		/*
 			TTF_STYLE_NORMAL
 			No application of a certain style
@@ -38,7 +57,15 @@ namespace UI
 			TTF_STYLE_STRIKETHROUGH
 			Have the text stroken through
 		*/
-		SDL_Surface* surfaceMessage = TTF_RenderText_Solid(font, "Hi Connor", White);
+
+		SDL_Surface* surfaceMessage = nullptr;
+		if (x == 1) 
+		{
+			surfaceMessage = TTF_RenderText_Solid(font, "AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz123456789", Colour);
+		}
+		else {
+			surfaceMessage = TTF_RenderText_Solid(font2, "AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz123456789", Colour);
+		}
 		// as TTF_RenderText_Solid could only be used on
 			// SDL_Surface then you have to create the surface first
 		// now you can convert it into a texture
@@ -51,7 +78,7 @@ namespace UI
 			SDL_Rect Message_rect; //create a rect
 			Message_rect.x = 0;  //controls the rect's x coordinate 
 			Message_rect.y = 0; // controls the rect's y coordinte
-			Message_rect.w = 600; // controls the width of the rect
+			Message_rect.w = 1915; // controls the width of the rect
 			Message_rect.h = 100; // controls the height of the rect
 
 			// (0,0) is on the top left of the window/screen,

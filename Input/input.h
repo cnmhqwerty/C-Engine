@@ -6,27 +6,25 @@ namespace Input
 }
 
 
-/*#include <SDL.h>
+#include <SDL.h>
 #include "SDL_keyboard.h"
 #include "SDL_keycode.h"
 #include "stdafx.h"
 #include "stdafx.h"
 
-/*
+
 #include "FileManager.h"
 #include "SaveFormat.h"
 
-/*
+
 #include "SDL.h"
 #include "SDL_keyboard.h"
-@@ -32,4 +36,45 @@ namespace Input
->>>>>>> Stashed changes
-	void InputHello(); // placeholder
-}
-*/
 
 
-/*#include <cinttypes>
+
+
+
+#include <cinttypes>
 
 namespace Input
 {
@@ -65,4 +63,4 @@ namespace Input
 		}
 
 	};
-};*/
+};

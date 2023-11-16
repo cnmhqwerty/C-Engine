@@ -1,32 +1,203 @@
 #include "EditColors.h"
+#include <fstream>
+#include <iostream>
+#include <string>
 
 static ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable | ImGuiTableFlags_ContextMenuInBody | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoHostExtendX;
 static ImVec4 barColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static ImVec4 windowBgColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
+static ImVec4 textColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
+static ImVec4 color3 = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static bool ref_color = false;
 static ImVec4 ref_color_v(1.0f, 0.0f, 1.0f, 0.5f);
 
+
 void Editor::EditColors::DisplayEditColors() {
 
-    if (ImGui::CollapsingHeader("COLOURS 1")) {
-    }
-    if (ImGui::CollapsingHeader("COLOURS 2")) {
-    }
+    ImGuiIO& io = ImGui::GetIO();
+    if (io.KeyCtrl) {
+        SyncColors(0);
+        SyncColors(1);
+        SyncColors(2);
 
+    }
 
     static bool alpha_preview = true;
     static bool alpha_half_preview = false;
     static bool drag_and_drop = true;
     static bool options_menu = true;
     static bool hdr = false;
+    static ImVec4 color_hsv(0.23f, 1.0f, 1.0f, 1.0f); // Stored as HSV!
 
     ImGuiColorEditFlags misc_flags = (hdr ? ImGuiColorEditFlags_HDR : 0) | (drag_and_drop ? 0 : ImGuiColorEditFlags_NoDragDrop) | (alpha_half_preview ? ImGuiColorEditFlags_AlphaPreviewHalf : (alpha_preview ? ImGuiColorEditFlags_AlphaPreview : 0)) | (options_menu ? 0 : ImGuiColorEditFlags_NoOptions);
-
+    //ImGuiColorEditFlags_DisplayRGB | ImGuiColorEditFlags_InputHSV | ImGuiColorEditFlags_Float
     ImGuiColorEditFlags flags = misc_flags;
     flags |= ImGuiColorEditFlags_AlphaBar;
-    flags |= ImGuiColorEditFlags_PickerHueBar;
+    //flags |= ImGuiColorEditFlags_PickerHueBar;
     flags |= ImGuiColorEditFlags_DisplayHex;
-    ImGui::ColorPicker4("Window Bar Colour", (float*)&barColor, flags, ref_color ? &ref_color_v.x : NULL);
-    ImGui::ColorPicker4("Window Background Colour", (float*)&windowBgColor, flags, ref_color ? &ref_color_v.x : NULL);
+    flags |= ImGuiColorEditFlags_PickerHueWheel;
 
+    float w = (ImGui::GetContentRegionAvail().x - ImGui::GetStyle().ItemSpacing.y) * 0.16f;
+
+    ImGui::SetNextItemWidth(w);
+    ImGui::ColorPicker4("Window Bar Colour", (float*)&barColor, flags, ref_color ? &ref_color_v.x : NULL);
+    ImGui::SameLine();
+    if (ImGui::Button("Save##saveColor000")) {
+        WriteToColors(0, barColor);
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("ResetTo Default##resetColor000")) {
+        ResetDefaultColors(0);
+        SyncColors(0);
+        std::cout << "STEEV" << std::endl;
+    }
+
+    ImGui::SetNextItemWidth(w);
+    ImGui::ColorPicker4("Window Background Colour", (float*)&windowBgColor, flags, ref_color ? &ref_color_v.x : NULL);
+    ImGui::SameLine();
+    if (ImGui::Button("Save##saveColor001")) {
+        WriteToColors(1, windowBgColor);
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Reset To Default##resetColor001")) {
+        ResetDefaultColors(1);
+        SyncColors(1);
+    }
+
+    ImGui::SetNextItemWidth(w);
+    ImGui::ColorPicker4("Text Colour", (float*)&textColor, flags, ref_color ? &ref_color_v.x : NULL);
+    ImGui::SameLine();
+    if (ImGui::Button("Save##saveColor002")) {
+        WriteToColors(2, textColor);
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Reset To Default##resetColor002")) {
+        ResetDefaultColors(2);
+        SyncColors(2);
+    }
+
+}
+
+
+void Editor::EditColors::WriteToColors(int optionID, ImVec4 updatedColor) {
+    std::ifstream inputFile("colors.txt");
+    std::string updatedColorContent;
+    std::string content;
+
+    if (inputFile.is_open()) {
+
+        inputFile >> content;
+        inputFile.close();
+
+    }
+
+    updatedColorContent = std::to_string(updatedColor.x) + std::to_string(updatedColor.y) + std::to_string(updatedColor.z) + std::to_string(updatedColor.w);
+    std::cout << updatedColorContent + "hi" << std::endl;
+
+    int start = optionID * 42;
+    if (content.length() < start + 32) {
+        content.resize(start + 32, ' ');  // Resize and fill with spaces if necessary
+    }
+
+    for (int i = 0; i < 32; i++) {
+        if (i < updatedColorContent.length()) {
+            content[start + i] = updatedColorContent[i];
+        }
+        else {
+            break;
+        }
+    }
+
+
+    std::cout << "Content: " + content << std::endl;
+
+    std::ofstream outputFile("colors.txt");
+    if (outputFile.is_open()) {
+
+        outputFile << content << std::endl;
+        outputFile.close();
+
+    }
+
+}
+
+
+
+
+void Editor::EditColors::SyncColors(int optionID) {
+    std::ifstream inputFile("colors.txt");
+    std::string contentFull;
+    inputFile >> contentFull;
+
+    if (inputFile.is_open()) {
+
+        if (contentFull.length() >= (optionID * 8) + 8) {
+            std::string contentR = contentFull.substr(optionID * 42, 8); //ASSIGN FIRST 8 CHARACTERS
+            std::string contentG = contentFull.substr(optionID * 42 + 8, 8);
+            std::string contentB = contentFull.substr(optionID * 42 + 16, 8);
+            std::string contentA = contentFull.substr(optionID * 42 + 24, 8);
+
+            //std::cout << "CONTENT RED: " + contentR << std::endl;
+            //std::cout << "CONTENT GREEN: " + contentG << std::endl;
+            //std::cout << "CONTENT BLUE: " + contentB << std::endl;
+            //std::cout << "CONTENT ALPHA: " + contentA << std::endl;
+            //std::cout << "" << std::endl;
+
+            switch (optionID) {
+            case 0:
+                barColor.x = std::stof(contentR);
+                barColor.y = std::stof(contentG);
+                barColor.z = std::stof(contentB);
+                barColor.w = std::stof(contentA);
+                break;
+
+            case 1:
+                windowBgColor.x = std::stof(contentR);
+                windowBgColor.y = std::stof(contentG);
+                windowBgColor.z = std::stof(contentB);
+                windowBgColor.w = std::stof(contentA);
+                break;
+
+            case 2:
+                textColor.x = std::stof(contentR);
+                textColor.y = std::stof(contentG);
+                textColor.z = std::stof(contentB);
+                textColor.w = std::stof(contentA);
+                break;
+
+            }
+        }
+    } else {
+        std::cout << "CANT OPEN FILE" << std::endl;
+    }
+}
+
+void Editor::EditColors::ResetDefaultColors(int optionID) {
+
+    std::ifstream inputFile("colorsDefault.txt");
+    std::string defaultContent;
+    std::string defaultContentFull;
+    if (inputFile.is_open()) {
+        
+        inputFile >> defaultContentFull;
+        defaultContent = defaultContentFull.substr(optionID * 42, 32);
+
+    }
+
+    std::ifstream readOutputFile("colors.txt");
+    std::string colorsContentFull;
+    if (readOutputFile.is_open()) {
+        readOutputFile >> colorsContentFull;
+    }
+
+    std::ofstream outputFile("colors.txt");
+    if (outputFile.is_open()) {
+
+        for (int i = 0; i < 32; i++) {
+            int start = optionID * 42;
+            colorsContentFull[start + i] = defaultContent[i];
+        }
+        outputFile << colorsContentFull;
+    }
+    SyncColors(optionID);
 }

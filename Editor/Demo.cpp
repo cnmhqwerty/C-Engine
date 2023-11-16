@@ -3,6 +3,7 @@
 #include "ShortcutHandler.h"
 #include "Preferences.h"
 #include "EditVariables.h"
+#include "EditColors.h"
 #include "Editor.h"
 #include "Commands.h"
 #include "Audio.h"
@@ -29,6 +30,7 @@ Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
 Editor::Hierarchy Editor::hierarchy;
+static EditColors editColorsInitial;
 
 Editor::stackTestWindow stackWind;
 Editor::checkTestWindow checkWind;
@@ -53,6 +55,7 @@ static void glfw_error_callback(int error, const char* description)
 // Main code
 void Editor::RunDemo()
 {
+
     glfwSetErrorCallback(glfw_error_callback);
     if (!glfwInit())
         return;
@@ -168,6 +171,9 @@ void Editor::RunDemo()
         menuBar.RenderMenuBar();
         shortcutHandler.ManageShortcuts();
         preferences.DisplayPreferences();
+        editColorsInitial.SyncColors(0);
+        editColorsInitial.SyncColors(1);
+        editColorsInitial.SyncColors(2);
 
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)
@@ -250,6 +256,8 @@ void Editor::RunDemo()
 
     glfwDestroyWindow(window);
     glfwTerminate();
+
+
 
     return;
 }

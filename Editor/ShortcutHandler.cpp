@@ -1,6 +1,5 @@
 #include "ShortcutHandler.h"
 #include "imgui.h"
-#include "Preferences.h"
 #include <fstream>
 #include <string>
 #include <map>

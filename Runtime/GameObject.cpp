@@ -10,6 +10,7 @@ Runtime::GameObject::GameObject(HierachyManager* owner)
 {
 	this->owner = owner;
 	ChangeName("Object");
+	components.push_back((Component*)new TransformComponent(0.0f, 0.0f));
 	parent = nullptr;
 }
 
@@ -17,6 +18,8 @@ Runtime::GameObject::GameObject(string name, HierachyManager* owner)
 {
 	this->owner = owner;
 	ChangeName(name);
+	components.push_back((Component*)new TransformComponent(0.0f, 0.0f));
+
 	parent = nullptr;
 }
 Runtime::GameObject::~GameObject()

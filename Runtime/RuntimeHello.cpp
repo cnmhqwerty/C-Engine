@@ -14,12 +14,17 @@ namespace Runtime
 {
 	void RuntimeHello()
 	{
+		HierachyManager* newH = new HierachyManager();
+		newH->AddObject("TESTONJ");
+
 		#pragma region File Manager
 		string fileName = "Project1.txt";
 		FileManager::CreateTemporaryScene(fileName);
 		FileManager::Deserialise(fileName);
 
 		#pragma endregion
+
+		newH->AddObject("SDasd");
 
 
 		#pragma region Event System

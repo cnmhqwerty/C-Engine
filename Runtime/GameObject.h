@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include "Component.h"
+#include "Transform.h"
 #include <set>
 
 namespace Runtime
@@ -26,7 +27,6 @@ namespace Runtime
 		~GameObject();
 	private:
 		
-
 		std::vector<Component*> components;
 		//static std::set<string> usedNames;
 

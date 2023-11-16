@@ -10,7 +10,6 @@ Runtime::GameObject::GameObject(HierachyManager* owner)
 {
 	this->owner = owner;
 	ChangeName("Object");
-	parent = nullptr;
 	Init();
 }
 
@@ -18,7 +17,6 @@ Runtime::GameObject::GameObject(string name, HierachyManager* owner)
 {
 	this->owner = owner;
 	ChangeName(name);
-	parent = nullptr;
 	Init();
 }
 Runtime::GameObject::~GameObject()
@@ -29,6 +27,7 @@ Runtime::GameObject::~GameObject()
 
 void Runtime::GameObject::Init()
 {
+	parent = nullptr;
 	// Create Transform component (Add to component list)
 	components.push_back((Component*)new TransformComponent(0.0f, 0.0f));
 }

@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 #include "Component.h"
-#include "Transform.h"
+#include "TransformComponent.h"
 #include <set>
 
 namespace Runtime

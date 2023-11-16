@@ -1,2 +1,0 @@
-Object1[Component1{ComponentData1,ComponentData1}ChildObject1[Component2{ComponentData2,ComponentData2}]ChildObject2[Component3{ComponentData3,ComponentData3}]]
-Object2[Component1{ComponentData1,ComponentData1}ChildObject2-1[Component2{ComponentData2,ComponentData2}]ChildObject2-2[Component3{ComponentData3,ComponentData3}]]

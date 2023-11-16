@@ -5,6 +5,9 @@
 #include "../Runtime/HierachyManager.h"
 #include "../Runtime/GameObject.h"
 
+// Component includes
+#include "TransformComponent.h"
+
 namespace Runtime {
 	struct FileManager {
 		FileManager();
@@ -85,9 +88,36 @@ namespace Runtime {
 			currentLine += ']';
 			return;
 		}
+		static bool IsDelimiter(char x)
+		{
+			return x == ',' || x == '[' || x == ']' || x == '{' || x == '}';
+		}
+
 		static bool ReadLine(const char* delimiter, HierachyManager& objectManager, GameObject* currentObject, string& const currentLine, size_t& currentIndex)
 		{
 			// Function will return 'true' when the end of the line is met (this will recurse back up)
+
+			// Tokeniser
+			std::vector<string> tokens;
+			int index = 0;
+			string currentToken = "";
+			while (index < currentLine.length()) {
+				// Check char is a delimiter
+
+				if (IsDelimiter(currentLine[index])) {
+					if (currentToken == "") { index++; continue; }
+					tokens.push_back(currentToken);
+					currentToken=string(1,currentLine[index]);
+					tokens.push_back(currentToken);
+					currentToken = "";
+				}
+				else {
+					// Add char to current token
+					currentToken += currentLine[index];
+				}
+				index++;
+			}
+			tokens.push_back("TEST");
 
 			// Check for end of line
 			if (currentIndex > currentLine.length()) { return true; }
@@ -161,6 +191,26 @@ namespace Runtime {
 				if (ReadLine(delimiter, objectManager, currentObject, currentLine, currentIndex)) { return true; }
 			}
 			return false;
+		}
+
+		static void CreateComponent(string componentName, const char* componentData[], GameObject& currentObject) {
+
+			/*
+			// Check for compoenent type
+			if (componentName == "TransformComponent") {
+				// Transform component is already assigned on object instantiation (So only assign data to component as it already exists)
+				TransformComponent* component = dynamic_cast<TransformComponent*>(currentObject.GetComponent<TransformComponent>());
+				if (component != nullptr) {
+					// Transform component has 2 types of data saved
+					component->yPos = atof(componentData[0]);
+					component->xPos = atof(componentData[1]);
+				}
+
+				std::cout << "CREATED TRANSFORM COMPONENT" << std::endl;
+				return;
+			}
+			*/
+
 		}
 	};
 }

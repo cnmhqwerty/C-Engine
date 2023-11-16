@@ -15,7 +15,7 @@ namespace Runtime
 	void RuntimeHello()
 	{
 		HierachyManager* newH = new HierachyManager();
-		newH->AddObject("TESTONJ");
+		newH->AddObject("TestObj");
 
 		#pragma region File Manager
 
@@ -30,11 +30,10 @@ namespace Runtime
 		tempHierarchy->AddObject("Obj4");
 		tempHierarchy->AddObject("Obj5");
 
-		FileManager::Serialise(*tempHierarchy, fileName);
+		//FileManager::Serialise(*tempHierarchy, fileName);
 
 
-		//string fileName = "Project1.txt";
-		//FileManager::Deserialise(fileName);
+		FileManager::Deserialise(fileName);
 
 		#pragma endregion
 

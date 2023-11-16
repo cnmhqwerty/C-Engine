@@ -7,8 +7,7 @@
 
 namespace Editor
 {
-
-    Audio::Audio()
+   Audio::Audio(AudioValues& values, EditVariables& inputBox)
     {
         if (ImGui::Begin("Audio Source"))
         {

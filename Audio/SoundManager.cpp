@@ -53,6 +53,11 @@ void SoundManager::SetPanning(int left, int right)
 	Mix_SetPanning(MIX_CHANNEL_POST, left, right);
 }
 
+void SoundManager::SetDistance(int distance) 
+{
+	Mix_SetDistance(MIX_CHANNEL_POST, distance);
+}
+
 
 /*
 * File types

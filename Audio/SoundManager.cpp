@@ -12,7 +12,7 @@ SoundManager::SoundManager()
 
 void SoundManager::SetVolume(int v) 
 {
-	Mix_VolumeMusic(20 + v);
+	Mix_Volume(MIX_CHANNEL_POST, (10 + v));
 
 }
 

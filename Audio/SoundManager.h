@@ -28,6 +28,8 @@ public:
 	void SetVolume(int v);
 	void Looping();
 	void SetPanning(int left, int right);
+	void SetDistance(int distance);
+	void SetPosition(int position);
 
 	void PlayMusic(std::string id);
 	void LoadMusic(std::string id, std::string source);

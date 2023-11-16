@@ -4,6 +4,7 @@
 
 #include "../Runtime/HierachyManager.h"
 #include "../Runtime/GameObject.h"
+#include "../Runtime/FileManager.h"
 
 
 #include <vector>
@@ -140,7 +141,7 @@ namespace Editor {
 
 	void Hierarchy::save() {
 
-		std::ofstream outputFile("objects.txt");
+		/*std::ofstream outputFile("objects.txt");
 		std::string contentOut;
 
 		//update characters
@@ -155,12 +156,12 @@ namespace Editor {
 		if (outputFile.is_open()) { //checks and opens if not open
 			outputFile << contentOut; //writes out to the file
 			outputFile.close();
-		}
-
+		}*/
+		Runtime::FileManager::Serialise(objectManager, "objects.txt");
 	}
 
 	void Hierarchy::open() {
-		std::ifstream inputFile("objects.txt");
+		/*std::ifstream inputFile("objects.txt");
 		std::string contentIn;
 
 		if (inputFile.is_open()) {
@@ -177,8 +178,10 @@ namespace Editor {
 				//objectManager.AddObject(token);
 				AddToHierarchy(token); //adds each object from file back to hierarchy
 			}
-			if (contentIn.length() > 0) { objectManager.AddObject(contentIn); /*AddToHierarchy(contentIn); */ }//adds last from file if it isnt empty
+			if (contentIn.length() > 0) { objectManager.AddObject(contentIn); AddToHierarchy(contentIn); }//adds last from file if it isnt empty
 			inputFile.close();
-		}
+		}*/
+
+		objectManager = Runtime::FileManager::Deserialise("objects.txt");
 	}
 }

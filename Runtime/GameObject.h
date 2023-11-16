@@ -25,8 +25,6 @@ namespace Runtime
 		void ChangeName(string name);
 		~GameObject();
 	private:
-		
-
 		std::vector<Component*> components;
 		//static std::set<string> usedNames;
 
@@ -81,6 +79,8 @@ namespace Runtime
 
 			return nullptr;
 		}
+
+		std::vector<Component*> GetComponents();
 
 		void SetParent(GameObject* parent);
 		GameObject* GetParent();

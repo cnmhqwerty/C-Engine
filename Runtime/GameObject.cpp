@@ -2,48 +2,53 @@
 #include "GameObject.h"
 #include "Component.h"
 #include <iostream>
-
+#include "HierachyManager.h"
 using namespace Runtime;
-std::set<string> Runtime::GameObject::usedNames;
+//std::set<string> Runtime::GameObject::usedNames;
 
-Runtime::GameObject::GameObject()
+Runtime::GameObject::GameObject(HierachyManager* owner)
 {
+	this->owner = owner;
 	ChangeName("Object");
 	parent = nullptr;
 }
 
-Runtime::GameObject::GameObject(string name)
+Runtime::GameObject::GameObject(string name, HierachyManager* owner)
 {
+	this->owner = owner;
 	ChangeName(name);
 	parent = nullptr;
+}
+Runtime::GameObject::~GameObject()
+{
+	set<string>::iterator previousName = owner->usedNames.find(this->name);
+	owner->usedNames.erase(previousName);
 }
 
 void Runtime::GameObject::ChangeName(string name)
 {
-	cout << "original: " << name << endl;
+	//cout << "original: " << name << endl;
 	if (this->name != "")
 	{
-		set<string>::iterator previousName = usedNames.find(this->name);
-		usedNames.erase(previousName);
+		set<string>::iterator previousName = owner->usedNames.find(this->name);
+		owner->usedNames.erase(previousName);
 	}
-	if (usedNames.find(name) != usedNames.end())
+	if (owner->usedNames.find(name) != owner->usedNames.end())
 	{
 		int number = seperateNumberFromString(name);
 		number++;
-		cout << number << endl;
+		//cout << number << endl;
 		name = name + std::to_string(number);
 		ChangeName(name);
 	}
 	else
 	{
-		cout << "new: " << name << endl << endl;
+		//cout << "new: " << name << endl << endl;
 		this->name = name;
-		usedNames.insert(this->name);
+		owner->usedNames.insert(this->name);
 	}
 	
 }
-
-
 
 void Runtime::GameObject::Start()
 {

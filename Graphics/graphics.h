@@ -21,8 +21,8 @@ namespace Graphics
 		void InitWindow(int Width, int Height)
 		{
 			SDL_Init(SDL_INIT_EVERYTHING);
-			window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, 0);
-			renderer = SDL_CreateRenderer(window, NULL, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+			window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
+			renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 			sheetmanager = new SheetManager(renderer);
 		}
 	public:
@@ -50,6 +50,7 @@ namespace Graphics
 			SDL_Quit();
 		}
 
+		SDL_Window* GetWindow() { return window;  }
 		void StartRender()
 		{
 			SDL_RenderClear(renderer);

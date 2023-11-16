@@ -32,6 +32,7 @@ int main(int argc, char* argv[])
 {
 
 	std::cout << "hello, world\n my name Thomas The snacc engine\n Gis a quid";
+	UI::UIHello();
 
 #ifdef _ENGINE_TEST
 	// engine test configuration

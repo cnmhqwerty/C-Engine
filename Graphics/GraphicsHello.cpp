@@ -1,4 +1,5 @@
 #include "stdafx.h"
+
 #include "SheetManager.h"
 #include <iostream>
 #include <fstream>
@@ -156,6 +157,7 @@ namespace Graphics
 		SDL_Quit();
 	}
 	*/
+
 	void GraphicsHello()
 	{
 		Graphics* pGraphics = new Graphics(800, 600);

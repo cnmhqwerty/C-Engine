@@ -3,8 +3,6 @@
 
 SheetManager::SheetManager(SDL_Renderer* renderer) : Renderer(renderer)
 {
-	int imgFlags = IMG_INIT_PNG;
-	IMG_Init(imgFlags);
 }
 
 SheetManager::~SheetManager()

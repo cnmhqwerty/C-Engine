@@ -13,7 +13,7 @@ namespace Runtime
 		Component() :owner(nullptr) {}
 
 		virtual void Start() = 0;
-		virtual void Update(float deltaTime) = 0;
+		virtual void Update() = 0;
 		void SetOwner(GameObject* owner)
 		{
 			this->owner = owner;
@@ -34,8 +34,8 @@ namespace Runtime
 	{
 	public:
 		TestComponent() : Component() {}
-		virtual void Start() override{}
-		virtual void Update(float deltaTime) override{}
+		void Start() {}
+		void Update() {}
 	};
 }
 

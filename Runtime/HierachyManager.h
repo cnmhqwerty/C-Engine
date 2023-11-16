@@ -21,8 +21,8 @@ namespace Runtime
 		GameObject* FindObject(string name);
 		void RemoveObject(string name);
 		void Start();
-		void Update(float deltaTime);
-		void DrawSprites();
+		void Update();
+
 		std::set<string> usedNames;
 	};
 }

@@ -1,7 +1,5 @@
 #include "stdafx.h"
 #include <iostream>
-#include "input.h"
-=======
 #include "Mouse.h"	
 #include "windows.h"
 #include "Tester.h"

@@ -20,7 +20,7 @@ namespace Input
 			Tester::end_render();
 			
 			std::cout << "x:" << Mouse::X() << "y:" << Mouse::Y() << std::endl;
-			std::cout << "Keyboard Input:" << Keyboard::
+			//std::cout << "Keyboard Input:" << Keyboard::
 				/*Mouse::Button(INPUT_MOUSE_LEFT),
 				Mouse::Button(INPUT_MOUSE_MIDDLE),
 				Mouse::Button(INPUT_MOUSE_RIGHT),

@@ -56,6 +56,7 @@ static void glfw_error_callback(int error, const char* description)
 void Editor::RunDemo()
 {
 
+
     glfwSetErrorCallback(glfw_error_callback);
     if (!glfwInit())
         return;
@@ -175,6 +176,20 @@ void Editor::RunDemo()
         editColorsInitial.SyncColors(1);
         editColorsInitial.SyncColors(2);
 
+        ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColor); //put these in main (push and pop styles)
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, editColorsInitial.windowBgColor);
+        ImGui::PushStyleColor(ImGuiCol_Text, editColorsInitial.textColor);
+        ImGui::PushStyleColor(ImGuiCol_Button, editColorsInitial.barColor);
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, editColorsInitial.buttonHoverColor);
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, editColorsInitial.buttonActiveColor);
+        ImGui::PushStyleColor(ImGuiCol_MenuBarBg, editColorsInitial.barColor);
+        ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColor);
+        ImGui::PushStyleColor(ImGuiCol_ScrollbarBg, editColorsInitial.barColorBackground);
+        ImGui::PushStyleColor(ImGuiCol_ScrollbarGrab, editColorsInitial.barColor);
+        ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabHovered, editColorsInitial.buttonHoverColor);
+        ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabActive, editColorsInitial.buttonActiveColor);
+        ImGui::PushStyleColor(ImGuiCol_TitleBg, editColorsInitial.barColor);
+
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)
             ImGui::ShowDemoWindow(&show_demo_window);
@@ -218,10 +233,27 @@ void Editor::RunDemo()
         checkWind.Window();
         //Editor::InputVar();
 
+
+
+
         //Audio
         hierarchy.runHierarchy();
         Audio::Audio(audioValues, *audioPriorityBox);
         assetwindow:assetwindow();
+
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
         
         // Rendering
         ImGui::Render();
@@ -245,6 +277,9 @@ void Editor::RunDemo()
 
         glfwSwapBuffers(window);
     }
+
+
+
 #ifdef __EMSCRIPTEN__
     EMSCRIPTEN_MAINLOOP_END;
 #endif

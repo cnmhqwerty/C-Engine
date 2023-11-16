@@ -8,9 +8,13 @@ namespace Editor{
 		void DisplayEditColors();
 		void SyncColors(int optionID);
 		void ResetDefaultColors(int optionID);
+		void UpdateAutomaticColors();
 		ImVec4 barColor;
 		ImVec4 windowBgColor;
 		ImVec4 textColor;
+		ImVec4 buttonHoverColor;
+		ImVec4 buttonActiveColor;
+		ImVec4 barColorBackground;
 
 		float red = 64.0f;
 		float green = 27;

@@ -22,6 +22,7 @@ void Editor::MenuBar::RenderMenuBar(){
     }
 }
 
+//each menu bar dropdown is its own function here:
 
 void Editor::MenuBar::FileDropdown() {
 

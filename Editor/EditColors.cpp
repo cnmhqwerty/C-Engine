@@ -7,12 +7,15 @@ static ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_Resizab
 static ImVec4 barColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static ImVec4 windowBgColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static ImVec4 textColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
+static ImVec4 buttonHoverColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
+static ImVec4 buttonActiveColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static ImVec4 color3 = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static bool ref_color = false;
 static ImVec4 ref_color_v(1.0f, 0.0f, 1.0f, 0.5f);
 
 
 void Editor::EditColors::DisplayEditColors() {
+    UpdateAutomaticColors();
 
     ImGuiIO& io = ImGui::GetIO();
     if (io.KeyCtrl) {
@@ -121,7 +124,77 @@ void Editor::EditColors::WriteToColors(int optionID, ImVec4 updatedColor) {
 
 }
 
+void Editor::EditColors::UpdateAutomaticColors() {
 
+    //BUTTON HOVER COLOR
+    if (barColor.x >= 0.5f) {
+        buttonHoverColor.x = (barColor.x - 0.2f);
+    }
+    else {
+        buttonHoverColor.x = (barColor.x + 0.2f);
+    }
+
+    if (barColor.y >= 0.5f) {
+        buttonHoverColor.y = (barColor.y - 0.2f);
+    }
+    else {
+        buttonHoverColor.y = (barColor.y + 0.2f);
+    }
+
+    if (barColor.z >= 0.5f) {
+        buttonHoverColor.z = (barColor.z - 0.2f);
+    }
+    else {
+        buttonHoverColor.z = (barColor.z + 0.2f);
+    }
+    buttonHoverColor.w = (1.0f);
+
+    //BUTTON ACTIVE COLOR
+    if (barColor.x >= 0.5f) {
+        buttonActiveColor.x = (barColor.x - 0.3f);
+    }
+    else {
+        buttonActiveColor.x = (barColor.x + 0.3f);
+    }
+
+    if (barColor.y >= 0.5f) {
+        buttonActiveColor.y = (barColor.y - 0.3f);
+    }
+    else {
+        buttonActiveColor.y = (barColor.y + 0.3f);
+    }
+
+    if (barColor.z >= 0.5f) {
+        buttonActiveColor.z = (barColor.z - 0.3f);
+    }
+    else {
+        buttonActiveColor.z = (barColor.z + 0.3f);
+    }
+    buttonActiveColor.w = (1.0f);
+
+    //BAR COLOR BACKGROUND
+    if (barColor.x >= 0.5f) {
+        barColorBackground.x = (barColor.x - 0.4f);
+    }
+    else {
+        barColorBackground.x = (barColor.x + 0.4f);
+    }
+
+    if (barColor.y >= 0.5f) {
+        barColorBackground.y = (barColor.y - 0.4f);
+    }
+    else {
+        barColorBackground.y = (barColor.y + 0.4f);
+    }
+
+    if (barColor.z >= 0.5f) {
+        barColorBackground.z = (barColor.z - 0.4f);
+    }
+    else {
+        barColorBackground.z = (barColor.z + 0.4f);
+    }
+    buttonActiveColor.w = (1.0f);
+}
 
 
 void Editor::EditColors::SyncColors(int optionID) {

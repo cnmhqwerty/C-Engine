@@ -78,6 +78,20 @@ namespace Graphics
 			currentImage = newImage;
 		}
 
+		void DrawSpriteFromSheet(const char* Sheetname, SDL_Rect* PosAndSize, SDL_Rect* SpritePosAndSize) {
+			SDL_Texture* txt{};
+			if (sheetmanager->getSheet(Sheetname, true)) {
+				txt = sheetmanager->getSheet(Sheetname, true);
+			}
+			else {
+				sheetmanager->addspritesheet(Sheetname);
+				DrawSpriteFromSheet(Sheetname, PosAndSize, SpritePosAndSize);
+			}
+
+			SDL_RenderCopy(renderer, txt, PosAndSize, SpritePosAndSize);
+
+		}
+
 		void FinishRender()
 		{
 			SDL_RenderPresent(renderer);

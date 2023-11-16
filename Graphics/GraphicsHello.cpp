@@ -212,7 +212,7 @@ namespace Graphics
 				spritedestination->w = 200;
 				pGraphics->StartRender();
 				pGraphics->DrawSprite(/*"../Graphics/Images/image1.png"*/ x, y, 150, 150, angle);
-				pGraphics->DrawSpriteFromSheet("../Graphics/Images/image1.png", spritelocation, spritedestination);
+				pGraphics->DrawSpriteFromSheet(/*"../Graphics/Images/image1.png",*/ spritelocation, spritedestination);
 				pGraphics->FinishRender();
 			}
 			//pGraphics->FinishRender();

@@ -116,14 +116,14 @@ namespace Editor {
 			
 			if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 			{
-				ImGui::Text("This a popup for \"%s\"!", objectManager.GetObjects()[n]->name.c_str());
+				ImGui::Text("This a popup for \"%s\"!", obj->name.c_str());
 
 				if (ImGui::Button("Remove Object")) {
 					//markedForRemoval = objectManager.GetObjects().begin() + n;
 				}
 
 				if (ImGui::Button("Add New Child")) {
-					objectManager.GetObjects()[n]->SetChild(new Runtime::GameObject(&objectManager));
+					obj->SetChild(new Runtime::GameObject(&objectManager));
 				}
 
 				ImGui::EndPopup();

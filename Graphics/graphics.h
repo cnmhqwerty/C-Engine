@@ -16,6 +16,8 @@ namespace Graphics
 		SDL_Renderer* renderer = NULL;
 		SheetManager* sheetmanager;
 
+		const char* currentImage;
+
 		void InitWindow(int Width, int Height)
 		{
 			SDL_Init(SDL_INIT_EVERYTHING);
@@ -29,14 +31,15 @@ namespace Graphics
 			InitWindow(w, h);
 			windowW = w;
 			windowH = h;
+			currentImage = "../Graphics/Images/image1.png"; //for now the first image we had before
 		}
 
-		void AddSheet(const char* FileName, bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
-			if (IsSpriteSheet) {
-				sheetmanager->addspritesheet(FileName);
+		void AddSheet(/*const char* FileName,*/ bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
+			if (currentImage) {
+				sheetmanager->addspritesheet(currentImage);
 			}
 			else {
-				sheetmanager->addtexturesheet(FileName);
+				sheetmanager->addtexturesheet(currentImage);
 			}
 		}
 
@@ -52,15 +55,12 @@ namespace Graphics
 			SDL_RenderClear(renderer);
 		}
 
-		void DrawSprite(const char* Filename, int X, int Y, int W, int H, double angle = 0.0) {// give the filepath and the start x,y position and the size on the screen
-			SDL_Texture* txt{};
-			if (sheetmanager->getSheet(Filename, true)) {
-				txt = sheetmanager->getSheet(Filename, true);
-			}
-			else {//failsafe if sprite image isnt added
-				sheetmanager->addspritesheet(Filename);
-				DrawSprite(Filename, X, Y, W, H, angle);
-			}
+		void DrawSprite(/*const char* Filename,*/int X, int Y, int W, int H, double angle = 0.0) {// give the filepath and the start x,y position and the size on the screen
+			SDL_Texture* txt;
+			if ((txt = sheetmanager->getSheet(currentImage, true)) == nullptr) 
+				sheetmanager->addspritesheet(currentImage);
+			
+			//DrawSprite(X, Y, W, H, angle);
 			SDL_Rect rect{};
 			rect.x = X;
 			rect.y = Y;
@@ -71,6 +71,11 @@ namespace Graphics
 
 			SDL_RenderCopyEx(renderer, txt, NULL, &rect, angle, &center, SDL_FLIP_NONE);
 			//SDL_RenderCopy(renderer, txt, NULL, &rect);
+		}
+		
+		void SwitchImage(const char* newImage) 
+		{
+			currentImage = newImage;
 		}
 
 		void FinishRender()

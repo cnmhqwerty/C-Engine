@@ -42,7 +42,10 @@ SDL_Texture* SheetManager::getSheet(const char* Sheetname, bool isSpriteSheet)//
 {
 	if (isSpriteSheet) 
 	{
-		return spriteFiles.find(Sheetname)->second;
+		if (spriteFiles.find(Sheetname) == spriteFiles.end())
+			return nullptr;
+		else
+			return spriteFiles.find(Sheetname)->second;
 	}
 	else 
 	{

@@ -163,7 +163,7 @@ namespace Graphics
 	void GraphicsHello()
 	{
 		Graphics* pGraphics = new Graphics(800, 600);
-		pGraphics->AddSheet("../Graphics/Images/image1.png", true);
+		pGraphics->AddSheet(/*"../Graphics/Images/image1.png",*/ true);
 		float x, y, angle;
 		x = 0; y = 0; angle = 0;
 		//checked if user has clicked for the switch/case statement that rotates image
@@ -191,11 +191,17 @@ namespace Graphics
 						angle += angleIncrement * (event.motion.xrel + event.motion.yrel);
 					}
 					break;
+				case SDL_KEYDOWN:
+					switch (event.key.keysym.sym) {
+					case SDLK_e:
+						//switch the image
+						pGraphics->SwitchImage("../Graphics/Images/image2.png");
+						break;
+					}
 				}
 				pGraphics->StartRender();
-				pGraphics->DrawSprite("../Graphics/Images/image1.png", x, y, 150, 150, angle);
+				pGraphics->DrawSprite(/*"../Graphics/Images/image1.png",*/ x, y, 150, 150, angle);
 				pGraphics->FinishRender();
-				++x; ++y;
 			}
 			//pGraphics->FinishRender();
 			/*

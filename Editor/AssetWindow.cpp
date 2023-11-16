@@ -136,9 +136,9 @@ assetwindow::assetwindow()
         if (ImGui::TreeNode((folders[i].name + "##" + std::to_string(i)).c_str()))
         {
             ///go to project path
-            std::wstring findDestinationFolder = getFilePath();
+            //std::wstring findDestinationFolder = getFilePath();
             ///search if there is anything in
-            ImGui::Text("Folder Name: %s", findDestinationFolder + folders[i].name.c_str());
+            ImGui::Text("Folder Name: %s", folders[i].name.c_str());
 
             // Right-click on a folder to show options
             if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))

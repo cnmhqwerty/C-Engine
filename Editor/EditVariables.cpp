@@ -19,7 +19,7 @@ void EditVariables::InputVar()
 {
     ImGui::Text(labName.c_str());
 
-    ImGui::InputTextWithHint("##inputVariable", storedInput, input, 8);
+    ImGui::InputTextWithHint(labName.c_str(), storedInput, input, 8);
 
     if (input[0] != 0&&ImGui::IsWindowFocused()&&ImGui::IsKeyPressed(ImGuiKey_Enter))
     {

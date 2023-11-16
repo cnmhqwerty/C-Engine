@@ -26,6 +26,7 @@
 
 using namespace Editor;
 #include "AudioValues.h"
+#include "PhysicsValues.h"
 //extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
@@ -136,6 +137,7 @@ void Editor::RunDemo()
     //IM_ASSERT(font != nullptr);
 
     // Our state
+
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
@@ -147,7 +149,10 @@ void Editor::RunDemo()
 
     
     AudioValues audioValues;
+    PhysicsValues physicsValues;
     EditVariables* audioPriorityBox = new EditVariables("Priority",undoStack,redoStack);
+    EditVariables* physicsPriorityBox = new EditVariables("Width", undoStack, redoStack);
+    EditVariables* physicsPriorityBox2 = new EditVariables("Height", undoStack, redoStack);
     // Main loop
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
@@ -223,7 +228,7 @@ void Editor::RunDemo()
         //Audio
         hierarchy.runHierarchy();
         Audio::Audio(audioValues, *audioPriorityBox);
-        EditPhysics::EditPhysics();
+        EditPhysics::EditPhysics(physicsValues, *physicsPriorityBox, *physicsPriorityBox2);
         assetwindow:assetwindow();
         
         // Rendering

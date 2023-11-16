@@ -10,18 +10,6 @@ namespace Runtime {
 		FileManager();
 		virtual ~FileManager() = 0;
 
-
-		static void CreateTemporaryScene(string fileName)
-		{
-			// Delete this function once fully working - USED FOR TESTING
-
-			// Create a file
-			std::fstream newFile(fileName, std::fstream::out);
-			newFile << "Object1[Component1{ComponentData1,ComponentData1}ChildObject1[Component2{ComponentData2,ComponentData2}]ChildObject2[Component3{ComponentData3,ComponentData3}]]\nObject2[Component1{ComponentData1,ComponentData1}ChildObject2-1[Component2{ComponentData2,ComponentData2}]ChildObject2-2[Component3{ComponentData3,ComponentData3}]]" << std::endl;
-			newFile.close();
-		}
-
-	public:
 		static void Serialise(HierachyManager& hierarchy, string fileName) {
 			// Use std::ofstream - Writing to file
 
@@ -42,6 +30,29 @@ namespace Runtime {
 				WriteObjectToLine(currentLine, *hierarchy.GetObjects()[i]);
 				file << currentLine << std::endl;
 			}
+		}
+		static HierachyManager Deserialise(string fileName)
+		{
+			// Create Hierarchy
+			HierachyManager objectManager = HierachyManager();
+			// Create and open file
+			std::ifstream readonlyFile(fileName);
+			if (readonlyFile.is_open()) {
+				// Read over file
+				const char* delimiter = new char[6] { "[]{}," }; // Create delimiter
+
+				string currentLine;
+				while (std::getline(readonlyFile, currentLine)) {
+					// Each line is all the data for a single gameobject
+					objectManager.AddObject("initialObj");
+					size_t currentIndex = 0;
+					ReadLine(delimiter, objectManager, objectManager.FindObject("initialObj"), currentLine, currentIndex);
+				}
+			}
+			
+			// Close file
+			readonlyFile.close();
+			return objectManager;
 		}
 	private:
 		static void WriteObjectToLine(string& currentLine, GameObject& currentObject) {
@@ -74,32 +85,6 @@ namespace Runtime {
 			currentLine += ']';
 			return;
 		}
-
-	public:
-		static HierachyManager Deserialise(string fileName)
-		{
-			// Create Hierarchy
-			HierachyManager objectManager = HierachyManager();
-			// Create and open file
-			std::ifstream readonlyFile(fileName);
-			if (readonlyFile.is_open()) {
-				// Read over file
-				const char* delimiter = new char[6] { "[]{}," }; // Create delimiter
-
-				string currentLine;
-				while (std::getline(readonlyFile, currentLine)) {
-					// Each line is all the data for a single gameobject
-					objectManager.AddObject("initialObj");
-					size_t currentIndex = 0;
-					ReadLine(delimiter, objectManager, objectManager.FindObject("initialObj"), currentLine, currentIndex);
-				}
-			}
-			
-			// Close file
-			readonlyFile.close();
-			return objectManager;
-		}
-	private:
 		static bool ReadLine(const char* delimiter, HierachyManager& objectManager, GameObject* currentObject, string& const currentLine, size_t& currentIndex)
 		{
 			// Function will return 'true' when the end of the line is met (this will recurse back up)

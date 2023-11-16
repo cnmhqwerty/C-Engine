@@ -34,7 +34,6 @@ namespace Runtime
 
 
 		//string fileName = "Project1.txt";
-		//FileManager::CreateTemporaryScene(fileName);
 		//FileManager::Deserialise(fileName);
 
 		#pragma endregion

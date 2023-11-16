@@ -10,22 +10,27 @@ Runtime::GameObject::GameObject(HierachyManager* owner)
 {
 	this->owner = owner;
 	ChangeName("Object");
-	components.push_back((Component*)new TransformComponent(0.0f, 0.0f));
 	parent = nullptr;
+	Init();
 }
 
 Runtime::GameObject::GameObject(string name, HierachyManager* owner)
 {
 	this->owner = owner;
 	ChangeName(name);
-	components.push_back((Component*)new TransformComponent(0.0f, 0.0f));
-
 	parent = nullptr;
+	Init();
 }
 Runtime::GameObject::~GameObject()
 {
 	set<string>::iterator previousName = owner->usedNames.find(this->name);
 	owner->usedNames.erase(previousName);
+}
+
+void Runtime::GameObject::Init()
+{
+	// Create Transform component (Add to component list)
+	components.push_back((Component*)new TransformComponent(0.0f, 0.0f));
 }
 
 void Runtime::GameObject::ChangeName(string name)

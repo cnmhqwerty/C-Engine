@@ -29,7 +29,7 @@ namespace Runtime
 
 		std::vector<Component*> components;
 		//static std::set<string> usedNames;
-
+		void Init();
 		int seperateNumberFromString(string& name)
 		{
 			string number;

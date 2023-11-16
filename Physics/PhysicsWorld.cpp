@@ -17,22 +17,12 @@ namespace Physics
 
 	MyContactListener myContactListenerInstance;
 
-	struct MyFixtureUserDataType
-	{
-		int mObjectType {};
-		b2Fixture* mOwningFixture {};
-	}
-
 	class CreateShape
 	{
-		
 	public:
 		//member variables
 		b2BodyDef myBodyDef;
 		bool m_contacting;
-
-		// Store this somewhere in your game managing classes
-		std::vector<std::unique_ptr<MyFixtureUserDataType>> mFixtureUserData;
 
 	public:
 		CreateShape(float posX, float posY, bool dynamic, float width, float height)
@@ -61,22 +51,7 @@ namespace Physics
 			boxFixtureDef.density = 1;
 			myBody->CreateFixture(&boxFixtureDef);
 
-			// Create your userData object
-			auto myUserData = std::make_unique<MyFixtureUserDataType>();
-			myUserData->mObjectType = 3; // whatever this fixture is about
-
-			// create the def
-			b2FixtureDef fixtureDef;
-			fixtureDef.userData.pointer = reinterpret_cast<uintptr_t>(myUserData.get());
-
-			// create your fixture
-			myUserData->mOwningFixture = body->CreateFixture( fixtureDef );
-
-			// Now you store you data
-			mFixtureUserData.emplace_back( std::move(myUserData) );
-			myUserData = nullptr;
-
-			//myBody->GetUserData();			
+			myBody->GetUserData();			
 		}
 		~CreateShape() {}
 

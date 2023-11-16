@@ -5,6 +5,7 @@
 #include "EditVariables.h"
 #include "EditColors.h"
 #include "Editor.h"
+#include "EditPhysics.h"
 #include "Commands.h"
 #include "Audio.h"
 #include "AssetWindow.h"
@@ -144,6 +145,7 @@ void Editor::RunDemo()
     checkWind = checkTestWindow(undoStack,redoStack);
     stackWind = stackTestWindow(undoStack,redoStack);
 
+    
     AudioValues audioValues;
     EditVariables* audioPriorityBox = new EditVariables("Priority",undoStack,redoStack);
     // Main loop
@@ -221,6 +223,7 @@ void Editor::RunDemo()
         //Audio
         hierarchy.runHierarchy();
         Audio::Audio(audioValues, *audioPriorityBox);
+        EditPhysics::EditPhysics();
         assetwindow:assetwindow();
         
         // Rendering

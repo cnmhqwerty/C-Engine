@@ -82,12 +82,12 @@ namespace Audio
 
 	int AudioMain() 
 	{
-		char const* music = "..\\Assets\\TTE_March.wav";
-		char const* sound = "..\\Assets\\explosion.wav";
+		//char const* music = "..\\Assets\\TTE_March.wav";
+		char const* sound = "..\\Assets\\TTE_March.wav";
 
 		testEditor::init();
 		SoundManager::Instance()->InitMixer();
-		SoundManager::Instance()->LoadMusic("Sound1", music);
+		//SoundManager::Instance()->LoadMusic("Sound1", music);
 		SoundManager::Instance()->LoadEffect("Sound2", sound);
 		SoundManager::Instance()->PlayMusic("Sound1");
 		int volume = 0;
@@ -100,7 +100,7 @@ namespace Audio
 			if (testEditor::keystates[SDL_SCANCODE_V]) 
 			{
 				volume = volume + 5;
-				SoundManager::Instance()->SetVolume(volume);
+				//SoundManager::Instance()->SetVolume(volume);
 			}
 				
 			

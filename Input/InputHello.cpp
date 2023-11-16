@@ -32,5 +32,6 @@ namespace Input
 				Mouse::Button(INPUT_MOUSE_X2)) << std::endl;*/
 			Mouse::Update();
 		}
+
 	}
 }

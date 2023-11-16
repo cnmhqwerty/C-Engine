@@ -10,11 +10,18 @@ SoundManager::SoundManager()
 		std::cerr << Mix_GetError() << std::endl;
 }
 
-int volume;
+void SoundManager::SetVolume(int v) 
+{
+	Mix_VolumeMusic(20 + v);
+
+}
+
+/*int volume;
 void SoundManager::SetVolume(int v) {
 	volume = ((MIX_MAX_VOLUME * (v)) / 100);
 	std::cout << volume;
-}
+	
+}*/
 //music
 
 

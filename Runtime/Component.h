@@ -23,13 +23,6 @@ namespace Runtime
 	
 	
 	
-	
-	
-	
-	
-	
-	
-	
 	class TestComponent : public Component
 	{
 	public:

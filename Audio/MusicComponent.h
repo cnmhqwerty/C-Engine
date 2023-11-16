@@ -1,0 +1,31 @@
+#pragma once
+#pragma once
+#include "../Runtime/component.h"
+#include "Audio.h"
+#include "SoundManager.h"
+
+class Audio
+{
+	class MusicComponent : public Runtime::Component
+	{
+		SoundManager* sound;
+		char const* fileName;
+		
+	public:
+		MusicComponent(SoundManager* sound, const string& fileName, bool loop) :
+			Component(), sound(sound), fileName(fileName)
+		{
+
+		}
+
+		virtual void Start() override
+		{
+
+		}
+
+		virtual void Update() override
+		{
+
+		}
+	};
+};

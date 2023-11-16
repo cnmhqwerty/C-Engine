@@ -13,8 +13,8 @@ namespace UI
 		std::cout << "hello from UI" << std::endl;
 		Graphics::Graphics *graphics = new Graphics::Graphics(1024,768);
 		TTF_Init();
-		TTF_Font* font = TTF_OpenFont("fonts\\MouldyCheese.ttf", 24);
-		TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
+		TTF_Font* font = TTF_OpenFont("fonts\\Pixel Millennium.ttf", 24);
+		//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
 		// this is the color in rgb format,
 		// maxing out all would give you the color white,
 		// and it will be your text's color
@@ -38,7 +38,7 @@ namespace UI
 			TTF_STYLE_STRIKETHROUGH
 			Have the text stroken through
 		*/
-		SDL_Surface* surfaceMessage = TTF_RenderText_Solid(font, "gay rights", White);
+		SDL_Surface* surfaceMessage = TTF_RenderText_Solid(font, "Hi Connor", White);
 		// as TTF_RenderText_Solid could only be used on
 			// SDL_Surface then you have to create the surface first
 		// now you can convert it into a texture
@@ -68,6 +68,12 @@ namespace UI
 			SDL_RenderCopy(graphics->GetRenderer(), Message, NULL, &Message_rect);
 
 			graphics->FinishRender();
+
+			SDL_Event e;
+			while (SDL_PollEvent(&e))
+			{
+			}
+
 		}
 		// Don't forget to free your surface and texture
 		SDL_FreeSurface(surfaceMessage);

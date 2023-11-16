@@ -1,4 +1,5 @@
 #include "stdafx.h"
+
 #include "SheetManager.h"
 #include <iostream>
 #include <fstream>
@@ -160,9 +161,10 @@ namespace Graphics
 		SDL_Quit();
 	}
 	*/
+
 	void GraphicsHello()
 	{
-		Graphics* pGraphics = new Graphics(800, 600);
+		Graphics* pGraphics = new Graphics(1024, 768);
 		pGraphics->AddSheet("../Graphics/Images/image1.png", true);
 		float x, y;
 		x = 0; y = 0;
@@ -171,6 +173,7 @@ namespace Graphics
 			pGraphics->StartRender();
 			pGraphics->DrawSprite("../Graphics/Images/image1.png", x, y, 150, 150);
 			pGraphics->FinishRender();
+
 			++x; ++y;
 			//pGraphics->FinishRender();
 			/*

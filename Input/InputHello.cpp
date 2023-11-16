@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include <iostream>
 #include "Mouse.h"	
+#include "Keyboard.h"
 #include "windows.h"
 #include "Tester.h"
 
@@ -29,6 +30,7 @@ namespace Input
 				Mouse::Button(INPUT_MOUSE_RIGHT),
 				Mouse::Button(INPUT_MOUSE_X1),
 				Mouse::Button(INPUT_MOUSE_X2)) << std::endl;*/
+				Keyboard::Button(INPUT_KEYBOARD_W),
 			Mouse::Update();
 		}
 	}

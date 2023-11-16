@@ -9,18 +9,16 @@ namespace Input
 		static void Init();
 		static void Update();
 
-		inline static int X() { return x; }
-		inline static int Y() { return y; }
+		
 
 		static bool Button(int button);
 		static bool ButtonDown(int button);
 		static bool ButtonUp(int button);
 
 	private:
-		constexpr static const int ButtonCount = 5; //SDL supports 5 Mouse buttons
+		constexpr static const int ButtonCount = 101;
 
-		static int x, lastX;
-		static int y, lastY;
+		
 
 		static std::array<bool, ButtonCount> buttons;
 		static std::array<bool, ButtonCount> buttonsDown;

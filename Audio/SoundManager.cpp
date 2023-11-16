@@ -50,7 +50,7 @@ void SoundManager::PlayEffect(std::string id)
 
 void SoundManager::SetPanning()
 {
-	
+	Mix_SetPanning(-1, 0, 0);
 }
 
 

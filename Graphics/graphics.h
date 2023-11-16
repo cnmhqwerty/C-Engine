@@ -155,6 +155,11 @@ namespace Graphics
 
 		}
 
+		SDL_Renderer* GetRenderer() 
+		{
+			return renderer;
+		}
+
 		void FinishRender()
 		{
 			SDL_RenderPresent(renderer);

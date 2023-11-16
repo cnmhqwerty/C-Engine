@@ -9,10 +9,6 @@
 #include "graphics.h"
 // placeholder file with a single function which says hello
 
-//refactor 
-//make a class for graphics to start and finish render 
-//draw sprite function - takes in height width filepath
-//communicates with sheetmanager
 
 namespace Graphics
 {

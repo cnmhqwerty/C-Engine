@@ -27,6 +27,7 @@ namespace Runtime
 		~GameObject();
 	private:
 		
+
 		std::vector<Component*> components;
 		//static std::set<string> usedNames;
 

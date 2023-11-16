@@ -18,9 +18,24 @@ namespace Runtime
 		newH->AddObject("TESTONJ");
 
 		#pragma region File Manager
-		string fileName = "Project1.txt";
-		FileManager::CreateTemporaryScene(fileName);
-		FileManager::Deserialise(fileName);
+
+		// Serialisation - Create temporary hierarchy
+		string fileName = "Project2.txt";
+
+		HierachyManager* tempHierarchy = new HierachyManager();
+		tempHierarchy->AddObject("Obj1");
+		tempHierarchy->FindObject("Obj1")->AddChild(new GameObject("ChildOfObj1", tempHierarchy));
+		tempHierarchy->AddObject("Obj2");
+		tempHierarchy->AddObject("Obj3");
+		tempHierarchy->AddObject("Obj4");
+		tempHierarchy->AddObject("Obj5");
+
+		FileManager::Serialise(*tempHierarchy, fileName);
+
+
+		//string fileName = "Project1.txt";
+		//FileManager::CreateTemporaryScene(fileName);
+		//FileManager::Deserialise(fileName);
 
 		#pragma endregion
 

@@ -16,13 +16,62 @@ namespace Runtime {
 			// Delete this function once fully working - USED FOR TESTING
 
 			// Create a file
-			std::fstream newFile(fileName);
+			std::fstream newFile(fileName, std::fstream::out);
 			newFile << "Object1[Component1{ComponentData1,ComponentData1}ChildObject1[Component2{ComponentData2,ComponentData2}]ChildObject2[Component3{ComponentData3,ComponentData3}]]\nObject2[Component1{ComponentData1,ComponentData1}ChildObject2-1[Component2{ComponentData2,ComponentData2}]ChildObject2-2[Component3{ComponentData3,ComponentData3}]]" << std::endl;
 			newFile.close();
 		}
 
-		static void Serialise() {
+		static void Serialise(HierachyManager& hierarchy, string fileName) {
 			// Use std::ofstream - Writing to file
+
+			// Find / Create a file on the name
+			if (fileName == "") { fileName = "TTE_Project.txt"; }
+			std::ofstream file(fileName);
+			
+			// Delimiter
+			const char* delimiter = new char[6] { "[]{}," };
+
+			// Loop all objects within the Hierarchy
+			string currentLine = "";
+			for (int i = 0; i < hierarchy.GetObjects().size(); i++) {
+				// Serialise Object
+				currentLine.clear();
+				
+				// Pass in object (It will recurse through all its children and their components)
+				WriteObjectToLine(currentLine, *hierarchy.GetObjects()[i]);
+				file << currentLine << std::endl;
+			}
+		}
+
+		static void WriteObjectToLine(string& currentLine, GameObject& currentObject) {
+			// Add child to line
+			currentLine += currentObject.name + "[";
+			// Add components of child to line
+			/* LOOP ALL COMPOENTS
+			*	For each component - Write name and loop its data (write data and seperate with ',' delimiter)
+			*/
+			for (int i = 0; i < 2; i++) {
+				currentLine += "ComponentName" + to_string(i) + "{";
+				// Add component data
+				currentLine += "ComponentData" + to_string(0) + ",";
+				currentLine += "ComponentData" + to_string(1);
+				// Close off component
+				currentLine += '}';
+			}
+
+			// Check if object has child (enter function if it does)
+			/* TEST / TEMP CODE :
+			* for (int chid = 0; child < childObj.children.count; chid++) {
+			*	ENTER FUNCTION WITH CHILD OBJECT
+			* }
+			*/
+			for (int i = 0; i < currentObject.GetChildren().size(); i++) {
+				// Enter function
+				WriteObjectToLine(currentLine, *currentObject.GetChildByIndex(i));
+			}
+			// Close off object with delimiter ']'
+			currentLine += ']';
+			return;
 		}
 
 		static void Deserialise(string fileName)

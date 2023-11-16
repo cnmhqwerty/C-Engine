@@ -2,26 +2,24 @@
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
-
+#include <iostream>
 
 namespace Editor 
 {
-	PhysicsEdit::PhysicsEdit(PhysicsValues& values, EditVariables& inputBox)
+	EditPhysics::EditPhysics()
 	{
-
-		if (ImGui::Begin("Physics"))
+		ImGui::SetNextWindowSize(ImVec2(500,500));
+		if (ImGui::Begin("Physics Window"))
 		{
 
+			if (ImGui::Button("Search"))
+			{
+				std::cout << "Searching for: " <<  std::endl;
 
+			}
 
 		}
 		ImGui::End();
-		
-
 	}
-	
-
-
-
-
+	EditPhysics::~EditPhysics() {};
 }

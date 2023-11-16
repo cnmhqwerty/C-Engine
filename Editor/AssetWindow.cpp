@@ -12,9 +12,10 @@
 
 using namespace Editor;
 
-std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audios"), asset_folders("Scripts") };
+std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audio"), asset_folders("Scripts") };
 char newFolderNameBuffer[256] = "";
 
+std::wstring getFilePath();
 std::wstring getFileExtension(const std::wstring& filePath);
 
 OPENFILENAME ofn;
@@ -55,41 +56,30 @@ assetwindow::assetwindow()
 
                 if (GetSaveFileNameW(&ofn))
                 {
+
                     std::wstring selectedFilePath(szFile);
 
                     GetModuleFileName(NULL, projectPath, MAX_PATH);
 
+                    std::wstring destinationFolder = getFilePath();
 
-                    std::wstring searchString = L"\\x64\\Editor Debug\\Main.exe";
-
-                    size_t position = std::wstring(projectPath).find(searchString);
-
-                    if (position != std::wstring::npos)
-                    {
-                        projectPath[position] = L'\0';
-                    }
-
-                    std::wstring destinationFolder = projectPath;
-
-                    if (destinationFolder.back() != L'\\')
-                    {
-                        destinationFolder += L"\\";
-                    }
                     std::wstring fileExtension = getFileExtension(selectedFilePath);
                     bool isSupported = false;
 
                     if (fileExtension == L"png") {
-                        destinationFolder += L"Assets\\Images\\";
+                        destinationFolder += L"Images\\";
                         isSupported = true;
                     }
                     else if (fileExtension == L"wav") {
-                        destinationFolder += L"Assets\\Audio\\";
+                        destinationFolder += L"Audio\\";
                         isSupported = true;
                     }
                     else if (fileExtension == L"lua") {
-                        destinationFolder += L"Assets\\Scripts\\";
+                        destinationFolder += L"Scripts\\";
                         isSupported = true;
                     }
+
+                    wprintf(L"File saved to: %s\n", destinationFolder.c_str());
 
                     if (isSupported)
                     {
@@ -145,7 +135,10 @@ assetwindow::assetwindow()
     {
         if (ImGui::TreeNode((folders[i].name + "##" + std::to_string(i)).c_str()))
         {
-            ImGui::Text("Folder Name: %s", folders[i].name.c_str());
+            ///go to project path
+            std::wstring findDestinationFolder = getFilePath();
+            ///search if there is anything in
+            ImGui::Text("Folder Name: %s", findDestinationFolder + folders[i].name.c_str());
 
             // Right-click on a folder to show options
             if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
@@ -174,8 +167,6 @@ assetwindow::assetwindow()
     }
 
 
-
-
     static char searchBuffer[256] = "";
     ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
 
@@ -185,19 +176,40 @@ assetwindow::assetwindow()
         std::cout << "Button clicked! Searching for: " << searchBuffer << std::endl;
     }
 
-        
-    
-
     ImGui::End();
 }
 
 
-std::wstring getFileExtension(const std::wstring& filePath) {
+std::wstring getFileExtension(const std::wstring& filePath) 
+{
     size_t dotPosition = filePath.find_last_of(L'.');
     if (dotPosition != std::wstring::npos) {
         return filePath.substr(dotPosition + 1);
     }
     return L"";
+}
+
+std::wstring getFilePath() 
+{
+    std::wstring searchString = L"\\x64\\Editor Debug\\Main.exe";
+
+    size_t position = std::wstring(projectPath).find(searchString);
+
+    if (position != std::wstring::npos)
+    {
+        projectPath[position] = L'\0';
+    }
+
+    std::wstring destinationFolder = projectPath;
+
+    wprintf(L"Project Path: %s\n", destinationFolder.c_str());
+
+    if (destinationFolder.back() != L'\\')
+    {
+        destinationFolder += L"\\Assets\\";
+    }
+
+    return destinationFolder;
 }
 
 wchar_t *convertCharArrayToLPCWSTR(const char* charArray)
@@ -206,6 +218,8 @@ wchar_t *convertCharArrayToLPCWSTR(const char* charArray)
     MultiByteToWideChar(CP_ACP, 0, charArray, -1, wString, 4096);
     return wString;
 }
+
+
 
 
 void assetwindow::DisplaySubFolders(asset_folders& folder)

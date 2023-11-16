@@ -199,7 +199,7 @@ namespace Graphics
 						break;
 					}
 				}
-				}
+				
 				SDL_Rect* spritelocation = new SDL_Rect{};
 				SDL_Rect* spritedestination = new SDL_Rect{};
 				spritelocation->x = 10;
@@ -211,10 +211,9 @@ namespace Graphics
 				spritedestination->h = 100;
 				spritedestination->w = 200;
 				pGraphics->StartRender();
-				pGraphics->DrawSprite("../Graphics/Images/image1.png", x, y, 150, 150, angle);
+				pGraphics->DrawSprite(/*"../Graphics/Images/image1.png"*/ x, y, 150, 150, angle);
 				pGraphics->DrawSpriteFromSheet("../Graphics/Images/image1.png", spritelocation, spritedestination);
 				pGraphics->FinishRender();
-				pGraphics->DrawSprite(/*"../Graphics/Images/image1.png",*/ x, y, 150, 150, angle);
 			}
 			//pGraphics->FinishRender();
 			/*

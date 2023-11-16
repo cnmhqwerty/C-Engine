@@ -131,10 +131,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="AudioComponent.h" />
+    <ClInclude Include="ColliderComponent.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="Event.h" />
     <ClInclude Include="EventQueue.h" />
-    <ClInclude Include="FileManager.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="HierachyManager.h" />
     <ClInclude Include="CollisionEventPayload.h" />
@@ -145,18 +146,22 @@
     <ClInclude Include="Observer.h" />
     <ClInclude Include="PhysicsEventPayload.h" />
     <ClInclude Include="Runtime.h" />
-    <ClInclude Include="SaveFormat.h" />
+    <ClInclude Include="FileManager.h" />
+    <ClInclude Include="SpriteRendererComponent.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Subject.h" />
     <ClInclude Include="Timer.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AudioComponent.cpp" />
+    <ClCompile Include="ColliderComponent.cpp" />
     <ClCompile Include="Event.cpp" />
     <ClCompile Include="EventQueue.cpp" />
     <ClCompile Include="FileManager.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="HierachyManager.cpp" />
     <ClCompile Include="RuntimeHello.cpp" />
+    <ClCompile Include="SpriteRendererComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="File Format Plan.txt" />

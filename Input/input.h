@@ -1,9 +1,34 @@
 #pragma once
-#include <SDL.h>
+namespace Input
+{
+	void InputHello(); // placeholder
+	void InputMain();
+}
+
+// : https://github.com/SonarSystems/SDL-2-Tutorials/blob/master/Tutorial%20007_Mouse%20Events/main.cpp This has both code for the mouse and keyboard stuff. 
+/*#include <SDL.h>
 #include "SDL_keyboard.h"
 #include "SDL_keycode.h"
 #include <map>
 #include <cinttypes>
+
+#include "stdafx.h"
+#include "stdafx.h"
+
+/*
+#include "FileManager.h"
+#include "SaveFormat.h"
+
+/*
+#include "SDL.h"
+#include "SDL_keyboard.h"
+@@ -32,4 +36,45 @@ namespace Input
+	void InputHello(); // placeholder
+}
+*/
+
+
+/*#include <cinttypes>
 
 namespace Input
 {
@@ -52,7 +77,7 @@ namespace Input
 			return keyStates[keyMap[name]];
 		}
 
-		void UpdateInput() 
+		void UpdateInput()
 		{
 			SDL_Event e;
 			while (SDL_PollEvent(&e) != 0)
@@ -66,3 +91,6 @@ namespace Input
 		}
 	};
 }
+
+	};
+};*/

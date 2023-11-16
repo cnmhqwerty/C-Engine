@@ -5,6 +5,8 @@
 #include <cstdio>
 #include <string.h>
 
+#include "Stack.h"
+#include "Commands.h"
 
 namespace Editor
 {
@@ -17,15 +19,22 @@ namespace Editor
 
 		std::string labName;
 
+		Stack* undoStack;
+		Stack* redoStack;
+
 	public:
-		
-		EditVariables(std::string name)
+
+		EditVariables() : undoStack(nullptr), redoStack(nullptr) {};
+		EditVariables(std::string name,Stack *undo,Stack *redo)
 		{
 			input[0] = 0;
 			strcpy_s(storedInput, "0");
 			labName = name;
+
+			undoStack = undo;
+			redoStack = redo;
 		}
-		
+
 		void InputVar();
 	};
 }

@@ -11,13 +11,13 @@ namespace Runtime
 	{
 		std::vector < GameObject* > objects;
 	public:
-		std::vector < GameObject* > GetObjects()
+		const std::vector < GameObject* >& GetObjects()
 		{
 			return objects;
 		}
 
-		void AddObject();
-		void AddObject(string name);
+		GameObject* AddObject();
+		GameObject* AddObject(string name);
 		GameObject* FindObject(string name);
 		void RemoveObject(string name);
 		void Start();

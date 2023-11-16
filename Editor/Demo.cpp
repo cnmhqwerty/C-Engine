@@ -5,6 +5,7 @@
 #include "EditVariables.h"
 #include "EditColors.h"
 #include "Editor.h"
+#include "EditPhysics.h"
 #include "Commands.h"
 #include "Audio.h"
 #include "AssetWindow.h"
@@ -25,12 +26,13 @@
 
 using namespace Editor;
 #include "AudioValues.h"
+#include "PhysicsValues.h"
 //extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
 Editor::Hierarchy Editor::hierarchy;
-EditColors editColors2;
+static EditColors editColorsInitial;
 
 Editor::stackTestWindow stackWind;
 Editor::checkTestWindow checkWind;
@@ -135,6 +137,7 @@ void Editor::RunDemo()
     //IM_ASSERT(font != nullptr);
 
     // Our state
+
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
@@ -144,8 +147,12 @@ void Editor::RunDemo()
     checkWind = checkTestWindow(undoStack,redoStack);
     stackWind = stackTestWindow(undoStack,redoStack);
 
+    
     AudioValues audioValues;
-    EditVariables* audioPriorityBox = new EditVariables("Priority");
+    PhysicsValues physicsValues;
+    EditVariables* audioPriorityBox = new EditVariables("Priority",undoStack,redoStack);
+    EditVariables* physicsPriorityBox = new EditVariables("Width", undoStack, redoStack);
+    EditVariables* physicsPriorityBox2 = new EditVariables("Height", undoStack, redoStack);
     // Main loop
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
@@ -171,6 +178,9 @@ void Editor::RunDemo()
         menuBar.RenderMenuBar();
         shortcutHandler.ManageShortcuts();
         preferences.DisplayPreferences();
+        editColorsInitial.SyncColors(0);
+        editColorsInitial.SyncColors(1);
+        editColorsInitial.SyncColors(2);
 
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)
@@ -218,6 +228,7 @@ void Editor::RunDemo()
         //Audio
         hierarchy.runHierarchy();
         Audio::Audio(audioValues, *audioPriorityBox);
+        EditPhysics::EditPhysics(physicsValues, *physicsPriorityBox, *physicsPriorityBox2);
         assetwindow:assetwindow();
         
         // Rendering

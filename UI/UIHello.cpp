@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "stdafx.h"\
 #include <iostream>
 #define SDL_MAIN_HANDLED
 #include "SDL.h"
@@ -63,9 +63,6 @@ namespace UI
 			Have the text stroken through
 		*/
 
-		
-
-
 		SDL_Surface* surfaceMessage = nullptr;
 		if (x == 1) 
 		{
@@ -83,21 +80,11 @@ namespace UI
 		{
 			graphics->StartRender();
 
-
-			int max_width, max_height;
-			SDL_GetWindowSize(graphics->GetWindow(), &max_width, &max_height);
-
-
-
 			SDL_Rect Message_rect; //create a rect
+			Message_rect.x = 0;  //controls the rect's x coordinate 
+			Message_rect.y = 0; // controls the rect's y coordinte
 			Message_rect.w = 1915; // controls the width of the rect
 			Message_rect.h = 100; // controls the height of the rect
-			SDL_Point topLeft = { 0,0 }; //anchors to top left
-			SDL_Point topRight = { max_width,Message_rect.h };//anchors to top right
-			SDL_Point bottomLeft = { Message_rect.w,max_height };//anchors to bottom left
-			SDL_Point bottomRight = { max_width,max_height };// anchors to bottom right
-			Message_rect.x = topRight.x - Message_rect.w;  //controls the rect's x coordinate 
-			Message_rect.y = topRight.y - Message_rect.h;  // controls the rect's y coordinte
 
 			// (0,0) is on the top left of the window/screen,
 			// think a rect as the text's box,

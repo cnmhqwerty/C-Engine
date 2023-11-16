@@ -23,20 +23,6 @@ namespace Physics
 		//member variables
 		b2BodyDef myBodyDef;
 		bool m_contacting;
-		//User data
-		b2BodyUserData& GetUserData();			
-		b2BodyUserData m_userData;		
-
-	inline b2BodyUserData& b2Body::GetUserData() {
-		return m_userData;
-	}
-
-	struct B2_API b2BodyUserData {
-		b2BodyUserData() {
-			//Insert body info here
-			Vector2 position = myBodyDef.position;
-		}
-	}
 
 	public:
 		CreateShape(float posX, float posY, bool dynamic, float width, float height)
@@ -64,7 +50,8 @@ namespace Physics
 			else boxFixtureDef.shape = &shapeBox;
 			boxFixtureDef.density = 1;
 			myBody->CreateFixture(&boxFixtureDef);
-			
+
+			myBody->GetUserData();			
 		}
 		~CreateShape() {}
 

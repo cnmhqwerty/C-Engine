@@ -38,18 +38,21 @@ namespace Editor {
 		std::string& curVal;
 		std::string& nextVal;*/
 
-		int maxSize;
+		const char* BLANKCHAR[20];
 
-		char* prevVal;
+		char* storedLocation;
+		char* inputLocation;
+
+		char prevVal[20];
 		char curVal[20];
 		char nextVal[20];
-
-		int prevLen;
+		
+		int storedLen;
 		int curLen;
 		int nextLen;
 
 	public:
-		InputCommand(char* storedVar, char* cur, int size, int prevLength, int curLength);
+		InputCommand(char* storedVar, char* inputVar);
 
 		virtual ~InputCommand() {}
 		virtual void Undo() override;

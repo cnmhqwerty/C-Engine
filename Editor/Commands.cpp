@@ -20,42 +20,39 @@ void Editor::CheckboxCommand::Redo()
 //--- Input ---
 //Need to change system - change to only storing memory location of stored input as a reference, store all other values locally, 
 //otherwise just overrides each time so can't have multiple undos 
-Editor::InputCommand::InputCommand(char* storedVar, char* cur, int size, int prevLength, int curLength)
+Editor::InputCommand::InputCommand(char* storedVar, char* inputVar)
 {
-	prevVal = storedVar;
+	storedLocation = storedVar;
+	inputLocation = inputVar;
 
-	curVal = cur;
-	nextVal = new char[size];
-	maxSize = size;
-	prevLen = prevLength;
-	curLen = curLength;
-	nextLen = 0;
+	strcpy_s(prevVal, storedVar);
+	strcpy_s(curVal, inputVar);
+
+	storedLen = strlen(prevVal);
+	curLen = strlen(inputVar);
 }
 
 void Editor::InputCommand::Undo() 
 {
-	for (int i = 0;i < curLen;i++)
+	strcpy_s(nextVal, curVal);
+	strcpy_s(curVal, prevVal);
+
+	prevVal[0] = 0;
+
+	for (int i = 0; i < strlen(nextVal); i++) 
 	{
-		*(nextVal+i) = *(curVal+i);
-		nextLen = curLen;
+		storedLocation[i] = curVal[i];
 	}
 
-	for (int i = 0;i < prevLen;i++)
-	{
-		*(curVal + i) = *(prevVal + i);
-		curLen = prevLen;
-	}
-
-	prevVal = new char[maxSize];
-	prevLen = 0;
+	inputLocation = 0;
 }
 
 void Editor::InputCommand::Redo() 
 {
-	for (int i = 0;i < curLen;i++)
+	/*for (int i = 0;i < curLen;i++)
 	{
 		*(prevVal + i) = *(curVal + i);
-		prevLen = curLen;
+		storedLen = curLen;
 	}
 
 	for (int i = 0;i < nextLen;i++)
@@ -63,7 +60,5 @@ void Editor::InputCommand::Redo()
 		*(curVal + i) = *(nextVal + i);
 		curLen = nextLen;
 	}
-
-	nextVal = new char[maxSize];
-	nextLen = 0;
+	nextLen = 0;*/
 }

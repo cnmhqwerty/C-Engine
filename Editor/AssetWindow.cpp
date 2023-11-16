@@ -15,7 +15,7 @@ using namespace Editor;
 std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audio"), asset_folders("Scripts") };
 char newFolderNameBuffer[256] = "";
 
-std::wstring getFilePath();
+std::wstring getFilePath(const std::wstring& folderName);
 std::wstring getFileExtension(const std::wstring& filePath);
 
 OPENFILENAME ofn;
@@ -61,9 +61,10 @@ assetwindow::assetwindow()
 
                     GetModuleFileName(NULL, projectPath, MAX_PATH);
 
-                    std::wstring destinationFolder = getFilePath();
+                    std::wstring destinationFolder = getFilePath(L"\\Assets\\");
 
                     std::wstring fileExtension = getFileExtension(selectedFilePath);
+
                     bool isSupported = false;
 
                     if (fileExtension == L"png") {
@@ -78,8 +79,6 @@ assetwindow::assetwindow()
                         destinationFolder += L"Scripts\\";
                         isSupported = true;
                     }
-
-                    wprintf(L"File saved to: %s\n", destinationFolder.c_str());
 
                     if (isSupported)
                     {
@@ -189,7 +188,7 @@ std::wstring getFileExtension(const std::wstring& filePath)
     return L"";
 }
 
-std::wstring getFilePath() 
+std::wstring getFilePath(const std::wstring& folderName)
 {
     std::wstring searchString = L"\\x64\\Editor Debug\\Main.exe";
 
@@ -206,7 +205,7 @@ std::wstring getFilePath()
 
     if (destinationFolder.back() != L'\\')
     {
-        destinationFolder += L"\\Assets\\";
+        destinationFolder += folderName;
     }
 
     return destinationFolder;

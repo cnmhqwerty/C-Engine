@@ -25,65 +25,68 @@ namespace Input
 		std::fill(buttonsDown.begin(), buttonsDown.end(), false);
 		std::fill(buttonsUp.begin(), buttonsUp.end(), false);
 
-		Uint32 state = SDL_GetMouseState(&x, &y);
 
-		for (int i = 0; i < ButtonCount; i++)
+	}
+	class Input
+	{
+		uint8_t* keyStates;
+		std::map<std::string, int32_t> keyMap;
+
+		int32_t ConvertSDLCode(int32_t code)
 		{
-			bool wasPressed = buttons[i];
-			buttons[i] = state & SDL_BUTTON(i + 1);
-			bool isPressed = buttons[i];
-
-			if (wasPressed && !isPressed)
+			// Some SDL keycodes have the (1<<30) bit set, change this to (1<<16) instead, so we aren't allocating
+			// a gigabyte of memory just for the keyboard input!
+			int32_t codeVal = (uint32_t)code;
+			if (codeVal & (1 << 30))
 			{
-				buttonsUp[i] = true;
+				codeVal &= ~(1 << 30);
+				codeVal |= (1 << 16);
 			}
-			else if (!wasPressed && isPressed)
+			return codeVal;
+		}
+	public:
+		Input()
+		{
+			int numKeyTypes = ConvertSDLCode(SDL_KeyCode::SDLK_ENDCALL);
+			keyStates = new uint8_t[numKeyTypes];
+			for (int i = 0; i < numKeyTypes; i++)
+				keyStates[i] = 0;
+
+			// a simple key map, optional to use, maybe easier for scripts
+			keyMap["left"] = ConvertSDLCode(SDLK_LEFT);
+			keyMap["right"] = ConvertSDLCode(SDLK_RIGHT);
+			keyMap["up"] = ConvertSDLCode(SDLK_UP);
+			keyMap["down"] = ConvertSDLCode(SDLK_DOWN);
+
+		}
+
+		bool IsKeyDown(SDL_KeyCode key)
+		{
+			return keyStates[ConvertSDLCode(key)];
+		}
+
+		bool IsKeyDown(const std::string& name)
+		{
+			if (keyMap.find(name) == keyMap.end())
+				return 0;
+			return keyStates[keyMap[name]];
+		}
+
+		void UpdateInput()
+		{
+			SDL_Event e;
+			while (SDL_PollEvent(&e) != 0)
 			{
-				buttonsDown[i] = true;
+				if (e.type == SDL_KEYDOWN)
+					keyStates[ConvertSDLCode(e.key.keysym.sym)] = 1;
+				else if (e.type == SDL_KEYUP)
+					keyStates[ConvertSDLCode(e.key.keysym.sym)] = 0;
+
 			}
 		}
+	};
 
-	}
-
-	bool Keyboard::Button(int button)
-	{
-		_ASSERT(button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST, "INVALID MOUSE INPUT");
-
-		if (button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST)
-		{
-			return buttons[button - 1];
-
-		}
-		return false;
-
-	}
-
-	bool Keyboard::ButtonDown(int button)
-	{
-
-		_ASSERT(button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST, "INVALID MOUSE INPUT");
-
-		if (button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST)
-		{
-			return buttonsDown[button - 1];
-
-		}
-		return false;
-
-
-	}
-
-	bool Keyboard::ButtonUp(int button)
-	{
-		_ASSERT(button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST, "INVALID MOUSE INPUT");
-
-		if (button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST)
-		{
-			return buttonsUp[button - 1];
-
-		}
-		return false;
-	}
+	
 
 
 }

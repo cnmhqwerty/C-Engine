@@ -4,15 +4,17 @@
 #include "Stack.h"
 #include "imgui.h"
 
+#include "EditVariables.h"
+
 namespace Editor {
 
 	class Commands
 	{
 
 	public:
-		//Commands();
+
 		virtual ~Commands() {}
-		//virtual void Execute();
+
 		virtual void Undo() {}
 		virtual void Redo() {}
 	};
@@ -23,28 +25,36 @@ namespace Editor {
 
 	public:
 		CheckboxCommand(bool& check);
-		CheckboxCommand(bool* v);
+
 		virtual ~CheckboxCommand() {}
-		//void Execute();
 		virtual void Undo() override;
 		virtual void Redo() override;
-
-		bool* wasBool;
-		bool isBool;
 
 	};
 
 	class InputCommand : public Commands 
 	{
-		std::string& prevVal;
+		/*std::string& prevVal;
 		std::string& curVal;
-		std::string& nextVal;
+		std::string& nextVal;*/
+
+		const char* BLANKCHAR[20];
+
+		char* storedLocation;
+		char* inputLocation;
+
+		char prevVal[20];
+		char curVal[20];
+		char nextVal[20];
+		
+		int storedLen;
+		int curLen;
+		int nextLen;
 
 	public:
-		InputCommand(std::string &prev, std::string &cur);
-		virtual ~InputCommand() {}
+		InputCommand(char* storedVar, char* inputVar);
 
-		//void Execute();
+		virtual ~InputCommand() {}
 		virtual void Undo() override;
 		virtual void Redo() override;
 
@@ -55,6 +65,8 @@ namespace Editor {
 		bool muted = false;
 		Stack *undoStack;
 		Stack *redoStack;
+
+		//EditVariables inputBox = *new EditVariables("test",undoStack,redoStack);
 
 
 		public:
@@ -72,6 +84,9 @@ namespace Editor {
 					std::cout << "1" << std::endl;
 					undoStack->Add(new CheckboxCommand(muted));
 				}
+
+				//inputBox.InputVar();
+
 			}ImGui::End();
 		}
 	};

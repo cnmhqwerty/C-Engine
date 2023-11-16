@@ -145,7 +145,7 @@ void Editor::RunDemo()
     stackWind = stackTestWindow(undoStack,redoStack);
 
     AudioValues audioValues;
-    EditVariables* audioPriorityBox = new EditVariables("Priority");
+    EditVariables* audioPriorityBox = new EditVariables("Priority",undoStack,redoStack);
     // Main loop
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.

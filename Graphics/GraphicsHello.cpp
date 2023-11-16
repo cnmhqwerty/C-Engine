@@ -163,7 +163,12 @@ namespace Graphics
 	void GraphicsHello()
 	{
 		Graphics* pGraphics = new Graphics(800, 600);
+<<<<<<< Updated upstream
 		pGraphics->AddSheet(/*"../Graphics/Images/image1.png",*/ true);
+=======
+		pGraphics->AddSheet("../Graphics/Images/clouds.png", true);
+		pGraphics->AddSheet("../Graphics/Images/minecraft.png", true);
+>>>>>>> Stashed changes
 		float x, y, angle;
 		x = 0; y = 0; angle = 0;
 		//checked if user has clicked for the switch/case statement that rotates image
@@ -211,8 +216,13 @@ namespace Graphics
 				spritedestination->h = 100;
 				spritedestination->w = 200;
 				pGraphics->StartRender();
+<<<<<<< Updated upstream
 				pGraphics->DrawSprite(/*"../Graphics/Images/image1.png"*/ x, y, 150, 150, angle);
 				pGraphics->DrawSpriteFromSheet(/*"../Graphics/Images/image1.png",*/ spritelocation, spritedestination);
+=======
+				pGraphics->DrawSprite("../Graphics/Images/clouds.png", x, y, 800, 600, angle);
+				pGraphics->DrawSprite("../Graphics/Images/minecraft.png", x+200, y+50, 100, 60, angle);
+>>>>>>> Stashed changes
 				pGraphics->FinishRender();
 			}
 			//pGraphics->FinishRender();

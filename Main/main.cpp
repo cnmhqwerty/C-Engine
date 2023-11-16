@@ -40,10 +40,10 @@ int main(int argc, char* argv[])
 	//Audio::AudioMain();
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
-	Input::InputMain();
+	//Input::InputMain();
   
-  // Runtime call
-	//Runtime::RuntimeHello();
+	// Runtime call
+	Runtime::RuntimeHello();
 #elif _ENGINE
 	// engine configuration
 

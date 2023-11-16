@@ -27,6 +27,7 @@ public:
 	int InitMixer();
 	void SetVolume(int v);
 	void Looping();
+	void SetPanning();
 
 	void PlayMusic(std::string id);
 	void LoadMusic(std::string id, std::string source);

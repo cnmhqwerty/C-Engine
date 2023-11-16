@@ -20,7 +20,6 @@ namespace Editor {
 	/*std::vector<hierarchy_objects> objects;
 	std::vector<hierarchy_objects> tempObjects;*/
 
-	int count = 0;
 
 
 	void Hierarchy::runHierarchy()
@@ -40,11 +39,11 @@ namespace Editor {
 
 			for (unsigned int n = 0; n < objectManager.GetObjects().size(); n++)
 			{
-				LoadIntoHierarchy(n, objectManager.GetObjects()[n], base_flags, markedForRemoval);
+				LoadIntoHierarchy(n, objectManager.GetObjects()[n], base_flags, &markedForRemoval);
 			}
 			// Maya needs to fix this - crashes when object list empty
-			//if (markedForRemoval != objectManager.GetObjects().end())
-				//objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
+			if (markedForRemoval != objectManager.GetObjects().end())
+				objectManager.RemoveObject((*markedForRemoval)->name);//objects removed from temp for looping, set objects to match these removed
 
 		}
 		ImGui::End();
@@ -59,7 +58,7 @@ namespace Editor {
 		objectManager.AddObject(name);
 	}
 
-	void Hierarchy::LoadIntoHierarchy(int n, Runtime::GameObject* obj, ImGuiTreeNodeFlags base_flags, std::vector<Runtime::GameObject*>::iterator markedForRemoval) {
+	void Hierarchy::LoadIntoHierarchy(int n, Runtime::GameObject* obj, ImGuiTreeNodeFlags base_flags, std::vector<Runtime::GameObject*>::const_iterator* markedForRemoval) {
 		static int selection_mask = (1 << 2);
 		Runtime::GameObject* node_clicked;
 		bool hasChildren = !obj->children.empty();
@@ -100,7 +99,7 @@ namespace Editor {
 
 				for (unsigned int i = 0; i < obj->children.size(); i++)
 				{
-					LoadIntoHierarchy(i, obj->children[i], base_flags, markedForRemoval);
+					LoadIntoHierarchy(i, obj->children[i], base_flags, &markedForRemoval);
 					//cout << obj->children[i]->name.c_str() << endl;
 				}
 
@@ -116,17 +115,20 @@ namespace Editor {
 				node_flags |= ImGuiTreeNodeFlags_Selected; //allows for right click popup box
 			bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)n, node_flags, obj->name.c_str(), n);
 
+
 			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
 				node_clicked = obj; //opens node
 				cout << node_clicked->name.c_str() << endl;
 			}
+
 
 			if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
 			{
 				ImGui::Text("This a popup for \"%s\"!", obj->name.c_str());
 
 				if (ImGui::Button("Remove Object")) {
-					//markedForRemoval = objectManager.GetObjects().begin() + n;
+					*markedForRemoval = objectManager.GetObjects().begin() + n;
+					//markedForRemoval = &(objectManager.GetObjects().begin() + n);
 				}
 
 				if (ImGui::Button("Add New Child")) {

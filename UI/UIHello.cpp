@@ -14,6 +14,10 @@ namespace UI
 		TTF_Init();
 		TTF_Font* font = TTF_OpenFont("fonts\\Pixel Font.ttf", 24);
 		TTF_Font* font2 = TTF_OpenFont("fonts\\MouldyCheese.ttf", 24);
+
+		std::cout << "\n";
+
+
 		int x;
 		std::cout << "(1) Pixel,(2) Cheese: ";
 		std::cin >> x;
@@ -22,6 +26,7 @@ namespace UI
 		std::cout << "(1) White,(2) Red,(3) Green,(4) Blue: ";
 		std::cin >> y;
 
+		bool quit = false;
 
 		Graphics::Graphics *graphics = new Graphics::Graphics(1024,768);
 		//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
@@ -74,7 +79,7 @@ namespace UI
 		// now you can convert it into a texture
 		SDL_Texture* Message = SDL_CreateTextureFromSurface(graphics->GetRenderer(), surfaceMessage);
 
-		while (1)
+		while (!quit)
 		{
 			graphics->StartRender();
 
@@ -112,15 +117,18 @@ namespace UI
 			SDL_Event e;
 			while (SDL_PollEvent(&e))
 			{
+				if (e.type == SDL_QUIT) {
+					quit = true;
+				}
 			}
 
 		}
 		// Don't forget to free your surface and texture
 		SDL_FreeSurface(surfaceMessage);
 		SDL_DestroyTexture(Message);
+		delete graphics;
 
 	}
-	
 
 
 	//MAKE RIGHT CLICK OPEN A MENU TO ALLOW USER TO MAKE THESE THINGS

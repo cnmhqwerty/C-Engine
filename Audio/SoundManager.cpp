@@ -48,6 +48,11 @@ void SoundManager::PlayEffect(std::string id)
 		std::cerr << Mix_GetError() << ":" << id << std::endl;
 }
 
+void SoundManager::SetPanning()
+{
+	
+}
+
 
 /*
 * File types

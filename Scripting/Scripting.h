@@ -27,6 +27,12 @@ namespace Scripting
 				scriptText = "{}"; // empty table
 			}
 		}
+		void SetVariableInScript(const std::string& varName, const std::string& value);
+		void SetVariableInScript(const std::string& varName, double value);
+		void SetVariableInScript(const std::string& varName, bool value);
+
+		std::map<std::string, std::string> GetVariables();
+
 		virtual void Start() override; 
 		virtual void Update(float deltaTime) override; 
 

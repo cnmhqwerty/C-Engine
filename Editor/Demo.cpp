@@ -30,7 +30,7 @@ Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
 Editor::Hierarchy Editor::hierarchy;
-EditColors editColors2;
+static EditColors editColorsInitial;
 
 Editor::stackTestWindow stackWind;
 Editor::checkTestWindow checkWind;
@@ -171,6 +171,9 @@ void Editor::RunDemo()
         menuBar.RenderMenuBar();
         shortcutHandler.ManageShortcuts();
         preferences.DisplayPreferences();
+        editColorsInitial.SyncColors(0);
+        editColorsInitial.SyncColors(1);
+        editColorsInitial.SyncColors(2);
 
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)

@@ -9,7 +9,7 @@ namespace Editor {
 		char storedInput;
 
 	public:
-		//Preferences();
+		Preferences();
 
 		void DisplayPreferences();
 		void TogglePreferences();

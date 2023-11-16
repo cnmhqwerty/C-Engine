@@ -1,6 +1,7 @@
 #pragma once
 #include "Preferences.h"
 
+
 namespace Editor {
 
 	class MenuBar {

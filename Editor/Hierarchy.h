@@ -26,7 +26,7 @@ namespace Editor
     public:
         void runHierarchy();
         virtual ~Hierarchy();
-        void save();
+        bool saveMenuOpen = false;
         void open();
         void AddToHierarchy(std::string name);
         void LoadIntoHierarchy(int n, Runtime::GameObject* obj, ImGuiTreeNodeFlags base_flags, string* markedForRemoval);

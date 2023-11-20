@@ -1,5 +1,6 @@
 #include "imgui.h"
 #include "MenuBar.h"
+#include "imgui_stdlib.h"
 #include <iostream>
 #include <fstream>
 #include <String>
@@ -107,7 +108,7 @@ void Editor::MenuBar::FileDropdown() {
 
         //Save
         if (ImGui::MenuItem("Save", SetShortcutText(2).c_str())) {
-            hierarchy.save();
+            hierarchy.saveMenuOpen = true;
             printf("SAVE!\n");
         }
 

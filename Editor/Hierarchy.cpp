@@ -9,6 +9,7 @@
 
 #include <vector>
 #include "imgui.h"
+#include "imgui_stdlib.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 #include <iostream>
@@ -45,6 +46,43 @@ namespace Editor {
 			if (markedForRemoval != "")//objectManager.GetObjects().end())
 				objectManager.RemoveObject(markedForRemoval);//objects removed from temp for looping, set objects to match these removed
 
+			if (saveMenuOpen) {
+				ImGui::OpenPopup("Save As"); //imgui ID problems means this has to be done using a bool for some reason idk
+				saveMenuOpen = false;
+			}
+
+			ImVec2 center = ImGui::GetMainViewport()->GetCenter(); //makes sure the popup shows in the middle of the viewport everytime
+			ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+
+			if (ImGui::BeginPopupModal("Save As", NULL, ImGuiWindowFlags_AlwaysAutoResize)) //popup menu that blocks other interactions
+			{
+				ImGui::Text("Enter the file name you should like to save this hierarchy as\nFiles with the same name will be overwritten");
+				ImGui::Separator(); //text prompt
+
+				static char buf[32] = "";
+
+				ImGui::InputText("File Name Here", buf, IM_ARRAYSIZE(buf)); //takes file name as char*
+				//ImGui::InputText("File Name Here", &fileName);
+				ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(0, 0));
+				ImGui::PopStyleVar();
+
+
+				char* s = new char[strlen(buf) + strlen(".txt") + 1];
+				strcpy_s(s, strlen(buf) + strlen(".txt") + 1, buf);      //<<---- all this does is add .txt to the end of their filename
+				strcat_s(s, strlen(buf) + strlen(".txt") + 1, ".txt");
+
+
+				if (ImGui::Button("OK", ImVec2(120, 0))) {
+					cout << s << endl;
+					Runtime::FileManager::Serialise(objectManager, s); // actually does the saving when pressed
+					ImGui::CloseCurrentPopup();
+				}
+
+				ImGui::SetItemDefaultFocus();
+				ImGui::SameLine();
+				if (ImGui::Button("Cancel", ImVec2(120, 0))) { ImGui::CloseCurrentPopup(); } // cancels out otherwise
+				ImGui::EndPopup();
+			}
 		}
 		ImGui::End();
 	}
@@ -82,8 +120,8 @@ namespace Editor {
 			{
 				ImGui::Text("This a popup for \"%s\"!", obj->name.c_str());
 
-				//if (ImGui::Button("Remove Object"))
-					//markedForRemoval = objectManager.GetObjects().begin() + n;
+				if (ImGui::Button("Remove Object"))
+					*markedForRemoval = obj->name;
 
 				if (ImGui::Button("Add New Child"))
 					obj->SetChild(new Runtime::GameObject(&objectManager));
@@ -161,27 +199,6 @@ namespace Editor {
 
 		// Return an empty string if no file is selected
 		return L"";
-	}
-
-	void Hierarchy::save() {
-
-		/*std::ofstream outputFile("objects.txt");
-		std::string contentOut;
-
-		//update characters
-		for (unsigned int n = 0; n < objectManager.GetObjects().size(); n++)
-		{
-			contentOut += objectManager.GetObjects()[n]->name.c_str(); //writes name
-			contentOut += ','; //adds , as delimiter
-		}
-
-		std::cout << contentOut << std::endl;
-
-		if (outputFile.is_open()) { //checks and opens if not open
-			outputFile << contentOut; //writes out to the file
-			outputFile.close();
-		}*/
-		Runtime::FileManager::Serialise(objectManager, "objects.txt");
 	}
 
 	void Hierarchy::open() {

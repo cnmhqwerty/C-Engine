@@ -4,6 +4,7 @@
 
 #include "../Runtime/HierachyManager.h"
 #include "../Runtime/GameObject.h"
+#include "Tokenizer.h"
 
 // Component includes
 #include "TransformComponent.h"
@@ -88,6 +89,8 @@ namespace Runtime {
 			currentLine += ']';
 			return;
 		}
+
+
 		static bool IsDelimiter(char x)
 		{
 			return x == ',' || x == '[' || x == ']' || x == '{' || x == '}';

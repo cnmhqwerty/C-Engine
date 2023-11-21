@@ -11,6 +11,8 @@ namespace Runtime
 	{
 		std::vector < GameObject* > objects;
 	public:
+		HierachyManager() : m_idCounter(0) {}
+
 		const std::vector < GameObject* >& GetObjects()
 		{
 			return objects;
@@ -18,12 +20,14 @@ namespace Runtime
 
 		GameObject* AddObject();
 		GameObject* AddObject(string name);
+		GameObject* AddObject(string name, uint32_t id, string tag);
 		GameObject* FindObject(string name);
 		void RemoveObject(string name);
 		void Start();
 		void Update();
 
 		std::set<string> usedNames;
+		uint32_t m_idCounter;
 	};
 }
 

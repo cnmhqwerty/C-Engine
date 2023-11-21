@@ -19,6 +19,15 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject(string name)
 	return newObject;
 }
 
+Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, string tag)
+{
+	GameObject* newObject = new GameObject(this, name, id, tag);
+
+	objects.push_back(newObject);
+
+	return newObject;
+}
+
 void Runtime::HierachyManager::Start()
 {
 	for (auto object : objects)

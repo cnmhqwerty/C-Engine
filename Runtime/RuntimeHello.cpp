@@ -6,6 +6,9 @@
 #include "EventHandler.h"
 #include "Event.h"
 #include "GameLoop.h"
+
+#include "Serializer.h"
+
 #include "FileManager.h"
 
 // placeholder file with a single function which says hello
@@ -14,6 +17,15 @@ namespace Runtime
 {
 	void RuntimeHello()
 	{
+		HierachyManager* testH = new HierachyManager();
+		string testFileName = "Project05.txt";
+		*testH = Serializer::DeserializeFile(testFileName);
+
+		testH->AddObject("testObject");
+
+		return;
+
+
 		HierachyManager* newH = new HierachyManager();
 		newH->AddObject("TestObj");
 

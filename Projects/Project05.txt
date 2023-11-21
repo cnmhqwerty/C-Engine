@@ -1,0 +1,8 @@
+#1: GameObject
+ Name 	> ObjectName
+ fileID > 2324
+ tag 	> ObjectTag
+
+#2: TransformObject
+ ParentObject 	> ObjID
+ value		> 123

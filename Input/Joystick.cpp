@@ -66,7 +66,17 @@ namespace Input
 			Controller* c = it->second.get();
 			if (c && c->gc)
 			{
+				c->buttonsUp = c->buttons;
+				c->Lastaxes = c->axes;
 
+				for (unsigned int i=0; i< static_cast<int>(Button::count);i++)
+				{
+					c->buttons[i] = SDL_GameControllerGetButton(c->gc,static_cast<SDL_GameControllerButton>(i));
+				}
+				for (unsigned int i = 0; i < static_cast<int>(Axis::count); i++)
+				{
+					c->axes[i] = SDL_GameControllerGetAxis(c->gc, static_cast<SDL_GameControllerAxis>(i));
+				}
 			}
 			
 		}
@@ -74,22 +84,42 @@ namespace Input
 
 	bool Joystick::GetButton(int joystickId, Button button)
 	{
-
+		auto it = AvailableJoysticks.find(joystickId);
+		if (it != AvailableJoysticks.end()) 
+		{
+			return it->second->buttons[static_cast<int>(button)];
+		}
+		return false;
 	}
 
 	bool Joystick::GetButtonDown(int joystickId, Button button)
 	{
-
+		auto it = AvailableJoysticks.find(joystickId);
+		if (it != AvailableJoysticks.end())
+		{
+			return it->second->buttons[static_cast<int>(button)] && it->second->buttonsDown[static_cast<int>(button)];
+		}
+		return false;
 	}
 
 	bool Joystick::GetButtonUp(int joystickId, Button button)
 	{
-
+		auto it = AvailableJoysticks.find(joystickId);
+		if (it != AvailableJoysticks.end())
+		{
+			return it->second->buttons[static_cast<int>(button)] && it->second->buttonsUp[static_cast<int>(button)];
+		}
+		return false;
 	}
 
 	float Joystick::GetAxis(int joystickId, Axis axis)
 	{
-
+		auto it = AvailableJoysticks.find(joystickId);
+		if (it != AvailableJoysticks.end())
+		{
+			return it->second->axes[static_cast<int>(axis)];
+		}
+		return 0.f;
 	}
 
 	int Joystick::GetNextFreeIndex() 

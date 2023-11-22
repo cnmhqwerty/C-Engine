@@ -2,6 +2,7 @@
 #include <iostream>
 #include "Mouse.h"	
 #include "Keyboard.h"
+#include "Joystick.h"
 #include "windows.h"
 #include "Tester.h"
 

@@ -27,9 +27,7 @@ std::map<ImGuiKey, char> keyMap;
 bool pauseInput = false;
 //static Editor::Hierarchy hierarchy;
 
-Editor::ShortcutHandler::ShortcutHandler() {
-
-}
+Editor::ShortcutHandler::ShortcutHandler(Stack* undo, Stack* redo) : undoStack(undo), redoStack(redo) {}
 
 
 void Editor::ShortcutHandler::ManageShortcuts() {
@@ -208,7 +206,10 @@ void Editor::ShortcutHandler::SCHEdit() {
     ImGuiIO& io = ImGui::GetIO();
 
     if (CheckShortcut(4)) { //undo
-        std::cout << "keyboard shortcut: undo" << std::endl;
+        if (!undoStack->IsEmpty()) {
+            undoStack->ReturnAndRemove()->Undo();
+            std::cout << "keyboard shortcut: undo HERE" << std::endl; //------------------------------------------------------------------------------------------------------------
+        }
     }
     if (CheckShortcut(5)) { //redo
         std::cout << "keyboard shortcut: redo" << std::endl;

@@ -4,8 +4,6 @@
 #include "Stack.h"
 #include "imgui.h"
 
-#include "EditVariables.h"
-
 namespace Editor {
 
 	class Commands
@@ -58,37 +56,6 @@ namespace Editor {
 		virtual void Undo() override;
 		virtual void Redo() override;
 
-	};
-
-	class checkTestWindow
-	{
-		bool muted = false;
-		Stack *undoStack;
-		Stack *redoStack;
-
-		//EditVariables inputBox = *new EditVariables("test",undoStack,redoStack);
-
-
-		public:
-
-		checkTestWindow() : undoStack(nullptr), redoStack(nullptr){}
-
-		checkTestWindow(Stack *undo,Stack *redo) : undoStack(undo), redoStack(redo){}
-
-		void Window() 
-		{
-			if (ImGui::Begin("Audio2"))
-			{
-				if (ImGui::Checkbox("Mute", &muted)) 
-				{
-					std::cout << "1" << std::endl;
-					undoStack->Add(new CheckboxCommand(muted));
-				}
-
-				//inputBox.InputVar();
-
-			}ImGui::End();
-		}
 	};
 
 	class stackTestWindow 

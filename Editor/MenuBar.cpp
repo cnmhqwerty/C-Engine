@@ -136,7 +136,11 @@ void Editor::MenuBar::EditDropdown() {
 
         //Undo
         if (ImGui::MenuItem("Undo", SetShortcutText(4).c_str())) {
-            printf("UNDO!\n");
+            if (!undoStack->IsEmpty()) 
+            {
+                undoStack->ReturnAndRemove()->Undo();
+                printf("UNDO!\n");//-----------------------------------------------------------------------------------------
+            }
         }
 
         //Undo

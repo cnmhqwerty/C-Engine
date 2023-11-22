@@ -17,9 +17,9 @@ using namespace Editor;
 //change so initialiser takes type and sets as that type. atoi() converts from string to int, atof
 void EditVariables::InputVar()
 {
-    ImGui::Text(labName.c_str());
+    ImGui::Text(widgetName.c_str());
 
-    ImGui::InputTextWithHint(labName.c_str(), storedInput, input, 8);
+    ImGui::InputTextWithHint(widgetLabel.c_str(), storedInput, input, 8);
 
     if (input[0] != 0&&ImGui::IsWindowFocused()&&ImGui::IsKeyPressed(ImGuiKey_Enter))
     {
@@ -29,3 +29,41 @@ void EditVariables::InputVar()
     }
 }
 
+int EditVariables::ReturnInt() 
+{
+    try
+    {
+        return atoi(storedInput);
+        throw (storedInput);
+    }
+    catch(char storedInput)
+    {
+        std::cout << "can't return, not a number" << std::endl;
+    }
+}
+
+std::string EditVariables::ReturnString()
+{
+    try
+    {
+        return storedInput;
+        throw (storedInput);
+    }
+    catch (char storedInput)
+    {
+        std::cout << "can't return, not a string" << std::endl;
+    }
+}
+
+float EditVariables::ReturnFloat()
+{
+    try
+    {
+        return atof(storedInput);
+        throw (storedInput);
+    }
+    catch (char storedInput)
+    {
+        std::cout << "can't return, not a float" << std::endl;
+    }
+}

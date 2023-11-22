@@ -2,10 +2,8 @@
 #include "MenuBar.h"
 #include "ShortcutHandler.h"
 #include "Preferences.h"
-#include "EditVariables.h"
 #include "EditColors.h"
 #include "Editor.h"
-#include "Commands.h"
 #include "Audio.h"
 #include "AssetWindow.h"
 #include "imgui.h"
@@ -14,7 +12,11 @@
 #include <stdio.h>
 #include <string>
 //---
+#include "Commands.h"
 #include "Stack.h"
+#include "EditVariables.h"
+#include "EditCheckboxes.h"
+#include "StackTest.h"
 //---
 #define GL_SILENCE_DEPRECATION
 #if defined(IMGUI_IMPL_OPENGL_ES2)
@@ -33,7 +35,6 @@ Editor::Hierarchy Editor::hierarchy;
 static EditColors editColorsInitial;
 
 Editor::stackTestWindow stackWind;
-Editor::checkTestWindow checkWind;
 
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
 // To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
@@ -135,17 +136,25 @@ void Editor::RunDemo()
     //IM_ASSERT(font != nullptr);
 
     // Our state
+    int count = 0;
+
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
     Stack* undoStack = new Stack();
     Stack* redoStack = new Stack();
 
-    checkWind = checkTestWindow(undoStack,redoStack);
     stackWind = stackTestWindow(undoStack,redoStack);
 
     AudioValues audioValues;
-    EditVariables* audioPriorityBox = new EditVariables("Priority",undoStack,redoStack);
+    EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
+
+    EditCheckboxes testCheck = *new EditCheckboxes("test", undoStack, redoStack);
+    StackTest testWind = *new StackTest(testCheck);
+
+    shortcutHandler = *new ShortcutHandler(undoStack,redoStack);
+    menuBar = *new MenuBar(undoStack,redoStack);
+
     // Main loop
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
@@ -213,9 +222,8 @@ void Editor::RunDemo()
         }
 
         //editVar.InputVar();
-
+        testWind.Run();
         stackWind.OpenWindow();
-        checkWind.Window();
         //Editor::InputVar();
 
         //Audio

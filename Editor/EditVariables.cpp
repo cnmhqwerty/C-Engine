@@ -17,9 +17,9 @@ using namespace Editor;
 //change so initialiser takes type and sets as that type. atoi() converts from string to int, atof
 void EditVariables::InputVar()
 {
-    ImGui::Text(labName.c_str());
+    ImGui::Text(widgetName.c_str());
 
-    ImGui::InputTextWithHint("##inputVariable", storedInput, input, 8);
+    ImGui::InputTextWithHint(widgetLabel.c_str(), storedInput, input, 8);
 
     if (input[0] != 0&&ImGui::IsWindowFocused()&&ImGui::IsKeyPressed(ImGuiKey_Enter))
     {

@@ -90,6 +90,9 @@
     <ClInclude Include="EditCheckboxes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="StackTest.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EditorHello.cpp">

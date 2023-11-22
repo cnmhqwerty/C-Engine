@@ -39,7 +39,7 @@ void Editor::InputCommand::Undo()
 
 	prevVal[0] = 0;
 
-	for (int i = 0; i < strlen(nextVal); i++) 
+	for (int i = 0; i < 20; i++) 
 	{
 		storedLocation[i] = curVal[i];
 	}

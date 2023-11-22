@@ -58,33 +58,6 @@ namespace Editor {
 
 	};
 
-	class checkTestWindow
-	{
-		bool muted = false;
-		Stack *undoStack;
-		Stack *redoStack;
-
-		//EditVariables inputBox = *new EditVariables("test",undoStack,redoStack);
-
-		public:
-
-		checkTestWindow() : undoStack(nullptr), redoStack(nullptr){}
-
-		checkTestWindow(Stack *undo,Stack *redo) : undoStack(undo), redoStack(redo)
-		{
-			//box = *new EditCheckboxes("Mute", undoStack, redoStack);
-		}
-
-		void Window() 
-		{
-			if (ImGui::Begin("Audio2"))
-			{
-				//box.CheckBox();
-
-			}ImGui::End();
-		}
-	};
-
 	class stackTestWindow 
 	{
 		Stack *undoStack;

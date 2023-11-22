@@ -150,7 +150,7 @@ void Editor::RunDemo()
 
     
     AudioValues audioValues;
-    EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
+    //EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
 
     EditCheckboxes testCheck = *new EditCheckboxes("test", undoStack, redoStack);
     StackTest testWind = *new StackTest(testCheck);
@@ -159,9 +159,9 @@ void Editor::RunDemo()
     menuBar = *new MenuBar(undoStack,redoStack);
 
     PhysicsValues physicsValues;
-    EditVariables* audioPriorityBox = new EditVariables("Priority",undoStack,redoStack);
-    EditVariables* physicsPriorityBox = new EditVariables("Width", undoStack, redoStack);
-    EditVariables* physicsPriorityBox2 = new EditVariables("Height", undoStack, redoStack);
+    EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
+    EditVariables* physicsPriorityBox = new EditVariables(count,"Width", undoStack, redoStack);
+    EditVariables* physicsPriorityBox2 = new EditVariables(count,"Height", undoStack, redoStack);
 
     // Main loop
 #ifdef __EMSCRIPTEN__

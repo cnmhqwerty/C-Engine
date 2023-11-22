@@ -8,6 +8,8 @@
 #include <string>
 #include <vector>
 #include "graphics.h"
+#include <filesystem>
+
 // placeholder file with a single function which says hello
 
 
@@ -172,6 +174,17 @@ namespace Graphics
 		x = 0; y = 0; angle = 0;
 		//checked if user has clicked for the switch/case statement that rotates image
 		bool clicked = false;
+
+		std::vector<std::string> imagePaths;
+		std::string folderPath = "../Graphics/Images/";
+		for (const auto& entry : std::filesystem::directory_iterator(folderPath))
+		{
+			if (std::filesystem::is_regular_file(entry))
+			{
+				imagePaths.push_back(entry.path().string());
+			}
+		}
+
 		while (1)
 		{
 			SDL_Event event;
@@ -199,7 +212,8 @@ namespace Graphics
 					switch (event.key.keysym.sym) {
 					case SDLK_e:
 						//switch the image
-						pGraphics->SwitchImage("../Graphics/Images/image2.png");
+						//pGraphics->SwitchImage("../Graphics/Images/image2.png");
+						pGraphics->SwitchImage(imagePaths);
 						break;
 					}
 				}

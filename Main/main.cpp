@@ -37,7 +37,7 @@ int main(int argc, char* argv[])
 #ifdef _ENGINE_TEST
 	// engine test configuration
 	//Audio::AudioMain();
-	UI::UIHello();
+	//UI::UIHello();
 	Graphics::GraphicsHello();
 	//UI::UIHello();
 

@@ -3,6 +3,7 @@
 
 #include <SDL.h>
 #include "SheetManager.h"
+#include <vector>
 // main header file for the graphics library which exposes the API for the graphics system
 namespace Graphics
 {
@@ -116,9 +117,20 @@ namespace Graphics
 			//SDL_RenderCopy(renderer, txt, NULL, &rect);
 		}
 		
-		void SwitchImage(const char* newImage) 
+		/*void SwitchImage(const char* newImage)
 		{
 			currentImage = newImage;
+		}*/
+
+		void SwitchImage(const std::vector<std::string>& imagePaths)
+		{
+			static size_t currentIndex = 0;
+
+			if (!imagePaths.empty())
+			{
+				currentImage = imagePaths[currentIndex].c_str();
+				currentIndex = (currentIndex + 1) % imagePaths.size();
+			}
 		}
 
 		void DrawSpriteFromSheet(/*const char* Sheetname,*/ SDL_Rect* PosAndSize, SDL_Rect* SpritePosAndSize) {

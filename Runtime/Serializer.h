@@ -13,8 +13,33 @@ namespace Runtime {
 		virtual ~Serializer();
 
 	#pragma region Serialization
-		static void Serialization() {
+		static void SerializeHierarchy(HierachyManager* objectManager, string fileName) {
+			// Read through hierarchy 
+			if (fileName == "") { fileName = "Project1.txt"; }
+			std::ofstream writeToFile(fileName);	// Will create a file if one doesn't exist
 
+			if (writeToFile.is_open()) {
+				// Before saving hierarchy, save current ID
+				writeToFile << "@" << objectManager->GetCurrentID() << ":" << std::endl;
+				// Loop through hierarchy
+				for (int i = 0; i < objectManager->GetObjects().size(); i++) {
+					// For each object:
+					LoopObjectChildren(writeToFile, objectManager->GetObjects()[i]);
+				}
+			}
+			writeToFile.close();
+		}
+
+	private:
+		static void LoopObjectChildren(std::ofstream& file, GameObject* currentObject) {
+			// Serialise object to correct format
+			//FileFormat::SerializeObject(file, currentObject);
+			FileFormat::SerializeGameObject(file, currentObject);
+
+			// Recurse through all children
+			for (int i = 0; i < currentObject->children.size(); i++) {
+				LoopObjectChildren(file, currentObject->GetChildByIndex(i));
+			}
 		}
 	#pragma endregion
 
@@ -45,7 +70,7 @@ namespace Runtime {
 					// Check new line is a new type
 					if (FileFormat::IsNewObjectType(currentLine[0]) && Tokenizer::m_tokens.size() > 0) {
 						// Create object type
-						FileFormat::CreateNewType(objectManager);
+						FileFormat::DeserializeType(objectManager);
 						// Reset token list
 						Tokenizer::m_tokens.clear();
 					}
@@ -53,9 +78,10 @@ namespace Runtime {
 					TokenizeLine(currentLine);
 				}
 				// Create object after exiting file from last line
-				FileFormat::CreateNewType(objectManager);
+				FileFormat::DeserializeType(objectManager);
 			}
 			// Return the populated hierarchy (objectManager)
+			readOnlyFile.close();
 			return objectManager;
 		}
 

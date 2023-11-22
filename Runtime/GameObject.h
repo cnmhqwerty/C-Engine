@@ -23,8 +23,8 @@ namespace Runtime
 
 		GameObject(HierachyManager* owner, string name, uint32_t id, string tag);
 		GameObject(HierachyManager* owner, string name, uint32_t id, string tag, uint32_t parentID);
-		GameObject(HierachyManager* owner);
-		GameObject(string name, HierachyManager* owner);
+		GameObject(HierachyManager* owner, uint32_t id);
+		GameObject(HierachyManager* owner, string name, uint32_t id);
 		void ChangeName(string name);
 		~GameObject();
 		int GetID() const { return m_id; }
@@ -34,7 +34,7 @@ namespace Runtime
 
 		std::vector<Component*> components;
 		//static std::set<string> usedNames;
-		void Init();
+		void Init(uint32_t id);
 		int seperateNumberFromString(string& name)
 		{
 			string number;
@@ -83,7 +83,6 @@ namespace Runtime
 					return component;
 				}
 			}
-
 			return nullptr;
 		}
 

@@ -1,6 +1,6 @@
 @123:   This is the current index we increment from
 #1: GameObject
- Name 	> ObjectName
+ Name	> ObjectName
  fileID > 123
  tag 	> ObjectTag
  parent > 0

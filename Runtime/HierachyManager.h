@@ -27,6 +27,7 @@ namespace Runtime
 
 		const bool DoesIDExist(uint32_t& newInt);
 		void SetCurrentID(uint32_t newID);
+		uint32_t GetCurrentID() { return m_currentID; }
 		GameObject* FindObjectByID(uint32_t objectID);
 
 		GameObject* AddObject();

@@ -17,10 +17,27 @@ namespace Runtime
 {
 	void RuntimeHello()
 	{
-		// New serializer
+
+		//// Serialisation
+		//HierachyManager* myHierarchy = new HierachyManager();
+		//myHierarchy->AddObject("Object1");
+		//myHierarchy->AddObject("Object2");
+		//myHierarchy->AddObject("Object3");
+
+		//string serialiseFile = "Project999.txt";
+
+		//Serializer::SerializeHierarchy(myHierarchy, serialiseFile);
+
+		//return;
+
+
+		// Deserialisation
 		HierachyManager* testH = new HierachyManager();
-		string testFileName = "Project05.txt";
+		string testFileName = "Project999.txt";
 		*testH = Serializer::DeserializeFile(testFileName);
+
+		TransformComponent* t = dynamic_cast<TransformComponent*>(testH->GetObjects()[0]->GetComponents()[0]);
+		std::cout << "\nx = " << t->xPos << "\ny = " << t->yPos << std::endl;
 
 		testH->AddObject("testObject");
 
@@ -37,7 +54,7 @@ namespace Runtime
 
 		HierachyManager* tempHierarchy = new HierachyManager();
 		tempHierarchy->AddObject("Obj1");
-		tempHierarchy->FindObject("Obj1")->AddChild(new GameObject("ChildOfObj1", tempHierarchy));
+		//tempHierarchy->FindObject("Obj1")->AddChild(new GameObject("ChildOfObj1", tempHierarchy));
 		tempHierarchy->AddObject("Obj2");
 		tempHierarchy->AddObject("Obj3");
 		tempHierarchy->AddObject("Obj4");

@@ -150,7 +150,7 @@ namespace Runtime {
 					std::cout << "Added Child Object - Named: " << subStr << std::endl;
 					// Add child to object
 
-					currentObject->AddChild(new GameObject(subStr, &objectManager));
+					//currentObject->AddChild(new GameObject(&objectManager, subStr));
 					// Set current object to child
 					currentObject = currentObject->GetChildByIndex(currentObject->children.size() - 1);
 				}

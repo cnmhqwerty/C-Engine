@@ -17,10 +17,7 @@ Runtime::GameObject* Runtime::HierachyManager::FindObjectByID(uint32_t objectID)
 
 Runtime::GameObject* Runtime::HierachyManager::AddObject()
 {
-	GameObject* newObject = new GameObject(this);
-
-	// Set unique ID
-	newObject->SetID(CreateNewID());
+	GameObject* newObject = new GameObject(this, CreateNewID());
 
 	// Add object to vector
 	objects.push_back(newObject);
@@ -30,10 +27,7 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject()
 
 Runtime::GameObject* Runtime::HierachyManager::AddObject(string name)
 {
-	GameObject* newObject = new GameObject(name,this);
-
-	// Set unique ID
-	newObject->SetID(CreateNewID());
+	GameObject* newObject = new GameObject(this, name, CreateNewID());
 
 	// Add object to vector
 	objects.push_back(newObject);
@@ -43,7 +37,7 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject(string name)
 
 Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, string tag)
 {
-	// Check ID is valid
+	// Check ID is valid/unique
 	MakeIDUnique(id);
 	// Create new object
 	GameObject* newObject = new GameObject(this, name, id, tag);
@@ -56,7 +50,7 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t i
 
 Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, string tag, uint32_t parentID)
 {
-	// Check ID is valid
+	// Check ID is valid/unique
 	MakeIDUnique(id);
 
 	// Create new object
@@ -166,6 +160,5 @@ const void Runtime::HierachyManager::MakeIDUnique(uint32_t& id)
 	}
 	// Add ID to list
 	m_hierarchyIDs.push_back(id);
-	return void();
 }
 #pragma endregion

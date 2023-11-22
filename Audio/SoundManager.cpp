@@ -63,6 +63,12 @@ void SoundManager::SetPosition(int angle, int distance)
 	Mix_SetPosition(MIX_CHANNEL_POST, angle, distance);
 }
 
+void SoundManager::SetMusicPosition(double position)
+{
+	Mix_SetMusicPosition(position);
+}
+
+
 
 
 /*

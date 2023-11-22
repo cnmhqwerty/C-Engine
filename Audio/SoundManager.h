@@ -30,6 +30,7 @@ public:
 	void SetPanning(int left, int right);
 	void SetDistance(int distance);
 	void SetPosition(int angle, int distance);
+	void SetMusicPosition(double position);
 
 	void PlayMusic(std::string id);
 	void LoadMusic(std::string id, std::string source);

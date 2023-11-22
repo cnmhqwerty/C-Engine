@@ -175,6 +175,15 @@ namespace Graphics
 		//checked if user has clicked for the switch/case statement that rotates image
 		bool clicked = false;
 
+		std::vector<std::string> imagePaths = {
+			"../Graphics/Images/image1.png",
+			"../Graphics/Images/image2.png",
+			"../Graphics/Images/minecraft.png",
+			"../Graphics/Images/elephant.png",
+			"../Graphics/Images/clouds.png",
+		};
+
+		/* this only works with iso c++17 as standard language
 		std::vector<std::string> imagePaths;
 		std::string folderPath = "../Graphics/Images/";
 		for (const auto& entry : std::filesystem::directory_iterator(folderPath))
@@ -183,7 +192,7 @@ namespace Graphics
 			{
 				imagePaths.push_back(entry.path().string());
 			}
-		}
+		}*/
 
 		while (1)
 		{

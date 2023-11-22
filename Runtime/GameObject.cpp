@@ -12,6 +12,14 @@ Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id
 	Init();
 }
 
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, string tag, uint32_t parentID) : owner(owner), m_id(id), tag(tag)
+{
+	ChangeName(name);
+	Init();
+	// Search the hierarchy for the parent (by ID)
+	if (parentID != 0) { parent = owner->FindObjectByID(parentID); }
+}
+
 Runtime::GameObject::GameObject(HierachyManager* owner)
 {
 	this->owner = owner;

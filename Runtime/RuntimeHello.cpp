@@ -17,6 +17,7 @@ namespace Runtime
 {
 	void RuntimeHello()
 	{
+		// New serializer
 		HierachyManager* testH = new HierachyManager();
 		string testFileName = "Project05.txt";
 		*testH = Serializer::DeserializeFile(testFileName);

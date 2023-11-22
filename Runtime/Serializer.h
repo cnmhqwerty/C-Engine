@@ -31,8 +31,19 @@ namespace Runtime {
 				// Read each line in file
 				string currentLine = "";
 				while (std::getline(readOnlyFile, currentLine)) {
+					
+					// Check start of file was read
+					if (FileFormat::IsStartOfFile(currentLine[0])) {
+						// Tokenize line
+						TokenizeLine(currentLine);
+						// Assign current in by skipping to following iterator and grabbing the value
+						Tokenizer::ResetTokenIterator();
+						objectManager.SetCurrentID(Tokenizer::GetTokenInt());
+						Tokenizer::m_tokens.clear();
+						continue;
+					}
 					// Check new line is a new type
-					if (FileFormat::IsNewObject(currentLine[0]) && Tokenizer::m_tokens.size() > 0) {
+					if (FileFormat::IsNewObjectType(currentLine[0]) && Tokenizer::m_tokens.size() > 0) {
 						// Create object type
 						FileFormat::CreateNewType(objectManager);
 						// Reset token list
@@ -44,7 +55,7 @@ namespace Runtime {
 				// Create object after exiting file from last line
 				FileFormat::CreateNewType(objectManager);
 			}
-
+			// Return the populated hierarchy (objectManager)
 			return objectManager;
 		}
 
@@ -61,21 +72,28 @@ namespace Runtime {
 					continue;
 				}
 
-				// # Delimiter was found
+				// @ Delimiter was found
 				if (currentLine[index] == Tokenizer::m_delimiters[0]) {
+					// Add to tokenizer
+					Tokenizer::m_tokens.push_back(string(1, currentLine[index]));
+					index++;
+					continue;	// Return and move onto next line
+				}
+				// # Delimiter was found
+				if (currentLine[index] == Tokenizer::m_delimiters[1]) {
 					// Add to tokenizer
 					Tokenizer::m_tokens.push_back(string(1, currentLine[index]));
 					index++;
 					continue;
 				}
 				// : Delimiter was found
-				else if (currentLine[index] == Tokenizer::m_delimiters[1]) {
+				else if (currentLine[index] == Tokenizer::m_delimiters[2]) {
 					// Add object type (int) to tokenizer
 					Tokenizer::m_tokens.push_back(currentToken);
 					return; // Continue to next line
 				}
 				// > Delimiter was found
-				else if (currentLine[index] == Tokenizer::m_delimiters[2]) {
+				else if (currentLine[index] == Tokenizer::m_delimiters[3]) {
 					// Add to tokenizer
 					currentToken = "";
 					Tokenizer::m_tokens.push_back(string(1, currentLine[index]));
@@ -83,22 +101,6 @@ namespace Runtime {
 					continue;
 				}
 				currentToken += currentLine[index];
-
-				/*
-				// Check char is a delimiter
-				if (Tokenizer::IsDelimiter(currentLine[index])) {
-					// Check whether current token isn't null and add to token list
-					
-					// Current char is a delimiter - Add to token list
-					Tokenizer::m_tokens.push_back(string(1, currentLine[index]));
-					currentToken = "";
-				}
-				else {
-					// Not a delimiter so increase current string token
-					currentToken += currentLine[index];
-				}
-				*/
-
 				// Increase index
 				index++;
 			}

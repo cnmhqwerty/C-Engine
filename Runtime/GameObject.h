@@ -22,11 +22,13 @@ namespace Runtime
 		std::vector<GameObject*> children;
 
 		GameObject(HierachyManager* owner, string name, uint32_t id, string tag);
+		GameObject(HierachyManager* owner, string name, uint32_t id, string tag, uint32_t parentID);
 		GameObject(HierachyManager* owner);
 		GameObject(string name, HierachyManager* owner);
 		void ChangeName(string name);
 		~GameObject();
-		int GetID() { return m_id; }
+		int GetID() const { return m_id; }
+		void SetID(uint32_t value) { m_id = value; }
 	private:
 		uint32_t m_id;
 

@@ -1,8 +1,16 @@
+@123:   This is the current index we increment from
 #1: GameObject
  Name 	> ObjectName
- fileID > 2324
+ fileID > 123
  tag 	> ObjectTag
+ parent > 0
 
-#2: TransformObject
- ParentObject 	> ObjID
+#1: GameObject
+ Name 	> ObjectName
+ fileID > 123
+ tag 	> ObjectTag
+ parent > 0
+
+#2: TransformComponent
+ ParentObject 	> 2324
  value		> 123

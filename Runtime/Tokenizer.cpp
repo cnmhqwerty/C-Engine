@@ -3,8 +3,8 @@
 
 // Setup static variables
 std::vector<std::string> Runtime::Tokenizer::m_tokens = std::vector<std::string>();
-std::vector<std::string>::iterator Runtime::Tokenizer::m_tokenIt;
-const char* Runtime::Tokenizer::m_delimiters = "#:>";
+std::vector<std::string>::iterator Runtime::Tokenizer::m_tokenIt = Runtime::Tokenizer::m_tokens.begin();
+const char* Runtime::Tokenizer::m_delimiters = "@#:>";
 
 Runtime::Tokenizer::Tokenizer()
 {

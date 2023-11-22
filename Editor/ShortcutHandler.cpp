@@ -1,5 +1,6 @@
 #include "ShortcutHandler.h"
 #include "imgui.h"
+#include "imgui_stdlib.h"
 #include <fstream>
 #include <string>
 #include <map>
@@ -149,7 +150,7 @@ void Editor::ShortcutHandler::SCHFile() {
         std::cout << "keyboard shortcut: open" << std::endl;
     }
     if (CheckShortcut(2)) { //save
-        hierarchy.save();
+        hierarchy.saveMenuOpen = true;
         std::cout << "keyboard shortcut: save" << std::endl;
     }
     if (CheckShortcut(3)) { //save as

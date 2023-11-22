@@ -87,11 +87,11 @@
     <ClInclude Include="EditPhysics.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="EditCheckboxes.h">
+    <ClInclude Include="PhysicsValues.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StackTest.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="imgui_stdlib.h">
+      <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -167,7 +167,10 @@
     <ClCompile Include="EditPhysics.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="EditCheckboxes.cpp">
+    <ClCompile Include="PhysicsValues.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui_stdlib.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

@@ -8,10 +8,10 @@ namespace Editor
 {
 	class PhysicsValues;
 	class EditVariables;
-	class PhysicsEdit
+	class EditPhysics
 	{
 	public:
-		PhysicsEdit(PhysicsValues& values, EditVariables& inputBox);
-		virtual ~PhysicsEdit();
+		EditPhysics(PhysicsValues& values, EditVariables& inputBox, EditVariables& inputBox2);
+		virtual ~EditPhysics();
 	};
 }

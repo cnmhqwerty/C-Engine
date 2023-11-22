@@ -4,6 +4,8 @@
 #include "Preferences.h"
 #include "EditColors.h"
 #include "Editor.h"
+#include "EditPhysics.h"
+#include "Commands.h"
 #include "Audio.h"
 #include "AssetWindow.h"
 #include "imgui.h"
@@ -27,6 +29,7 @@
 
 using namespace Editor;
 #include "AudioValues.h"
+#include "PhysicsValues.h"
 //extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
@@ -137,7 +140,6 @@ void Editor::RunDemo()
 
     // Our state
     int count = 0;
-
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
@@ -146,6 +148,7 @@ void Editor::RunDemo()
 
     stackWind = stackTestWindow(undoStack,redoStack);
 
+    
     AudioValues audioValues;
     EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
 
@@ -154,6 +157,11 @@ void Editor::RunDemo()
 
     shortcutHandler = *new ShortcutHandler(undoStack,redoStack);
     menuBar = *new MenuBar(undoStack,redoStack);
+
+    PhysicsValues physicsValues;
+    EditVariables* audioPriorityBox = new EditVariables("Priority",undoStack,redoStack);
+    EditVariables* physicsPriorityBox = new EditVariables("Width", undoStack, redoStack);
+    EditVariables* physicsPriorityBox2 = new EditVariables("Height", undoStack, redoStack);
 
     // Main loop
 #ifdef __EMSCRIPTEN__
@@ -229,6 +237,7 @@ void Editor::RunDemo()
         //Audio
         hierarchy.runHierarchy();
         Audio::Audio(audioValues, *audioPriorityBox);
+        EditPhysics::EditPhysics(physicsValues, *physicsPriorityBox, *physicsPriorityBox2);
         assetwindow:assetwindow();
         
         // Rendering

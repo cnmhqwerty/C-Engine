@@ -24,7 +24,6 @@
 
 #include "Docking.h"
 
-#include "EditVariables.h"
 #include <Hierarchy.h>
 
 //Editor::EditVariables editVar;

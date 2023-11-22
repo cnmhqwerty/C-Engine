@@ -48,10 +48,27 @@ void SoundManager::PlayEffect(std::string id)
 		std::cerr << Mix_GetError() << ":" << id << std::endl;
 }
 
-void SoundManager::SetPanning()
+void SoundManager::SetPanning(int left, int right)
 {
-	Mix_SetPanning(-1, 0, 0);
+	Mix_SetPanning(MIX_CHANNEL_POST, left, right);
 }
+
+void SoundManager::SetDistance(int distance) 
+{
+	Mix_SetDistance(MIX_CHANNEL_POST,  distance);
+}
+
+void SoundManager::SetPosition(int angle, int distance)
+{
+	Mix_SetPosition(MIX_CHANNEL_POST, angle, distance);
+}
+
+void SoundManager::SetMusicPosition(double position)
+{
+	Mix_SetMusicPosition(position);
+}
+
+
 
 
 /*

@@ -43,8 +43,12 @@ Runtime::GameObject* Runtime::HierachyManager::FindObject(string name)
 		{
 			return *it;
 		}
+		GameObject* inChildren = (*it)->Find(name);
+		if (inChildren != nullptr)
+			return inChildren;
 		++it;
 	}
+	return nullptr;
 }
 
 void Runtime::HierachyManager::RemoveObject(string name)
@@ -56,9 +60,11 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		{
 			delete* it;
 			it = objects.erase(it);
-
-			break;
+			
+			return;
 		}
+		if ((*it)->RemoveChild(name))
+			return;
 		++it;
 	}
 

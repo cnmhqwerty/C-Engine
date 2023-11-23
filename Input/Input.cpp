@@ -1,6 +1,8 @@
 #include "stdafx.h"
 #include <iostream>
 #include "Mouse.h"	
+#include "Keyboard.h"
+#include "Joystick.h"
 #include "windows.h"
 #include "Tester.h"
 
@@ -8,28 +10,24 @@
 
 namespace Input
 {
-	void InputHello()
-	{
-		std::cout << "hello from molly" << std::endl;
-		std::cout << "hello from joe" << std::endl;
-	}
-
 	void InputMain() 
 	{
 		Tester::init();
 		Mouse::Init();
+		Keyboard::Init();
 		while (Tester::running) {
 			Tester::loop();
 			Tester::begin_render();
 			Tester::end_render();
 			
-			std::cout << "x:" << Mouse::X() << "y:" << Mouse::Y() << "left:" << Mouse::Button(INPUT_MOUSE_LEFT)<< "middle:" << Mouse::Button(INPUT_MOUSE_MIDDLE) << "right:" << Mouse::Button(INPUT_MOUSE_RIGHT) << "x1:" << Mouse::Button(INPUT_MOUSE_X1) << "x2:" << Mouse::Button(INPUT_MOUSE_X2) << std::endl;
-
+			std::cout << "x:" << Mouse::X() << "y:" << Mouse::Y() << std::endl;
+			//std::cout << "Keyboard Input:" << Keyboard::
 				/*Mouse::Button(INPUT_MOUSE_LEFT),
 				Mouse::Button(INPUT_MOUSE_MIDDLE),
 				Mouse::Button(INPUT_MOUSE_RIGHT),
 				Mouse::Button(INPUT_MOUSE_X1),
 				Mouse::Button(INPUT_MOUSE_X2)) << std::endl;*/
+				//Keyboard::Button(INPUT_KEYBOARD_W),
 			Mouse::Update();
 		}
 	}

@@ -12,6 +12,12 @@
  Position Y	> 42
 
 #1: GameObject
+ Name		> Object5
+ FileID		> 4
+ Tag		> None
+ ParentID	> 1
+
+#1: GameObject
  Name		> Object2
  FileID		> 2
  Tag		> None

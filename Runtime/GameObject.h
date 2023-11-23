@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include "Component.h"
+#include "TransformComponent.h"
 #include <set>
 
 namespace Runtime
@@ -14,20 +15,28 @@ namespace Runtime
 	private:
 		HierachyManager* owner;
 		GameObject* parent;
+
+		GameObject(HierachyManager* owner, string name, uint32_t id, string tag);
+		GameObject(HierachyManager* owner, string name, uint32_t id, string tag, uint32_t parentID);
+		GameObject(HierachyManager* owner, uint32_t id);
+		GameObject(HierachyManager* owner, string name, uint32_t id);
 	public:
+		friend class HierachyManager;
 		std::string name;
 		std::string tag;
 
 		std::vector<GameObject*> children;
 
-		GameObject(HierachyManager* owner);
-		GameObject(string name, HierachyManager* owner);
 		void ChangeName(string name);
 		~GameObject();
+		int GetID() const { return m_id; }
+		void SetID(uint32_t value) { m_id = value; }
 	private:
+		uint32_t m_id;
+
 		std::vector<Component*> components;
 		//static std::set<string> usedNames;
-
+		void Init(uint32_t id);
 		int seperateNumberFromString(string& name)
 		{
 			string number;
@@ -78,7 +87,6 @@ namespace Runtime
 					return component;
 				}
 			}
-
 			return nullptr;
 		}
 

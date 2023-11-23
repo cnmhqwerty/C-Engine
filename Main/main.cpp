@@ -20,8 +20,6 @@
 #include "GameObject.h"
 #include "Component.h"
 
-
-
 #include "Docking.h"
 
 #include <Hierarchy.h>

@@ -1,9 +1,10 @@
 #pragma once
 //#include <SDL_mixer.h>
 #include "Component.h"
+
+#include "../Graphics/SpriteRendererComponent.h"
 #include "../Audio/EffectComponent.h"
 #include "../Audio/MusicComponent.h"
-
 
 namespace Runtime {
 	class TransformComponent : public Component
@@ -23,10 +24,23 @@ namespace Runtime {
 		void Update() override {}
 
 		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override {
-			Component* newComp = new TransformComponent(newID, xPos, yPos, xScale, yScale, rotation);
-			return newComp;
-		}
+		Component* DuplicateComponent(uint32_t newID) override {}
+	};
+
+	class SoundEffectComponent : public Component {
+		bool loop;
+		std::string m_path;
+		//Mix_Chunk* m_clip;
+	public:
+		SoundEffectComponent() : loop(false), Component() {}
+		virtual ~SoundEffectComponent();
+
+		void Start() override;
+		void Update() override;
+
+		// Function to duplicate component from an existing object
+		Component* DuplicateComponent(uint32_t newID) override {}
+		
 	};
 
 	class CameraComponent : public Component {
@@ -41,13 +55,15 @@ namespace Runtime {
 		void SetBounds();
 	};
 
-
 	class ColliderComponent : public Component {
 		ColliderComponent() : Component() {}
 		virtual ~ColliderComponent();
 
 		void Start() override;
 		void Update() override;
+
+		// Function to duplicate component from an existing object
+		Component* DuplicateComponent(uint32_t newID) override {}
 	};
 
 	class SpriteRendererComponent : Component {
@@ -56,6 +72,9 @@ namespace Runtime {
 		virtual ~SpriteRendererComponent();
 		void Start() override;
 		void Update() override;
+
+		// Function to duplicate component from an existing object
+		Component* DuplicateComponent(uint32_t newID) override {}
 	};
 
 	class AudioSourceComponent : public Component {
@@ -64,6 +83,7 @@ namespace Runtime {
 
 		void Start() override;
 		void Update() override;
+
 	};
 
 	class AudioListenerComponent : public Component {
@@ -72,6 +92,7 @@ namespace Runtime {
 
 		void Start() override;
 		void Update() override;
+
 	};
 
 	class GravityComponent : public Component {
@@ -80,6 +101,9 @@ namespace Runtime {
 
 		void Start() override;
 		void Update() override;
+
+		// Function to duplicate component from an existing object
+		Component* DuplicateComponent(uint32_t newID) override {}
 	};
 	
 }

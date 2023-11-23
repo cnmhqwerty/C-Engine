@@ -1,5 +1,4 @@
 #pragma once
-#pragma once
 #include "../Runtime/component.h"
 #include "Audio.h"
 #include "SoundManager.h"
@@ -10,10 +9,8 @@ namespace Audio
 	{
 		SoundManager* sound;
 		char const* fileName;
-
-
-
 	public:
+
 		MusicComponent(SoundManager* sound, char const* fileName) :
 			Component(), sound(sound), fileName(fileName)
 		{
@@ -42,14 +39,6 @@ namespace Audio
 		{
 			SoundManager::Instance()->Clean();
 		}
-
-		virtual Component* DuplicateComponent(uint32_t newID) override
-		{
-			// we don't allow duplication of sound components
-			return nullptr;
-		}
-
-
 
 	};
 }

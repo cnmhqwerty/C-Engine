@@ -5,10 +5,11 @@
 #include <map>
 namespace Input
 {
-	std::array<bool, Keyboard::ButtonCount> Keyboard::buttons;
-	std::array<bool, Keyboard::ButtonCount> Keyboard::buttonsDown;
-	std::array<bool, Keyboard::ButtonCount> Keyboard::buttonsUp;
-
+	std::array<bool, Keyboard::ButtonCountMax> Keyboard::buttons;
+	std::array<bool, Keyboard::ButtonCountMax> Keyboard::buttonsDown;
+	std::array<bool, Keyboard::ButtonCountMax> Keyboard::buttonsUp;
+	std::map<std::string, SDL_Keycode> keyMap;
+	std::map<SDL_Keycode, std::string> reverseKeyMap;
 	void Keyboard::Init()
 	{
 		std::fill(buttons.begin(), buttons.end(), false);
@@ -20,45 +21,60 @@ namespace Input
 	{
 		std::fill(buttonsDown.begin(), buttonsDown.end(), false);
 		std::fill(buttonsUp.begin(), buttonsUp.end(), false);
+
+		SDL_Event e;
+
+		while (SDL_PollEvent(&e) != 0)
+		{
+			if (e.type == SDL_KEYDOWN)
+			{
+				SDL_Keycode code = e.key.keysym.sym;
+				buttonsDown[keyIndices[code]] = true;
+				buttons[keyIndices[code]] = true;
+			}
+			else if (e.type == SDL_KEYUP )
+			{
+				SDL_Keycode code = e.key.keysym.sym;
+				buttonsUp[keyIndices[code]] = true;
+				buttons[keyIndices[code]] = false;
+
+			}
+		}
 	}
 
-	bool Keyboard::Button(int button)
+	bool Keyboard::Button(std::string button)
 	{
-		_ASSERT(button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST, "INVALID MOUSE INPUT");
+		if (keyMap.find(button) == keyMap.end())
+			return false; // unmapped key0
+		uint32_t index = keyIndices[keyMap[button]];
 
-		if (button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST)
-		{
-			return buttons[button - 1];
+		
+			return buttons[index];
 
-		}
+		
 		return false;
 
 	}
 
-	bool Keyboard::ButtonDown(int button)
+	bool Keyboard::ButtonDown(std::string buttondown)
 	{
+		if (keyMap.find(buttondown) == keyMap.end())
+			return false; // unmapped key0
+		uint32_t index = keyIndices[keyMap[buttondown]];
+		
 
-		_ASSERT(button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST, "INVALID MOUSE INPUT");
-
-		if (button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST)
-		{
-			return buttonsDown[button - 1];
-
-		}
 		return false;
 
 
 	}
 
-	bool Keyboard::ButtonUp(int button)
+	bool Keyboard::ButtonUp(std::string buttonup)
 	{
-		_ASSERT(button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST, "INVALID MOUSE INPUT");
+		if (keyMap.find(buttonup) == keyMap.end())
+			return false; // unmapped key0
+		uint32_t index = keyIndices[keyMap[buttonup]];
 
-		if (button >= INPUT_MOUSE_FIRST && button <= INPUT_MOUSE_LAST)
-		{
-			return buttonsUp[button - 1];
-
-		}
+		
 		return false;
 	}
 }

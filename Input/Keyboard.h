@@ -16,18 +16,19 @@ namespace Input
 		static void Init();
 		static void Update();
 
-		static bool Button(int button);
-		static bool ButtonDown(int button);
-		static bool ButtonUp(int button);
+		static bool Button(std::string button);
+		static bool ButtonDown(std::string button);
+		static bool ButtonUp(std::string button);
 	private:
-		constexpr static const int ButtonCount = 101;
-		static std::array<bool, ButtonCount> buttons;
-		static std::array<bool, ButtonCount> buttonsDown;
-		static std::array<bool, ButtonCount> buttonsUp;
+		constexpr static const int ButtonCountMax = 101;
+		static std::array<bool, ButtonCountMax> buttons;
+		static std::array<bool, ButtonCountMax> buttonsDown;
+		static std::array<bool, ButtonCountMax> buttonsUp;
 		uint8_t* keyStates;
 
-		std::map<std::string, int32_t> keyMap;
-
+		static std::map<std::string, SDL_Keycode> keyMap;
+		static std::map<SDL_Keycode, std::string> reverseKeyMap;
+		static std::map<SDL_Keycode, uint32_t> keyIndices;
 		int32_t ConvertSDLCode(int32_t code)
 		{			
 			int32_t codeVal = (uint32_t)code;
@@ -48,49 +49,55 @@ namespace Input
 				keyStates[i] = 0;
 
 			// a simple key map, optional to use, maybe easier for scripts
-			keyMap["left"] = ConvertSDLCode(SDLK_LEFT);
-			keyMap["right"] = ConvertSDLCode(SDLK_RIGHT);
-			keyMap["up"] = ConvertSDLCode(SDLK_UP);
-			keyMap["down"] = ConvertSDLCode(SDLK_DOWN);
-			keyMap["a"] = ConvertSDLCode(SDLK_a);
-			keyMap["b"] = ConvertSDLCode(SDLK_b);
-			keyMap["c"] = ConvertSDLCode(SDLK_c);
-			keyMap["d"] = ConvertSDLCode(SDLK_d);
-			keyMap["e"] = ConvertSDLCode(SDLK_e);
-			keyMap["f"] = ConvertSDLCode(SDLK_f);
-			keyMap["g"] = ConvertSDLCode(SDLK_g);
-			keyMap["h"] = ConvertSDLCode(SDLK_h);
-			keyMap["i"] = ConvertSDLCode(SDLK_i);
-			keyMap["j"] = ConvertSDLCode(SDLK_j);
-			keyMap["k"] = ConvertSDLCode(SDLK_k);
-			keyMap["l"] = ConvertSDLCode(SDLK_l);
-			keyMap["m"] = ConvertSDLCode(SDLK_m);
-			keyMap["n"] = ConvertSDLCode(SDLK_n);
-			keyMap["o"] = ConvertSDLCode(SDLK_o);
-			keyMap["p"] = ConvertSDLCode(SDLK_p);
-			keyMap["q"] = ConvertSDLCode(SDLK_q);
-			keyMap["r"] = ConvertSDLCode(SDLK_r);
-			keyMap["s"] = ConvertSDLCode(SDLK_s);
-			keyMap["t"] = ConvertSDLCode(SDLK_t);
-			keyMap["u"] = ConvertSDLCode(SDLK_u);
-			keyMap["v"] = ConvertSDLCode(SDLK_v);
-			keyMap["w"] = ConvertSDLCode(SDLK_w);
-			keyMap["x"] = ConvertSDLCode(SDLK_x);
-			keyMap["y"] = ConvertSDLCode(SDLK_y);
-			keyMap["z"] = ConvertSDLCode(SDLK_z);
-			keyMap["0"] = ConvertSDLCode(SDLK_0);
-			keyMap["1"] = ConvertSDLCode(SDLK_1);
-			keyMap["2"] = ConvertSDLCode(SDLK_2);
-			keyMap["3"] = ConvertSDLCode(SDLK_3);
-			keyMap["4"] = ConvertSDLCode(SDLK_4);
-			keyMap["5"] = ConvertSDLCode(SDLK_5);
-			keyMap["6"] = ConvertSDLCode(SDLK_6);
-			keyMap["7"] = ConvertSDLCode(SDLK_7);
-			keyMap["8"] = ConvertSDLCode(SDLK_8);
-			keyMap["9"] = ConvertSDLCode(SDLK_9);
+			keyMap["left"] = SDLK_LEFT;	//	ConvertSDLCode(SDLK_LEFT);
+			keyMap["right"] = SDLK_RIGHT;	//	ConvertSDLCode(SDLK_RIGHT);
+			keyMap["up"] = SDLK_UP;	//	ConvertSDLCode(SDLK_UP);
+			keyMap["down"] = SDLK_DOWN;	//	ConvertSDLCode(SDLK_DOWN);
+			keyMap["a"] = SDLK_a;	//	ConvertSDLCode(SDLK_a);
+			keyMap["b"] = SDLK_b;	//	ConvertSDLCode(SDLK_b);
+			keyMap["c"] = SDLK_c;	//	ConvertSDLCode(SDLK_c);
+			keyMap["d"] = SDLK_d;	//	ConvertSDLCode(SDLK_d);
+			keyMap["e"] = SDLK_e;	//	ConvertSDLCode(SDLK_e);
+			keyMap["f"] = SDLK_f;	//	ConvertSDLCode(SDLK_f);
+			keyMap["g"] = SDLK_g;	//	ConvertSDLCode(SDLK_g);
+			keyMap["h"] = SDLK_h;	//	ConvertSDLCode(SDLK_h);
+			keyMap["i"] = SDLK_i;	//	ConvertSDLCode(SDLK_i);
+			keyMap["j"] = SDLK_j;	//	ConvertSDLCode(SDLK_j);
+			keyMap["k"] = SDLK_k;	//	ConvertSDLCode(SDLK_k);
+			keyMap["l"] = SDLK_l;	//	ConvertSDLCode(SDLK_l);
+			keyMap["m"] = SDLK_m;	//	ConvertSDLCode(SDLK_m);
+			keyMap["n"] = SDLK_n;	//	ConvertSDLCode(SDLK_n);
+			keyMap["o"] = SDLK_o;	//	ConvertSDLCode(SDLK_o);
+			keyMap["p"] = SDLK_p;	//	ConvertSDLCode(SDLK_p);
+			keyMap["q"] = SDLK_q;	//	ConvertSDLCode(SDLK_q);
+			keyMap["r"] = SDLK_r;	//	ConvertSDLCode(SDLK_r);
+			keyMap["s"] = SDLK_s;	//	ConvertSDLCode(SDLK_s);
+			keyMap["t"] = SDLK_t;	//	ConvertSDLCode(SDLK_t);
+			keyMap["u"] = SDLK_u;	//	ConvertSDLCode(SDLK_u);
+			keyMap["v"] = SDLK_v;	//	ConvertSDLCode(SDLK_v);
+			keyMap["w"] = SDLK_w;	//	ConvertSDLCode(SDLK_w);
+			keyMap["x"] = SDLK_x;	//	ConvertSDLCode(SDLK_x);
+			keyMap["y"] = SDLK_y;	//	ConvertSDLCode(SDLK_y);
+			keyMap["z"] = SDLK_z;	//	ConvertSDLCode(SDLK_z);
+			keyMap["0"] = SDLK_0;	//	ConvertSDLCode(SDLK_0);
+			keyMap["1"] = SDLK_1;	//	ConvertSDLCode(SDLK_1);
+			keyMap["2"] = SDLK_2;	//	ConvertSDLCode(SDLK_2);
+			keyMap["3"] = SDLK_3;	//	ConvertSDLCode(SDLK_3);
+			keyMap["4"] = SDLK_4;	//	ConvertSDLCode(SDLK_4);
+			keyMap["5"] = SDLK_5;	//	ConvertSDLCode(SDLK_5);
+			keyMap["6"] = SDLK_6;	//	ConvertSDLCode(SDLK_6);
+			keyMap["7"] = SDLK_7;	//	ConvertSDLCode(SDLK_7);
+			keyMap["8"] = SDLK_8;	//	ConvertSDLCode(SDLK_8);
+			keyMap["9"] = SDLK_9;	//	ConvertSDLCode(SDLK_9);
+			uint32_t index = 0;
+			for (auto v : keyMap)
+			{
+				reverseKeyMap[v.second] = v.first;
+				keyIndices[v.second] = index++;
+ 			}
 		}
 
-		bool IsKeyDown(SDL_KeyCode key)
+		bool IsKeyDown(SDL_Keycode key)
 		{
 			return keyStates[ConvertSDLCode(key)];
 		}

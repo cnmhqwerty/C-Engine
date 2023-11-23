@@ -15,7 +15,7 @@ public:
 private:
 	// Loop Functions
 	void HandleEvents();
-	void Update();
+	void Update(double const fixedUpdate);
 	void Render();
 	void Start();
 

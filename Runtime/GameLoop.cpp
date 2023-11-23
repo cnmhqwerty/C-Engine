@@ -16,7 +16,7 @@ void GameLoop::RunLoop()
 		previousTime = currentTime;
 		lag += elapsed;
 		while (lag >= m_msPerUpdate) {
-			Update();
+			Update(m_msPerUpdate);
 			lag -= m_msPerUpdate;
 		}
 		Render();
@@ -26,6 +26,11 @@ void GameLoop::RunLoop()
 void GameLoop::Start()
 {
 	std::cout << "START" << std::endl;
+
+	//initialising graphics 
+	//create a pointer to the heirarchy manager (most likely the editor version)
+
+	
 
 	//Things that only need to be activated once such as background music for audio
 }
@@ -39,10 +44,14 @@ void GameLoop::HandleEvents()
 	//      - Input
 }
 
-void GameLoop::Update()
+
+//add a fixedTime parameter to update  
+void GameLoop::Update(double const deltaTime)
 {
 	HandleEvents();
 	std::cout << "UPDATE" << std::endl;
+
+	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
 
 	// Loop stuff like:
 	//  - Components

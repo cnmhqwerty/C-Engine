@@ -12,6 +12,7 @@ namespace Graphics
 
 	class Graphics
 	{
+		friend class SpriteRenderComponent;
 		int windowW, windowH;
 		SDL_Window* window = NULL;
 		SDL_Renderer* renderer = NULL;

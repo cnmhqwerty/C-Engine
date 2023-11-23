@@ -20,7 +20,7 @@ namespace Input
 			Tester::begin_render();
 			Tester::end_render();
 			
-			std::cout << "x:" << Mouse::X() << "y:" << Mouse::Y() << std::endl;
+			//std::cout << "x:" << Mouse::X() << "y:" << Mouse::Y() << std::endl;
 			
 				/*Mouse::Button(INPUT_MOUSE_LEFT),
 				Mouse::Button(INPUT_MOUSE_MIDDLE),
@@ -33,12 +33,12 @@ namespace Input
 			Keyboard::Update();
 
 
-			std::cout << "Left Stick X:"<< Input::Joystick::GetAxis(0, Input::Joystick::Axis::LeftStickHorizontal) << 
+			/*std::cout << "Left Stick X:"<< Input::Joystick::GetAxis(0, Input::Joystick::Axis::LeftStickHorizontal) << 
 			"A:"<< Input::Joystick::GetButton(0,Input::Joystick::Button::A) << 
 			"B:" << Input::Joystick::GetButton(0, Input::Joystick::Button::B) << 
 			"X:" << Input::Joystick::GetButton(0, Input::Joystick::Button::X) <<
 			"Y:" << Input::Joystick::GetButton(0, Input::Joystick::Button::Y) << std::endl;
-			Joystick::Update();
+			Joystick::Update();*/
 		}
 	}
 }

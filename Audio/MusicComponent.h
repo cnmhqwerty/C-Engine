@@ -9,8 +9,6 @@ namespace Audio
 	{
 		SoundManager* sound;
 		char const* fileName;
-		
-		
 	public:
 
 		MusicComponent(SoundManager* sound, char const* fileName) :
@@ -29,10 +27,10 @@ namespace Audio
 
 		virtual void Update() override
 		{
-			
+
 		}
 
-		void Pause() 
+		void Pause()
 		{
 			SoundManager::Instance()->TogglePlay();
 		}
@@ -41,5 +39,6 @@ namespace Audio
 		{
 			SoundManager::Instance()->Clean();
 		}
+
 	};
-};
+}

@@ -15,6 +15,11 @@ Runtime::GameObject* Runtime::HierachyManager::FindObjectByID(uint32_t objectID)
 	}
 }
 
+Runtime::GameObject* Runtime::HierachyManager::CreateObject()
+{
+	return new GameObject(this, CreateNewID());
+}
+
 Runtime::GameObject* Runtime::HierachyManager::AddObject()
 {
 	GameObject* newObject = new GameObject(this, CreateNewID());

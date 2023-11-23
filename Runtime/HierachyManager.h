@@ -30,6 +30,8 @@ namespace Runtime
 		uint32_t GetCurrentID() { return m_currentID; }
 		GameObject* FindObjectByID(uint32_t objectID);
 
+		GameObject* CreateObject();
+
 		GameObject* AddObject();
 		GameObject* AddObject(string name);
 		GameObject* AddObject(string name, uint32_t id, string tag);

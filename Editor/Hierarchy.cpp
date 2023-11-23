@@ -86,7 +86,8 @@ namespace Editor {
 					//markedForRemoval = objectManager.GetObjects().begin() + n;
 
 				if (ImGui::Button("Add New Child"))
-					obj->SetChild(new Runtime::GameObject(&objectManager));
+					obj->SetChild(objectManager.CreateObject());
+					//obj->SetChild(new Runtime::GameObject(&objectManager));
 
 				ImGui::EndPopup();
 			}
@@ -132,7 +133,8 @@ namespace Editor {
 				}
 
 				if (ImGui::Button("Add New Child")) {
-					obj->SetChild(new Runtime::GameObject(&objectManager));
+					obj->SetChild(objectManager.CreateObject());
+					//obj->SetChild(new Runtime::GameObject(&objectManager));
 				}
 
 				ImGui::EndPopup();

@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "GameLoop.h"
+
 #include<iostream>
 GameLoop::GameLoop() : m_timer(Timer()) {}
 GameLoop::~GameLoop() {}
@@ -52,6 +53,8 @@ void GameLoop::Update(double const deltaTime)
 	std::cout << "UPDATE" << std::endl;
 
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
+
+	hierarchy->GetObjects();
 
 	// Loop stuff like:
 	//  - Components

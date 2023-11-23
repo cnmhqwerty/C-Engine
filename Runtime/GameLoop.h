@@ -4,6 +4,7 @@
 #include <chrono>
 #include <thread>
 #include "Timer.h"
+#include "HierachyManager.h"
 
 class GameLoop {
 public:
@@ -11,6 +12,7 @@ public:
 	GameLoop();
 	~GameLoop();
 	void RunLoop();
+
 
 private:
 	// Loop Functions
@@ -25,4 +27,8 @@ private:
 
 	// Singleton instance
 	static GameLoop* sm_instance;
+	
+	//reference to the hierarchy so we can get the objects within
+	Runtime::HierachyManager* hierarchy;
+
 };

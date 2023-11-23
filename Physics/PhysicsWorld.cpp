@@ -30,7 +30,7 @@ namespace Physics
 			//Run collision checks here -->
 
 		}
-	}
+	};
 
 	//MyContactListener myContactListenerInstance;
 

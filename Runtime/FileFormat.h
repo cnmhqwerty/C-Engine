@@ -42,11 +42,9 @@ namespace Runtime {
 			file << " ParentID\t> " << componenet->GetOwnerID() << std::endl;
 			file << " Position X\t> " << transformCom->xPos << std::endl;
 			file << " Position Y\t> " << transformCom->yPos << std::endl;
-			file << " Scale X\t>    " << transformCom->xScale << std::endl;
-			file << " Scale Y\t>    " << transformCom->yScale << std::endl;
-			file << " Rotation\t>    " << transformCom->rotation << std::endl;
-
-
+			file << " Scale X\t> " << transformCom->xScale << std::endl;
+			file << " Scale Y\t> " << transformCom->yScale << std::endl;
+			file << " Rotation\t> " << transformCom->rotation << std::endl;
 		}
 #pragma endregion
 

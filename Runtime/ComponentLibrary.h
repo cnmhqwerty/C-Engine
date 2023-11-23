@@ -41,4 +41,16 @@ namespace Runtime {
 		void Start() override;
 		void Update() override;
 	};
+
+	class CameraComponent : Component {
+	public:
+		CameraComponent() : Component() {}
+		virtual ~CameraComponent();
+		void Start() override;
+		void Update() override;
+		void ViewPort();
+		void ViewFinder();
+		void SetBounds();
+
+	};
 }

@@ -4,6 +4,7 @@
 #include "Component.h"
 #include "ComponentLibrary.h"
 #include<iostream>
+
 GameLoop::GameLoop() : m_timer(Timer()) {}
 GameLoop::~GameLoop() {}
 
@@ -63,7 +64,15 @@ void GameLoop::Update(double const deltaTime)
 
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
 
-	hierarchy->GetObjects();
+	for (Runtime::GameObject* o : hierarchy->GetObjects())
+	{
+		o->Update();
+		for (Runtime::Component* c : o->GetComponents())
+		{
+			if(!dynamic_cast<Runtime::SpriteRendererComponent*>(c))
+				c->Update();
+		}
+	}
 
 	// Loop stuff like:
 	//  - Components

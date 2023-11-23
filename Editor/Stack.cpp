@@ -29,8 +29,6 @@ void Editor::Stack::RemoveTop()
 		stackTemp.push_back(stack.at(i));
 	}
 
-	//stack.at(stack.size()) -> 0
-
 	stack = stackTemp;
 }
 

@@ -11,8 +11,7 @@
 namespace Audio
 {
 	void AudioHello()
-	{
-		
+	{		
 		std::cout << "hello from audio team member Molly" << std::endl;
 		std::cout << "hello from audio team member Edd" << std::endl;
 		std::cout << "hello from audio team member Rory" << std::endl;
@@ -24,8 +23,6 @@ namespace Audio
 
 	int AudioPlay() 
 	{
-
-
 		// Initialize SDL and SDL_mixer
 		
 		int x;
@@ -49,8 +46,6 @@ namespace Audio
 			SoundManager::Instance()->PlayEffect("Sound2");
 		}
 
-		
-		
 		//SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\RorysFaveMusic.wav");
 		//SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\WaterfallLoop.ogg");
 		//SoundManager::Instance()->LoadEffect("Sound2", "..\\Assets\\explosion.wav");

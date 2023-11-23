@@ -48,6 +48,30 @@ void SoundManager::PlayEffect(std::string id)
 		std::cerr << Mix_GetError() << ":" << id << std::endl;
 }
 
+void SoundManager::SetPanning(int left, int right)
+{
+	Mix_SetPanning(MIX_CHANNEL_POST, left, right);
+}
+
+void SoundManager::SetDistance(int distance) 
+{
+	Mix_SetDistance(MIX_CHANNEL_POST,  distance);
+}
+
+void SoundManager::SetPosition(int angle, int distance)
+{
+	Mix_SetPosition(MIX_CHANNEL_POST, angle, distance);
+}
+
+void SoundManager::SetMusicPosition(double position)
+{
+	Mix_SetMusicPosition(position);
+}
+
+void SoundManager::GetMusicPosition(Mix_Music* music)
+{
+	Mix_GetMusicPosition(music);
+}
 
 /*
 * File types
@@ -91,7 +115,6 @@ int SoundManager::InitMixer() {
 
 void SoundManager::Looping() 
 {
-
 
 }
 

@@ -3,11 +3,6 @@
   <ItemGroup>
     <ClCompile Include="EventQueue.cpp" />
     <ClCompile Include="RuntimeHello.cpp" />
-    <ClCompile Include="GameObject.cpp" />
-    <ClCompile Include="HierachyManager.cpp" />
-    <ClCompile Include="FileManager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="ColliderComponent.cpp">
       <Filter>Source Files\Components</Filter>
     </ClCompile>
@@ -16,6 +11,18 @@
     </ClCompile>
     <ClCompile Include="SpriteRendererComponent.cpp">
       <Filter>Source Files\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="HierachyManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Tokenizer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Serializer.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -47,9 +54,6 @@
     <Filter Include="Header Files\FileManagement">
       <UniqueIdentifier>{248b339d-98c2-4764-bd11-e8f9ab9185d4}</UniqueIdentifier>
     </Filter>
-    <ClInclude Include="FileManager.h">
-      <Filter>Header Files\FileManagement</Filter>
-    </ClInclude>
     <ClInclude Include="AudioComponent.h">
       <Filter>Header Files\Components</Filter>
     </ClInclude>
@@ -67,6 +71,18 @@
     </ClInclude>
     <ClInclude Include="HierachyManager.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TransformComponent.h">
+      <Filter>Header Files\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Tokenizer.h">
+      <Filter>Header Files\FileManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="Serializer.h">
+      <Filter>Header Files\FileManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="FileFormat.h">
+      <Filter>Header Files\FileManagement</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

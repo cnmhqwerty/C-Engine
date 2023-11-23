@@ -6,7 +6,20 @@
 
 class Box2dComponent : public Runtime::Component
 {
-	public:
+
+public:
+    TestComponent() : Component() {}
+    
+	//Input
+    float posX;
+    float posY;
+    bool dynamic;
+    float width;
+    float height;
+
+    void Start() {
+		//Body type
+
 		b2BodyDef myBodyDef;
 		b2Body* myBody;
 

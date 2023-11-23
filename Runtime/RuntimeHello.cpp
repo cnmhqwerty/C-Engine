@@ -6,7 +6,8 @@
 #include "EventHandler.h"
 #include "Event.h"
 #include "GameLoop.h"
-#include "FileManager.h"
+
+#include "Serializer.h"
 
 // placeholder file with a single function which says hello
 
@@ -14,12 +15,31 @@ namespace Runtime
 {
 	void RuntimeHello()
 	{
-		#pragma region File Manager
-		string fileName = "Project1.txt";
-		FileManager::CreateTemporaryScene(fileName);
-		FileManager::Deserialise(fileName);
 
-		#pragma endregion
+		//// Serialisation
+		//HierachyManager* myHierarchy = new HierachyManager();
+		//myHierarchy->AddObject("Object1");
+		//myHierarchy->AddObject("Object2");
+		//myHierarchy->AddObject("Object3");
+
+		//string serialiseFile = "Project999.txt";
+
+		//Serializer::SerializeHierarchy(myHierarchy, serialiseFile);
+
+		//return;
+
+
+		// Deserialisation
+		HierachyManager* testH = new HierachyManager();
+		//wstring testFileName = "Project999.txt");
+		//*testH = Serializer::DeserializeFile(testFileName);
+
+		TransformComponent* t = dynamic_cast<TransformComponent*>(testH->GetObjects()[0]->GetComponents()[0]);
+		std::cout << "\nx = " << t->xPos << "\ny = " << t->yPos << std::endl;
+
+		testH->AddObject("testObject");
+
+		return;
 
 
 		#pragma region Event System

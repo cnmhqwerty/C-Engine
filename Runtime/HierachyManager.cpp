@@ -1,10 +1,30 @@
 #include "stdafx.h"
 #include "HierachyManager.h"
 
+Runtime::GameObject* Runtime::HierachyManager::FindObjectByID(uint32_t objectID)
+{
+	// Search the current object vector to find a gameobject by ID
+	auto it = objects.begin();
+	while (it != objects.end())
+	{
+		if ((*it)->GetID() == objectID)
+		{
+			return *it;
+		}
+		++it;
+	}
+}
+
+Runtime::GameObject* Runtime::HierachyManager::CreateObject()
+{
+	return new GameObject(this, CreateNewID());
+}
+
 Runtime::GameObject* Runtime::HierachyManager::AddObject()
 {
-	GameObject* newObject = new GameObject(this);
+	GameObject* newObject = new GameObject(this, CreateNewID());
 
+	// Add object to vector
 	objects.push_back(newObject);
 
 	return newObject;
@@ -12,8 +32,36 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject()
 
 Runtime::GameObject* Runtime::HierachyManager::AddObject(string name)
 {
-	GameObject* newObject = new GameObject(name,this);
+	GameObject* newObject = new GameObject(this, name, CreateNewID());
 
+	// Add object to vector
+	objects.push_back(newObject);
+
+	return newObject;
+}
+
+Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, string tag)
+{
+	// Check ID is valid/unique
+	MakeIDUnique(id);
+	// Create new object
+	GameObject* newObject = new GameObject(this, name, id, tag);
+
+	// Add object to vector
+	objects.push_back(newObject);
+
+	return newObject;
+}
+
+Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, string tag, uint32_t parentID)
+{
+	// Check ID is valid/unique
+	MakeIDUnique(id);
+
+	// Create new object
+	GameObject* newObject = new GameObject(this, name, id, tag, parentID);
+
+	// Add object to vector
 	objects.push_back(newObject);
 
 	return newObject;
@@ -43,8 +91,12 @@ Runtime::GameObject* Runtime::HierachyManager::FindObject(string name)
 		{
 			return *it;
 		}
+		GameObject* inChildren = (*it)->Find(name);
+		if (inChildren != nullptr)
+			return inChildren;
 		++it;
 	}
+	return nullptr;
 }
 
 void Runtime::HierachyManager::RemoveObject(string name)
@@ -56,9 +108,11 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		{
 			delete* it;
 			it = objects.erase(it);
-
-			break;
+			
+			return;
 		}
+		if ((*it)->RemoveChild(name))
+			return;
 		++it;
 	}
 
@@ -75,3 +129,47 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		}
 		*/
 }
+
+#pragma region ID Functions
+void Runtime::HierachyManager::SetCurrentID(uint32_t newID)
+{
+	m_currentID = newID;
+}
+
+uint32_t Runtime::HierachyManager::IncrementID()
+{
+	// Check current ID has reached limit and ensure it doesn't equal 0
+	m_currentID++;
+	if (m_currentID == 0) { m_currentID = 1; }
+	return m_currentID;
+}
+
+const uint32_t Runtime::HierachyManager::CreateNewID()
+{
+	// Create a new Unique ID for an Object (Check it doesn't already exist)
+	uint32_t newID = IncrementID();
+
+	// Ensure the newID is unique to the hierarchy
+	while (DoesIDExist(newID)) {
+		newID = IncrementID();
+	}
+	m_hierarchyIDs.push_back(newID);
+	return newID;
+}
+
+const bool Runtime::HierachyManager::DoesIDExist(uint32_t& newInt)
+{
+	// Check whether vector of id's contains the passed in integer
+	return std::find(m_hierarchyIDs.begin(), m_hierarchyIDs.end(), newInt) != m_hierarchyIDs.end() ? true : false;
+}
+
+const void Runtime::HierachyManager::MakeIDUnique(uint32_t& id)
+{
+	// Check ID is in list
+	while (DoesIDExist(id)) {
+		id = IncrementID();
+	}
+	// Add ID to list
+	m_hierarchyIDs.push_back(id);
+}
+#pragma endregion

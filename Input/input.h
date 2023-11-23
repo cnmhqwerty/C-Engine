@@ -41,56 +41,33 @@ namespace Input
 			keyMap["left"] = ConvertSDLCode(SDLK_LEFT);
 			keyMap["right"] = ConvertSDLCode(SDLK_RIGHT);
 			keyMap["up"] = ConvertSDLCode(SDLK_UP);
-			keyMap["down"] = ConvertSDLCode(SDLK_DOWN);
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			keyMap[""] = ConvertSDLCode();
-			SDLK_a
-				SDLK_b
-				SDLK_c
-				SDLK_d
-				SDLK_e
-				SDLK_f
-				SDLK_g
-				SDLK_h
-				SDLK_i
-				SDLK_j
-				SDLK_k
-				SDLK_l
-				SDLK_m
-				SDLK_n
-				SDLK_o
-				SDLK_p
-				SDLK_q
-				SDLK_r
-				SDLK_s
-				SDLK_t
-				SDLK_u
-				SDLK_v
-				SDLK_w
-				SDLK_x
-				SDLK_y
-				SDLK_z
+			keyMap["down"] = ConvertSDLCode(SDLK_DOWN);		
+			keyMap["a"] = ConvertSDLCode(SDLK_a);
+			keyMap["b"] = ConvertSDLCode(SDLK_b);
+			keyMap["c"] = ConvertSDLCode(SDLK_c);
+			keyMap["d"] = ConvertSDLCode(SDLK_d);
+			keyMap["e"] = ConvertSDLCode(SDLK_e);
+			keyMap["f"] = ConvertSDLCode(SDLK_f);
+			keyMap["g"] = ConvertSDLCode(SDLK_g);
+			keyMap["h"] = ConvertSDLCode(SDLK_h);
+			keyMap["i"] = ConvertSDLCode(SDLK_i);
+			keyMap["j"] = ConvertSDLCode(SDLK_j);
+			keyMap["k"] = ConvertSDLCode(SDLK_k);
+			keyMap["l"] = ConvertSDLCode(SDLK_l);
+			keyMap["m"] = ConvertSDLCode(SDLK_m);
+			keyMap["n"] = ConvertSDLCode(SDLK_n);
+			keyMap["o"] = ConvertSDLCode(SDLK_o);
+			keyMap["p"] = ConvertSDLCode(SDLK_p);
+			keyMap["q"] = ConvertSDLCode(SDLK_q);
+			keyMap["r"] = ConvertSDLCode(SDLK_r);
+			keyMap["s"] = ConvertSDLCode(SDLK_s);
+			keyMap["t"] = ConvertSDLCode(SDLK_t);
+			keyMap["u"] = ConvertSDLCode(SDLK_u);
+			keyMap["v"] = ConvertSDLCode(SDLK_v);
+			keyMap["w"] = ConvertSDLCode(SDLK_w);
+			keyMap["x"] = ConvertSDLCode(SDLK_x);
+			keyMap["y"] = ConvertSDLCode(SDLK_y);
+			keyMap["z"] = ConvertSDLCode(SDLK_z);
 		}
 
 		bool IsKeyDown(SDL_KeyCode key)

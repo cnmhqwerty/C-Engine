@@ -2,7 +2,7 @@
 #include "GameLoop.h"
 #include "GameObject.h"
 #include "Component.h"
-#include "SpriteRendererComponent.h"
+#include "ComponentLibrary.h"
 #include<iostream>
 GameLoop::GameLoop() : m_timer(Timer()) {}
 GameLoop::~GameLoop() {}
@@ -75,8 +75,6 @@ void GameLoop::Update(double const deltaTime)
 
 void GameLoop::Render()
 {
-	// Loop stuff like:
-	//  - Sprites
 	std::cout << "RENDER" << std::endl;
 
 	for (Runtime::GameObject * o : hierarchy->GetObjects())
@@ -87,7 +85,6 @@ void GameLoop::Render()
 			c->Update();
 		}
 	}
-
 
 	// VSYNC ? - Wouldn't impact the game as it is capped to update physics at 60fps
 }

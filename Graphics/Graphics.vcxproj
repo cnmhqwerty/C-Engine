@@ -26,6 +26,7 @@
   <ItemGroup>
     <ClCompile Include="SheetManager.cpp" />
     <ClCompile Include="GraphicsHello.cpp" />
+    <ClCompile Include="SpriteRendererComponent.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
@@ -114,6 +115,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>.\SDL2\include;.\SDL2_Image\include;.\SDL_TTF\include;</AdditionalIncludeDirectories>
+      <LanguageStandard>Default</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>

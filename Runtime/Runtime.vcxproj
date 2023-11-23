@@ -129,9 +129,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="AudioComponent.h" />
-    <ClInclude Include="ColliderComponent.h" />
     <ClInclude Include="Component.h" />
+    <ClInclude Include="ComponentLibrary.h" />
     <ClInclude Include="Event.h" />
     <ClInclude Include="EventQueue.h" />
     <ClInclude Include="FileFormat.h" />
@@ -145,8 +144,12 @@
     <ClInclude Include="Observer.h" />
     <ClInclude Include="PhysicsEventPayload.h" />
     <ClInclude Include="Runtime.h" />
+
+    <ClInclude Include="FileManager.h" />
+
     <ClInclude Include="Serializer.h" />
     <ClInclude Include="SpriteRendererComponent.h" />
+
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Subject.h" />
     <ClInclude Include="Timer.h" />
@@ -158,6 +161,11 @@
     <ClCompile Include="ColliderComponent.cpp" />
     <ClCompile Include="Event.cpp" />
     <ClCompile Include="EventQueue.cpp" />
+
+    <ClCompile Include="FileManager.cpp" />
+    <ClCompile Include="GameLoop.cpp" />
+
+
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="HierachyManager.cpp" />
     <ClCompile Include="RuntimeHello.cpp" />

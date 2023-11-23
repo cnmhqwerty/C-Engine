@@ -3,6 +3,7 @@
 #include "Component.h"
 
 namespace Runtime {
+
 	class SoundEffectComponent : Component {
 		bool loop;
 		std::string m_path;
@@ -21,6 +22,22 @@ namespace Runtime {
 		MusicComponent() : Component() {}
 		virtual ~MusicComponent();
 
+		void Start() override;
+		void Update() override;
+	};
+
+	class ColliderComponent : Component {
+		ColliderComponent() : Component() {}
+		virtual ~ColliderComponent();
+
+		void Start() override;
+		void Update() override;
+	};
+
+	class SpriteRendererComponent : Component {
+	public:
+		SpriteRendererComponent() : Component() {}
+		virtual ~SpriteRendererComponent();
 		void Start() override;
 		void Update() override;
 	};

@@ -12,15 +12,9 @@ namespace Editor
 	{
 	private:
 		void SetSelectedItem(EditorUtil& values, const std::wstring& selectedItem);
-		void ListFilesInFolder(const std::wstring& folderPath);
 
-
-		
 	public:
 		Audio(EditorUtil& values, EditVariables& inputBox);
-		//void ListFilesInFolder(const std::wstring& folderPath);
-		//void SetSelectedItem(const std::wstring& selectedItem);
-		void ImportAudioFile(const std::wstring& filePath);
 
 		virtual ~Audio();
 	};

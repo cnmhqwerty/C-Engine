@@ -127,6 +127,8 @@ namespace Editor {
 				if (ImGui::Button("Add New Child"))
 					obj->SetChild(objectManager.CreateObject());
 					//obj->SetChild(new Runtime::GameObject(&objectManager));
+				if (ImGui::Button("Duplicate Object"))
+					objectManager.DuplicateObject(obj);
 
 				ImGui::EndPopup();
 			}
@@ -173,7 +175,11 @@ namespace Editor {
 
 				if (ImGui::Button("Add New Child")) {
 					obj->SetChild(objectManager.CreateObject());
+				}
 					//obj->SetChild(new Runtime::GameObject(&objectManager));
+
+				if (ImGui::Button("Duplicate Object")){
+					objectManager.DuplicateObject(obj);
 				}
 
 				ImGui::EndPopup();

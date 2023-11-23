@@ -36,7 +36,12 @@ Runtime::GameObject* Runtime::HierachyManager::DuplicateObject(GameObject* objec
 {
 	// Create a new object
 	GameObject* dupeObject = new GameObject(this, "Object", CreateNewID(), object->tag, object->GetParentID());
-	object->GetParent()->SetChild(dupeObject);
+	if (object->GetParentID() == 0) {
+		m_objects.push_back(dupeObject);
+	}
+	else {
+		object->GetParent()->SetChild(dupeObject);
+	}
 
 	// Components
 	for (int i = 0; i < object->GetComponents().size(); i++) {

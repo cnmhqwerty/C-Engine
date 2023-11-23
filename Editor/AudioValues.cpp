@@ -2,6 +2,7 @@
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
+#include <iostream>
 
 
 Editor::AudioValues::AudioValues()
@@ -14,6 +15,7 @@ Editor::AudioValues::AudioValues()
     pitch=0;
     reverb=0;
     volume=0;
+    selectedAudioFile = L"";
     
 }
 

@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <iostream>
 
 namespace Editor
 {
@@ -18,8 +19,7 @@ namespace Editor
         int  pitch;
         int  reverb;
         int volume;
-
-
+        std::wstring selectedAudioFile;
 
 
     };

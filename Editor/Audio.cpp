@@ -47,9 +47,9 @@ namespace Editor
         }
     }
 
-    void Audio::SetSelectedItem(const std::wstring& selectedItem)
+    void Audio::SetSelectedItem(AudioValues& values, const std::wstring& selectedItem)
     {
-        selectedAudioFile = selectedItem;
+        values.selectedAudioFile = selectedItem;
     }
 
     void Audio::ImportAudioFile(const std::wstring& filePath)
@@ -98,7 +98,7 @@ namespace Editor
                     if (ImGui::Selectable(narrowMenuItem.c_str()))
                     {
                         std::wcout << L"Selected file: " << menuItem << std::endl;
-                        SetSelectedItem(menuItem);
+                        SetSelectedItem(values, menuItem);
 
                         // Import the selected audio file
                         ImportAudioFile(audioFolderPath + L"\\" + menuItem);
@@ -112,7 +112,7 @@ namespace Editor
             }
 
             // Display the selected item in your audio window
-            ImGui::Text("Selected Item: %ls", selectedAudioFile.c_str());
+            ImGui::Text("Selected Item: %ls", values.selectedAudioFile.c_str());
 
             ImGui::Checkbox("Mute", &values.isMuted);
             ImGui::Checkbox("Loop", &values.isLooped);

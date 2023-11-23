@@ -42,15 +42,28 @@ namespace Runtime {
 		void Update() override;
 	};
 
-	class CameraComponent : Component {
-	public:
-		CameraComponent() : Component() {}
-		virtual ~CameraComponent();
+	class AudioSourceComponent : Component {
+		AudioSourceComponent() : Component() {}
+		virtual ~AudioSourceComponent();
+
 		void Start() override;
 		void Update() override;
-		void ViewPort();
-		void ViewFinder();
-		void SetBounds();
-
 	};
+
+	class AudioListenerComponent : Component {
+		AudioListenerComponent() : Component() {}
+		virtual ~AudioListenerComponent();
+
+		void Start() override;
+		void Update() override;
+	};
+
+	class GravityComponent : Component {
+		GravityComponent() : Component() {}
+		virtual ~GravityComponent();
+
+		void Start() override;
+		void Update() override;
+	};
+	
 }

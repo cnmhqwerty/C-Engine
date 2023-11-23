@@ -32,6 +32,7 @@ namespace Input
 	public:
 		Input()
 		{
+			/*
 			int numKeyTypes = ConvertSDLCode(SDL_KeyCode::SDLK_ENDCALL);
 			keyStates = new uint8_t[numKeyTypes];
 			for (int i = 0; i < numKeyTypes; i++)
@@ -78,8 +79,9 @@ namespace Input
 			keyMap[7] = ConvertSDLCode(SDLK_7);
 			keyMap[8] = ConvertSDLCode(SDLK_8);
 			keyMap[0] = ConvertSDLCode(SDLK_9);
+			*/
 		}
-
+		
 		bool IsKeyDown(SDL_KeyCode key)
 		{
 			return keyStates[ConvertSDLCode(key)];

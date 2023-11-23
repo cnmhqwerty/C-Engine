@@ -2,6 +2,7 @@
 #include "SDL_mixer.h"
 #include "test.cpp"
 
+
 SoundManager* SoundManager::s_Instance = nullptr;
 
 SoundManager::SoundManager() 
@@ -13,6 +14,13 @@ SoundManager::SoundManager()
 void SoundManager::SetVolume(int v) 
 {
 	Mix_Volume(MIX_CHANNEL_POST, (10 + v));
+
+}
+bool playOnAwake = false;
+
+void SoundManager::PlayOnAwake(bool c) 
+{
+	
 
 }
 

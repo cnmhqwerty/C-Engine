@@ -10,6 +10,8 @@ class Audio
 	{
 		SoundManager* sound;
 		char const* fileName;
+
+		
 		
 	public:
 		MusicComponent(SoundManager* sound, char const* fileName, bool loop) :
@@ -23,11 +25,15 @@ class Audio
 			SoundManager::Instance()->InitMixer();
 			SoundManager::Instance()->LoadMusic("Sound1", fileName);
 			SoundManager::Instance()->PlayMusic("Sound1");
+			SoundManager::Instance()->SetVolume(40);
 		}
 
 		virtual void Update() override
 		{
-
+			SoundManager::Instance()->Clean();
+			SoundManager::Instance()->TogglePlay();
 		}
+
+		
 	};
 };

@@ -18,12 +18,15 @@ class Audio
 
 		virtual void Start() override
 		{
-
+			SoundManager::Instance()->InitMixer();
+			SoundManager::Instance()->LoadEffect("Sound1", fileName);
 		}
 
 		virtual void Update() override
 		{
-
+			SoundManager::Instance()->PlayEffect("Sound1");
+			SoundManager::Instance()->Clean();
+			SoundManager::Instance()->TogglePlay();
 		}
 	};
 };

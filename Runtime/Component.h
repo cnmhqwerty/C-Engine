@@ -22,15 +22,7 @@ namespace Runtime
 		{
 			this->owner = owner;
 		}
-	};
-	
-	
-	class TestComponent : public Component
-	{
-	public:
-		TestComponent() : Component() {}
-		void Start() {}
-		void Update() {}
+		virtual Component* DuplicateComponent(uint32_t newID) = 0;
 	};
 }
 

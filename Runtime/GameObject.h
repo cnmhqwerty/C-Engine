@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 #include "Component.h"
-#include "TransformComponent.h"
+#include "ComponentLibrary.h"
 #include <set>
 
 namespace Runtime
@@ -30,6 +30,7 @@ namespace Runtime
 		void ChangeName(string name);
 		~GameObject();
 		int GetID() const { return m_id; }
+		int GetParentID() const { return parent != nullptr ? parent->GetID() : 0; }
 		void SetID(uint32_t value) { m_id = value; }
 	private:
 		uint32_t m_id;

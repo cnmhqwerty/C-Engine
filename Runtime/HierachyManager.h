@@ -33,6 +33,8 @@ namespace Runtime
 		GameObject* CreateObject();
 		GameObject* CreateObject(string name, uint32_t id, string tag, uint32_t parentID);
 
+		GameObject* DuplicateObject(GameObject* object);
+
 		GameObject* AddObject();
 		GameObject* AddObject(string name);
 		GameObject* AddObject(string name, uint32_t id, string tag);

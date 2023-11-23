@@ -44,7 +44,7 @@ void Runtime::GameObject::Init(uint32_t objectID)
 	parent = nullptr;
 	// Create Transform component (Add to component list)
 
-	components.push_back(new TransformComponent(0.0f, 0.0f, objectID));
+	components.push_back(new TransformComponent(objectID, 0.0f, 0.0f,1.0f, 1.0f,0.0f));
 }
 
 void Runtime::GameObject::ChangeName(string name)

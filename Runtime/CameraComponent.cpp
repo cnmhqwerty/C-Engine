@@ -30,3 +30,9 @@ void Runtime::CameraComponent::ViewFinder()
 {
 
 }
+
+ Runtime::Component* Runtime::CameraComponent::DuplicateComponent(uint32_t newID)
+ {
+	 return NULL;
+ }
+

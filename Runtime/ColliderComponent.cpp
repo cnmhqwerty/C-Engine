@@ -14,3 +14,8 @@ void Runtime::ColliderComponent::Start()
 void Runtime::ColliderComponent::Update()
 {
 }
+
+Runtime::Component* Runtime::ColliderComponent::DuplicateComponent(uint32_t newID)
+{
+	return NULL;
+}

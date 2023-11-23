@@ -10,6 +10,7 @@ namespace Audio
 		SoundManager* sound;
 		string fileName;
 		bool loop;
+
 	public:
 		EffectComponent(SoundManager* sound, const string& fileName, bool loop) :
 			Component(), sound(sound), fileName(fileName), loop(loop)

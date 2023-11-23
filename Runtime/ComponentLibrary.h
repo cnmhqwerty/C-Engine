@@ -27,22 +27,6 @@ namespace Runtime {
 		Component* DuplicateComponent(uint32_t newID) override {}
 	};
 
-	class SoundEffectComponent : public Component {
-		bool loop;
-		std::string m_path;
-		//Mix_Chunk* m_clip;
-	public:
-		SoundEffectComponent() : loop(false), Component() {}
-		virtual ~SoundEffectComponent();
-
-		void Start() override;
-		void Update() override;
-
-		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override {}
-		
-	};
-
 	class CameraComponent : public Component {
 	public:
 		CameraComponent() : Component() {}
@@ -53,6 +37,9 @@ namespace Runtime {
 		void ViewPort();
 		void ViewFinder();
 		void SetBounds();
+
+		// Function to duplicate component from an existing object
+		Component* DuplicateComponent(uint32_t newID) override {}
 	};
 
 	class ColliderComponent : public Component {

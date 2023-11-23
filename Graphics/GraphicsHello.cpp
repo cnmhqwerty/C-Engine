@@ -28,6 +28,23 @@ namespace Graphics
 			"../Graphics/Images/elephant.png",
 			"../Graphics/Images/clouds.png",
 		};
+
+		std::vector<std::string> chickenWalkPaths = {
+			"../Graphics/Chicken/ChickenWalk/tile0.png",
+			"../Graphics/Chicken/ChickenWalk/tile1.png",
+			"../Graphics/Chicken/ChickenWalk/tile2.png",
+			"../Graphics/Chicken/ChickenWalk/tile3.png",
+			"../Graphics/Chicken/ChickenWalk/tile4.png",
+			"../Graphics/Chicken/ChickenWalk/tile5.png",
+		};
+		std::vector<std::string> chickenIdlePaths = {
+			"../Graphics/Chicken/ChickenIdle/tile0.png",
+			"../Graphics/Chicken/ChickenIdle/tile1.png",
+			"../Graphics/Chicken/ChickenIdle/tile2.png",
+			"../Graphics/Chicken/ChickenIdle/tile3.png",
+			"../Graphics/Chicken/ChickenIdle/tile4.png",
+			"../Graphics/Chicken/ChickenIdle/tile5.png",
+		};
 		/* this only works with iso c++17 as standard language and include filesystem
 		std::vector<std::string> imagePaths;
 		std::string folderPath = "../Graphics/Images/";
@@ -40,6 +57,24 @@ namespace Graphics
 		}*/
 		while (1)
 		{
+			SDL_Rect* spritelocation = new SDL_Rect{};
+			SDL_Rect* spritedestination = new SDL_Rect{};
+			spritelocation->x = 10;
+			spritelocation->y = 10;
+			spritelocation->h = 150;
+			spritelocation->w = 150;
+			spritedestination->x = 400;
+			spritedestination->y = 300;
+			spritedestination->h = 100;
+			spritedestination->w = 200;
+
+			pGraphics->StartRender();
+			pGraphics->DrawSprite(x, y, 150, 150, angle);
+			pGraphics->DrawSpriteFromSheet(spritelocation, spritedestination);
+			pGraphics->DrawAnim(300, 100, 150, 150, angle);
+			pGraphics->Animation(chickenIdlePaths);
+			pGraphics->FinishRender();
+
 			SDL_Event event;
 			while (SDL_PollEvent(&event))
 			{
@@ -67,23 +102,12 @@ namespace Graphics
 						//switch the image
 						pGraphics->SwitchImage(imagePaths);
 						break;
+					case SDLK_w:
+						//switch to walk
+						pGraphics->Animation(chickenWalkPaths);
+						break;
 					}
 				}
-
-				SDL_Rect* spritelocation = new SDL_Rect{};
-				SDL_Rect* spritedestination = new SDL_Rect{};
-				spritelocation->x = 10;
-				spritelocation->y = 10;
-				spritelocation->h = 150;
-				spritelocation->w = 150;
-				spritedestination->x = 400;
-				spritedestination->y = 300;
-				spritedestination->h = 100;
-				spritedestination->w = 200;
-				pGraphics->StartRender();
-				pGraphics->DrawSprite(x, y, 150, 150, angle);
-				pGraphics->DrawSpriteFromSheet(spritelocation, spritedestination);
-				pGraphics->FinishRender();
 			}
 		}
 	}

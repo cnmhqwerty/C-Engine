@@ -18,6 +18,7 @@ namespace Graphics
 		SheetManager* sheetmanager;
 
 		const char* currentImage;
+		const char* currentAnimation;
 
 		void InitWindow(int Width, int Height)
 		{
@@ -33,6 +34,7 @@ namespace Graphics
 			windowW = w;
 			windowH = h;
 			currentImage = "../Graphics/Images/image1.png"; //for now the first image we had before
+			currentAnimation = "../Graphics/Chicken/tile0.png";
 		}
 
 		void AddSheet(/*const char* FileName,*/ bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
@@ -41,6 +43,9 @@ namespace Graphics
 			}
 			else {
 				sheetmanager->addtexturesheet(currentImage);
+			}
+			if (currentAnimation) {
+				sheetmanager->addanimsheet(currentAnimation);
 			}
 		}
 
@@ -116,6 +121,20 @@ namespace Graphics
 			SDL_RenderCopyEx(renderer, txt, NULL, &rect, angle, &center, SDL_FLIP_NONE);
 			//SDL_RenderCopy(renderer, txt, NULL, &rect);
 		}
+
+		void DrawAnim(int X, int Y, int W, int H, double angle = 0.0) {
+			SDL_Texture* txt;
+			if ((txt = sheetmanager->getAnimSheet(currentAnimation, true)) == nullptr)
+				sheetmanager->addanimsheet(currentAnimation);
+			SDL_Rect rect{};
+			rect.x = X;
+			rect.y = Y;
+			rect.w = W;
+			rect.h = H;
+			SDL_Point center = { W / 2, H / 2 }; // rotation center is the center of the sprite
+
+			SDL_RenderCopyEx(renderer, txt, NULL, &rect, angle, &center, SDL_FLIP_NONE);
+		}
 		
 		/*void SwitchImage(const char* newImage)
 		{
@@ -130,6 +149,17 @@ namespace Graphics
 			{
 				currentImage = imagePaths[currentIndex].c_str();
 				currentIndex = (currentIndex + 1) % imagePaths.size();
+			}
+		}
+		void Animation(const std::vector<std::string>& chickenPaths)
+		{
+			static size_t currentIndex = 0;
+
+			if (!chickenPaths.empty())
+			{
+				SDL_Delay(70);
+				currentAnimation = chickenPaths[currentIndex].c_str();
+				currentIndex = (currentIndex + 1) % chickenPaths.size();
 			}
 		}
 

@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "ColliderComponent.h"
+#include "ComponentLibrary.h"
 
 Runtime::ColliderComponent::~ColliderComponent()
 {

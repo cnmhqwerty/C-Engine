@@ -1,7 +1,8 @@
 {
     "files.associations": {
         "ostream": "cpp",
-        "ios": "cpp"
+        "ios": "cpp",
+        "fstream": "cpp"
     },
     "C_Cpp.errorSquiggles": "disabled"
 }

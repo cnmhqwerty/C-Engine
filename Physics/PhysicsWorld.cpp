@@ -60,9 +60,11 @@ namespace Physics
 			myBody->GetUserData();			
 		}		
 
+		//Initialise blank voids
 		virtual void Start() override; 
 		virtual void Update() override; 
 
+		//Contact functions
 		void startContact() { m_contacting = true; }
 		void endContact() { m_contacting = false; }
 	};
@@ -93,7 +95,7 @@ namespace Physics
 		polygonShape.SetAsBox(1, 20, b2Vec2(20, 20), 0);//right wall
 		staticBody->CreateFixture(&myFixtureDef);		
 
-		//myWorld->SetContactListener(&myContactListenerInstance);
+		myWorld.SetContactListener(&myContactListenerInstance);
 	}		
 
 	class MyContactListener :public b2ContactListener
@@ -119,7 +121,6 @@ namespace Physics
 			if (bodyUserData)
 				static_cast<Box2dComponent*>(bodyUserData)->endContact();
 
-			//check if fixture B was a ball
 			bodyUserData = contact->GetFixtureB()->GetBody();
 			if (bodyUserData)
 				static_cast<Box2dComponent*>(bodyUserData)->endContact();

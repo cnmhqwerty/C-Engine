@@ -28,7 +28,11 @@ public:
 	void SetVolume(int v);
 	void Looping();
 	void PlayOnAwake(bool c);
-
+	void SetPanning(int left, int right);
+	void SetDistance(int distance);
+	void SetPosition(int angle, int distance);
+	void SetMusicPosition(double position);
+	void GetMusicPosition(Mix_Music* music);
 	void PlayMusic(std::string id);
 	void LoadMusic(std::string id, std::string source);
 

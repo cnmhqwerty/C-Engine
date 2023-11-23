@@ -28,7 +28,7 @@
 #include "Hierarchy.h"
 
 using namespace Editor;
-#include "AudioValues.h"
+#include "EditorUtil.h"
 #include "PhysicsValues.h"
 //extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
@@ -149,7 +149,7 @@ void Editor::RunDemo()
     stackWind = stackTestWindow(undoStack,redoStack);
 
     
-    AudioValues audioValues;
+    EditorUtil audioValues;
     //EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
 
     EditCheckboxes testCheck = *new EditCheckboxes("test", undoStack, redoStack);
@@ -238,7 +238,7 @@ void Editor::RunDemo()
         hierarchy.runHierarchy();
         Audio::Audio(audioValues, *audioPriorityBox);
         EditPhysics::EditPhysics(physicsValues, *physicsPriorityBox, *physicsPriorityBox2);
-        assetwindow:assetwindow();
+        assetwindow::assetwindow(audioValues);
         
         // Rendering
         ImGui::Render();

@@ -6,19 +6,19 @@ using namespace std;
 
 namespace Editor
 {
-	class AudioValues;
+	class EditorUtil;
 	class EditVariables;
 	class Audio
 	{
 	private:
 		std::vector<std::wstring> contextMenuItems;
-		void SetSelectedItem(AudioValues& values, const std::wstring& selectedItem);
+		void SetSelectedItem(EditorUtil& values, const std::wstring& selectedItem);
 		void ListFilesInFolder(const std::wstring& folderPath);
 
 
 		
 	public:
-		Audio(AudioValues& values, EditVariables& inputBox);
+		Audio(EditorUtil& values, EditVariables& inputBox);
 		//void ListFilesInFolder(const std::wstring& folderPath);
 		//void SetSelectedItem(const std::wstring& selectedItem);
 		void ImportAudioFile(const std::wstring& filePath);

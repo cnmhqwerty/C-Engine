@@ -1,4 +1,5 @@
 #include "AssetWindow.h"
+#include "EditorUtil.h"
 #include "Editor.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
@@ -19,17 +20,12 @@ std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("A
 char newFolderNameBuffer[256] = "";//emmpty string char array
 OPENFILENAME ofn;//OPENFILENAME object
 wchar_t szFile[100] ;//array of wide characters
-wchar_t projectPath[MAX_PATH];//array of wide characters of size Max_Path
 
 //function declarations
-std::wstring getFileExtension(const std::wstring& filePath);
-std::wstring ListFilesInFolder(const std::wstring& folderPath);
 
-assetwindow::assetwindow()
+assetwindow::assetwindow(EditorUtil& values)
 {
     unsigned int fSize = folders.size();//number of folders
-    GetModuleFileName(NULL, projectPath, MAX_PATH); //full path of the current executable
-    destinationFolder = getFilePath(L"\\Assets\\");
     
     if (ImGui::Begin("Asset Window"))
     {
@@ -58,8 +54,8 @@ assetwindow::assetwindow()
                 {
 
                     std::wstring selectedFilePath(szFile);//get the file path of the selected file
-                    std::wstring fileExtension = getFileExtension(selectedFilePath);
-                    std::wstring importDestinationFolder = destinationFolder;
+                    std::wstring fileExtension = values.getFileExtension(selectedFilePath);
+                    std::wstring importDestinationFolder = values.destinationFolder;
 
                     //supported file type check
                     bool isSupported = false;
@@ -142,9 +138,9 @@ assetwindow::assetwindow()
         if (ImGui::TreeNode((folders[i].name + "##" + std::to_string(i)).c_str()))
         {
             std::wstring folderIndex = L"\\"+ std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes(folders[i].name);
-            std::wstring displayDestinationFolder = destinationFolder;
+            std::wstring displayDestinationFolder = values.destinationFolder;
             displayDestinationFolder += folderIndex;
-            std::wstring fileList = ListFilesInFolder(displayDestinationFolder);
+            std::wstring fileList = values.ListFilesInFolder(displayDestinationFolder);
             ImGui::Text("%ls", fileList.c_str());
             // Right-click on a folder to show options
             if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
@@ -185,97 +181,7 @@ assetwindow::assetwindow()
     ImGui::End();
 }
 
-///////////////////////////////////////////////////////////////////////////////////////
 
-/*
-   @brief Gets the extension of a file.
-   @param The file path of the file we are looking at.
-   @return A wstring containing the extension.
-*/
-std::wstring getFileExtension(const std::wstring& filePath) 
-{
-    //find the start of the extension
-    size_t dotPosition = filePath.find_last_of(L'.');
-
-    //if a dot is found in the string we are looking at we return the string coming after the dot
-    if (dotPosition != std::wstring::npos) {
-        return filePath.substr(dotPosition + 1);
-    }
-
-    return L"";
-}
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-/*
-   @brief Finds the file path of a given folder.
-   @param The name of the folder searching for.
-   @return A wstring containing the folder path/destination.
-*/
-std::wstring assetwindow::getFilePath(const std::wstring& folderName)
-{
-    //remove the runtime bit of the path
-    std::wstring searchString = L"\\x64\\Editor Debug\\Main.exe";
-
-    size_t position = std::wstring(projectPath).find(searchString);
-
-    if (position != std::wstring::npos)
-    {
-        projectPath[position] = L'\0';
-    }
-
-    //alterate the destination folder so it doesnt contain the runtime bit
-    std::wstring destinationFolder = projectPath;
-
-    //adding the folder given at the end of the path
-    if (destinationFolder.back() != L'\\')
-    {
-        destinationFolder += folderName;
-    }
-
-    return destinationFolder;
-}
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-/* 
-   @brief Lists all files in the specified folder.
-   @param folderPath The path of the folder to list files from.
-   @return A wstring containing the names of all files in the folder, separated by newline characters.
-*/
-std::wstring ListFilesInFolder(const std::wstring& folderPath) {
-
-    WIN32_FIND_DATA foundFileData;
-    HANDLE hFind = FindFirstFile((folderPath + L"\\*").c_str(), &foundFileData);
-
-    std::wstring files;
-
-    //checking for errors while opening the folder
-    if (hFind != INVALID_HANDLE_VALUE) {
-        while (true) {
-            //check if in a file not a directory
-            if (!(foundFileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) {
-                files += foundFileData.cFileName;
-                files += L"\n";
-            }
-
-            if (!FindNextFile(hFind, &foundFileData)) {
-                // no more files
-                break;
-            }
-        }
-
-        FindClose(hFind);
-    }
-    else {
-        files = L"Error while opening folder: " + folderPath;
-        std::wcout << files << std::endl;
-    }
-
-    return files;
-}
-
-///////////////////////////////////////////////////////////////////////////////////////
 
 void assetwindow::DisplaySubFolders(asset_folders& folder)
 {

@@ -1,5 +1,5 @@
 #include "Audio.h"
-#include "AudioValues.h"
+#include "EditorUtil.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
@@ -47,7 +47,7 @@ namespace Editor
         }
     }
 
-    void Audio::SetSelectedItem(AudioValues& values, const std::wstring& selectedItem)
+    void Audio::SetSelectedItem(EditorUtil& values, const std::wstring& selectedItem)
     {
         values.selectedAudioFile = selectedItem;
     }
@@ -65,7 +65,7 @@ namespace Editor
 
 
 
-    Audio::Audio(AudioValues& values, EditVariables& inputBox)
+    Audio::Audio(EditorUtil& values, EditVariables& inputBox)
     {
         if (ImGui::Begin("Audio Source"))
         {

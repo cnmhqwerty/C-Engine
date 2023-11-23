@@ -17,8 +17,10 @@
 
 namespace Physics
 {
+	//This needs to be in the physics manager start but able to reference from other objects 
 	b2Vec2 gravity(0.0f, 0.0f);
 	b2World myWorld(gravity);
+	//
 
 	class PhysicsManager {
 		void Start() {

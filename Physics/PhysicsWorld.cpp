@@ -17,11 +17,13 @@
 
 namespace Physics
 {
+	b2Vec2 gravity(0.0f, 0.0f);
+	b2World myWorld(gravity);
+
 	class PhysicsManager {
 		void Start() {
 			//Create physics world
-			b2Vec2 gravity(0.0f, 0.0f);
-			b2World myWorld(gravity);
+			
 		}
 
 		void Update() {

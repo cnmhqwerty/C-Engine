@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "AudioComponent.h"
+#include "ComponentLibrary.h"
 
 // Effect Component
 
@@ -26,5 +26,34 @@ void Runtime::MusicComponent::Start()
 }
 
 void Runtime::MusicComponent::Update()
+{
+}
+
+// Audio Source Component
+
+Runtime::AudioSourceComponent::~AudioSourceComponent()
+{
+ }
+
+void Runtime::AudioSourceComponent::Start()
+{
+}
+
+void Runtime::AudioSourceComponent::Update()
+{
+}
+
+
+// Audio Listener Component
+
+Runtime::AudioListenerComponent:: ~AudioListenerComponent()
+{
+}
+
+void Runtime::AudioListenerComponent::Start()
+{
+}
+
+void Runtime::AudioListenerComponent::Update()
 {
 }

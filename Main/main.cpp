@@ -20,11 +20,8 @@
 #include "GameObject.h"
 #include "Component.h"
 
-
-
 #include "Docking.h"
 
-#include "EditVariables.h"
 #include <Hierarchy.h>
 
 //Editor::EditVariables editVar;
@@ -42,8 +39,8 @@ int main(int argc, char* argv[])
 	//Graphics::GraphicsHello();
 	//Input::InputMain();
   
-  // Runtime call
-	//Runtime::RuntimeHello();
+	// Runtime call
+	Runtime::RuntimeHello();
 #elif _ENGINE
 	// engine configuration
 

@@ -77,7 +77,7 @@ namespace Runtime
 		GameObject* GetChildByIndex(int index) { return children[index]; }
 
 		template<class T>
-		Component* GetComponent(/*const T& comp*/)
+		T* GetComponent(/*const T& comp*/)
 		{
 			for (auto componentAuto : components)
 			{
@@ -98,7 +98,7 @@ namespace Runtime
 		std::vector<GameObject*> GetChildren();
 
 		template<class T>
-		Component* GetComponentInParent()
+		T* GetComponentInParent()
 		{
 			if (parent != nullptr)
 			{
@@ -118,7 +118,7 @@ namespace Runtime
 		}
 
 		template<class T>
-		std::vector<Component*> GetComponentsInParent()
+		std::vector<T*> GetComponentsInParent()
 		{
 			std::vector<Component*> parentsComponents;
 
@@ -140,7 +140,7 @@ namespace Runtime
 		}
 
 		template<class T>
-		Component* GetComponentInChild()
+		T* GetComponentInChild()
 		{
 			for (auto gameObjectAuto : children)
 			{
@@ -160,7 +160,7 @@ namespace Runtime
 		}
 
 		template<class T>
-		std::vector<Component*> GetComponentsInChild()
+		std::vector<T*> GetComponentsInChild()
 		{
 			std::vector<Component*> childsComponents;
 

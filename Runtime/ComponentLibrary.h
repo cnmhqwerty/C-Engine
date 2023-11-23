@@ -4,7 +4,7 @@
 
 namespace Runtime {
 
-	class SoundEffectComponent : Component {
+	class SoundEffectComponent : public Component {
 		bool loop;
 		std::string m_path;
 		//Mix_Chunk* m_clip;
@@ -16,8 +16,19 @@ namespace Runtime {
 		void Update() override;
 	};
 
+	class CameraComponent : public Component {
+	public:
+		CameraComponent() : Component() {}
+		virtual ~CameraComponent();
 
-	class MusicComponent : Component {
+		void Start() override;
+		void Update() override;
+		void ViewPort();
+		void ViewFinder();
+		void SetBounds();
+	};
+
+	class MusicComponent : public Component {
 	public:
 		MusicComponent() : Component() {}
 		virtual ~MusicComponent();
@@ -26,7 +37,7 @@ namespace Runtime {
 		void Update() override;
 	};
 
-	class ColliderComponent : Component {
+	class ColliderComponent : public Component {
 		ColliderComponent() : Component() {}
 		virtual ~ColliderComponent();
 
@@ -42,7 +53,7 @@ namespace Runtime {
 		void Update() override;
 	};
 
-	class AudioSourceComponent : Component {
+	class AudioSourceComponent : public Component {
 		AudioSourceComponent() : Component() {}
 		virtual ~AudioSourceComponent();
 
@@ -50,7 +61,7 @@ namespace Runtime {
 		void Update() override;
 	};
 
-	class AudioListenerComponent : Component {
+	class AudioListenerComponent : public Component {
 		AudioListenerComponent() : Component() {}
 		virtual ~AudioListenerComponent();
 
@@ -58,7 +69,7 @@ namespace Runtime {
 		void Update() override;
 	};
 
-	class GravityComponent : Component {
+	class GravityComponent : public Component {
 		GravityComponent() : Component() {}
 		virtual ~GravityComponent();
 

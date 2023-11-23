@@ -88,7 +88,7 @@ void GameLoop::Render()
 
 	for (Runtime::GameObject * o : hierarchy->GetObjects())
 	{
-		Runtime::Component* c = o->GetComponent<Runtime::SpriteRendererComponent>();
+		Runtime::SpriteRendererComponent* c = o->GetComponent<Runtime::SpriteRendererComponent>();
 		if (c != nullptr)
 		{
 			c->Update();

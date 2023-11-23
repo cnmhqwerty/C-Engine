@@ -73,7 +73,7 @@ namespace Runtime
 			newChild->SetParent(this);
 		}
 		bool RemoveChild(string name);
-		
+
 		GameObject* GetChildByIndex(int index) { return children[index]; }
 
 		template<class T>
@@ -82,9 +82,10 @@ namespace Runtime
 			for (auto componentAuto : components)
 			{
 				Component* component = componentAuto;
-				if (dynamic_cast<T*>(component) != nullptr)
+				T* specificComponent = dynamic_cast<T*>(component);
+				if (specificComponent != nullptr)
 				{
-					return component;
+					return specificComponent;
 				}
 			}
 			return nullptr;

@@ -11,7 +11,6 @@ namespace Editor
 	class Audio
 	{
 	private:
-		std::vector<std::wstring> contextMenuItems;
 		void SetSelectedItem(EditorUtil& values, const std::wstring& selectedItem);
 		void ListFilesInFolder(const std::wstring& folderPath);
 

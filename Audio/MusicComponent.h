@@ -4,7 +4,7 @@
 #include "Audio.h"
 #include "SoundManager.h"
 
-class Audio
+namespace Audio
 {
 	class MusicComponent : public Runtime::Component
 	{
@@ -14,7 +14,7 @@ class Audio
 		
 		
 	public:
-		MusicComponent(SoundManager* sound, char const* fileName, bool loop) :
+		MusicComponent(SoundManager* sound, char const* fileName) :
 			Component(), sound(sound), fileName(fileName)
 		{
 
@@ -30,8 +30,17 @@ class Audio
 
 		virtual void Update() override
 		{
-			SoundManager::Instance()->Clean();
+			
+		}
+
+		void Pause() 
+		{
 			SoundManager::Instance()->TogglePlay();
+		}
+
+		void Clean() 
+		{
+			SoundManager::Instance()->Clean();
 		}
 
 		

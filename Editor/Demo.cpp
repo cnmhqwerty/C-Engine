@@ -176,6 +176,7 @@ void Editor::RunDemo()
         editColorsInitial.SyncColors(1);
         editColorsInitial.SyncColors(2);
 
+        editColorsInitial.UpdateAutomaticColors();
         ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColor); //put these in main (push and pop styles)
         ImGui::PushStyleColor(ImGuiCol_WindowBg, editColorsInitial.windowBgColor);
         ImGui::PushStyleColor(ImGuiCol_Text, editColorsInitial.textColor);
@@ -189,6 +190,7 @@ void Editor::RunDemo()
         ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabHovered, editColorsInitial.buttonHoverColor);
         ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabActive, editColorsInitial.buttonActiveColor);
         ImGui::PushStyleColor(ImGuiCol_TitleBg, editColorsInitial.barColor);
+        ImGui::PushStyleColor(ImGuiCol_TitleBgActive, editColorsInitial.barColorBackground);
 
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)
@@ -241,6 +243,7 @@ void Editor::RunDemo()
         Audio::Audio(audioValues, *audioPriorityBox);
         assetwindow:assetwindow();
 
+        ImGui::PopStyleColor();
         ImGui::PopStyleColor();
         ImGui::PopStyleColor();
         ImGui::PopStyleColor();

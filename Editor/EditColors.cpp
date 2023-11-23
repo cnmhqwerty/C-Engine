@@ -52,7 +52,6 @@ void Editor::EditColors::DisplayEditColors() {
     if (ImGui::Button("ResetTo Default##resetColor000")) {
         ResetDefaultColors(0);
         SyncColors(0);
-        std::cout << "STEEV" << std::endl;
     }
 
     ImGui::SetNextItemWidth(w);
@@ -174,26 +173,27 @@ void Editor::EditColors::UpdateAutomaticColors() {
 
     //BAR COLOR BACKGROUND
     if (barColor.x >= 0.5f) {
-        barColorBackground.x = (barColor.x - 0.4f);
+        barColorBackground.x = (barColor.x - 0.1f);
     }
     else {
-        barColorBackground.x = (barColor.x + 0.4f);
+        barColorBackground.x = (barColor.x + 0.1f);
     }
 
     if (barColor.y >= 0.5f) {
-        barColorBackground.y = (barColor.y - 0.4f);
+        barColorBackground.y = (barColor.y - 0.1f);
     }
     else {
-        barColorBackground.y = (barColor.y + 0.4f);
+        barColorBackground.y = (barColor.y + 0.1f);
     }
 
     if (barColor.z >= 0.5f) {
-        barColorBackground.z = (barColor.z - 0.4f);
+        barColorBackground.z = (barColor.z - 0.1f);
     }
     else {
-        barColorBackground.z = (barColor.z + 0.4f);
+        barColorBackground.z = (barColor.z + 0.1f);
     }
-    buttonActiveColor.w = (1.0f);
+
+    barColorBackground.w = (1.0f);
 }
 
 

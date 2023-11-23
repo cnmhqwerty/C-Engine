@@ -42,6 +42,11 @@ namespace Runtime {
 			file << " ParentID\t> " << componenet->GetOwnerID() << std::endl;
 			file << " Position X\t> " << transformCom->xPos << std::endl;
 			file << " Position Y\t> " << transformCom->yPos << std::endl;
+			file << " Scale X\t>    " << transformCom->xScale << std::endl;
+			file << " Scale Y\t>    " << transformCom->yScale << std::endl;
+			file << " Rotation\t>    " << transformCom->rotation << std::endl;
+
+
 		}
 #pragma endregion
 
@@ -119,6 +124,9 @@ namespace Runtime {
 			if (transformComponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
 			transformComponent->xPos = Tokenizer::NextTokenFloat();
 			transformComponent->yPos = Tokenizer::NextTokenFloat();
+			transformComponent->xScale = Tokenizer::NextTokenFloat();
+			transformComponent->yScale = Tokenizer::NextTokenFloat();
+			transformComponent->rotation = Tokenizer::NextTokenFloat();
 		}
 #pragma endregion
 	};

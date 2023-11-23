@@ -102,12 +102,20 @@ namespace Physics
 	{
 	public:
 		//Member variables
+		b2Body* box2dBody;
 
 
 	public:
-		RigidbodyComponent()
+		RigidbodyComponent(float mass)
 		{
-
+			//Get Box2D
+			box2dBody = owner->GetComponent<Box2dComponent>().myBodyDef;
+			
+			//Apply mass
+			b2Fixture* fixture;
+			fixture->SetDensity(mass);
+			b2Body*
+			box2dBody->ResetMassData();
 		}		
 
 		virtual void Start() override {
@@ -119,12 +127,19 @@ namespace Physics
 		}
 
 		//Physics functions
-		void AddForce() {
-
+		void AddForce(float force, float angle) {
+			box2dBody->ApplyForce( b2Vec2(force*cos(angle),force*sin(angle)), box2dBody->GetWorldCenter() );
 		}
 
-		void SetVelocity() {
+		void ApplyImpulse(float impulse, float angle) {
+			float force = body->GetMass() * impulse;
+			box2dBody->ApplyLinearImpulse( b2Vec2(force*cos(angle),force*sin(angle)), box2dBody->GetWorldCenter() );
+		}
 
+		void SetVelocity(float velocityX, float velocityY) {
+			b2Vec2 vel = box2dBody->GetLinearVelocity();
+			vel.x = velocityX;
+			vel.y = velocityY;
 		}
 
 

@@ -30,11 +30,10 @@ namespace Physics
 
 		void Update() {
 			//Run collision checks here -->
-
+			b2ContactListener myContactListenerInstance;
+			myWorld.SetContactListener(&myContactListenerInstance);		    
 		}
 	};
-
-	//MyContactListener myContactListenerInstance;
 
 	class Box2dComponent : public Runtime::Component
 	{

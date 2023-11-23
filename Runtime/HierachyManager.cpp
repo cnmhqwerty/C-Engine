@@ -1,18 +1,24 @@
 #include "stdafx.h"
 #include "HierachyManager.h"
 
-Runtime::GameObject* Runtime::HierachyManager::FindObjectByID(uint32_t objectID)
+Runtime::GameObject* Runtime::HierachyManager::FindObjectByID(std::vector<GameObject*> objects, const uint32_t objectID)
 {
 	// Search the current object vector to find a gameobject by ID
 	auto it = objects.begin();
 	while (it != objects.end())
 	{
-		if ((*it)->GetID() == objectID)
-		{
-			return *it;
+		// Check id
+		if ((*it)->GetID() == objectID) { return (*it); }
+
+		// Search through children
+		if ((*it)->GetChildren().size() > 0) {
+			GameObject* obj = FindObjectByID((*it)->GetChildren(), objectID);
+			if (obj != nullptr) { return obj; }
 		}
-		++it;
+
+		it++;
 	}
+	return nullptr;
 }
 
 Runtime::GameObject* Runtime::HierachyManager::CreateObject()
@@ -20,12 +26,61 @@ Runtime::GameObject* Runtime::HierachyManager::CreateObject()
 	return new GameObject(this, CreateNewID());
 }
 
+Runtime::GameObject* Runtime::HierachyManager::CreateObject(string name, uint32_t id, string tag, uint32_t parentID)
+{
+	MakeIDUnique(id);
+	return new GameObject(this, name, id, tag, parentID);
+}
+
+Runtime::GameObject* Runtime::HierachyManager::DuplicateObject(GameObject* object)
+{
+	// Create a new object
+	GameObject* dupeObject = new GameObject(this, "Object", CreateNewID(), object->tag, object->GetParentID());
+	if (object->GetParentID() == 0) {
+		m_objects.push_back(dupeObject);
+	}
+	else {
+		object->GetParent()->SetChild(dupeObject);
+	}
+
+	// Components
+	DuplicateComponents(dupeObject, object);
+
+	// Children
+	DuplicateChild(dupeObject, object);
+
+	return dupeObject;
+}
+
+void Runtime::HierachyManager::DuplicateComponents(GameObject* newObject, GameObject* originalObject)
+{
+	for (int i = 0; i < originalObject->GetComponents().size(); i++) {
+		newObject->AddComponent(originalObject->GetComponents()[i]->DuplicateComponent(newObject->GetID()));
+	}
+}
+void Runtime::HierachyManager::DuplicateChild(GameObject* dupeObject, GameObject* objectParent)
+{
+	// Recurse through children
+	for (GameObject* child : objectParent->GetChildren()) {
+		// Create a new instance of the child
+		GameObject* dupeChildObject = new GameObject(this, "Object", CreateNewID(), child->tag, child->GetParentID());
+		dupeObject->SetChild(dupeChildObject);
+
+		// Pass children
+		DuplicateChild(dupeChildObject, child);
+
+		// Loop components of child
+		DuplicateComponents(dupeChildObject, child);
+	}
+}
+
+
 Runtime::GameObject* Runtime::HierachyManager::AddObject()
 {
 	GameObject* newObject = new GameObject(this, CreateNewID());
 
 	// Add object to vector
-	objects.push_back(newObject);
+	m_objects.push_back(newObject);
 
 	return newObject;
 }
@@ -35,7 +90,7 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject(string name)
 	GameObject* newObject = new GameObject(this, name, CreateNewID());
 
 	// Add object to vector
-	objects.push_back(newObject);
+	m_objects.push_back(newObject);
 
 	return newObject;
 }
@@ -48,7 +103,7 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t i
 	GameObject* newObject = new GameObject(this, name, id, tag);
 
 	// Add object to vector
-	objects.push_back(newObject);
+	m_objects.push_back(newObject);
 
 	return newObject;
 }
@@ -62,21 +117,21 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t i
 	GameObject* newObject = new GameObject(this, name, id, tag, parentID);
 
 	// Add object to vector
-	objects.push_back(newObject);
+	m_objects.push_back(newObject);
 
 	return newObject;
 }
 
 void Runtime::HierachyManager::Start()
 {
-	for (auto object : objects)
+	for (auto object : m_objects)
 	{
 		object->Start();
 	}
 }
 void Runtime::HierachyManager::Update()
 {
-	for (auto object : objects)
+	for (auto object : m_objects)
 	{
 		object->Update();
 	}
@@ -84,8 +139,8 @@ void Runtime::HierachyManager::Update()
 
 Runtime::GameObject* Runtime::HierachyManager::FindObject(string name)
 {
-	auto it = objects.begin();
-	while (it != objects.end())
+	auto it = m_objects.begin();
+	while (it != m_objects.end())
 	{
 		if ((*it)->name == name)
 		{
@@ -101,13 +156,13 @@ Runtime::GameObject* Runtime::HierachyManager::FindObject(string name)
 
 void Runtime::HierachyManager::RemoveObject(string name)
 {
-	auto it = objects.begin();
-	while (it != objects.end())
+	auto it = m_objects.begin();
+	while (it != m_objects.end())
 	{
 		if ((*it)->name == name)
 		{
 			delete* it;
-			it = objects.erase(it);
+			it = m_objects.erase(it);
 			
 			return;
 		}

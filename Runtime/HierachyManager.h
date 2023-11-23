@@ -9,7 +9,7 @@ namespace Runtime
 {
 	class HierachyManager
 	{
-		std::vector < GameObject* > objects;
+		std::vector < GameObject* > m_objects;
 		// List of object IDs
 		std::vector<uint32_t> m_hierarchyIDs;
 		uint32_t m_currentID;
@@ -22,16 +22,22 @@ namespace Runtime
 
 		const std::vector < GameObject* >& GetObjects()
 		{
-			return objects;
+			return m_objects;
 		}
 
 		const bool DoesIDExist(uint32_t& newInt);
 		void SetCurrentID(uint32_t newID);
 		uint32_t GetCurrentID() { return m_currentID; }
-		GameObject* FindObjectByID(uint32_t objectID);
+		GameObject* FindObjectByID(std::vector<GameObject*> objects, const uint32_t objectID);
 
 		GameObject* CreateObject();
+		GameObject* CreateObject(string name, uint32_t id, string tag, uint32_t parentID);
 
+		GameObject* DuplicateObject(GameObject* object);
+	private:
+		void DuplicateChild(GameObject* childObj, GameObject* objectParent);
+		void DuplicateComponents(GameObject* newObject, GameObject* originalObject);
+	public:
 		GameObject* AddObject();
 		GameObject* AddObject(string name);
 		GameObject* AddObject(string name, uint32_t id, string tag);

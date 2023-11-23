@@ -59,7 +59,7 @@ namespace Runtime {
 					
 					// Check start of file was read
 					if (FileFormat::IsStartOfFile(currentLine[0])) {
-						// Tokenize line
+						// Tokenize line ( @ delimiter )
 						TokenizeLine(currentLine);
 						// Assign current in by skipping to following iterator and grabbing the value
 						Tokenizer::ResetTokenIterator();

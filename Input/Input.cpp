@@ -21,14 +21,17 @@ namespace Input
 			Tester::end_render();
 			
 			std::cout << "x:" << Mouse::X() << "y:" << Mouse::Y() << std::endl;
-			//std::cout << "Keyboard Input:" << Keyboard::
+			
 				/*Mouse::Button(INPUT_MOUSE_LEFT),
 				Mouse::Button(INPUT_MOUSE_MIDDLE),
 				Mouse::Button(INPUT_MOUSE_RIGHT),
 				Mouse::Button(INPUT_MOUSE_X1),
 				Mouse::Button(INPUT_MOUSE_X2)) << std::endl;*/
-				//Keyboard::Button(INPUT_KEYBOARD_W),
-			Mouse::Update();
+			
+
+			std::cout << "Keyboard Input:" << Input::Keyboard::Button << std::endl;
+			Keyboard::Update();
+
 
 			std::cout << "Left Stick X:"<< Input::Joystick::GetAxis(0, Input::Joystick::Axis::LeftStickHorizontal) << 
 			"A:"<< Input::Joystick::GetButton(0,Input::Joystick::Button::A) << 

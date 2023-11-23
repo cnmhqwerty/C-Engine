@@ -150,7 +150,6 @@
     <ClInclude Include="Subject.h" />
     <ClInclude Include="Timer.h" />
     <ClInclude Include="Tokenizer.h" />
-    <ClInclude Include="TransformComponent.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AudioComponent.cpp" />

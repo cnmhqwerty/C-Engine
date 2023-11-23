@@ -3,8 +3,8 @@
 #include "Component.h"
 
 #include "../Graphics/SpriteRendererComponent.h"
-#include "../Audio/EffectComponent.h"
-#include "../Audio/MusicComponent.h"
+//#include "../Audio/EffectComponent.h"
+//#include "../Audio/MusicComponent.h"
 
 namespace Runtime {
 	class TransformComponent : public Component

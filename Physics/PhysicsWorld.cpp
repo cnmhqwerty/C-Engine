@@ -17,9 +17,21 @@
 
 namespace Physics
 {
-	//Create Physics World
-	b2Vec2 gravity(0.0f, 0.0f);
-	b2World myWorld(gravity);
+	class PhysicsManager {
+		public:
+		b2World physicsWorld;
+
+		void Start() {
+			//Create physics world
+			b2Vec2 gravity(0.0f, 0.0f);
+			physicsWorld = myWorld(gravity);
+		}
+
+		void Update() {
+			//Run collision checks here -->
+			
+		}
+	}
 
 	//MyContactListener myContactListenerInstance;
 

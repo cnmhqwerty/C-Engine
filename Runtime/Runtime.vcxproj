@@ -162,8 +162,8 @@
     <ClCompile Include="HierachyManager.cpp" />
     <ClCompile Include="RuntimeHello.cpp" />
     <ClCompile Include="Serializer.cpp" />
-    <ClCompile Include="SpriteRendererComponent.cpp" />
     <ClCompile Include="Tokenizer.cpp" />
+    <ClCompile Include="TransformComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="File Format Plan.txt" />

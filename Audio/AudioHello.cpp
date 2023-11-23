@@ -6,6 +6,7 @@
 #include <string>
 #include "windows.h"
 #include "TestEditor.h"
+#include "MusicComponent.h"
 // placeholder file with a single function which says hello
 
 namespace Audio
@@ -80,23 +81,31 @@ namespace Audio
 		char const* music = "..\\Assets\\TTE_March.wav";
 		char const* sound = "..\\Assets\\GunHit.wav";
 
+
+		MusicComponent comp(SoundManager::Instance(), music);
+
+
 		testEditor::init();
-		SoundManager::Instance()->InitMixer();
+		/*SoundManager::Instance()->InitMixer();
 		SoundManager::Instance()->LoadMusic("Sound1", music);
 		SoundManager::Instance()->LoadEffect("Sound2", sound);
 		SoundManager::Instance()->PlayMusic("Sound1");
-		int volume = 0;
+		int volume = 0;*/
+		comp.Start();
 		while (testEditor::running) {
 			testEditor::loop();
 			testEditor::begin_render();
 			testEditor::end_render();
-			if (testEditor::keystates[SDL_SCANCODE_Q]) SoundManager::Instance()->PlayEffect("Sound2");
+			
+			/*if (testEditor::keystates[SDL_SCANCODE_Q]) SoundManager::Instance()->PlayEffect("Sound2");
 			if (testEditor::keystates[SDL_SCANCODE_P]) SoundManager::Instance()->TogglePlay();
-			if (testEditor::keystates[SDL_SCANCODE_V]) 
-			{
-				volume = volume + 5;
-				SoundManager::Instance()->SetVolume(volume);
-			}
+			if (testEditor::keystates[SDL_SCANCODE_V]) */
+			//{
+			//	comp.Start();
+			//	//comp.Update();
+			//	/*volume = volume + 5;
+			//	SoundManager::Instance()->SetVolume(volume);*/
+			//}
 		
 		}
 		

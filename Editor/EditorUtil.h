@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <Commdlg.h> 
 #include <codecvt>
+#include <vector>
 
 namespace Editor
 {
@@ -29,6 +30,7 @@ namespace Editor
         static std::wstring getFilePath(const std::wstring& folderName);
         static std::wstring getFileExtension(const std::wstring& filePath);
         static std::wstring ListFilesInFolder(const std::wstring& folderPath);
+        static std::vector<std::wstring> ListFilesInFolderAsVector(const std::wstring& folderPath);
 
 
     };

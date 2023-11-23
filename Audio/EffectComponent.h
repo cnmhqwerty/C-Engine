@@ -3,13 +3,14 @@
 #include "Audio.h"
 #include "SoundManager.h"
 
-class Audio
+namespace Audio
 {
 	class EffectComponent : public Runtime::Component
 	{
 		SoundManager* sound;
 		string fileName;
 		bool loop;
+
 	public:
 		EffectComponent(SoundManager* sound, const string& fileName, bool loop) :
 			Component(), sound(sound), fileName(fileName), loop(loop)

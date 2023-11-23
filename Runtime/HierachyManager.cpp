@@ -44,12 +44,36 @@ Runtime::GameObject* Runtime::HierachyManager::DuplicateObject(GameObject* objec
 	}
 
 	// Components
-	for (int i = 0; i < object->GetComponents().size(); i++) {
-		dupeObject->AddComponent(object->GetComponents()[i]->DuplicateComponent(dupeObject->GetID()));
-	}
+	DuplicateComponents(dupeObject, object);
+
+	// Children
+	DuplicateChild(dupeObject, object);
 
 	return dupeObject;
 }
+
+void Runtime::HierachyManager::DuplicateComponents(GameObject* newObject, GameObject* originalObject)
+{
+	for (int i = 0; i < originalObject->GetComponents().size(); i++) {
+		newObject->AddComponent(originalObject->GetComponents()[i]->DuplicateComponent(newObject->GetID()));
+	}
+}
+void Runtime::HierachyManager::DuplicateChild(GameObject* dupeObject, GameObject* objectParent)
+{
+	// Recurse through children
+	for (GameObject* child : objectParent->GetChildren()) {
+		// Create a new instance of the child
+		GameObject* dupeChildObject = new GameObject(this, "Object", CreateNewID(), child->tag, child->GetParentID());
+		dupeObject->SetChild(dupeChildObject);
+
+		// Pass children
+		DuplicateChild(dupeChildObject, child);
+
+		// Loop components of child
+		DuplicateComponents(dupeChildObject, child);
+	}
+}
+
 
 Runtime::GameObject* Runtime::HierachyManager::AddObject()
 {

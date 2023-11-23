@@ -9,11 +9,10 @@ namespace Audio
 	{
 		SoundManager* sound;
 		char const* fileName;
-		bool loop;
 	public:
 
-		MusicComponent(SoundManager* sound, char const* fileName, bool loop) :
-			Component(), sound(sound), fileName(fileName), loop(loop)
+		MusicComponent(SoundManager* sound, char const* fileName) :
+			Component(), sound(sound), fileName(fileName)
 		{
 
 		}
@@ -36,10 +35,11 @@ namespace Audio
 			SoundManager::Instance()->TogglePlay();
 		}
 
+		virtual Component* DuplicateComponent(uint32_t newID) {return nullptr;}
+
 		void Clean()
 		{
 			SoundManager::Instance()->Clean();
 		}
-
 	};
 }

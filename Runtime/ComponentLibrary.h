@@ -2,7 +2,7 @@
 //#include <SDL_mixer.h>
 #include "Component.h"
 
-#include "../Graphics/SpriteRendererComponent.h"
+//#include "../Graphics/SpriteRendererComponent.h"
 //#include "../Audio/EffectComponent.h"
 //#include "../Audio/MusicComponent.h"
 
@@ -24,7 +24,7 @@ namespace Runtime {
 		void Update() override {}
 
 		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override {}
+		Component* DuplicateComponent(uint32_t newID) override { return nullptr; }
 	};
 
 	class CameraComponent : public Component {
@@ -39,7 +39,7 @@ namespace Runtime {
 		void SetBounds();
 
 		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override {}
+		Component* DuplicateComponent(uint32_t newID) override { return nullptr; }
 	};
 
 	class ColliderComponent : public Component {
@@ -50,7 +50,7 @@ namespace Runtime {
 		void Update() override;
 
 		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override {}
+		Component* DuplicateComponent(uint32_t newID) override { return nullptr; }
 	};
 
 	class SpriteRendererComponent : Component {

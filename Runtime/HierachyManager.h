@@ -4,7 +4,7 @@
 #include <vector>
 #include <string>
 #include <set>
-#include "../Graphics/SpriteRendererComponent.h"
+//#include "../Graphics/SpriteRendererComponent.h"
 
 namespace Runtime
 {
@@ -35,12 +35,13 @@ namespace Runtime
 				{
 					RenderHierarchy(object->GetChildren());
 				}
-
+#if 0
 				//Find the render component and call draw sprite
 				if (object->GetComponent<Graphics::SpriteRenderComponent>() != nullptr)
 				{
 					object->GetComponent<Graphics::SpriteRenderComponent>()->DrawSprite();
 				}
+#endif
 			}
 		}
 

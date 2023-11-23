@@ -9,6 +9,8 @@
 
 #include "Serializer.h"
 
+#include <codecvt>
+
 // placeholder file with a single function which says hello
 
 namespace Runtime
@@ -31,11 +33,12 @@ namespace Runtime
 
 		// Deserialisation
 		HierachyManager* testH = new HierachyManager();
-		//wstring testFileName = "Project999.txt");
-		//*testH = Serializer::DeserializeFile(testFileName);
+		wstring testFileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("Project999.txt");
+		//string testFileName = "Project999.txt";
+		*testH = Serializer::DeserializeFile(testFileName);
 
-		TransformComponent* t = dynamic_cast<TransformComponent*>(testH->GetObjects()[0]->GetComponents()[0]);
-		std::cout << "\nx = " << t->xPos << "\ny = " << t->yPos << std::endl;
+		//TransformComponent* t = dynamic_cast<TransformComponent*>(testH->GetObjects()[0]->GetComponents()[0]);
+		//std::cout << "\nx = " << t->xPos << "\ny = " << t->yPos << std::endl;
 
 		testH->AddObject("testObject");
 

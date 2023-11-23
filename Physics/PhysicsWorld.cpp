@@ -23,7 +23,7 @@ namespace Physics
 	class PhysicsManager {
 		void Start() {
 			//Create physics world
-			
+
 		}
 
 		void Update() {

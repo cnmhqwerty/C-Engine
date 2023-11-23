@@ -9,13 +9,12 @@ namespace Audio
 	{
 		SoundManager* sound;
 		char const* fileName;
-		bool canLoop;
 		
 		
 	public:
 
-		MusicComponent(SoundManager* sound, char const* fileName, bool loop) :
-			Component(), sound(sound), fileName(fileName), canLoop(loop)
+		MusicComponent(SoundManager* sound, char const* fileName) :
+			Component(), sound(sound), fileName(fileName)
 		{
 
 		}
@@ -38,15 +37,9 @@ namespace Audio
 			SoundManager::Instance()->TogglePlay();
 		}
 
-		void Clean() 
+		void Clean()
 		{
 			SoundManager::Instance()->Clean();
-
-		Component* DuplicateComponent(uint32_t newID) override
-		{
-			Component* newComp = new MusicComponent(sound, fileName, canLoop);
-			return newComp;
 		}
-		
 	};
 };

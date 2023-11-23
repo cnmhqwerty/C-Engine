@@ -5,6 +5,7 @@
 #include <thread>
 #include "Timer.h"
 #include "HierachyManager.h"
+#include "../Graphics/graphics.h"
 
 class GameLoop {
 public:
@@ -31,4 +32,5 @@ private:
 	//reference to the hierarchy so we can get the objects within
 	Runtime::HierachyManager* hierarchy;
 
+	Graphics::Graphics* graphics;
 };

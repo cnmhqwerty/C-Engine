@@ -33,7 +33,7 @@ void GameLoop::Start()
 	std::cout << "START" << std::endl;
 
 	//initialising graphics
-	
+	graphics = new Graphics::Graphics(500, 500);
 	//find the heirarchy manager
 	hierarchy = new Runtime::HierachyManager();
 	
@@ -89,14 +89,10 @@ void GameLoop::Render()
 	std::cout << "RENDER" << std::endl;
 
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
-	for (Runtime::GameObject * o : hierarchy->GetObjects())
-	{
-		Runtime::SpriteRendererComponent* c = o->GetComponent<Runtime::SpriteRendererComponent>();
-		if (c != nullptr)
-		{
-			(dynamic_cast<Runtime::SpriteRendererComponent*>(c))->DrawSprite();
+	graphics->StartRender();
 
-		}
-	}
+	hierarchy->RenderHierarchy(hierarchy->GetObjects());
+
+	graphics->FinishRender();
 }
 

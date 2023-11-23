@@ -68,8 +68,10 @@ void SoundManager::SetMusicPosition(double position)
 	Mix_SetMusicPosition(position);
 }
 
-
-
+void SoundManager::GetMusicPosition(Mix_Music* music)
+{
+	Mix_GetMusicPosition(music);
+}
 
 /*
 * File types
@@ -113,7 +115,6 @@ int SoundManager::InitMixer() {
 
 void SoundManager::Looping() 
 {
-
 
 }
 

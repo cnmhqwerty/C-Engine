@@ -29,6 +29,7 @@ namespace Physics
 		//Member variables
 		b2BodyDef myBodyDef;
 		bool m_contacting;
+		b2Body* myBody;
 
 	public:
 		Box2dComponent(float posX, float posY, bool dynamic, float width, float height)
@@ -39,7 +40,7 @@ namespace Physics
 			myBodyDef.position.Set(posX, posY);
 			myBodyDef.angle = 0;
 
-			b2Body* myBody = myWorld.CreateBody(&myBodyDef);
+			myBody = myWorld.CreateBody(&myBodyDef);
 
 			//Shape types
 			//Box
@@ -109,7 +110,7 @@ namespace Physics
 		RigidbodyComponent(float mass)
 		{
 			//Get Box2D
-			box2dBody = owner->GetComponent<Box2dComponent>().myBodyDef;
+			box2dBody = owner->GetComponent<Box2dComponent>().myBody;
 			
 			//Apply mass
 			b2Fixture* fixture;

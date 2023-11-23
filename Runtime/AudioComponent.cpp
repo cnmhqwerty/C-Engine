@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "AudioComponent.h"
+#include "ComponentLibrary.h"
 
 // Effect Component
 

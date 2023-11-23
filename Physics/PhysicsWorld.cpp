@@ -110,7 +110,7 @@ namespace Physics
 		RigidbodyComponent(float mass)
 		{
 			//Get Box2D
-			//box2dBody = owner->GetComponent<Box2dComponent>()->myBody;
+			box2dBody = owner->GetComponent<Box2dComponent>()->myBody;
 			
 			//Apply mass
 			b2Fixture* fixture;

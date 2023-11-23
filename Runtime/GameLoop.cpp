@@ -46,8 +46,6 @@ void GameLoop::Start()
 			c->Start();
 		}
 	}
-
-	//Things that only need to be activated once such as background music for audio
 }
 
 void GameLoop::HandleEvents()
@@ -75,12 +73,6 @@ void GameLoop::Update(double const deltaTime)
 			c->Update();
 		}
 	}
-
-	// Loop stuff like:
-	//  - Components
-	//  - Objects
-	//  - Generic script that scipring language can inherit (e.g. Monobehaviour in Unity)
-	//  - Different audio sounds
 }
 
 

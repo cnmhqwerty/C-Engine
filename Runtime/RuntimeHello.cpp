@@ -9,8 +9,6 @@
 
 #include "Serializer.h"
 
-#include "FileManager.h"
-
 // placeholder file with a single function which says hello
 
 namespace Runtime
@@ -33,8 +31,8 @@ namespace Runtime
 
 		// Deserialisation
 		HierachyManager* testH = new HierachyManager();
-		string testFileName = "Project999.txt";
-		*testH = Serializer::DeserializeFile(testFileName);
+		//wstring testFileName = "Project999.txt");
+		//*testH = Serializer::DeserializeFile(testFileName);
 
 		TransformComponent* t = dynamic_cast<TransformComponent*>(testH->GetObjects()[0]->GetComponents()[0]);
 		std::cout << "\nx = " << t->xPos << "\ny = " << t->yPos << std::endl;
@@ -42,32 +40,6 @@ namespace Runtime
 		testH->AddObject("testObject");
 
 		return;
-
-
-		HierachyManager* newH = new HierachyManager();
-		newH->AddObject("TestObj");
-
-		#pragma region File Manager
-
-		// Serialisation - Create temporary hierarchy
-		string fileName = "Project2.txt";
-
-		HierachyManager* tempHierarchy = new HierachyManager();
-		tempHierarchy->AddObject("Obj1");
-		//tempHierarchy->FindObject("Obj1")->AddChild(new GameObject("ChildOfObj1", tempHierarchy));
-		tempHierarchy->AddObject("Obj2");
-		tempHierarchy->AddObject("Obj3");
-		tempHierarchy->AddObject("Obj4");
-		tempHierarchy->AddObject("Obj5");
-
-		//FileManager::Serialise(*tempHierarchy, fileName);
-
-
-		FileManager::Deserialise(fileName);
-
-		#pragma endregion
-
-		newH->AddObject("SDasd");
 
 
 		#pragma region Event System

@@ -4,7 +4,7 @@
 
 #include "../Runtime/HierachyManager.h"
 #include "../Runtime/GameObject.h"
-#include "../Runtime/FileManager.h"
+#include "../Runtime/Serializer.h"
 
 
 #include <vector>
@@ -74,7 +74,8 @@ namespace Editor {
 
 				if (ImGui::Button("OK", ImVec2(120, 0))) {
 					cout << s << endl;
-					Runtime::FileManager::Serialise(objectManager, s); // actually does the saving when pressed
+					Runtime::Serializer::SerializeHierarchy(&objectManager, s);
+					//Runtime::FileManager::Serialise(objectManager, s); // actually does the saving when pressed
 					ImGui::CloseCurrentPopup();
 				}
 
@@ -226,6 +227,7 @@ namespace Editor {
 		}*/
 		std::wstring str = getOpenFileName();
 		wprintf(str.c_str());
-		objectManager = Runtime::FileManager::Deserialise(str);
+		objectManager = Runtime::Serializer::DeserializeFile(str);
+		//objectManager = Runtime::FileManager::Deserialise(str);
 	}
 }

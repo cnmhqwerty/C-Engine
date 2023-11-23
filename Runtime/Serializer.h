@@ -46,7 +46,7 @@ namespace Runtime {
 
 	#pragma region Deserialisation
 	public:
-		static HierachyManager DeserializeFile(string fileName) {
+		static HierachyManager DeserializeFile(wstring fileName) {
 			// Create new Hierarchy
 			HierachyManager objectManager = HierachyManager();
 

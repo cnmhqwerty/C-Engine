@@ -32,10 +32,6 @@ namespace Editor {
 
 	class InputCommand : public Commands 
 	{
-		/*std::string& prevVal;
-		std::string& curVal;
-		std::string& nextVal;*/
-
 		const char* BLANKCHAR[20];
 
 		char* storedLocation;
@@ -53,6 +49,26 @@ namespace Editor {
 		InputCommand(char* storedVar, char* inputVar);
 
 		virtual ~InputCommand() {}
+		virtual void Undo() override;
+		virtual void Redo() override;
+
+	};
+
+	class SliderCommand : public Commands
+	{
+		int* storedLocation;
+		int* inputLocation;
+
+		int prevVal;
+		int curVal;
+		int nextVal;
+
+		int minVal;
+
+	public:
+		SliderCommand(int *storedVar, int *inputVar, int min);
+
+		virtual ~SliderCommand() {}
 		virtual void Undo() override;
 		virtual void Redo() override;
 

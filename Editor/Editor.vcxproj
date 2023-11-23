@@ -140,6 +140,7 @@
     <ClInclude Include="Editor.h" />
     <ClInclude Include="EditPhysics.h" />
     <ClInclude Include="EditShortcuts.h" />
+    <ClInclude Include="EditSliders.h" />
     <ClInclude Include="EditVariables.h" />
     <ClInclude Include="Hierarchy.h" />
     <ClInclude Include="imgui-docking\imconfig.h" />
@@ -169,6 +170,7 @@
     <ClCompile Include="EditorHello.cpp" />
     <ClCompile Include="EditPhysics.cpp" />
     <ClCompile Include="EditShortcuts.cpp" />
+    <ClCompile Include="EditSliders.cpp" />
     <ClCompile Include="EditVariables.cpp" />
     <ClCompile Include="Hierarchy.cpp" />
     <ClCompile Include="imgui-docking\backends\imgui_impl_glfw.cpp" />

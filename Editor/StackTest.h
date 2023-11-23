@@ -5,6 +5,7 @@
 #include <string>
 
 #include "EditCheckBoxes.h"
+#include "EditSliders.h"
 #include "Stack.h"
 
 namespace Editor
@@ -12,12 +13,14 @@ namespace Editor
     class StackTest
     {
         EditCheckboxes widget;
+        EditSliders  widget2;
 
     public:
 
-        StackTest(EditCheckboxes& testCheck)
+        StackTest(EditCheckboxes& testCheck, EditSliders& testSlider)
         {
             widget = testCheck;
+            widget2 = testSlider;
         };
 
         void Run() 
@@ -25,8 +28,11 @@ namespace Editor
             if (ImGui::Begin("TestWindow")) 
             {
                 widget.CheckBox();
+                widget2.SlideSlider();
             }
             ImGui::End();
+
+            std::cout << widget2.ReturnVal() << std::endl;
         }
 
     };

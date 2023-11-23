@@ -19,6 +19,7 @@
 #include "EditVariables.h"
 #include "EditCheckboxes.h"
 #include "StackTest.h"
+#include "EditSliders.h"
 //---
 #define GL_SILENCE_DEPRECATION
 #if defined(IMGUI_IMPL_OPENGL_ES2)
@@ -153,12 +154,15 @@ void Editor::RunDemo()
     //EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
 
     EditCheckboxes testCheck = *new EditCheckboxes("test", undoStack, redoStack);
-    StackTest testWind = *new StackTest(testCheck);
+    EditSliders testSlide = *new EditSliders("test2", undoStack, redoStack,0,10);
+    StackTest testWind = *new StackTest(testCheck, testSlide);
 
     shortcutHandler = *new ShortcutHandler(undoStack,redoStack);
     menuBar = *new MenuBar(undoStack,redoStack);
 
     PhysicsValues physicsValues;
+
+
     EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
     EditVariables* physicsPriorityBox = new EditVariables(count,"Width", undoStack, redoStack);
     EditVariables* physicsPriorityBox2 = new EditVariables(count,"Height", undoStack, redoStack);

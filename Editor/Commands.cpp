@@ -18,8 +18,6 @@ void Editor::CheckboxCommand::Redo()
 
 
 //--- Input ---
-//Need to change system - change to only storing memory location of stored input as a reference, store all other values locally, 
-//otherwise just overrides each time so can't have multiple undos 
 Editor::InputCommand::InputCommand(char* storedVar, char* inputVar)
 {
 	storedLocation = storedVar;
@@ -62,3 +60,30 @@ void Editor::InputCommand::Redo()
 	}
 	nextLen = 0;*/
 }
+
+
+//--- Slider ---
+Editor::SliderCommand::SliderCommand(int* storedVar, int* inputVar, int min)
+{
+	storedLocation = storedVar;
+	inputLocation = inputVar;
+
+	prevVal = *storedVar;
+	curVal = *inputVar;
+	nextVal = min - 1;
+
+	minVal = min;
+};
+
+void Editor::SliderCommand::Undo() 
+{
+	nextVal = curVal;
+	curVal = prevVal;
+
+	prevVal = minVal-1;
+
+	*storedLocation = curVal;
+	*inputLocation = curVal;
+}
+
+void Editor::SliderCommand::Redo() {}

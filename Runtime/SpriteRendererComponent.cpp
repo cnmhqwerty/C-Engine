@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "SpriteRendererComponent.h"
+#include "ComponentLibrary.h"
 
 
 Runtime::SpriteRendererComponent::~SpriteRendererComponent()

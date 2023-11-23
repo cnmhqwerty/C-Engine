@@ -1,0 +1,111 @@
+#pragma once
+
+#include "Tokenizer.h"
+#include "HierachyManager.h"
+
+namespace Runtime {
+	struct FileFormat {
+#pragma region Serialisation
+		static void SerializeGameObject(std::ofstream& file, GameObject* object) {
+			// Serialise object & components
+
+			file << "\n#1: GameObject" << std::endl;
+			file << " Name\t\t> " << object->name << std::endl;
+			file << " FileID\t\t> " << object->GetID() << std::endl;
+			// Check tag
+			if (object->tag == "") { object->tag = "None"; }
+			file << " Tag\t\t> " << object->tag << std::endl;
+			// Check parent
+			if (object->GetParent() == nullptr) {
+				file << " ParentID\t> 0" << std::endl;
+			}
+			else {
+				file << " ParentID\t> " << object->GetParent()->GetID() << std::endl;
+			}
+
+			// Loop Objects Components
+			for (int i = 0; i < object->GetComponents().size(); i++) {
+				//Component* component = object->GetComponents()[i];
+				Component* component = object->GetComponents()[i];
+				if ((TransformComponent*)component != nullptr) {
+					SerializeTransformComponent(file, component);
+				}
+				// ELSE IF - For other components
+
+			}
+		}
+	private:
+		static void SerializeTransformComponent(std::ofstream& file, Component* componenet) {
+			// Create a transform component to text
+			TransformComponent* transformCom = (TransformComponent*)componenet;
+			file << "\n#2: Transform Component" << std::endl;
+			file << " ParentID\t> " << componenet->GetOwnerID() << std::endl;
+			file << " Position X\t> " << transformCom->xPos << std::endl;
+			file << " Position Y\t> " << transformCom->yPos << std::endl;
+		}
+#pragma endregion
+
+#pragma region Deserialisation
+	public:
+		static void DeserializeType(HierachyManager& objectManager) {
+			// Set iterator to first element
+			Tokenizer::ResetTokenIterator();
+			if (*Tokenizer::m_tokenIt == string(1, Tokenizer::m_delimiters[1]))	// # Delimiter
+			{
+				// Find type and create object
+				int type = Tokenizer::GetTokenInt();
+				switch (type) {
+				case 1:	// GameObject
+					ReadGameObject(objectManager);
+					break;
+				case 2:	// Transform Component
+					ReadTransformComponent(objectManager);
+					break;
+				case 3:	// Physics Component
+					break;
+				case 4:	// Sprite Renderer Component
+					break;
+				case 5:	// Audio Component
+					break;
+				case 6:	// Script Component
+					break;
+				}
+			}
+		}
+
+		static bool IsNewObjectType(char i) {
+			// Return true if current char is '#' delimiter
+			return i == Tokenizer::m_delimiters[1];
+		}
+
+		static bool IsStartOfFile(char i) {
+			// Return true if current char is '@' delimiter
+			return i == Tokenizer::m_delimiters[0];
+		}
+
+	private:
+		static void ReadGameObject(HierachyManager& objectManager) {
+			// Create GameObject
+			string objName = Tokenizer::NextTokenString();
+			uint32_t id = Tokenizer::NextTokenInt();
+			string tag = Tokenizer::NextTokenString();
+			uint32_t parentID = Tokenizer::NextTokenInt();
+			objectManager.AddObject(
+				objName,	// Name
+				id,			// ID
+				tag,		// Tag
+				parentID	// Parent ID
+			);
+		}
+		static void ReadTransformComponent(HierachyManager& objectManager) {
+			int ownerID = Tokenizer::NextTokenInt();
+			GameObject* ownerObj = objectManager.FindObjectByID(ownerID);
+			// Change transform component values on owner object
+			TransformComponent* transformComponent = dynamic_cast<TransformComponent*>(ownerObj->GetComponent<TransformComponent>());
+			if (transformComponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
+			transformComponent->xPos = Tokenizer::NextTokenFloat();
+			transformComponent->yPos = Tokenizer::NextTokenFloat();
+		}
+#pragma endregion
+	};
+}

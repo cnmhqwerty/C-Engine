@@ -3,9 +3,6 @@
   <ItemGroup>
     <ClCompile Include="EventQueue.cpp" />
     <ClCompile Include="RuntimeHello.cpp" />
-    <ClCompile Include="FileManager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="ColliderComponent.cpp">
       <Filter>Source Files\Components</Filter>
     </ClCompile>
@@ -21,7 +18,14 @@
     <ClCompile Include="HierachyManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+
     <ClCompile Include="GameLoop.cpp">
+
+    <ClCompile Include="Tokenizer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Serializer.cpp">
+
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -54,8 +58,19 @@
     <Filter Include="Header Files\FileManagement">
       <UniqueIdentifier>{248b339d-98c2-4764-bd11-e8f9ab9185d4}</UniqueIdentifier>
     </Filter>
+
     <ClInclude Include="FileManager.h">
       <Filter>Header Files\FileManagement</Filter>
+
+    <ClInclude Include="AudioComponent.h">
+      <Filter>Header Files\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="ColliderComponent.h">
+      <Filter>Header Files\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteRendererComponent.h">
+      <Filter>Header Files\Components</Filter>
+
     </ClInclude>
     <ClInclude Include="Component.h">
       <Filter>Header Files</Filter>
@@ -66,9 +81,24 @@
     <ClInclude Include="HierachyManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+
     <ClInclude Include="ComponentLibrary.h">
       <Filter>Header Files\Components</Filter>
     </ClInclude>
+
+    <ClInclude Include="TransformComponent.h">
+      <Filter>Header Files\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Tokenizer.h">
+      <Filter>Header Files\FileManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="Serializer.h">
+      <Filter>Header Files\FileManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="FileFormat.h">
+      <Filter>Header Files\FileManagement</Filter>
+    </ClInclude>
+
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h">

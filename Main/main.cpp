@@ -42,7 +42,7 @@ int main(int argc, char* argv[])
   
 	// Runtime call
 	Runtime::RuntimeHello();
-	Graphics::GraphicsHello();
+	//Graphics::GraphicsHello();
 	//UI::UIHello();
 
 #elif _ENGINE

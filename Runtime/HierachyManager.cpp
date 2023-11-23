@@ -32,6 +32,20 @@ Runtime::GameObject* Runtime::HierachyManager::CreateObject(string name, uint32_
 	return new GameObject(this, name, id, tag, parentID);
 }
 
+Runtime::GameObject* Runtime::HierachyManager::DuplicateObject(GameObject* object)
+{
+	// Create a new object
+	GameObject* dupeObject = new GameObject(this, "Object", CreateNewID(), object->tag, object->GetParentID());
+	object->GetParent()->SetChild(dupeObject);
+
+	// Components
+	for (int i = 0; i < object->GetComponents().size(); i++) {
+		dupeObject->AddComponent(object->GetComponents()[i]->DuplicateComponent(dupeObject->GetID()));
+	}
+
+	return dupeObject;
+}
+
 Runtime::GameObject* Runtime::HierachyManager::AddObject()
 {
 	GameObject* newObject = new GameObject(this, CreateNewID());

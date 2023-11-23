@@ -23,6 +23,7 @@ namespace Editor {
 	/*std::vector<hierarchy_objects> objects;
 	std::vector<hierarchy_objects> tempObjects;*/
 
+	Runtime::GameObject* Hierarchy::node_clicked;
 	void Hierarchy::runHierarchy()
 	{
 		if (ImGui::Begin("Hierarchy"))
@@ -99,7 +100,6 @@ namespace Editor {
 
 	void Hierarchy::LoadIntoHierarchy(int n, Runtime::GameObject* obj, ImGuiTreeNodeFlags base_flags, string* markedForRemoval) {
 		static int selection_mask = (1 << 2);
-		Runtime::GameObject* node_clicked;
 		bool hasChildren = !obj->children.empty();
 		// Disable the default "open on single-click behavior" + set Selected flag according to our selection.
 		// To alter selection we use IsItemClicked() && !IsItemToggledOpen(), so clicking on an arrow doesn't alter selection.

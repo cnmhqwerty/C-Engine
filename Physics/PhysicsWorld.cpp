@@ -1,3 +1,9 @@
+#pragma once
+#include <fstream>
+#include <sstream>
+#include "../Runtime/Component.h"
+#include "../Runtime/HierachyManager.h"
+
 #include "Physics.h"
 
 #include <b2_world.h>
@@ -17,15 +23,15 @@ namespace Physics
 
 	MyContactListener myContactListenerInstance;
 
-	class CreateShape
+	class Box2dComponent : public Runtime::Component
 	{
 	public:
-		//member variables
+		//Member variables
 		b2BodyDef myBodyDef;
 		bool m_contacting;
 
 	public:
-		CreateShape(float posX, float posY, bool dynamic, float width, float height)
+		Box2dComponent(float posX, float posY, bool dynamic, float width, float height)
 		{
 			m_contacting = false;
 
@@ -54,6 +60,9 @@ namespace Physics
 			myBody->GetUserData();			
 		}
 		~CreateShape() {}
+
+		virtual void Start() override; 
+		virtual void Update() override; 
 
 		void startContact() { m_contacting = true; }
 		void endContact() { m_contacting = false; }

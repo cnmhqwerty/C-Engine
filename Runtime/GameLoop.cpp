@@ -13,6 +13,7 @@ void GameLoop::RunLoop()
 	m_timer.Reset();
 	double previousTime = m_timer.Elapsed() * 1000.0;
 	double lag = 0.0f;
+	Start();
 	while (true) {
 
 		double currentTime = m_timer.Elapsed() * 1000.0;
@@ -32,7 +33,9 @@ void GameLoop::Start()
 	std::cout << "START" << std::endl;
 
 	//initialising graphics
+	graphics = new Graphics::Graphics(500, 500);
 	//find the heirarchy manager
+	hierarchy = new Runtime::HierachyManager();
 	
 	//loop through object and components and run start
 	for (Runtime::GameObject* o : hierarchy->GetObjects())
@@ -43,7 +46,6 @@ void GameLoop::Start()
 			c->Start();
 		}
 	}
-	//Things that only need to be activated once such as background music for audio
 }
 
 void GameLoop::HandleEvents()
@@ -62,23 +64,15 @@ void GameLoop::Update(double const deltaTime)
 	HandleEvents();
 	std::cout << "UPDATE" << std::endl;
 
-	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
-
+	//loop through all the objects and update them and all its components excluding the sprite renderer
 	for (Runtime::GameObject* o : hierarchy->GetObjects())
 	{
 		o->Update();
 		for (Runtime::Component* c : o->GetComponents())
-		{
-			if(!dynamic_cast<Runtime::SpriteRendererComponent*>(c))
-				c->Update();
+		{	
+			c->Update();
 		}
 	}
-
-	// Loop stuff like:
-	//  - Components
-	//  - Objects
-	//  - Generic script that scipring language can inherit (e.g. Monobehaviour in Unity)
-	//  - Different audio sounds
 }
 
 
@@ -86,15 +80,11 @@ void GameLoop::Render()
 {
 	std::cout << "RENDER" << std::endl;
 
-	for (Runtime::GameObject * o : hierarchy->GetObjects())
-	{
-		Runtime::SpriteRendererComponent* c = o->GetComponent<Runtime::SpriteRendererComponent>();
-		if (c != nullptr)
-		{
-			c->Update();
-		}
-	}
+	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
+	graphics->StartRender();
 
-	// VSYNC ? - Wouldn't impact the game as it is capped to update physics at 60fps
+	hierarchy->RenderHierarchy(hierarchy->GetObjects());
+
+	graphics->FinishRender();
 }
 

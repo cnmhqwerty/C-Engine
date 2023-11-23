@@ -81,6 +81,7 @@ namespace Audio
 		char const* music = "..\\Assets\\TTE_March.wav";
 		char const* sound = "..\\Assets\\GunHit.wav";
 
+
 		MusicComponent comp(SoundManager::Instance(), music);
 
 

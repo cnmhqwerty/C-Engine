@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <set>
+#include "../Graphics/SpriteRendererComponent.h"
 
 namespace Runtime
 {
@@ -23,6 +24,24 @@ namespace Runtime
 		const std::vector < GameObject* >& GetObjects()
 		{
 			return m_objects;
+		}
+
+		void RenderHierarchy(vector<GameObject*> objects)
+		{
+			for (GameObject* object : objects)
+			{
+				//go through all the children and call recursively call to get to all the objects
+				if (object->GetChildren().size() > 0)
+				{
+					RenderHierarchy(object->GetChildren());
+				}
+
+				//Find the render component and call draw sprite
+				if (object->GetComponent<Graphics::SpriteRenderComponent>() != nullptr)
+				{
+					object->GetComponent<Graphics::SpriteRenderComponent>()->DrawSprite();
+				}
+			}
 		}
 
 		const bool DoesIDExist(uint32_t& newInt);

@@ -1,5 +1,4 @@
 #pragma once
-#pragma once
 #include "../Runtime/component.h"
 #include "Audio.h"
 #include "SoundManager.h"
@@ -10,12 +9,12 @@ class Audio
 	{
 		SoundManager* sound;
 		char const* fileName;
-
+		bool canLoop;
 		
 		
 	public:
 		MusicComponent(SoundManager* sound, char const* fileName, bool loop) :
-			Component(), sound(sound), fileName(fileName)
+			Component(), sound(sound), fileName(fileName), canLoop(loop)
 		{
 
 		}
@@ -32,6 +31,12 @@ class Audio
 		{
 			SoundManager::Instance()->Clean();
 			SoundManager::Instance()->TogglePlay();
+		}
+
+		Component* DuplicateComponent(uint32_t newID) override
+		{
+			Component* newComp = new MusicComponent(sound, fileName, canLoop);
+			return newComp;
 		}
 
 		

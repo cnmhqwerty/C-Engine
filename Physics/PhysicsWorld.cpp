@@ -69,35 +69,6 @@ namespace Physics
 		void endContact() { m_contacting = false; }
 	};
 
-	void PhysicsWorld()
-	{	
-		//Draw Walls
-		//Static body
-		b2BodyDef myBodyDef;
-		myBodyDef.type = b2_staticBody;
-		myBodyDef.position.Set(0, 0);
-		b2Body* staticBody = myWorld.CreateBody(&myBodyDef);
-
-		//Shape defitnition
-		b2PolygonShape polygonShape;
-
-		//Fixture definition
-		b2FixtureDef myFixtureDef;
-		myFixtureDef.shape = &polygonShape;
-
-		//Add walls
-		polygonShape.SetAsBox(20, 1, b2Vec2(0, 0), 0);//ground
-		staticBody->CreateFixture(&myFixtureDef);
-		polygonShape.SetAsBox(20, 1, b2Vec2(0, 40), 0);//ceiling
-		staticBody->CreateFixture(&myFixtureDef);
-		polygonShape.SetAsBox(1, 20, b2Vec2(-20, 20), 0);//left wall
-		staticBody->CreateFixture(&myFixtureDef);
-		polygonShape.SetAsBox(1, 20, b2Vec2(20, 20), 0);//right wall
-		staticBody->CreateFixture(&myFixtureDef);		
-
-		myWorld.SetContactListener(&myContactListenerInstance);
-	}		
-
 	class MyContactListener :public b2ContactListener
 	{
 		void BeginContact(b2Contact* contact)
@@ -125,5 +96,37 @@ namespace Physics
 			if (bodyUserData)
 				static_cast<Box2dComponent*>(bodyUserData)->endContact();
 		}
+	};
+
+	class RigidbodyComponent : public Runtime::Component
+	{
+	public:
+		//Member variables
+
+
+	public:
+		RigidbodyComponent()
+		{
+
+		}		
+
+		virtual void Start() override {
+
+		}
+		
+		virtual void Update() override {
+
+		}
+
+		//Physics functions
+		void AddForce() {
+
+		}
+
+		void SetVelocity() {
+
+		}
+
+
 	};
 }

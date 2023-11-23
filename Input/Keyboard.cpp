@@ -14,7 +14,6 @@ namespace Input
 		std::fill(buttons.begin(), buttons.end(), false);
 		std::fill(buttonsDown.begin(), buttonsDown.end(), false);
 		std::fill(buttonsUp.begin(), buttonsUp.end(), false);
-
 	}
 
 	void Keyboard::Update()
@@ -62,9 +61,4 @@ namespace Input
 		}
 		return false;
 	}
-	
-
-	
-
-
 }

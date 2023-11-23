@@ -159,7 +159,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AssetWindow.cpp" />
-    <ClCompile Include="Audio.cpp" />
+    <ClCompile Include="Audio.cpp">
+      <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Default</LanguageStandard>
+    </ClCompile>
     <ClCompile Include="AudioValues.cpp" />
     <ClCompile Include="Commands.cpp" />
     <ClCompile Include="Demo.cpp" />

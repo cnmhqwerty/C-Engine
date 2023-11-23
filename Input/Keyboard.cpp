@@ -5,8 +5,6 @@
 #include <map>
 namespace Input
 {
-	
-
 	std::array<bool, Keyboard::ButtonCount> Keyboard::buttons;
 	std::array<bool, Keyboard::ButtonCount> Keyboard::buttonsDown;
 	std::array<bool, Keyboard::ButtonCount> Keyboard::buttonsUp;

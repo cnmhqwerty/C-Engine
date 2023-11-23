@@ -5,8 +5,8 @@
 #include <map>
 #include <cinttypes>
 #include "stdafx.h"
-#include "FileManager.h"
-#include "SaveFormat.h"
+//#include "FileManager.h"
+//#include "SaveFormat.h"
 
 
 
@@ -68,6 +68,16 @@ namespace Input
 			keyMap["x"] = ConvertSDLCode(SDLK_x);
 			keyMap["y"] = ConvertSDLCode(SDLK_y);
 			keyMap["z"] = ConvertSDLCode(SDLK_z);
+			keyMap[0] = ConvertSDLCode(SDLK_0);
+			keyMap[1] = ConvertSDLCode(SDLK_1);
+			keyMap[2] = ConvertSDLCode(SDLK_2);
+			keyMap[3] = ConvertSDLCode(SDLK_3);
+			keyMap[4] = ConvertSDLCode(SDLK_4);
+			keyMap[5] = ConvertSDLCode(SDLK_5);
+			keyMap[6] = ConvertSDLCode(SDLK_6);
+			keyMap[7] = ConvertSDLCode(SDLK_7);
+			keyMap[8] = ConvertSDLCode(SDLK_8);
+			keyMap[0] = ConvertSDLCode(SDLK_9);
 		}
 
 		bool IsKeyDown(SDL_KeyCode key)

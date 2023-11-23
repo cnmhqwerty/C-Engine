@@ -3,7 +3,7 @@
 #include "Audio.h"
 #include "SoundManager.h"
 
-class Audio
+namespace Audio
 {
 	class EffectComponent : public Runtime::Component
 	{

@@ -3,7 +3,7 @@
 #include "Audio.h"
 #include "SoundManager.h"
 
-class Audio
+namespace Audio
 {
 	class MusicComponent : public Runtime::Component
 	{
@@ -13,6 +13,7 @@ class Audio
 		
 		
 	public:
+
 		MusicComponent(SoundManager* sound, char const* fileName, bool loop) :
 			Component(), sound(sound), fileName(fileName), canLoop(loop)
 		{
@@ -29,16 +30,23 @@ class Audio
 
 		virtual void Update() override
 		{
-			SoundManager::Instance()->Clean();
+			
+		}
+
+		void Pause() 
+		{
 			SoundManager::Instance()->TogglePlay();
 		}
+
+		void Clean() 
+		{
+			SoundManager::Instance()->Clean();
 
 		Component* DuplicateComponent(uint32_t newID) override
 		{
 			Component* newComp = new MusicComponent(sound, fileName, canLoop);
 			return newComp;
 		}
-
 		
 	};
 };

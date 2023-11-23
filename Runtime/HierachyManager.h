@@ -34,7 +34,10 @@ namespace Runtime
 		GameObject* CreateObject(string name, uint32_t id, string tag, uint32_t parentID);
 
 		GameObject* DuplicateObject(GameObject* object);
-
+	private:
+		void DuplicateChild(GameObject* childObj, GameObject* objectParent);
+		void DuplicateComponents(GameObject* newObject, GameObject* originalObject);
+	public:
 		GameObject* AddObject();
 		GameObject* AddObject(string name);
 		GameObject* AddObject(string name, uint32_t id, string tag);

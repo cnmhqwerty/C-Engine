@@ -1,7 +1,10 @@
 #pragma once
 //#include <SDL_mixer.h>
 #include "Component.h"
+
 #include "../Graphics/SpriteRendererComponent.h"
+#include "../Audio/EffectComponent.h"
+#include "../Audio/MusicComponent.h"
 
 namespace Runtime {
 	class TransformComponent : public Component
@@ -23,7 +26,7 @@ namespace Runtime {
 		// Function to duplicate component from an existing object
 		Component* DuplicateComponent(uint32_t newID) override {}
 	};
-
+	
 	class SoundEffectComponent : public Component {
 		bool loop;
 		std::string m_path;
@@ -51,8 +54,6 @@ namespace Runtime {
 		void ViewFinder();
 		void SetBounds();
 	};
-
-	
 
 	class ColliderComponent : public Component {
 		ColliderComponent() : Component() {}

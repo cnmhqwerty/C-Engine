@@ -23,15 +23,6 @@ namespace Runtime
 			this->owner = owner;
 		}
 	};
-
-	
-	
-	
-	
-	
-	
-	
-	
 	
 	
 	class TestComponent : public Component

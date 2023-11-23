@@ -2,7 +2,6 @@
 #include "MenuBar.h"
 #include "ShortcutHandler.h"
 #include "Preferences.h"
-#include "EditVariables.h"
 #include "EditColors.h"
 #include "Editor.h"
 #include "EditPhysics.h"
@@ -15,7 +14,11 @@
 #include <stdio.h>
 #include <string>
 //---
+#include "Commands.h"
 #include "Stack.h"
+#include "EditVariables.h"
+#include "EditCheckboxes.h"
+#include "StackTest.h"
 //---
 #define GL_SILENCE_DEPRECATION
 #if defined(IMGUI_IMPL_OPENGL_ES2)
@@ -26,6 +29,7 @@
 
 using namespace Editor;
 #include "AudioValues.h"
+#include "PhysicsValues.h"
 //extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
@@ -34,7 +38,6 @@ Editor::Hierarchy Editor::hierarchy;
 static EditColors editColorsInitial;
 
 Editor::stackTestWindow stackWind;
-Editor::checkTestWindow checkWind;
 
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
 // To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
@@ -136,18 +139,30 @@ void Editor::RunDemo()
     //IM_ASSERT(font != nullptr);
 
     // Our state
+    int count = 0;
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
     Stack* undoStack = new Stack();
     Stack* redoStack = new Stack();
 
-    checkWind = checkTestWindow(undoStack,redoStack);
     stackWind = stackTestWindow(undoStack,redoStack);
 
     
     AudioValues audioValues;
-    EditVariables* audioPriorityBox = new EditVariables("Priority",undoStack,redoStack);
+    //EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
+
+    EditCheckboxes testCheck = *new EditCheckboxes("test", undoStack, redoStack);
+    StackTest testWind = *new StackTest(testCheck);
+
+    shortcutHandler = *new ShortcutHandler(undoStack,redoStack);
+    menuBar = *new MenuBar(undoStack,redoStack);
+
+    PhysicsValues physicsValues;
+    EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
+    EditVariables* physicsPriorityBox = new EditVariables(count,"Width", undoStack, redoStack);
+    EditVariables* physicsPriorityBox2 = new EditVariables(count,"Height", undoStack, redoStack);
+
     // Main loop
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
@@ -179,7 +194,7 @@ void Editor::RunDemo()
 
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)
-            ImGui::ShowDemoWindow(&show_demo_window);
+            //ImGui::ShowDemoWindow(&show_demo_window);
 
         // 2. Show a simple window that we create ourselves. We use a Begin/End pair to create a named window.
         {
@@ -215,15 +230,14 @@ void Editor::RunDemo()
         }
 
         //editVar.InputVar();
-
+        testWind.Run();
         stackWind.OpenWindow();
-        checkWind.Window();
         //Editor::InputVar();
 
         //Audio
         hierarchy.runHierarchy();
         Audio::Audio(audioValues, *audioPriorityBox);
-        EditPhysics::EditPhysics();
+        EditPhysics::EditPhysics(physicsValues, *physicsPriorityBox, *physicsPriorityBox2);
         assetwindow:assetwindow();
         
         // Rendering

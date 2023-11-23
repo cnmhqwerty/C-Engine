@@ -1,5 +1,6 @@
 #include "ShortcutHandler.h"
 #include "imgui.h"
+#include "imgui_stdlib.h"
 #include <fstream>
 #include <string>
 #include <map>
@@ -26,9 +27,7 @@ std::map<ImGuiKey, char> keyMap;
 bool pauseInput = false;
 //static Editor::Hierarchy hierarchy;
 
-Editor::ShortcutHandler::ShortcutHandler() {
-
-}
+Editor::ShortcutHandler::ShortcutHandler(Stack* undo, Stack* redo) : undoStack(undo), redoStack(redo) {}
 
 
 void Editor::ShortcutHandler::ManageShortcuts() {
@@ -151,7 +150,7 @@ void Editor::ShortcutHandler::SCHFile() {
         std::cout << "keyboard shortcut: open" << std::endl;
     }
     if (CheckShortcut(2)) { //save
-        hierarchy.save();
+        hierarchy.saveMenuOpen = true;
         std::cout << "keyboard shortcut: save" << std::endl;
     }
     if (CheckShortcut(3)) { //save as
@@ -207,7 +206,10 @@ void Editor::ShortcutHandler::SCHEdit() {
     ImGuiIO& io = ImGui::GetIO();
 
     if (CheckShortcut(4)) { //undo
-        std::cout << "keyboard shortcut: undo" << std::endl;
+        if (!undoStack->IsEmpty()) {
+            undoStack->ReturnAndRemove()->Undo();
+            std::cout << "keyboard shortcut: undo HERE" << std::endl; //------------------------------------------------------------------------------------------------------------
+        }
     }
     if (CheckShortcut(5)) { //redo
         std::cout << "keyboard shortcut: redo" << std::endl;

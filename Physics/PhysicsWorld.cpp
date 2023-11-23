@@ -58,8 +58,7 @@ namespace Physics
 			myBody->CreateFixture(&boxFixtureDef);
 
 			myBody->GetUserData();			
-		}
-		~CreateShape() {}
+		}		
 
 		virtual void Start() override; 
 		virtual void Update() override; 
@@ -102,30 +101,28 @@ namespace Physics
 		void BeginContact(b2Contact* contact)
 		{
 			void* bodyUserData = contact->GetFixtureA()->GetBody();
-			/*if(bodyUserData)
+			if(bodyUserData)
 			{
-				static_cast<CreateShape*>(bodyUserData)->startContact();
+				static_cast<Box2dComponent*>(bodyUserData)->startContact();
 			}
 
 			bodyUserData = contact->GetFixtureB()->GetBody();
 			if (bodyUserData)
 			{
-				static_cast<CreateShape*>(bodyUserData)->startContact();
-			}*/
+				static_cast<Box2dComponent*>(bodyUserData)->startContact();
+			}
 		}
 
 		void EndContact(b2Contact* contact) 
-		{
+		{		
+			void* bodyUserData = contact->GetFixtureA()->GetBody();
+			if (bodyUserData)
+				static_cast<Box2dComponent*>(bodyUserData)->endContact();
 
-			//check if fixture A was a ball
-			//void* bodyUserData = contact->GetFixtureA()->GetBody();
-			//if (bodyUserData)
-			//	static_cast<CreateShape*>(bodyUserData)->endContact();
-
-			////check if fixture B was a ball
-			//bodyUserData = contact->GetFixtureB()->GetBody();
-			//if (bodyUserData)
-			//	static_cast<CreateShape*>(bodyUserData)->endContact();
+			//check if fixture B was a ball
+			bodyUserData = contact->GetFixtureB()->GetBody();
+			if (bodyUserData)
+				static_cast<Box2dComponent*>(bodyUserData)->endContact();
 		}
 	};
 }

@@ -26,7 +26,7 @@ namespace Runtime {
 		// Function to duplicate component from an existing object
 		Component* DuplicateComponent(uint32_t newID) override {}
 	};
-	
+
 	class SoundEffectComponent : public Component {
 		bool loop;
 		std::string m_path;
@@ -84,8 +84,6 @@ namespace Runtime {
 		void Start() override;
 		void Update() override;
 
-		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override {}
 	};
 
 	class AudioListenerComponent : public Component {
@@ -95,8 +93,6 @@ namespace Runtime {
 		void Start() override;
 		void Update() override;
 
-		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override {}
 	};
 
 	class GravityComponent : public Component {

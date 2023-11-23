@@ -6,6 +6,7 @@
 #include "EventHandler.h"
 #include "Event.h"
 #include "GameLoop.h"
+#include "FileManager.h"
 
 // placeholder file with a single function which says hello
 
@@ -13,6 +14,29 @@ namespace Runtime
 {
 	void RuntimeHello()
 	{
+		#pragma region File Manager
+
+		// Serialisation - Create temporary hierarchy
+		string fileName = "Project2.txt";
+
+		HierachyManager* tempHierarchy = new HierachyManager();
+		tempHierarchy->AddObject("Obj1");
+		tempHierarchy->FindObject("Obj1")->AddChild(new GameObject("ChildOfObj1", tempHierarchy));
+		tempHierarchy->AddObject("Obj2");
+		tempHierarchy->AddObject("Obj3");
+		tempHierarchy->AddObject("Obj4");
+		tempHierarchy->AddObject("Obj5");
+
+		FileManager::Serialise(*tempHierarchy, fileName);
+
+
+		//string fileName = "Project1.txt";
+		//FileManager::CreateTemporaryScene(fileName);
+		//FileManager::Deserialise(fileName);
+
+		#pragma endregion
+
+
 		#pragma region Event System
 
 		// Create event queue
@@ -26,9 +50,9 @@ namespace Runtime
 
 		#pragma region Game Loop
 
-		GameLoop* gameLoop = new GameLoop();
-		gameLoop->RunLoop();
-		
+		//GameLoop* gameLoop = new GameLoop();
+		//gameLoop->RunLoop();
+
 
 		//bool isGameRunning = true;
 		//// Starts game loop in  separate thread

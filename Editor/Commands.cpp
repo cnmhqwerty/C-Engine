@@ -18,18 +18,47 @@ void Editor::CheckboxCommand::Redo()
 
 
 //--- Input ---
-Editor::InputCommand::InputCommand(std::string &prev, std::string &cur) : prevVal(prev), curVal(cur), nextVal(cur){}
+//Need to change system - change to only storing memory location of stored input as a reference, store all other values locally, 
+//otherwise just overrides each time so can't have multiple undos 
+Editor::InputCommand::InputCommand(char* storedVar, char* inputVar)
+{
+	storedLocation = storedVar;
+	inputLocation = inputVar;
+
+	strcpy_s(prevVal, storedVar);
+	strcpy_s(curVal, inputVar);
+
+	storedLen = strlen(prevVal);
+	curLen = strlen(inputVar);
+}
 
 void Editor::InputCommand::Undo() 
 {
-	nextVal = curVal;
-	curVal = prevVal;
-	prevVal = "";
+	strcpy_s(nextVal, curVal);
+	strcpy_s(curVal, prevVal);
+
+	prevVal[0] = 0;
+
+	for (int i = 0; i < 20; i++) 
+	{
+		storedLocation[i] = curVal[i];
+	}
+
+	inputLocation = 0;
 }
 
 void Editor::InputCommand::Redo() 
 {
-	prevVal = curVal;
-	curVal = nextVal;
-	nextVal = "";
+	/*for (int i = 0;i < curLen;i++)
+	{
+		*(prevVal + i) = *(curVal + i);
+		storedLen = curLen;
+	}
+
+	for (int i = 0;i < nextLen;i++)
+	{
+		*(curVal + i) = *(nextVal + i);
+		curLen = nextLen;
+	}
+	nextLen = 0;*/
 }

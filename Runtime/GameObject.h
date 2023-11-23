@@ -25,8 +25,6 @@ namespace Runtime
 		void ChangeName(string name);
 		~GameObject();
 	private:
-		
-
 		std::vector<Component*> components;
 		//static std::set<string> usedNames;
 
@@ -60,6 +58,15 @@ namespace Runtime
 			//dynamic_cast<Component*>(new T(this))
 		}
 
+		GameObject* Find(string name);
+		void AddChild(GameObject* newChild) {
+			// Assign parent (Child is set in SetParent() Function)
+			newChild->SetParent(this);
+		}
+		bool RemoveChild(string name);
+		
+		GameObject* GetChildByIndex(int index) { return children[index]; }
+
 		template<class T>
 		Component* GetComponent(/*const T& comp*/)
 		{
@@ -74,6 +81,8 @@ namespace Runtime
 
 			return nullptr;
 		}
+
+		std::vector<Component*> GetComponents();
 
 		void SetParent(GameObject* parent);
 		GameObject* GetParent();

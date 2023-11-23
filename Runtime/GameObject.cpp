@@ -66,6 +66,11 @@ void Runtime::GameObject::Update()
 	}
 }
 
+std::vector<Component*> Runtime::GameObject::GetComponents()
+{
+	return components;
+}
+
 void Runtime::GameObject::SetParent(GameObject* parent)
 {
 	this->parent = parent;
@@ -86,4 +91,35 @@ void Runtime::GameObject::SetChild(GameObject* child)
 std::vector<GameObject*> Runtime::GameObject::GetChildren()
 {
 	return children;
+}
+
+GameObject* Runtime::GameObject::Find(string name)
+{
+	for (auto child : children)
+	{
+		if (child->name == name)
+			return child;
+		GameObject* found = child->Find(name);
+		if (found != nullptr)
+			return found;
+	}
+	return nullptr;
+}
+
+bool Runtime::GameObject::RemoveChild(string name)
+{
+	auto it = children.begin();
+	while (it != children.end())
+	{
+		if ((*it)->name == name)
+		{
+			delete* it;
+			it = children.erase(it);
+			return true;
+		}
+		if ((*it)->RemoveChild(name))
+			return true;
+		it++;
+	}
+	return false;
 }

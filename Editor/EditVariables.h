@@ -5,6 +5,8 @@
 #include <cstdio>
 #include <string.h>
 
+#include "Stack.h"
+#include "Commands.h"
 
 namespace Editor
 {
@@ -15,17 +17,32 @@ namespace Editor
 		 char input[MAX_SIZE];
 		 char storedInput[MAX_SIZE];
 
-		std::string labName;
+		std::string widgetName;
+		std::string widgetLabel;
+
+		Stack* undoStack;
+		Stack* redoStack;
 
 	public:
-		
-		EditVariables(std::string name)
+
+		EditVariables() : undoStack(nullptr), redoStack(nullptr) {};
+		EditVariables(int& number, std::string name ,Stack *undo,Stack *redo)
 		{
 			input[0] = 0;
 			strcpy_s(storedInput, "0");
-			labName = name;
+			widgetName = name;
+
+			widgetLabel = "editVar" + number;
+
+			undoStack = undo;
+			redoStack = redo;
+
+			number++;
 		}
-		
+
 		void InputVar();
+		int ReturnInt();
+		std::string ReturnString();
+		float ReturnFloat();
 	};
 }

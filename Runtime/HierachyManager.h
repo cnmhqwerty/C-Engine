@@ -11,7 +11,7 @@ namespace Runtime
 	{
 		std::vector < GameObject* > objects;
 	public:
-		std::vector < GameObject* > GetObjects()
+		const std::vector < GameObject* >& GetObjects()
 		{
 			return objects;
 		}

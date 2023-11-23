@@ -57,7 +57,7 @@
     <ClInclude Include="EditVariables.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="AudioValues.h">
+    <ClInclude Include="EditorUtil.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="AssetWindow.h">
@@ -97,6 +97,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StackTest.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Inspector.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -143,7 +146,7 @@
     <ClCompile Include="Docking.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="AudioValues.cpp">
+    <ClCompile Include="EditorUtil.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="AssetWindow.cpp">
@@ -180,6 +183,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="EditCheckboxes.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Inspector.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

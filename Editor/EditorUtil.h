@@ -1,0 +1,35 @@
+﻿#pragma once
+#include <iostream>
+#include <windows.h>
+#include <Commdlg.h> 
+#include <codecvt>
+
+namespace Editor
+{
+    class EditorUtil
+    {
+    public:
+        EditorUtil();
+        virtual ~EditorUtil();
+
+        const static int MAX_SIZE=10;
+        bool isMuted;
+        bool isLooped;
+        bool playOnAwake;
+        bool unstarted;
+        char buttonDisplay[MAX_SIZE];
+        int  priority;
+        int  pitch;
+        int  reverb;
+        int volume;
+        std::wstring selectedAudioFile;
+        static std::wstring destinationFolder;
+        static wchar_t projectPath[MAX_PATH];
+
+        static std::wstring getFilePath(const std::wstring& folderName);
+        static std::wstring getFileExtension(const std::wstring& filePath);
+        static std::wstring ListFilesInFolder(const std::wstring& folderPath);
+
+
+    };
+}

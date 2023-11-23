@@ -42,6 +42,11 @@ namespace Runtime {
 			file << " ParentID\t> " << componenet->GetOwnerID() << std::endl;
 			file << " Position X\t> " << transformCom->xPos << std::endl;
 			file << " Position Y\t> " << transformCom->yPos << std::endl;
+			file << " Scale X\t>    " << transformCom->xScale << std::endl;
+			file << " Scale Y\t>    " << transformCom->yScale << std::endl;
+			file << " Rotation\t>    " << transformCom->rotation << std::endl;
+
+
 		}
 #pragma endregion
 
@@ -90,21 +95,38 @@ namespace Runtime {
 			uint32_t id = Tokenizer::NextTokenInt();
 			string tag = Tokenizer::NextTokenString();
 			uint32_t parentID = Tokenizer::NextTokenInt();
-			objectManager.AddObject(
-				objName,	// Name
-				id,			// ID
-				tag,		// Tag
-				parentID	// Parent ID
-			);
+			// Check whether object has a parent
+			if (parentID > 0) {
+				// Add object to existing object
+				GameObject* parentObj = objectManager.FindObjectByID(objectManager.GetObjects(), parentID);
+				if (parentObj != nullptr) {
+					parentObj->SetChild(objectManager.CreateObject(objName, id, tag, parentID));
+				}
+				else {
+					std::cout << "ERROR: Parent with ID - " << parentID << ". Does not exist in hierarchy!";
+				}
+			}
+			else {
+				// Add object to hierarchy
+				objectManager.AddObject(
+					objName,	// Name
+					id,			// ID
+					tag,		// Tag
+					parentID	// Parent ID
+				);
+			}
 		}
 		static void ReadTransformComponent(HierachyManager& objectManager) {
 			int ownerID = Tokenizer::NextTokenInt();
-			GameObject* ownerObj = objectManager.FindObjectByID(ownerID);
+			GameObject* ownerObj = objectManager.FindObjectByID(objectManager.GetObjects(), ownerID);
 			// Change transform component values on owner object
 			TransformComponent* transformComponent = dynamic_cast<TransformComponent*>(ownerObj->GetComponent<TransformComponent>());
 			if (transformComponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
 			transformComponent->xPos = Tokenizer::NextTokenFloat();
 			transformComponent->yPos = Tokenizer::NextTokenFloat();
+			transformComponent->xScale = Tokenizer::NextTokenFloat();
+			transformComponent->yScale = Tokenizer::NextTokenFloat();
+			transformComponent->rotation = Tokenizer::NextTokenFloat();
 		}
 #pragma endregion
 	};

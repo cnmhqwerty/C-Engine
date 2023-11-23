@@ -78,7 +78,7 @@ namespace Audio
 	int AudioMain() 
 	{
 		char const* music = "..\\Assets\\TTE_March.wav";
-		char const* sound = "..\\Assets\\explosion.wav";
+		char const* sound = "..\\Assets\\GunHit.wav";
 
 		testEditor::init();
 		SoundManager::Instance()->InitMixer();
@@ -97,8 +97,7 @@ namespace Audio
 				volume = volume + 5;
 				SoundManager::Instance()->SetVolume(volume);
 			}
-				
-			
+		
 		}
 		
 		testEditor::quit();

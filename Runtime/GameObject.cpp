@@ -17,7 +17,7 @@ Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id
 	ChangeName(name);
 	Init(m_id);
 	// Search the hierarchy for the parent (by ID)
-	if (parentID != 0) { parent = owner->FindObjectByID(parentID); }
+	if (parentID != 0) { parent = owner->FindObjectByID(owner->GetObjects(), parentID); }
 }
 
 Runtime::GameObject::GameObject(HierachyManager* owner, uint32_t id) : m_id(id)
@@ -44,7 +44,7 @@ void Runtime::GameObject::Init(uint32_t objectID)
 	parent = nullptr;
 	// Create Transform component (Add to component list)
 
-	components.push_back(new TransformComponent(0.0f, 0.0f, objectID));
+	components.push_back(new TransformComponent(objectID, 0.0f, 0.0f,1.0f, 1.0f,0.0f));
 }
 
 void Runtime::GameObject::ChangeName(string name)

@@ -2,6 +2,7 @@
 #include "SDL_mixer.h"
 #include "test.cpp"
 
+
 SoundManager* SoundManager::s_Instance = nullptr;
 
 SoundManager::SoundManager() 
@@ -10,11 +11,25 @@ SoundManager::SoundManager()
 		std::cerr << Mix_GetError() << std::endl;
 }
 
-int volume;
+void SoundManager::SetVolume(int v) 
+{
+	Mix_Volume(MIX_CHANNEL_POST, (10 + v));
+
+}
+bool playOnAwake = false;
+
+void SoundManager::PlayOnAwake(bool c) 
+{
+	
+
+}
+
+/*int volume;
 void SoundManager::SetVolume(int v) {
 	volume = ((MIX_MAX_VOLUME * (v)) / 100);
 	std::cout << volume;
-}
+	
+}*/
 //music
 
 

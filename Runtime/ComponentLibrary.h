@@ -3,8 +3,30 @@
 #include "Component.h"
 
 namespace Runtime {
+	class TransformComponent : public Component
+	{
+	public:
+		float xPos;
+		float yPos;
+		float xScale;
+		float yScale;
+		float rotation;
 
-	class SoundEffectComponent : Component {
+		TransformComponent(uint32_t ownerID) : Component(ownerID), xPos(0.0f), yPos(0.0f), xScale(1.0f), yScale(1.0f), rotation(0.0f) {}
+		TransformComponent(uint32_t ownerID, float x, float y, float xscale, float yscale, float m_rotate) : Component(ownerID), xPos(x), yPos(y), xScale(xscale), yScale(yscale), rotation(m_rotate) { }
+		~TransformComponent() {}
+
+		void Start() override {}
+		void Update() override {}
+
+		// Function to duplicate component from an existing object
+		Component* DuplicateComponent(uint32_t newID) override {
+			Component* newComp = new TransformComponent(newID, xPos, yPos, xScale, yScale, rotation);
+			return newComp;
+		}
+	};
+
+	class SoundEffectComponent : public Component {
 		bool loop;
 		std::string m_path;
 		//Mix_Chunk* m_clip;
@@ -14,10 +36,22 @@ namespace Runtime {
 
 		void Start() override;
 		void Update() override;
+		
 	};
 
+	class CameraComponent : public Component {
+	public:
+		CameraComponent() : Component() {}
+		virtual ~CameraComponent();
 
-	class MusicComponent : Component {
+		void Start() override;
+		void Update() override;
+		void ViewPort();
+		void ViewFinder();
+		void SetBounds();
+	};
+
+	class MusicComponent : public Component {
 	public:
 		MusicComponent() : Component() {}
 		virtual ~MusicComponent();
@@ -26,7 +60,7 @@ namespace Runtime {
 		void Update() override;
 	};
 
-	class ColliderComponent : Component {
+	class ColliderComponent : public Component {
 		ColliderComponent() : Component() {}
 		virtual ~ColliderComponent();
 
@@ -41,4 +75,29 @@ namespace Runtime {
 		void Start() override;
 		void Update() override;
 	};
+
+	class AudioSourceComponent : public Component {
+		AudioSourceComponent() : Component() {}
+		virtual ~AudioSourceComponent();
+
+		void Start() override;
+		void Update() override;
+	};
+
+	class AudioListenerComponent : public Component {
+		AudioListenerComponent() : Component() {}
+		virtual ~AudioListenerComponent();
+
+		void Start() override;
+		void Update() override;
+	};
+
+	class GravityComponent : public Component {
+		GravityComponent() : Component() {}
+		virtual ~GravityComponent();
+
+		void Start() override;
+		void Update() override;
+	};
+	
 }

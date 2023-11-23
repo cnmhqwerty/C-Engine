@@ -91,7 +91,7 @@ void GameLoop::Render()
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
 	for (Runtime::GameObject * o : hierarchy->GetObjects())
 	{
-		Runtime::Component* c = o->GetComponent<Runtime::SpriteRendererComponent>();
+		Runtime::SpriteRendererComponent* c = o->GetComponent<Runtime::SpriteRendererComponent>();
 		if (c != nullptr)
 		{
 			(dynamic_cast<Runtime::SpriteRendererComponent*>(c))->DrawSprite();

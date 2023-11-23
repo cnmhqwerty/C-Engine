@@ -11,6 +11,7 @@ namespace Editor
     {
     public:
         std::string name;
+
         hierarchy_objects()
         {
             name = "empty";
@@ -24,6 +25,8 @@ namespace Editor
     class Hierarchy
     {
     public:
+        static Runtime::GameObject* node_clicked;
+
         void runHierarchy();
         virtual ~Hierarchy();
         bool saveMenuOpen = false;

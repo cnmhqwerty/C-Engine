@@ -17,11 +17,24 @@
 
 namespace Physics
 {
-	//Create Physics World
+	//This needs to be in the physics manager start but able to reference from other objects 
 	b2Vec2 gravity(0.0f, 0.0f);
 	b2World myWorld(gravity);
+	//
 
-	MyContactListener myContactListenerInstance;
+	class PhysicsManager {
+		void Start() {
+			//Create physics world
+
+		}
+
+		void Update() {
+			//Run collision checks here -->
+
+		}
+	};
+
+	//MyContactListener myContactListenerInstance;
 
 	class Box2dComponent : public Runtime::Component
 	{
@@ -110,12 +123,12 @@ namespace Physics
 		RigidbodyComponent(float mass)
 		{
 			//Get Box2D
-			box2dBody = owner->GetComponent<Box2dComponent>().myBody;
+			box2dBody = owner->GetComponent<Box2dComponent>()->myBody;
 			
 			//Apply mass
 			b2Fixture* fixture;
 			fixture->SetDensity(mass);
-			b2Body*
+			//b2Body*
 			box2dBody->ResetMassData();
 		}		
 
@@ -129,12 +142,12 @@ namespace Physics
 
 		//Physics functions
 		void AddForce(float force, float angle) {
-			box2dBody->ApplyForce( b2Vec2(force*cos(angle),force*sin(angle)), box2dBody->GetWorldCenter() );
+			box2dBody->ApplyForce(b2Vec2(force*cos(angle),force*sin(angle)), box2dBody->GetWorldCenter(), true);
 		}
 
 		void ApplyImpulse(float impulse, float angle) {
-			float force = body->GetMass() * impulse;
-			box2dBody->ApplyLinearImpulse( b2Vec2(force*cos(angle),force*sin(angle)), box2dBody->GetWorldCenter() );
+			float force = box2dBody->GetMass() * impulse;
+			box2dBody->ApplyLinearImpulse( b2Vec2(force*cos(angle),force*sin(angle)), box2dBody->GetWorldCenter(), true);
 		}
 
 		void SetVelocity(float velocityX, float velocityY) {
@@ -142,7 +155,5 @@ namespace Physics
 			vel.x = velocityX;
 			vel.y = velocityY;
 		}
-
-
 	};
 }

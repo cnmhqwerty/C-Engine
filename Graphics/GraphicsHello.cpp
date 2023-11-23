@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 #include "graphics.h"
+#include "SpriteRendererComponent.h"
 // placeholder file with a single function which says hello
 
 
@@ -172,8 +173,19 @@ namespace Graphics
 		x = 0; y = 0; angle = 0;
 		//checked if user has clicked for the switch/case statement that rotates image
 		bool clicked = false;
+
+		SpriteRenderComponent comp(pGraphics, ("../Graphics/Images/clouds.png"));
 		while (1)
 		{
+			pGraphics->StartRender();
+			comp.SetPosOnScreen(x, y, 200, 200);
+			comp.SetAngle(angle);
+			x += 1;
+			y += 1;
+			angle += 1;
+			comp.DrawSprite();
+			pGraphics->FinishRender();
+
 			SDL_Event event;
 			while (SDL_PollEvent(&event))
 			{
@@ -203,7 +215,7 @@ namespace Graphics
 						break;
 					}
 				}
-				
+#if 0
 				SDL_Rect* spritelocation = new SDL_Rect{};
 				SDL_Rect* spritedestination = new SDL_Rect{};
 				spritelocation->x = 10;
@@ -214,10 +226,9 @@ namespace Graphics
 				spritedestination->y = 300;
 				spritedestination->h = 100;
 				spritedestination->w = 200;
-				pGraphics->StartRender();
 				pGraphics->DrawSprite(/*"../Graphics/Images/image1.png"*/ x, y, 150, 150, angle);
 				pGraphics->DrawSpriteFromSheet(/*"../Graphics/Images/image1.png",*/ spritelocation, spritedestination);
-				pGraphics->FinishRender();
+#endif
 			}
 			//pGraphics->FinishRender();
 			/*

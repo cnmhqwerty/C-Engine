@@ -26,6 +26,7 @@
   <ItemGroup>
     <ClCompile Include="SheetManager.cpp" />
     <ClCompile Include="GraphicsHello.cpp" />
+    <ClCompile Include="SpriteRendererComponent.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>

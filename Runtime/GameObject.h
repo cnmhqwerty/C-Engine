@@ -84,7 +84,7 @@ namespace Runtime
 				Component* component = componentAuto;
 				if (dynamic_cast<T*>(component) != nullptr)
 				{
-					return component;
+					return dynamic_cast<T*>(component);
 				}
 			}
 			return nullptr;

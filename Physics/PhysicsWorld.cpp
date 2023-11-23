@@ -23,14 +23,14 @@ namespace Physics
 	class PhysicsManager {
 		void Start() {
 			//Create physics world
-			
+
 		}
 
 		void Update() {
 			//Run collision checks here -->
 
 		}
-	}
+	};
 
 	//MyContactListener myContactListenerInstance;
 

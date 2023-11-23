@@ -18,18 +18,15 @@
 namespace Physics
 {
 	class PhysicsManager {
-		public:
-		b2World physicsWorld;
-
 		void Start() {
 			//Create physics world
 			b2Vec2 gravity(0.0f, 0.0f);
-			physicsWorld = myWorld(gravity);
+			b2World myWorld(gravity);
 		}
 
 		void Update() {
 			//Run collision checks here -->
-			
+
 		}
 	}
 

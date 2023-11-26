@@ -11,18 +11,17 @@ SoundManager::SoundManager()
 		std::cerr << Mix_GetError() << std::endl;
 }
 
-void SoundManager::SetVolume(int v) 
+void SoundManager::SetVolume(Mix_Music* music, int v) 
 {
-	Mix_Volume(MIX_CHANNEL_POST, (10 + v));
+	//Mix_Volume(MIX_CHANNEL_POST, v);
+	//Mix_GetMusicVolume(music);
+	//Mix_Volume(MIX_CHANNEL_POST , v);
+	Mix_SetPanning(MIX_CHANNEL_POST, v, v);
+
 
 }
-bool playOnAwake = false;
 
-void SoundManager::PlayOnAwake(bool c) 
-{
-	
 
-}
 
 /*int volume;
 void SoundManager::SetVolume(int v) {
@@ -71,16 +70,32 @@ void SoundManager::SetPanning(int left, int right)
 void SoundManager::SetDistance(int distance) 
 {
 	Mix_SetDistance(MIX_CHANNEL_POST,  distance);
+	/*Cause a channel to reverse its stereo.
+		*
+		* This is handy if the user has his speakers hooked up backwards, or you
+		* would like to have a trippy sound effect.
+		*
+		*Calling this function with `flip` set to non - zero reverses the chunks's
+		* usual channels.If `flip` is zero, the effect is unregistered.*/
 }
+
+
 
 void SoundManager::SetPosition(int angle, int distance)
 {
 	Mix_SetPosition(MIX_CHANNEL_POST, angle, distance);
+	//*Set the "distance" of a channel.
+	//*
+	//*`distance` is an integer from 0 to 255 that specifies the location of the
+	//* sound in relation to the listener.Distance 0 is overlapping the listener,
+	//*and 255 is as far away as possible
+	
 }
 
 void SoundManager::SetMusicPosition(double position)
 {
 	Mix_SetMusicPosition(position);
+	
 }
 
 void SoundManager::GetMusicPosition(Mix_Music* music)
@@ -128,10 +143,7 @@ int SoundManager::InitMixer() {
 	return 0;
 }
 
-void SoundManager::Looping() 
-{
 
-}
 
 void SoundManager::Clean()
 {

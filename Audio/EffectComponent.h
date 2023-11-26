@@ -25,8 +25,51 @@ namespace Audio
 
 		virtual void Update() override
 		{
-			SoundManager::Instance()->PlayEffect("Sound1");
+			
+		}
+
+		void PlaySfx() 
+		{
+			if (loop) 
+			{
+				while (loop) {
+					SoundManager::Instance()->PlayEffect("Sound1");
+				}
+			}
+			else if (!loop) 
+			{
+				SoundManager::Instance()->PlayEffect("Sound1");
+			}
+			
+		}
+
+		void Volume(Mix_Music* music, int volume)
+		{
+			SoundManager::Instance()->SetVolume(music, volume);
+		}
+
+		void Panning(int left, int right) {
+			SoundManager::Instance()->SetPanning(left, right);
+		}
+
+		void ReverseStereo(int distance) 
+		{
+			SoundManager::Instance()->SetDistance(distance);
+		}
+
+		void Position(int angle, int distance) 
+		{
+			SoundManager::Instance()->SetPosition(angle,distance);
+		}
+
+		void Clean()
+		{
 			SoundManager::Instance()->Clean();
+		}
+
+		void Pause() 
+		{
+
 			SoundManager::Instance()->TogglePlay();
 		}
 	};

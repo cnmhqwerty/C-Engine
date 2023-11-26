@@ -25,9 +25,9 @@ public:
 
 	void TogglePlay();
 	int InitMixer();
-	void SetVolume(int v);
-	void Looping();
-	void PlayOnAwake(bool c);
+	void SetVolume(Mix_Music* music, int v);
+	//void Looping();
+	//void PlayOnAwake(bool c);
 	void SetPanning(int left, int right);
 	void SetDistance(int distance);
 	void SetPosition(int angle, int distance);

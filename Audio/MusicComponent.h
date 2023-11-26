@@ -9,10 +9,12 @@ namespace Audio
 	{
 		SoundManager* sound;
 		char const* fileName;
+		bool playonawake;
+		Mix_Music* music;
 	public:
 
-		MusicComponent(SoundManager* sound, char const* fileName) :
-			Component(), sound(sound), fileName(fileName)
+		MusicComponent(SoundManager* sound, char const* fileName, bool playonawake, Mix_Music* music) :
+			Component(), sound(sound), fileName(fileName), playonawake(playonawake),music()
 		{
 
 		}
@@ -21,25 +23,51 @@ namespace Audio
 		{
 			SoundManager::Instance()->InitMixer();
 			SoundManager::Instance()->LoadMusic("Sound1", fileName);
-			SoundManager::Instance()->PlayMusic("Sound1");
-			SoundManager::Instance()->SetVolume(40);
+			if (playonawake) 
+			{
+				SoundManager::Instance()->PlayMusic("Sound1");
+			}
+			
 		}
+
 
 		virtual void Update() override
 		{
 
 		}
 
-		void Pause()
+		void Play() 
 		{
-			SoundManager::Instance()->TogglePlay();
+			SoundManager::Instance()->PlayMusic("Sound1");
 		}
 
-		virtual Component* DuplicateComponent(uint32_t newID) {return nullptr;}
+		void Volume(Mix_Music* music ,int volume)
+		{
+			SoundManager::Instance()->SetVolume(music, volume);
+		}
+
+		void Toggle()
+		{
+			SoundManager::Instance()->TogglePlay();
+			//toggles between pause and resume
+		}
+
+		void GetPos(Mix_Music* music) {
+			SoundManager::Instance()->GetMusicPosition(music);
+		}
+
+		void SetPos(double pos) 
+		{
+			SoundManager::Instance()->SetMusicPosition(pos);
+		}
+
+		
 
 		void Clean()
 		{
 			SoundManager::Instance()->Clean();
 		}
+
+		virtual Component* DuplicateComponent(uint32_t newID) { return nullptr; }
 	};
 }

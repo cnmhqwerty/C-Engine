@@ -80,9 +80,11 @@ namespace Audio
 	{
 		char const* music = "..\\Assets\\TTE_March.wav";
 		char const* sound = "..\\Assets\\GunHit.wav";
+		bool playOnAwake = true;
+		Mix_Music* Music;
+		Music = Mix_LoadMUS(music);
 
-
-		MusicComponent comp(SoundManager::Instance(), music);
+		MusicComponent comp(SoundManager::Instance(), music, playOnAwake, Music);
 
 
 		testEditor::init();
@@ -96,7 +98,7 @@ namespace Audio
 			testEditor::loop();
 			testEditor::begin_render();
 			testEditor::end_render();
-			
+			comp.Volume(Music, 60);
 			/*if (testEditor::keystates[SDL_SCANCODE_Q]) SoundManager::Instance()->PlayEffect("Sound2");
 			if (testEditor::keystates[SDL_SCANCODE_P]) SoundManager::Instance()->TogglePlay();
 			if (testEditor::keystates[SDL_SCANCODE_V]) */

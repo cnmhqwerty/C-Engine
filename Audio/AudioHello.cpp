@@ -7,6 +7,7 @@
 #include "windows.h"
 #include "TestEditor.h"
 #include "MusicComponent.h"
+#include "EffectComponent.h"
 // placeholder file with a single function which says hello
 
 namespace Audio
@@ -78,14 +79,14 @@ namespace Audio
 
 	int AudioMain() 
 	{
-		char const* music = "..\\Assets\\TTE_March.wav";
-		char const* sound = "..\\Assets\\GunHit.wav";
+		char const* music = "..\\Assets\\Audio\\TTE_March.wav";
+		char const* sound = "..\\Assets\\Audio\\GunHit.wav";
 		bool playOnAwake = true;
 		Mix_Music* Music;
 		Music = Mix_LoadMUS(music);
 
 		MusicComponent comp(SoundManager::Instance(), music, playOnAwake, Music);
-
+		EffectComponent Ecomp(SoundManager::Instance(), sound, false);
 
 		testEditor::init();
 		/*SoundManager::Instance()->InitMixer();
@@ -94,14 +95,15 @@ namespace Audio
 		SoundManager::Instance()->PlayMusic("Sound1");
 		int volume = 0;*/
 		comp.Start();
+		Ecomp.Start();
 		while (testEditor::running) {
 			testEditor::loop();
 			testEditor::begin_render();
 			testEditor::end_render();
 			comp.Volume(Music, 60);
-			/*if (testEditor::keystates[SDL_SCANCODE_Q]) SoundManager::Instance()->PlayEffect("Sound2");
-			if (testEditor::keystates[SDL_SCANCODE_P]) SoundManager::Instance()->TogglePlay();
-			if (testEditor::keystates[SDL_SCANCODE_V]) */
+			if (testEditor::keystates[SDL_SCANCODE_Q]) Ecomp.PlaySfx();
+			//if (testEditor::keystates[SDL_SCANCODE_P]) Ecomp.P
+			/*if (testEditor::keystates[SDL_SCANCODE_V]) */
 			//{
 			//	comp.Start();
 			//	//comp.Update();

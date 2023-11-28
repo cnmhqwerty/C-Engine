@@ -72,5 +72,6 @@ namespace Audio
 
 			SoundManager::Instance()->TogglePlay();
 		}
+		virtual Component* DuplicateComponent(uint32_t newID) { return nullptr; }
 	};
 };

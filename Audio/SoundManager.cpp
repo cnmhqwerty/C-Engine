@@ -60,6 +60,7 @@ void SoundManager::PlayEffect(std::string id, int loops)
 {
 	if (Mix_PlayChannel(-1, m_EffectMap[id], loops) == -1)
 		std::cerr << Mix_GetError() << ":" << id << std::endl;
+
 }
 
 void SoundManager::SetPanning(int left, int right)

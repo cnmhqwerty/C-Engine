@@ -56,9 +56,9 @@ void SoundManager::LoadEffect(std::string id, std::string source)
 		std::cerr << "Failed to load sound effect from file: " << source << " - " << Mix_GetError() << std::endl;
 }
 
-void SoundManager::PlayEffect(std::string id)
+void SoundManager::PlayEffect(std::string id, int loops)
 {
-	if (Mix_PlayChannel(-1, m_EffectMap[id], 0) == -1)
+	if (Mix_PlayChannel(-1, m_EffectMap[id], loops) == -1)
 		std::cerr << Mix_GetError() << ":" << id << std::endl;
 }
 

@@ -44,7 +44,7 @@ namespace Audio
 		else if (x == 0) 
 		{
 			SoundManager::Instance()->LoadEffect("Sound2", "..\\Assets\\explosion.wav");
-			SoundManager::Instance()->PlayEffect("Sound2");
+			SoundManager::Instance()->PlayEffect("Sound2", 0);
 		}
 
 		//SoundManager::Instance()->LoadMusic("Sound1", "..\\Assets\\RorysFaveMusic.wav");

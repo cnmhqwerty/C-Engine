@@ -25,7 +25,7 @@ int main(int argc, char* argv[])
 
 	// Play the loaded music and sound effect
 	SoundManager::Instance()->PlayMusic("Sound1");
-	SoundManager::Instance()->PlayEffect("Sound2");
+	SoundManager::Instance()->PlayEffect("Sound2", 0);
 	//soundManager.PlayMusic("Sound1");
 	//soundManager.PlayEffect("Sound2");
 

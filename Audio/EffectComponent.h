@@ -33,12 +33,12 @@ namespace Audio
 			if (loop) 
 			{
 				while (loop) {
-					SoundManager::Instance()->PlayEffect("Sound1");
+					SoundManager::Instance()->PlayEffect("Sound1", 0);
 				}
 			}
 			else if (!loop) 
 			{
-				SoundManager::Instance()->PlayEffect("Sound1");
+				SoundManager::Instance()->PlayEffect("Sound1", 0);
 			}
 			
 		}

@@ -16,6 +16,12 @@ namespace Editor
         values.selectedAudioFile = selectedItem;
     }
 
+    void Audio::ImportAudioFile(const std::wstring& filePath)
+    {
+        //Need logic to import audio file
+
+    }
+
     Audio::Audio(EditorUtil& values, EditVariables& inputBox)
     {
         std::wstring audioDestinationFolder = values.destinationFolder;
@@ -31,17 +37,10 @@ namespace Editor
             if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
                 ImGui::OpenPopup("SearchBarContextMenu");
 
-            ImGui::SameLine();
+            //ImGui::SameLine();
 
             if (ImGui::BeginPopup("SearchBarContextMenu"))
             {
-                // Get the directory path
-
-                // Clear existing menu items
-                //contextMenuItems.clear();
-
-                // List the files in the folder
-
                 ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
 
                 for (const auto& menuItem : contextMenuItems)
@@ -53,8 +52,11 @@ namespace Editor
                         std::wcout << L"Selected file: " << menuItem << std::endl;
                         SetSelectedItem(values, menuItem);
 
+                        // Set the selected item in the search buffer
+                        strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
+
                         // Import the selected audio file
-                        //ImportAudioFile(contextMenuItems + L"\\" + menuItem);
+                        ImportAudioFile(audioDestinationFolder + L"\\" + menuItem);
 
                         ImGui::CloseCurrentPopup();
                     }
@@ -65,7 +67,9 @@ namespace Editor
             }
 
             // Display the selected item in your audio window
-            ImGui::Text("Selected Item: %ls", values.selectedAudioFile.c_str());
+            //ImGui::Text("Selected Item: %ls", values.selectedAudioFile.c_str());
+
+
 
             ImGui::Checkbox("Mute", &values.isMuted);
             ImGui::Checkbox("Loop", &values.isLooped);

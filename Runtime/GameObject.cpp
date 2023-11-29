@@ -128,6 +128,22 @@ GameObject* Runtime::GameObject::Find(string name)
 	return nullptr;
 }
 
+bool Runtime::GameObject::RemoveComponent(Component *comp){
+
+	auto it = components.begin();
+	while (it != components.end())
+	{
+		if ((*it) == comp)
+		{
+			delete* it;
+			it = components.erase(it);
+			return true;
+		}
+		it++;
+	}
+	return false;
+}
+
 bool Runtime::GameObject::RemoveChild(string name)
 {
 	auto it = children.begin();

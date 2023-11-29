@@ -23,12 +23,35 @@ void Inspector::RunInspector() {
                     Runtime::TransformComponent* transformComp = dynamic_cast<Runtime::TransformComponent*>(comp);
                     ImGui::SeparatorText("Transform Position");
                     ImGui::InputFloat("X:", &transformComp->xPos);
-                    //ImGui::InputFloat(("Y:", to_string(transformComp->yPos).c_str()));
+                    ImGui::InputFloat("Y:", &transformComp->yPos);
                 }
-                else {
-                    // Error - Component type wasn't found
+                if (dynamic_cast<Graphics::SpriteRenderComponent*>(comp)) {
+                    // Is Sprite Render component
+                    Graphics::SpriteRenderComponent* SpriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
+                    ImGui::Selectable("Sprite Renderer");
+                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    {
+                        if (ImGui::Button("Remove Component"))
+                            object->RemoveComponent(SpriteComp);
+                        ImGui::EndPopup();
+                    }
+                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+                    ImGui::InputFloat("Width:", &SpriteComp->w);
+                    ImGui::InputFloat("Height:", &SpriteComp->h);
+                }
+            }
+            if (ImGui::Button("Add Component"))
+            {
+                ImGui::OpenPopup("Add New Component");
+            }
 
+            if (ImGui::BeginPopupContextItem("Add New Component"))
+            {
+                if (ImGui::Button("Add Sprite Renderer") && (object->GetComponent<Graphics::SpriteRenderComponent*>() == nullptr)) //if there isn't already a sprite renderer component
+                {
+                    object->AddComponent(new Graphics::SpriteRenderComponent(1.0, 1.0));
                 }
+                ImGui::EndPopup();
             }
         }
         ImGui::End();

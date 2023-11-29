@@ -69,8 +69,8 @@ namespace Graphics
 			spritedestination->w = 200;
 
 			pGraphics->StartRender();
-			pGraphics->DrawSprite(x, y, 150, 150, angle);
-			pGraphics->DrawSpriteFromSheet(spritelocation, spritedestination);
+			pGraphics->DrawSprite("../Graphics/Images/image1.png", x, y, 150, 150, angle);
+			pGraphics->DrawSpriteFromSheet("../Graphics/Images/image1.png", spritelocation, spritedestination);
 			pGraphics->DrawAnim(300, 100, 150, 150, angle);
 			pGraphics->Animation(chickenIdlePaths);
 			pGraphics->FinishRender();

@@ -8,8 +8,9 @@ namespace Input
 	std::array<bool, Keyboard::ButtonCountMax> Keyboard::buttons;
 	std::array<bool, Keyboard::ButtonCountMax> Keyboard::buttonsDown;
 	std::array<bool, Keyboard::ButtonCountMax> Keyboard::buttonsUp;
-	std::map<std::string, SDL_Keycode> keyMap;
-	std::map<SDL_Keycode, std::string> reverseKeyMap;
+
+	std::map<std::string, SDL_Keycode> Keyboard::keyMap;
+	std::map<SDL_Keycode, uint32_t> Keyboard::keyIndices;
 	void Keyboard::Init()
 	{
 		std::fill(buttons.begin(), buttons.end(), false);

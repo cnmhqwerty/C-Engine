@@ -27,6 +27,8 @@ namespace Graphics
 			window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
 			renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 			sheetmanager = new SheetManager(renderer);
+			int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
+			IMG_Init(imgFlags);
 		}
 	public:
 		Graphics(int w, int h)

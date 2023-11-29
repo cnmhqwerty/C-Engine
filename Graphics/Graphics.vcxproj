@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClInclude Include="SheetManager.h" />
     <ClInclude Include="graphics.h" />
+    <ClInclude Include="SpriteRendererComponent.h" />
     <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>

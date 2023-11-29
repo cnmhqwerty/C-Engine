@@ -1,10 +1,9 @@
 #pragma once
 //#include <SDL_mixer.h>
 #include "Component.h"
-
-//#include "../Graphics/SpriteRendererComponent.h"
-//#include "../Audio/EffectComponent.h"
-//#include "../Audio/MusicComponent.h"
+#include "../Graphics/SpriteRendererComponent.h"
+#include "../Audio/EffectComponent.h"
+#include "../Audio/MusicComponent.h"
 
 namespace Runtime {
 	class TransformComponent : public Component

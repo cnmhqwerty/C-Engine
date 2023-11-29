@@ -47,7 +47,7 @@ void Inspector::RunInspector() {
 
             if (ImGui::BeginPopupContextItem("Add New Component"))
             {
-                if (ImGui::Button("Add Sprite Renderer") && (object->GetComponent<Graphics::SpriteRenderComponent*>() == nullptr)) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Sprite Renderer") && (object->GetComponent<Graphics::SpriteRenderComponent>() == nullptr)) //if there isn't already a sprite renderer component
                 {
                     object->AddComponent(new Graphics::SpriteRenderComponent(1.0, 1.0));
                 }

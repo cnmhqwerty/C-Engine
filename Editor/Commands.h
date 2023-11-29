@@ -89,11 +89,12 @@ namespace Editor {
 		{
 			if (ImGui::Begin("Stack")) 
 			{
-				if (ImGui::Button("Undo")) 
+				if (ImGui::Button("Redo")) 
 				{
-					if (!(undoStack->IsEmpty())) 
+					if (!(redoStack->IsEmpty())) 
 					{
-						undoStack->ReturnAndRemove()->Undo();
+						redoStack->ReturnTop()->Redo();
+						undoStack->Add(redoStack->ReturnAndRemove());
 					}
 				}
 			}ImGui::End();

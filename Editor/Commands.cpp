@@ -47,18 +47,17 @@ void Editor::InputCommand::Undo()
 
 void Editor::InputCommand::Redo() 
 {
-	/*for (int i = 0;i < curLen;i++)
+	strcpy_s(prevVal, curVal);
+	strcpy_s(curVal, nextVal);
+
+	nextVal[0] = 0;
+
+	for (int i = 0; i < 20; i++)
 	{
-		*(prevVal + i) = *(curVal + i);
-		storedLen = curLen;
+		storedLocation[i] = curVal[i];
 	}
 
-	for (int i = 0;i < nextLen;i++)
-	{
-		*(curVal + i) = *(nextVal + i);
-		curLen = nextLen;
-	}
-	nextLen = 0;*/
+	inputLocation = 0;
 }
 
 
@@ -86,4 +85,13 @@ void Editor::SliderCommand::Undo()
 	*inputLocation = curVal;
 }
 
-void Editor::SliderCommand::Redo() {}
+void Editor::SliderCommand::Redo() 
+{
+	prevVal = curVal;
+	curVal = nextVal;
+
+	nextVal = minVal - 1;
+
+	*storedLocation = curVal;
+	*inputLocation = curVal;
+}

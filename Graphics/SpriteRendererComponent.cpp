@@ -17,11 +17,11 @@ void Graphics::SpriteRenderComponent::SetPosOnImage(int x, int y, int width, int
 	StartRect.h = height;
 }
 */
-void Graphics::SpriteRenderComponent::SetPosOnScreen(int x, int y, int width, int height) {
+void Graphics::SpriteRenderComponent::SetPosOnScreen(float x, float y, float xScale, float yScale) {
 	DestinationRect.x = x;
 	DestinationRect.y = y;
-	DestinationRect.w = width;
-	DestinationRect.h = height;
+	DestinationRect.w = w*xScale;
+	DestinationRect.h = h*yScale;
 }
 
 void Graphics::SpriteRenderComponent::SetAngle(double Angle) {

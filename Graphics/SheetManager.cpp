@@ -3,6 +3,7 @@
 
 SheetManager::SheetManager(SDL_Renderer* renderer) : Renderer(renderer)
 {
+
 }
 
 SheetManager::~SheetManager()

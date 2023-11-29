@@ -28,6 +28,7 @@ namespace Runtime
 
 		void RenderHierarchy(vector<GameObject*> objects)
 		{
+			Graphics::SpriteRenderComponent* pSprite = nullptr;
 			for (GameObject* object : objects)
 			{
 				//go through all the children and call recursively call to get to all the objects
@@ -35,11 +36,18 @@ namespace Runtime
 				{
 					RenderHierarchy(object->GetChildren());
 				}
-#if 0
+#if 1
 				//Find the render component and call draw sprite
-				if (object->GetComponent<Graphics::SpriteRenderComponent>() != nullptr)
+				if ((pSprite = object->GetComponent<Graphics::SpriteRenderComponent>()) != nullptr)
 				{
-					object->GetComponent<Graphics::SpriteRenderComponent>()->DrawSprite();
+					// set the sprite position based on transform component
+					TransformComponent* t = object->GetComponent<Runtime::TransformComponent>();
+					if (t != nullptr)
+					{
+						pSprite->SetPosOnScreen(t->xPos, t->yPos, t->xScale, t->yScale);
+						pSprite->SetAngle(t->rotation);
+					}
+					pSprite->DrawSprite();
 				}
 #endif
 			}

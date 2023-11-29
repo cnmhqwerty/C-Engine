@@ -22,7 +22,7 @@ void Inspector::RunInspector() {
                     // Is Transform component
                     Runtime::TransformComponent* transformComp = dynamic_cast<Runtime::TransformComponent*>(comp);
                     ImGui::SeparatorText("Transform Position");
-                    ImGui::InputFloat("X:", &transformComp->xPos);
+                    ImGui::InputFloat("X:", &transformComp->m_xPos);
                     //ImGui::InputFloat(("Y:", to_string(transformComp->yPos).c_str()));
                 }
                 else {

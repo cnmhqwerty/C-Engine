@@ -8,11 +8,11 @@
 
 #2: Transform Component
  ParentID	> 1
- Position X	> 0
- Position Y	> 0
- Scale X	> 1
- Scale Y	> 1
- Rotation	> 0
+ Position X	> 2542
+ Position Y	> 65
+ Scale X	> 2
+ Scale Y	> 2
+ Rotation	> 80
 
 #1: GameObject
  Name		> Object1

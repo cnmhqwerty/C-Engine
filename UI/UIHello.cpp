@@ -45,7 +45,8 @@ namespace UI
 		string textToDraw;
 
 		cout << "Text to display? ";
-		cin >> textToDraw;
+		getline(cin,textToDraw);
+		getline(cin, textToDraw);
 
 		bool quit = false;
 
@@ -89,10 +90,10 @@ namespace UI
 
 		if (FontChoice == 1) 
 		{
-			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, max_width);
+			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, 800);
 		}
 		else {
-			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, max_width);
+			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, 800);
 		} 
 
 		// as TTF_RenderText_Solid could only be used on
@@ -109,8 +110,8 @@ namespace UI
 
 
 			SDL_Rect Message_rect; //create a rect
-			Message_rect.w = 3000; // controls the width of the rect
-			Message_rect.h = 3000; // controls the height of the rect
+			Message_rect.w = 1950; // controls the width of the rect
+			Message_rect.h = 1950; // controls the height of the rect
 
 			TTF_SizeText(font, textToDraw.c_str(), &Message_rect.w, &Message_rect.h);
 
@@ -233,12 +234,5 @@ namespace UI
 		Message_rect.y = 100; 
 		Message_rect.w = 100; 
 		Message_rect.h = 100;
-	}
-
-	void CanvasMaker()
-	{
-		//make a canvas that the button can only spawn on and be moved around on
-
-		//link canvas spawn to one keypress (TEMP)
 	}
 }

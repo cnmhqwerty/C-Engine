@@ -23,7 +23,7 @@ void Inspector::RunInspector() {
                     Runtime::TransformComponent* transformComp = dynamic_cast<Runtime::TransformComponent*>(comp);
                     ImGui::SeparatorText("Transform Position");
                     ImGui::InputFloat("X:", &transformComp->m_xPos);
-                    //ImGui::InputFloat(("Y:", to_string(transformComp->yPos).c_str()));
+                    ImGui::InputFloat("Y:", &transformComp->m_yPos);
                 }
                 else {
                     // Error - Component type wasn't found

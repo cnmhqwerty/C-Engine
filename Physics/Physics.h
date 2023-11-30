@@ -113,30 +113,30 @@ namespace Physics
 		void endContact() { m_contacting = false; }
 	};	
 
-	//void CreateShape(float posX, float posY, bool dynamic, float width, float height)
-	//{
-	//	//Body type
-	//	myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
-	//	myBodyDef.position.Set(posX, posY);
-	//	myBodyDef.angle = 0;
-	//	myBody = myWorld.CreateBody(&myBodyDef);
+	void CreateShape(float posX, float posY, bool dynamic, float width, float height)
+	{
+		//Body type
+		myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
+		myBodyDef.position.Set(posX, posY);
+		myBodyDef.angle = 0;
+		myBody = myWorld.CreateBody(&myBodyDef);
 
-	//	///Shape types
-	//	//Box
-	//	b2PolygonShape shapeBox;
-	//	shapeBox.SetAsBox(height, width);
-	//	//Circle
-	//	b2CircleShape shapeCircle;
-	//	shapeCircle.m_p.Set(0, 0);
-	//	shapeCircle.m_radius = width;
+		///Shape types
+		//Box
+		b2PolygonShape shapeBox;
+		shapeBox.SetAsBox(height, width);
+		//Circle
+		b2CircleShape shapeCircle;
+		shapeCircle.m_p.Set(0, 0);
+		shapeCircle.m_radius = width;
 
-	//	//Fixture
-	//	b2FixtureDef boxFixtureDef;
-	//	if (height == 0) boxFixtureDef.shape = &shapeCircle;
-	//	else boxFixtureDef.shape = &shapeBox;
-	//	boxFixtureDef.density = 1;
-	//	myBody->CreateFixture(&boxFixtureDef);
-	//}
+		//Fixture
+		b2FixtureDef boxFixtureDef;
+		if (height == 0) boxFixtureDef.shape = &shapeCircle;
+		else boxFixtureDef.shape = &shapeBox;
+		boxFixtureDef.density = 1;
+		myBody->CreateFixture(&boxFixtureDef);
+	}
 
 	class MyContactListener :public b2ContactListener
 	{

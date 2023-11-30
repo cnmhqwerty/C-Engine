@@ -1,90 +1,114 @@
 #include "stdafx.h"
+#include "SheetManager.h"
 #include <iostream>
 #include <fstream>
 #include <SDL.h>
-
+#include "SDL2_Image\include\SDL_image.h"
 #include <string>
 #include <vector>
+#include "graphics.h"
+
 // placeholder file with a single function which says hello
+
 
 namespace Graphics
 {
-    std::fstream spriteSheetname, textureSheetname;
-    SDL_Window* window = NULL;
-    SDL_Renderer* renderer = NULL;
-    SDL_Texture* sprite;
-    std::vector<SDL_Surface*> images;
-    
-    void ManageImages() 
-    {
-        int imageIndex = 1;
-        //putting images into array and loading
-        std::string filename = "image" + std::to_string(imageIndex) + ".bmp";
-        SDL_Surface* image = SDL_LoadBMP(filename.c_str());
-
-        if (image) {
-            images.push_back(image);
-            imageIndex++;
-        }
-    }
-
-    void Sprite()//will need Texture() first 
-    {
-        //take a texture and create multiple instances of it
-    }
-
-    void Manageimages() 
-    {
-        sprite = SDL_CreateTextureFromSurface(renderer, images[0]);
-
-    }
-
-    void AddSheet(std::string FileName, bool isSpriteSheet) 
-    {
-        if (isSpriteSheet) 
-        {
-            spriteSheetname = std::fstream(FileName);
-        }
-        else 
-        {
-            textureSheetname = std::fstream(FileName);
-        }
-    }
-
-    void InitWindow(int Height, int Width) 
-    {
-        SDL_Init(SDL_INIT_EVERYTHING);
-        window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, 0);
-        renderer = SDL_CreateRenderer(window, NULL, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
-    }
-
-    void UpdateWindow() //where graphics loop will go
-    {
-        SDL_RenderClear(renderer);
-        //SDL_RenderCopy(renderer, image, NULL, NULL); -causes compile error
-        SDL_RenderPresent(renderer);
-    }
-
-	void QuitWIndow()
+	void GraphicsHello()
 	{
-        SDL_DestroyRenderer(renderer);
-        SDL_DestroyWindow(window);
-        SDL_Quit();
-	}
+		Graphics* pGraphics = new Graphics(800, 600);
+		float x, y, angle;
+		x = 0; y = 0; angle = 0;
+		//checked if user has clicked for the switch/case statement that rotates image
+		bool clicked = false;
 
-    void GraphicsHello()
-    {
-        std::cout << "hello from graphics kunish!" << std::endl;
-        std::cout << "hello from graphics tom austin" << std::endl;
-        std::cout << "hello from graphics michal" << std::endl;
-        std::cout << "hello from graphics hamzah" << std::endl;
-        std::cout << "hello from graphics shawn" << std::endl;
-        std::cout << "hello from graphics team member 6" << std::endl;
-        InitWindow(480,600);
-        while (1)
-        {
-            AddSheet("TestSheet.png", false);
-            UpdateWindow();
-        }
+		std::vector<std::string> imagePaths = {
+			"../Graphics/Images/image1.png",
+			"../Graphics/Images/image2.png",
+			"../Graphics/Images/minecraft.png",
+			"../Graphics/Images/elephant.png",
+			"../Graphics/Images/clouds.png",
+		};
+
+		std::vector<std::string> chickenWalkPaths = {
+			"../Graphics/Chicken/ChickenWalk/tile0.png",
+			"../Graphics/Chicken/ChickenWalk/tile1.png",
+			"../Graphics/Chicken/ChickenWalk/tile2.png",
+			"../Graphics/Chicken/ChickenWalk/tile3.png",
+			"../Graphics/Chicken/ChickenWalk/tile4.png",
+			"../Graphics/Chicken/ChickenWalk/tile5.png",
+		};
+		std::vector<std::string> chickenIdlePaths = {
+			"../Graphics/Chicken/ChickenIdle/tile0.png",
+			"../Graphics/Chicken/ChickenIdle/tile1.png",
+			"../Graphics/Chicken/ChickenIdle/tile2.png",
+			"../Graphics/Chicken/ChickenIdle/tile3.png",
+			"../Graphics/Chicken/ChickenIdle/tile4.png",
+			"../Graphics/Chicken/ChickenIdle/tile5.png",
+		};
+		/* this only works with iso c++17 as standard language and include filesystem
+		std::vector<std::string> imagePaths;
+		std::string folderPath = "../Graphics/Images/";
+		for (const auto& entry : std::filesystem::directory_iterator(folderPath))
+		{
+			if (std::filesystem::is_regular_file(entry))
+			{
+				imagePaths.push_back(entry.path().string());
+			}
+		}*/
+		while (1)
+		{
+			SDL_Rect* spritelocation = new SDL_Rect{};
+			SDL_Rect* spritedestination = new SDL_Rect{};
+			spritelocation->x = 10;
+			spritelocation->y = 10;
+			spritelocation->h = 150;
+			spritelocation->w = 150;
+			spritedestination->x = 400;
+			spritedestination->y = 300;
+			spritedestination->h = 100;
+			spritedestination->w = 200;
+
+			pGraphics->StartRender();
+			pGraphics->DrawSprite("../Graphics/Images/image1.png", x, y, 150, 150, angle);
+			pGraphics->DrawSpriteFromSheet("../Graphics/Images/image1.png", spritelocation, spritedestination);
+			pGraphics->DrawAnim(300, 100, 150, 150, angle);
+			pGraphics->Animation(chickenIdlePaths);
+			pGraphics->FinishRender();
+
+			SDL_Event event;
+			while (SDL_PollEvent(&event))
+			{
+				switch (event.type)
+				{
+				case SDL_MOUSEBUTTONDOWN:
+					//check if user has clicked
+					clicked = true;
+					break;
+				case SDL_MOUSEBUTTONUP:
+					//check if user has let go
+					clicked = false;
+					break;
+				case SDL_MOUSEMOTION:
+					if (clicked)
+					{
+						//rotation angle based on mouse movement
+						double angleIncrement = 0.1; //rotation speed
+						angle += angleIncrement * (event.motion.xrel + event.motion.yrel);
+					}
+					break;
+				case SDL_KEYDOWN:
+					switch (event.key.keysym.sym) {
+					case SDLK_e:
+						//switch the image
+						pGraphics->SwitchImage(imagePaths);
+						break;
+					case SDLK_w:
+						//switch to walk
+						pGraphics->Animation(chickenWalkPaths);
+						break;
+					}
+				}
+			}
+		}
 	}
 }

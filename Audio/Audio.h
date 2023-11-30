@@ -3,4 +3,7 @@
 namespace Audio
 {
 	void AudioHello(); // placeholder
+
+	int AudioMain();
+
 }

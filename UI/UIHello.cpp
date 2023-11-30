@@ -1,13 +1,156 @@
 #include "stdafx.h"
 #include <iostream>
-
-// placeholder file with a single function which says hello
-//edit
-
+#define SDL_MAIN_HANDLED
+#include "SDL.h"
+#include "SDL_ttf.h"
+#include "../graphics/graphics.h"
 namespace UI
 {
+	SDL_Renderer* renderer = NULL;
+	//int x, y;
 	void UIHello()
 	{
 		std::cout << "hello from UI" << std::endl;
+		Graphics::Graphics *graphics = new Graphics::Graphics(1024,768);
+		TTF_Init();
+		TTF_Font* font = TTF_OpenFont("fonts\\Pixel Millennium.ttf", 24);
+		//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
+		// this is the color in rgb format,
+		// maxing out all would give you the color white,
+		// and it will be your text's color
+		SDL_Color White = { 255, 255, 255 };
+		SDL_Color Red = { 255, 0, 0 };
+		SDL_Color Green = { 0, 255, 0 };
+		SDL_Color Blue = { 0, 0, 255 };
+		/*
+			TTF_STYLE_NORMAL
+			No application of a certain style
+
+			TTF_STYLE_BOLD
+			Set a bold style
+
+			TTF_STYLE_ITALIC
+			Set letters in italics
+
+			TTF_STYLE_UNDERLINE
+			Have the text underlined
+
+			TTF_STYLE_STRIKETHROUGH
+			Have the text stroken through
+		*/
+		SDL_Surface* surfaceMessage = TTF_RenderText_Solid(font, "Hi Connor", White);
+		// as TTF_RenderText_Solid could only be used on
+			// SDL_Surface then you have to create the surface first
+		// now you can convert it into a texture
+		SDL_Texture* Message = SDL_CreateTextureFromSurface(graphics->GetRenderer(), surfaceMessage);
+
+		while (1)
+		{
+			graphics->StartRender();
+
+			SDL_Rect Message_rect; //create a rect
+			Message_rect.x = 0;  //controls the rect's x coordinate 
+			Message_rect.y = 0; // controls the rect's y coordinte
+			Message_rect.w = 600; // controls the width of the rect
+			Message_rect.h = 100; // controls the height of the rect
+
+			// (0,0) is on the top left of the window/screen,
+			// think a rect as the text's box,
+			// that way it would be very simple to understand
+
+			// Now since it's a texture, you have to put RenderCopy
+			// in your game loop area, the area where the whole code executes
+
+			// you put the renderer's name first, the Message,
+			// the crop size (you can ignore this if you don't want
+			// to dabble with cropping), and the rect which is the size
+			// and coordinate of your texture
+			SDL_RenderCopy(graphics->GetRenderer(), Message, NULL, &Message_rect);
+
+			graphics->FinishRender();
+
+			SDL_Event e;
+			while (SDL_PollEvent(&e))
+			{
+			}
+
+		}
+		// Don't forget to free your surface and texture
+		SDL_FreeSurface(surfaceMessage);
+		SDL_DestroyTexture(Message);
+
+	}
+	
+
+
+	//MAKE RIGHT CLICK OPEN A MENU TO ALLOW USER TO MAKE THESE THINGS
+
+	void ButtonSpawn()
+	{
+		//edit this to make it spawn a button using sdr2
+		//make button have text and be editable (Button Colour and size)
+		//make it so the button can be dragged around
+
+		//SDL_Rect Butt0 = {288,208,100,100};    to make button (uses TextMaker to label buttons)
+
+		//make list of buttons to pushback to (std::list<SDL_Rect *> Buttons)
+		//Pushback into the list (Buttons.push_back(&Butt0))
+
+		//Drag and drop using (SDL_Point ClickyMovePlace)
+
+		/*full code for the mouse dragging button is :
+		  case SDL_MOUSEBUTTONDOWN:
+			if (!leftMouseButtonDown && event.button.button == SDL_BUTTON_LEFT)
+			{
+				leftMouseButtonDown = true;
+
+				for (auto Butt : Buttons)
+				{
+					if (SDL_PointInRect(&mousePos,Butt))
+					{
+						selectedBtn = Butt;
+						ClickyMovePlace.x = mousePos.x - Butt->x;
+						ClickyMovePlace.y = mousePos.y - Butt->y;
+
+						break;
+					}
+				}
+			}
+			break;
+		*/
+
+
+		//link button spawn to a keypress (TEMP)
+	}
+	void TextMaker()
+	{
+		//used to make editable text boxes on canvas (dragable and change text size)
+		//can be used in button maker code to label buttons
+
+		//link to key press(TEMP)
+		SDL_Color White = { 255,255,255 };
+
+		TTF_Font* Sans = TTF_OpenFont("Sans.ttf", 24);
+
+		SDL_Surface* surfText = TTF_RenderText_Solid(Sans, "is this text working?", White);
+
+		SDL_Texture* Message = SDL_CreateTextureFromSurface(renderer, surfText);
+
+
+		
+		//Uint32 SDL_GetMouseState(int* x,int* y);
+
+		SDL_Rect Message_rect;
+		Message_rect.x = 100;   
+		Message_rect.y = 100; 
+		Message_rect.w = 100; 
+		Message_rect.h = 100;
+	}
+
+	void CanvasMaker()
+	{
+		//make a canvas that the button can only spawn on and be moved around on
+
+		//link canvas spawn to one keypress (TEMP)
 	}
 }

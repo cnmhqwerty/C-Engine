@@ -14,31 +14,51 @@
 #include "scripting.h"
 #include "ui.h"
 #include "docking.h"
+#include "Commands.h"
 #include "EditVariables.h"
 
-Editor::EditVariables editVar;
+#include "GameObject.h"
+#include "Component.h"
+
+#include "Docking.h"
+
+#include <Hierarchy.h>
+
+//Editor::EditVariables editVar;
 
 int main(int argc, char* argv[])
 {
-	std::cout << "hello, world\n my name Thomas The Thnak Enghyne\n Gis a quid";
-	Audio::AudioHello();
-	//Editor::EditorHello();
-	Graphics::GraphicsHello();
-	Input::InputHello();
-	Physics::PhysicsHello();
-	Runtime::RuntimeHello();
-	Scripting::ScriptingHello();
-	UI::UIHello();
+
+	std::cout << "hello, world\n my name Thomas The snacc engine\n Gis a quid";
+
 
 #ifdef _ENGINE_TEST
 	// engine test configuration
+
+	//Audio::AudioMain();
+	//UI::UIHello();
+	//Graphics::GraphicsHello();
+	//Input::InputMain();
+  
+	// Runtime call
+	Runtime::RuntimeHello();
+	//Graphics::GraphicsHello();
+	//UI::UIHello();
+
 #elif _ENGINE
 	// engine configuration
+
+
 #elif _EDITOR
 	// editor configuration
-	editVar.SetupVariableInput();
+	//editVar.SetupVariableInput();
 	Editor::RunDemo();
 	Editor::Docking();
+	Editor::PreDockTest();
+	Editor::DefaultLayout();
+	//Editor::SaveLayout(bool*p_open);
 #endif
+
+	return 0;
 
 }

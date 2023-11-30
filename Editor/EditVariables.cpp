@@ -6,39 +6,64 @@
 
 using namespace Editor;
 
-void EditVariables::SetupVariableInput()
+/*void EditVariables::SetupVariableInput()
 {
     //input = "";
     //storedInput = "0";
-
-    input = 0;
+    input = 5;
     storedInput = '0';
-}
+}*/
 
+//change so initialiser takes type and sets as that type. atoi() converts from string to int, atof
 void EditVariables::InputVar()
 {
-    //code for creating a basic window
-    if (ImGui::Begin("testWindow"))
+    ImGui::Text(widgetName.c_str());
+
+    ImGui::InputTextWithHint(widgetLabel.c_str(), storedInput, input, 8);
+
+    if (input[0] != 0&&ImGui::IsWindowFocused()&&ImGui::IsKeyPressed(ImGuiKey_Enter))
     {
-        ImGui::Text("Input Variable >");
-
-        ImGui::InputTextWithHint("##inputVariable", &storedInput, &input, 8);
-
-        //ImGui::InputTextWithHint("##inputVariable", &(storedInput.c_str()), &(input.c_str()), 8);
-        //storedInput
-    }ImGui::End();
-
-    /*if (input != "")
-    {
-        storedInput = input;
-        input = nullptr;
-    }*/
-
-    if (input != 0)
-    {
-        storedInput = input;
-        input = 0;
+        undoStack->Add(new InputCommand(storedInput, input));
+        strcpy_s(storedInput, input);
+        input[0] = 0;
     }
+}
 
-    std::cout << input;
+int EditVariables::ReturnInt() 
+{
+    try
+    {
+        return atoi(storedInput);
+        throw (storedInput);
+    }
+    catch(char storedInput)
+    {
+        std::cout << "can't return, not a number" << std::endl;
+    }
+}
+
+std::string EditVariables::ReturnString()
+{
+    try
+    {
+        return storedInput;
+        throw (storedInput);
+    }
+    catch (char storedInput)
+    {
+        std::cout << "can't return, not a string" << std::endl;
+    }
+}
+
+float EditVariables::ReturnFloat()
+{
+    try
+    {
+        return atof(storedInput);
+        throw (storedInput);
+    }
+    catch (char storedInput)
+    {
+        std::cout << "can't return, not a float" << std::endl;
+    }
 }

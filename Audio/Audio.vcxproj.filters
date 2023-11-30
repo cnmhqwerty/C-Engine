@@ -9,5 +9,8 @@
     <ClInclude Include="Audio.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="stdafx.h" />
+    <ClInclude Include="TestEditor.h" />
+    <ClInclude Include="EffectComponent.h" />
+    <ClInclude Include="MusicComponent.h" />
   </ItemGroup>
 </Project>

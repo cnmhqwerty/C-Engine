@@ -195,7 +195,7 @@ namespace UI
 		Runtime::Component* DuplicateComponent(uint32_t id) override
 		{
 			UITextComponent* newComp = new UITextComponent();
-			return static_cast<Runtime::Component*>(newComp);
+			return nullptr;
 		}
 	};
 }

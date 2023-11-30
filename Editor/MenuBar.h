@@ -27,6 +27,7 @@ namespace Editor {
 		void SettingsDropdown();
 		void ViewDropdown();
 		void HelpDropdown();
+		void PlayDropdown();
 		std::string SetShortcutText(int optionID);
 	};
 

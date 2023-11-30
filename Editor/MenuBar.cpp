@@ -18,6 +18,7 @@ void Editor::MenuBar::RenderMenuBar(){
         SettingsDropdown();
         ViewDropdown();
         HelpDropdown();
+        PlayDropdown();
 
         ImGui::EndMainMenuBar();
     }
@@ -295,6 +296,18 @@ void Editor::MenuBar::HelpDropdown() {
         }
 
 
+        ImGui::EndMenu();
+    }
+
+}
+
+void Editor::MenuBar::PlayDropdown() {
+    if (ImGui::BeginMenu("Play")) {
+
+        //Help
+        if (ImGui::MenuItem("Start")) {
+            std::cout << "Start" << std::endl;
+        }
         ImGui::EndMenu();
     }
 

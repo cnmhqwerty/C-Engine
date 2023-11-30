@@ -32,6 +32,8 @@ namespace Runtime
 		int GetID() const { return m_id; }
 		int GetParentID() const { return parent != nullptr ? parent->GetID() : 0; }
 		void SetID(uint32_t value) { m_id = value; }
+		bool isEnabled = true;
+
 	private:
 		uint32_t m_id;
 
@@ -99,6 +101,8 @@ namespace Runtime
 			}
 			return nullptr;
 		}
+
+		bool ExcludeComponent(Component* comp);
 
 		bool RemoveComponent(Component *comp);
 		std::vector<Component*> GetComponents();

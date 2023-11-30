@@ -49,7 +49,7 @@ namespace UI
 
 		bool quit = false;
 
-		Graphics::Graphics *graphics = new Graphics::Graphics(1910,800);
+		Graphics::Graphics *graphics = new Graphics::Graphics(800,800);
 		//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
 		// this is the color in rgb format,
 		// maxing out all would give you the color white,
@@ -89,11 +89,11 @@ namespace UI
 
 		if (FontChoice == 1) 
 		{
-			surfaceMessage = TTF_RenderText_Solid(font, textToDraw.c_str(), Colour);
+			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, max_width);
 		}
 		else {
-			surfaceMessage = TTF_RenderText_Solid(font2, textToDraw.c_str(), Colour);
-		}
+			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, max_width);
+		} 
 
 		// as TTF_RenderText_Solid could only be used on
 			// SDL_Surface then you have to create the surface first
@@ -109,8 +109,11 @@ namespace UI
 
 
 			SDL_Rect Message_rect; //create a rect
-			Message_rect.w = 1915; // controls the width of the rect
-			Message_rect.h = 100; // controls the height of the rect
+			Message_rect.w = 3000; // controls the width of the rect
+			Message_rect.h = 3000; // controls the height of the rect
+
+			TTF_SizeText(font, textToDraw.c_str(), &Message_rect.w, &Message_rect.h);
+
 			//SDL_Point topLeft = { 0,0 }; //anchors to top left
 			//SDL_Point topRight = { max_width,Message_rect.h };//anchors to top right
 			//SDL_Point bottomLeft = { Message_rect.w,max_height };//anchors to bottom left

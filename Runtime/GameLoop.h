@@ -6,6 +6,7 @@
 #include "Timer.h"
 #include "HierachyManager.h"
 #include "../Graphics/graphics.h"
+#include "EngineRuntime.h"
 
 class GameLoop {
 public:
@@ -28,9 +29,4 @@ private:
 
 	// Singleton instance
 	static GameLoop* sm_instance;
-	
-	//reference to the hierarchy so we can get the objects within
-	Runtime::HierachyManager* hierarchy;
-
-	Graphics::Graphics* graphics;
 };

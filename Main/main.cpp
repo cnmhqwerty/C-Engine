@@ -37,11 +37,11 @@ int main(int argc, char* argv[])
 
 	//Audio::AudioMain();
 	//UI::UIHello();
-	//Graphics::GraphicsHello();
+	Graphics::GraphicsHello();
 	//Input::InputMain();
   
 	// Runtime call
-	Runtime::RuntimeHello();
+	//Runtime::RuntimeHello();
 	//Graphics::GraphicsHello();
 	//UI::UIHello();
 

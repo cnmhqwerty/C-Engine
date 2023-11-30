@@ -18,27 +18,29 @@ namespace Editor
 
     void Audio::ImportAudioFile(const std::wstring& filePath)
     {
-        //Need logic to import audio file
+        //Need logic to import audio files 
 
     }
 
     Audio::Audio(EditorUtil& values, EditVariables& inputBox)
     {
         std::wstring audioDestinationFolder = values.destinationFolder;
-        audioDestinationFolder += L"Audio";
-        std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(audioDestinationFolder);
+        audioDestinationFolder += L"Audio"; //Folder location/destination
+        std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(audioDestinationFolder); //Implemented in EditorUtil  
 
         if (ImGui::Begin("Audio Source"))
         {
-            static char searchBuffer[256] = "";
-            ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
+            //Search buffer.  
+            static char searchBuffer[256] = ""; 
+            ImGui::InputText(" ", searchBuffer, sizeof(searchBuffer));  
 
             // Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
             if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
                 ImGui::OpenPopup("SearchBarContextMenu");
 
             //ImGui::SameLine();
-
+            
+            //ContextMenu
             if (ImGui::BeginPopup("SearchBarContextMenu"))
             {
                 ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
@@ -47,18 +49,19 @@ namespace Editor
                 {
                     std::string narrowMenuItem(menuItem.begin(), menuItem.end());
 
-                    if (ImGui::Selectable(narrowMenuItem.c_str()))
+                    //Item selected 
+                    if (ImGui::Selectable(narrowMenuItem.c_str())) 
                     {
-                        std::wcout << L"Selected file: " << menuItem << std::endl;
+                        std::wcout << L"Selected file: " << menuItem << std::endl; 
                         SetSelectedItem(values, menuItem);
 
                         // Set the selected item in the search buffer
                         strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
 
                         // Import the selected audio file
-                        ImportAudioFile(audioDestinationFolder + L"\\" + menuItem);
+                        ImportAudioFile(audioDestinationFolder + L"\\" + menuItem); //Logic is not there yet
 
-                        ImGui::CloseCurrentPopup();
+                        ImGui::CloseCurrentPopup(); //Close the pop up automatically after selecting an item.
                     }
                 }
 
@@ -66,7 +69,7 @@ namespace Editor
                 ImGui::EndPopup();
             }
 
-            // Display the selected item in your audio window
+            // Display the selected item next to the search bar 
             //ImGui::Text("Selected Item: %ls", values.selectedAudioFile.c_str());
 
 

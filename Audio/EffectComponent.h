@@ -2,6 +2,7 @@
 #include "../Runtime/component.h"
 #include "Audio.h"
 #include "SoundManager.h"
+#include <Windows.h>
 
 namespace Audio
 {
@@ -31,11 +32,6 @@ namespace Audio
 		{
 			
 		}
-
-		/*
-		* This needs populating - currently returns to prevent error
-		*/
-		void Sleep(int delay) { return; }
 
 		void PlaySfx() 
 		{

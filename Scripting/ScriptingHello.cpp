@@ -116,8 +116,8 @@ extern "C" {
 			{
 				// todo: needs setposition in object class
 				Runtime::TransformComponent* tr = obj->GetComponent<Runtime::TransformComponent>();
-				tr->xPos = x;
-				tr->yPos = y;
+				tr->m_xPos = x;
+				tr->m_yPos = y;
 			}
 		}
 
@@ -148,8 +148,8 @@ extern "C" {
 
 				// todo: needs setposition in object class
 				Runtime::TransformComponent* tr = obj->GetComponent<Runtime::TransformComponent>();
-				x = tr->xPos;
-				y = tr->yPos;
+				x = tr->m_xPos;
+				y = tr->m_yPos;
 			}
 		}
 		// put the two return values on the stack

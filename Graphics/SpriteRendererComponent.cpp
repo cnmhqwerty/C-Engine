@@ -6,7 +6,7 @@ void Graphics::SpriteRenderComponent::Start()
 
 void Graphics::SpriteRenderComponent::Update()
 {
-
+	
 }
 
 /*

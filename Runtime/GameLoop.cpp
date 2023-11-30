@@ -79,7 +79,7 @@ void GameLoop::Render()
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
 	Runtime::EngineRuntime::GetGraphics()->StartRender();
 
-	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy(Runtime::EngineRuntime::GetHierarchy()->GetObjects());
+	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy();
 
 	Runtime::EngineRuntime::GetGraphics()->FinishRender();
 }

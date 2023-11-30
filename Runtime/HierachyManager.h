@@ -2,6 +2,7 @@
 #include "stdafx.h"
 #include "GameObject.h"
 #include <vector>
+#include <algorithm>
 #include <string>
 #include <set>
 //#include "../Graphics/SpriteRendererComponent.h"
@@ -26,30 +27,54 @@ namespace Runtime
 			return m_objects;
 		}
 
-		void RenderHierarchy(vector<GameObject*> objects)
+		void AddSpritesToList(vector<GameObject*>& spriteList, vector<GameObject*> objectList)
 		{
 			Graphics::SpriteRenderComponent* pSprite = nullptr;
-			for (GameObject* object : objects)
+			for (GameObject* object : objectList)
 			{
-				//go through all the children and call recursively call to get to all the objects
-				if (object->GetChildren().size() > 0)
+				pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+				if (pSprite != nullptr)
 				{
-					RenderHierarchy(object->GetChildren());
+					//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
+					spriteList.push_back(object);
 				}
-#if 1
-				//Find the render component and call draw sprite
-				if ((pSprite = object->GetComponent<Graphics::SpriteRenderComponent>()) != nullptr)
+
+			}
+		}
+		vector<GameObject*> AddSpritesToList()
+		{
+			vector<GameObject*> spriteList;
+			Graphics::SpriteRenderComponent* pSprite = nullptr;
+			for (GameObject* object : m_objects)
+			{
+				pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+				if (pSprite != nullptr)
 				{
-					// set the sprite position based on transform component
-					TransformComponent* t = object->GetComponent<Runtime::TransformComponent>();
-					if (t != nullptr)
-					{
-						pSprite->SetPosOnScreen(t->m_xPos, t->m_yPos, t->m_xScale, t->m_yScale);
-						pSprite->SetAngle(t->m_rotation);
-					}
-					pSprite->DrawSprite();
+					//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
+					spriteList.push_back(object);
 				}
-#endif
+
+				//do same for children
+				AddSpritesToList(spriteList, object->children);
+			}
+			std::sort(spriteList.begin(), spriteList.end());
+			return spriteList;
+		}
+
+		void RenderHierarchy()
+		{
+			vector<GameObject*> spritesList = AddSpritesToList();
+			for (GameObject* object : spritesList)
+			{
+				// set the sprite position based on transform component
+				TransformComponent* t = object->GetComponent<Runtime::TransformComponent>();
+				Graphics::SpriteRenderComponent* pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+				if (t != nullptr)
+				{
+					pSprite->SetPosOnScreen(t->xPos, t->yPos, t->xScale, t->yScale);
+					pSprite->SetAngle(t->rotation);
+				}
+				pSprite->DrawSprite();
 			}
 		}
 

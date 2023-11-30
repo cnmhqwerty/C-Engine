@@ -166,6 +166,31 @@ namespace Graphics
 			}
 		}
 
+		void AnimFromSheet(const std::vector<SDL_Rect>& animationFrames, int& currentFrame, int& frameCounter, int frameSpeed) 
+		{
+			frameCounter++;
+
+			if (frameCounter >= frameSpeed) 
+			{
+				currentFrame = (currentFrame + 1) % animationFrames.size();
+				frameCounter = 0;
+			}
+		}
+
+		void DrawAnimFromSheet(const char* Sheetname, const SDL_Rect& sourceRect, SDL_Rect* SpritePosAndSize) {
+			SDL_Texture* txt{};
+			if (sheetmanager->getSheet(Sheetname, true)) {
+				txt = sheetmanager->getSheet(Sheetname, true);
+			}
+			else {
+				sheetmanager->addspritesheet(Sheetname);
+				DrawAnimFromSheet(Sheetname, sourceRect, SpritePosAndSize);
+			}
+
+			SDL_RenderCopy(renderer, txt, &sourceRect, SpritePosAndSize);
+
+		}
+
 		void DrawSpriteFromSheet(const char* Sheetname, SDL_Rect* PosAndSize, SDL_Rect* SpritePosAndSize) {
 			SDL_Texture* txt{};
 			if (sheetmanager->getSheet(Sheetname, true)) {

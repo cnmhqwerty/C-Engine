@@ -197,7 +197,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     ImGui::EndPopup();
                 }
             }
-            ImGui::End();
         }
+        ImGui::End();
     }
 }

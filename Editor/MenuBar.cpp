@@ -23,6 +23,7 @@ void Editor::MenuBar::RenderMenuBar(){
     }
 }
 
+//each menu bar dropdown is its own function here:
 
 void Editor::MenuBar::FileDropdown() {
 
@@ -261,8 +262,11 @@ void Editor::MenuBar::ViewDropdown() {
         }
 
         //Layout
-        if (ImGui::MenuItem("Layout")) {
-            printf("LAYOUT!\n");
+        if (ImGui::BeginMenu("Layout"))
+        {
+            //printf("LAYOUT!\n");
+            layout.DisplayLayouts();
+            ImGui::EndMenu();
         }
 
         ImGui::EndMenu();
@@ -299,7 +303,7 @@ void Editor::MenuBar::HelpDropdown() {
 std::string Editor::MenuBar::SetShortcutText(int optionID) {
     
     std::string shortcutText = "";
-    std::string readShortcutsContent;
+    std::string readShortcutsContent = "";
     char savedShortcut[4];
     std::string CtrlString = "";
     std::string ShiftString = "";
@@ -307,9 +311,11 @@ std::string Editor::MenuBar::SetShortcutText(int optionID) {
     std::string CharString = "";
     std::ifstream readShortcuts("shortcuts.txt");
 
+    // Check file was found
+    if (!readShortcuts.is_open()) { return ""; }
+
     readShortcuts >> readShortcutsContent;
 
-    
     savedShortcut[0] = readShortcutsContent[(optionID * 14)]; //CTRL
     savedShortcut[1] = readShortcutsContent[(optionID * 14) + 1]; //SHIFT
     savedShortcut[2] = readShortcutsContent[(optionID * 14) + 2]; //ALT

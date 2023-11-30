@@ -6,5 +6,9 @@ namespace Editor
 	extern Hierarchy hierarchy;
 
 	void RunDemo();
+	void PushColors();
+	void PopColors();
+
+
 	// placeholder
 }

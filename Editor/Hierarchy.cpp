@@ -115,6 +115,7 @@ namespace Editor {
 			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
 				node_clicked = obj; //opens node
 				cout << node_clicked->name.c_str() << endl;
+				//update selection
 			}
 
 			if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
@@ -127,6 +128,8 @@ namespace Editor {
 				if (ImGui::Button("Add New Child"))
 					obj->SetChild(objectManager.CreateObject());
 					//obj->SetChild(new Runtime::GameObject(&objectManager));
+				if (ImGui::Button("Duplicate Object"))
+					objectManager.DuplicateObject(obj);
 
 				ImGui::EndPopup();
 			}
@@ -173,7 +176,11 @@ namespace Editor {
 
 				if (ImGui::Button("Add New Child")) {
 					obj->SetChild(objectManager.CreateObject());
+				}
 					//obj->SetChild(new Runtime::GameObject(&objectManager));
+
+				if (ImGui::Button("Duplicate Object")){
+					objectManager.DuplicateObject(obj);
 				}
 
 				ImGui::EndPopup();

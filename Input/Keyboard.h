@@ -27,7 +27,6 @@ namespace Input
 		uint8_t* keyStates;
 
 		static std::map<std::string, SDL_Keycode> keyMap;
-		static std::map<SDL_Keycode, std::string> reverseKeyMap;
 		static std::map<SDL_Keycode, uint32_t> keyIndices;
 		int32_t ConvertSDLCode(int32_t code)
 		{			
@@ -39,8 +38,6 @@ namespace Input
 			}
 			return codeVal;
 		}
-	
-	
 		Keyboard()
 		{
 			int numKeyTypes = ConvertSDLCode(SDL_KeyCode::SDLK_ENDCALL);
@@ -92,7 +89,6 @@ namespace Input
 			uint32_t index = 0;
 			for (auto v : keyMap)
 			{
-				reverseKeyMap[v.second] = v.first;
 				keyIndices[v.second] = index++;
  			}
 		}

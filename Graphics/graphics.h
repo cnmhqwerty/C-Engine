@@ -27,6 +27,8 @@ namespace Graphics
 			window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
 			renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 			sheetmanager = new SheetManager(renderer);
+			int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
+			IMG_Init(imgFlags);
 		}
 	public:
 		Graphics(int w, int h)
@@ -38,12 +40,12 @@ namespace Graphics
 			currentAnimation = "../Graphics/Chicken/tile0.png";
 		}
 
-		void AddSheet(/*const char* FileName,*/ bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
-			if (currentImage) {
-				sheetmanager->addspritesheet(currentImage);
+		void AddSheet(const char* FileName, bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
+			if (FileName) {
+				sheetmanager->addspritesheet(FileName);
 			}
 			else {
-				sheetmanager->addtexturesheet(currentImage);
+				sheetmanager->addtexturesheet(FileName);
 			}
 			if (currentAnimation) {
 				sheetmanager->addanimsheet(currentAnimation);
@@ -105,10 +107,10 @@ namespace Graphics
 			SDL_FreeSurface(surface);
 		}
 
-		void DrawSprite(/*const char* Filename,*/int X, int Y, int W, int H, double angle = 0.0) {// give the filepath and the start x,y position and the size on the screen
+		void DrawSprite(const char* Filename,int X, int Y, int W, int H, double angle = 0.0) {// give the filepath and the start x,y position and the size on the screen
 			SDL_Texture* txt;
-			if ((txt = sheetmanager->getSheet(currentImage, true)) == nullptr) 
-				sheetmanager->addspritesheet(currentImage);
+			if ((txt = sheetmanager->getSheet(Filename, true)) == nullptr)
+				sheetmanager->addspritesheet(Filename);
 			
 			//DrawSprite(X, Y, W, H, angle);
 			SDL_Rect rect{};
@@ -164,14 +166,39 @@ namespace Graphics
 			}
 		}
 
-		void DrawSpriteFromSheet(/*const char* Sheetname,*/ SDL_Rect* PosAndSize, SDL_Rect* SpritePosAndSize) {
+		void AnimFromSheet(const std::vector<SDL_Rect>& animationFrames, int& currentFrame, int& frameCounter, int frameSpeed) 
+		{
+			frameCounter++;
+
+			if (frameCounter >= frameSpeed) 
+			{
+				currentFrame = (currentFrame + 1) % animationFrames.size();
+				frameCounter = 0;
+			}
+		}
+
+		void DrawAnimFromSheet(const char* Sheetname, const SDL_Rect& sourceRect, SDL_Rect* SpritePosAndSize) {
 			SDL_Texture* txt{};
-			if (sheetmanager->getSheet(currentImage, true)) {
-				txt = sheetmanager->getSheet(currentImage, true);
+			if (sheetmanager->getSheet(Sheetname, true)) {
+				txt = sheetmanager->getSheet(Sheetname, true);
 			}
 			else {
-				sheetmanager->addspritesheet(currentImage);
-				DrawSpriteFromSheet(PosAndSize, SpritePosAndSize);
+				sheetmanager->addspritesheet(Sheetname);
+				DrawAnimFromSheet(Sheetname, sourceRect, SpritePosAndSize);
+			}
+
+			SDL_RenderCopy(renderer, txt, &sourceRect, SpritePosAndSize);
+
+		}
+
+		void DrawSpriteFromSheet(const char* Sheetname, SDL_Rect* PosAndSize, SDL_Rect* SpritePosAndSize) {
+			SDL_Texture* txt{};
+			if (sheetmanager->getSheet(Sheetname, true)) {
+				txt = sheetmanager->getSheet(Sheetname, true);
+			}
+			else {
+				sheetmanager->addspritesheet(Sheetname);
+				DrawSpriteFromSheet(Sheetname, PosAndSize, SpritePosAndSize);
 			}
 
 			SDL_RenderCopy(renderer, txt, PosAndSize, SpritePosAndSize);

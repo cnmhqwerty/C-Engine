@@ -8,11 +8,11 @@
 #include "audio.h"
 #include "editor.h"
 #include "graphics.h"
+#include "input.h"
 #include "physics.h"
 #include "runtime.h"
 #include "scripting.h"
 #include "ui.h"
-#include "input.h"
 #include "docking.h"
 #include "Commands.h"
 #include "EditVariables.h"
@@ -37,8 +37,8 @@ int main(int argc, char* argv[])
 
 	//Audio::AudioMain();
 	//UI::UIHello();
-	//Graphics::GraphicsHello();
-	Input::InputMain();
+	Graphics::GraphicsHello();
+	//Input::InputMain();
   
 	// Runtime call
 	//Runtime::RuntimeHello();
@@ -47,8 +47,12 @@ int main(int argc, char* argv[])
 
 #elif _ENGINE
 	// engine configuration
-
-
+	if (argc != 2)
+	{
+		cerr << "expecting hierarchy filename" << endl;
+		exit(-1);
+	}
+	const char* hierarchyFile = argv[1];
 #elif _EDITOR
 	// editor configuration
 	//editVar.SetupVariableInput();

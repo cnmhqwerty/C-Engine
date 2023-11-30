@@ -22,8 +22,7 @@ void Editor::EditShortcuts::DisplayEditShortcuts() {
     input = 0;
     storedInput = '0';
 
-    if (ImGui::CollapsingHeader("Keyboard Shortcuts:"))
-    {
+
         ImGui::BulletText("Customise the keyboard shortcuts by toggling Ctrl, Shift, Alt, and then choosing a key.");
 
         EditFile();
@@ -36,8 +35,6 @@ void Editor::EditShortcuts::DisplayEditShortcuts() {
 
         BottomOptions();
 
-
-    }
 
 }
 

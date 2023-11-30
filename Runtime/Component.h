@@ -14,6 +14,8 @@ namespace Runtime
 		GameObject* owner;
 		Component() :owner(nullptr), ownerID(0) {}
 		Component(uint32_t ownID) :owner(nullptr), ownerID(ownID) {}
+		bool isEnabled = true;
+		
 
 		virtual void Start() = 0;
 		virtual void Update() = 0;

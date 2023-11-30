@@ -93,7 +93,19 @@ std::wstring Editor::EditorUtil::getFilePath(const std::wstring& folderName)
    @return A wstring containing the names of all files in the folder, separated by newline characters.
 */
 std::wstring Editor::EditorUtil::ListFilesInFolder(const std::wstring& folderPath) {
+    std::wstring files;
+    std::vector<std::wstring> fileVector = ListFilesInFolderAsVector(folderPath);
+    for (auto f : fileVector)
+    {
+        files += f;
+        files += L"\n";
+    }
+    return files;
+}
 
+std::vector<std::wstring> Editor::EditorUtil::ListFilesInFolderAsVector(const std::wstring& folderPath) {
+
+    std::vector<std::wstring> returnVal;
     WIN32_FIND_DATA foundFileData;
     HANDLE hFind = FindFirstFile((folderPath + L"\\*").c_str(), &foundFileData);
 
@@ -104,8 +116,7 @@ std::wstring Editor::EditorUtil::ListFilesInFolder(const std::wstring& folderPat
         while (true) {
             //check if in a file not a directory
             if (!(foundFileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) {
-                files += foundFileData.cFileName;
-                files += L"\n";
+                returnVal.push_back(foundFileData.cFileName);
             }
 
             if (!FindNextFile(hFind, &foundFileData)) {
@@ -121,13 +132,24 @@ std::wstring Editor::EditorUtil::ListFilesInFolder(const std::wstring& folderPat
         std::wcout << files << std::endl;
     }
 
-    return files;
+    return returnVal;
 }
-
 ///////////////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
+std::string Editor::EditorUtil::wstringTochar(const wchar_t* passable)
+{
+    constexpr int bufferSize = 32;
+    char buffer[bufferSize];
+    errno_t ret;
+    size_t converted;
+    ret = wcstombs_s(&converted, buffer, bufferSize, passable, bufferSize);
+    if (ret == 32)
+        buffer[31] = '\0';
+
+    return buffer;
+}
 Editor::EditorUtil::~EditorUtil()
 {
 }

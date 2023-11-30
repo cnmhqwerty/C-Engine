@@ -74,14 +74,19 @@ void Runtime::GameObject::ChangeName(string name)
 
 void Runtime::GameObject::Start()
 {
+	
 	for (auto component : components)
 	{
 		component->Start();
 	}
 }
+//if box is checked 
+
+//create bool if the component is checked in the inspector
 
 void Runtime::GameObject::Update()
 {
+	
 	for (auto component : components)
 	{
 		component->Update();
@@ -128,6 +133,22 @@ GameObject* Runtime::GameObject::Find(string name)
 	return nullptr;
 }
 
+bool Runtime::GameObject::RemoveComponent(Component *comp){
+
+	auto it = components.begin();
+	while (it != components.end())
+	{
+		if ((*it) == comp)
+		{
+			delete* it;
+			it = components.erase(it);
+			return true;
+		}
+		it++;
+	}
+	return false;
+}
+
 bool Runtime::GameObject::RemoveChild(string name)
 {
 	auto it = children.begin();
@@ -145,3 +166,15 @@ bool Runtime::GameObject::RemoveChild(string name)
 	}
 	return false;
 }
+/*
+bool Runtime::GameObject::ExcludeComponent(Component* comp) {
+	
+	auto it = components.begin();
+	while (it != components.end()) {
+		
+		
+
+	}
+	
+}
+*/

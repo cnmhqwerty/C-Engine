@@ -17,21 +17,32 @@ void Graphics::SpriteRenderComponent::SetPosOnImage(int x, int y, int width, int
 	StartRect.h = height;
 }
 */
-void Graphics::SpriteRenderComponent::SetPosOnScreen(int x, int y, int width, int height) {
+void Graphics::SpriteRenderComponent::SetPosOnScreen(float x, float y, float xScale, float yScale) {
 	DestinationRect.x = x;
 	DestinationRect.y = y;
-	DestinationRect.w = width;
-	DestinationRect.h = height;
+	DestinationRect.w = w*xScale;
+	DestinationRect.h = h*yScale;
 }
 
 void Graphics::SpriteRenderComponent::SetAngle(double Angle) {
 	angle = Angle;
 }
 
+void Graphics::SpriteRenderComponent::PrepareTexture()
+{
+	pGraphics->sheetmanager->addspritesheet(TextureName.c_str());
+	txt = pGraphics->sheetmanager->getSheet(TextureName.c_str(), true);
+}
+
 void Graphics::SpriteRenderComponent::DrawSprite() {
 	
 	SDL_Point center = { DestinationRect.w / 2, DestinationRect.h / 2 }; // rotation center is the center of the sprite
 	SDL_RenderCopyEx(renderer, txt, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
+}
+
+SDL_Rect Graphics::SpriteRenderComponent::GetDestinationRect()
+{
+	return DestinationRect;
 }
 
 

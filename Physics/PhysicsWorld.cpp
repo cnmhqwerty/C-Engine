@@ -17,143 +17,146 @@
 
 namespace Physics
 {
-	//This needs to be in the physics manager start but able to reference from other objects 
-	b2Vec2 gravity(0.0f, 0.0f);
-	b2World myWorld(gravity);
-	//
+	////This needs to be in the physics manager start but able to reference from other objects 
+	//b2Vec2 gravity(0.0f, 0.0f);
+	//b2World myWorld(gravity);
+	////
 
-	class PhysicsManager {
-		void Start() {
-			//Create physics world
+	//class PhysicsManager {
+	//	void Start() {
+	//		//Create physics world
 
-		}
+	//	}
 
-		void Update() {
-			//Run collision checks here -->
+	//	void Update() {
+	//		//Run collision checks here -->
+	//		b2ContactListener myContactListenerInstance;
+	//		myWorld.SetContactListener(&myContactListenerInstance);		    
+	//	}
+	//};
 
-		}
-	};
+	//class Box2dComponent : public Runtime::Component
+	//{
+	//public:
+	//	//Member variables
+	//	b2BodyDef myBodyDef;
+	//	bool m_contacting;
+	//	b2Body* myBody;
 
-	//MyContactListener myContactListenerInstance;
+	//public:
+	//	Box2dComponent(float posX, float posY, bool dynamic, float width, float height)
+	//	{
+	//		m_contacting = false;
 
-	class Box2dComponent : public Runtime::Component
-	{
-	public:
-		//Member variables
-		b2BodyDef myBodyDef;
-		bool m_contacting;
-		b2Body* myBody;
+	//		myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
+	//		myBodyDef.position.Set(posX, posY);
+	//		myBodyDef.angle = 0;
 
-	public:
-		Box2dComponent(float posX, float posY, bool dynamic, float width, float height)
-		{
-			m_contacting = false;
+	//		myBody = myWorld.CreateBody(&myBodyDef);
 
-			myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
-			myBodyDef.position.Set(posX, posY);
-			myBodyDef.angle = 0;
+	//		//Shape types
+	//		//Box
+	//		b2PolygonShape shapeBox;
+	//		shapeBox.SetAsBox(height, width);
+	//		//Circle
+	//		b2CircleShape shapeCircle;
+	//		shapeCircle.m_p.Set(0, 0);
+	//		shapeCircle.m_radius = width;
 
-			myBody = myWorld.CreateBody(&myBodyDef);
+	//		//Fixture
+	//		b2FixtureDef boxFixtureDef;
+	//		if (height == 0) boxFixtureDef.shape = &shapeCircle;
+	//		else boxFixtureDef.shape = &shapeBox;
+	//		boxFixtureDef.density = 1;
+	//		myBody->CreateFixture(&boxFixtureDef);
 
-			//Shape types
-			//Box
-			b2PolygonShape shapeBox;
-			shapeBox.SetAsBox(height, width);
-			//Circle
-			b2CircleShape shapeCircle;
-			shapeCircle.m_p.Set(0, 0);
-			shapeCircle.m_radius = width;
+	//		myBody->GetUserData();			
+	//	}		
 
-			//Fixture
-			b2FixtureDef boxFixtureDef;
-			if (height == 0) boxFixtureDef.shape = &shapeCircle;
-			else boxFixtureDef.shape = &shapeBox;
-			boxFixtureDef.density = 1;
-			myBody->CreateFixture(&boxFixtureDef);
+	//	//Initialise blank voids
+	//	virtual void Start() override; 
+	//	virtual void Update() override; 
 
-			myBody->GetUserData();			
-		}		
+	//	//Contact functions
+	//	void startContact() { m_contacting = true; }
+	//	void endContact() { m_contacting = false; }
+	//};
 
-		//Initialise blank voids
-		virtual void Start() override; 
-		virtual void Update() override; 
+	//class MyContactListener :public b2ContactListener
+	//{
+	//	void BeginContact(b2Contact* contact)
+	//	{
+	//		void* bodyUserData = contact->GetFixtureA()->GetBody();
+	//		if(bodyUserData)
+	//		{
+	//			static_cast<Box2dComponent*>(bodyUserData)->startContact();
+	//		}
 
-		//Contact functions
-		void startContact() { m_contacting = true; }
-		void endContact() { m_contacting = false; }
-	};
+	//		bodyUserData = contact->GetFixtureB()->GetBody();
+	//		if (bodyUserData)
+	//		{
+	//			static_cast<Box2dComponent*>(bodyUserData)->startContact();
+	//		}
+	//	}
 
-	class MyContactListener :public b2ContactListener
-	{
-		void BeginContact(b2Contact* contact)
-		{
-			void* bodyUserData = contact->GetFixtureA()->GetBody();
-			if(bodyUserData)
-			{
-				static_cast<Box2dComponent*>(bodyUserData)->startContact();
-			}
+	//	void EndContact(b2Contact* contact) 
+	//	{		
+	//		void* bodyUserData = contact->GetFixtureA()->GetBody();
+	//		if (bodyUserData)
+	//			static_cast<Box2dComponent*>(bodyUserData)->endContact();
 
-			bodyUserData = contact->GetFixtureB()->GetBody();
-			if (bodyUserData)
-			{
-				static_cast<Box2dComponent*>(bodyUserData)->startContact();
-			}
-		}
+	//		bodyUserData = contact->GetFixtureB()->GetBody();
+	//		if (bodyUserData)
+	//			static_cast<Box2dComponent*>(bodyUserData)->endContact();
+	//	}
+	//};
 
-		void EndContact(b2Contact* contact) 
-		{		
-			void* bodyUserData = contact->GetFixtureA()->GetBody();
-			if (bodyUserData)
-				static_cast<Box2dComponent*>(bodyUserData)->endContact();
-
-			bodyUserData = contact->GetFixtureB()->GetBody();
-			if (bodyUserData)
-				static_cast<Box2dComponent*>(bodyUserData)->endContact();
-		}
-	};
-
-	class RigidbodyComponent : public Runtime::Component
-	{
-	public:
-		//Member variables
-		b2Body* box2dBody;
+	//class RigidbodyComponent : public Runtime::Component
+	//{
+	//public:
+	//	//Member variables
+	//	b2Body* box2dBody;
 
 
-	public:
-		RigidbodyComponent(float mass)
-		{
-			//Get Box2D
-			box2dBody = owner->GetComponent<Box2dComponent>()->myBody;
-			
-			//Apply mass
-			b2Fixture* fixture;
-			fixture->SetDensity(mass);
-			//b2Body*
-			box2dBody->ResetMassData();
-		}		
+	//public:
+	//	RigidbodyComponent(float mass)
+	//	{
+	//		//Get Box2D
+	//		box2dBody = owner->GetComponent<Box2dComponent>()->myBody;
+	//		
+	//		//Apply mass
+	//		b2Fixture* fixture;
+	//		fixture->SetDensity(mass);
+	//		//b2Body*
+	//		box2dBody->ResetMassData();
+	//	}		
 
-		virtual void Start() override {
+	//	virtual void Start() override {
 
-		}
-		
-		virtual void Update() override {
+	//	}
+	//	
+	//	virtual void Update() override {
 
-		}
+	//	}
 
-		//Physics functions
-		void AddForce(float force, float angle) {
-			box2dBody->ApplyForce(b2Vec2(force*cos(angle),force*sin(angle)), box2dBody->GetWorldCenter(), true);
-		}
+	//	//Physics functions
+	//	void AddForce(float force, float angle) {
+	//		box2dBody->ApplyForce(b2Vec2(force*cos(angle),force*sin(angle)), box2dBody->GetWorldCenter(), true);
+	//	}
 
-		void ApplyImpulse(float impulse, float angle) {
-			float force = box2dBody->GetMass() * impulse;
-			box2dBody->ApplyLinearImpulse( b2Vec2(force*cos(angle),force*sin(angle)), box2dBody->GetWorldCenter(), true);
-		}
+	//	void ApplyImpulse(float impulse, float angle) {
+	//		float force = box2dBody->GetMass() * impulse;
+	//		box2dBody->ApplyLinearImpulse( b2Vec2(force*cos(angle),force*sin(angle)), box2dBody->GetWorldCenter(), true);
+	//	}
 
-		void SetVelocity(float velocityX, float velocityY) {
-			b2Vec2 vel = box2dBody->GetLinearVelocity();
-			vel.x = velocityX;
-			vel.y = velocityY;
-		}
-	};
+	//	void SetVelocity(float velocityX, float velocityY) {
+	//		b2Vec2 vel = box2dBody->GetLinearVelocity();
+	//		vel.x = velocityX;
+	//		vel.y = velocityY;
+	//	}
+
+	//	void TransformObject(float transformX, float transformY) {
+ //       	box2dBody->SetTransform( b2Vec2(transformX,transformY), 0 );
+	//	}
+	//};
 }

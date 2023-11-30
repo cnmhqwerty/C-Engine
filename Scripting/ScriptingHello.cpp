@@ -17,8 +17,6 @@ using namespace std;
 
 // global lua state
 lua_State* luaState;
-// globals
-//Runtime::HierachyManager* scene;
 
 void InitLua()
 {
@@ -304,9 +302,8 @@ void Scripting::ScriptComponent::Update() {
 	ExecuteLuaCode(ss.str());
 }
 
-void Scripting::InitScripting(Runtime::HierachyManager * hm)
+void Scripting::InitScripting()
 {
-	//scene = hm;
 	InitLua();   // start the VM    
 	// bind the engine functions
 	BindFunction(SetObjectPosition, "set_object_position");

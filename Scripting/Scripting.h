@@ -42,7 +42,7 @@ namespace Scripting
 		std::string objectName;
 	};
 
-	void InitScripting(Runtime::HierachyManager*);
+	void InitScripting();
 
 }
 

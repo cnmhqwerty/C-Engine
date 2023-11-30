@@ -9,12 +9,19 @@ namespace UI
 	{
 	private:
 		SDL_Renderer* renderer;
+		SDL_Surface* surface;
+		SDL_Texture* texture;
+		SDL_Color Colour;
+		SDL_Rect ImagePos, ScreenPos;
+		string Text;
 		SDL_Point anchor;
 		TTF_Font* font;
+		int Size;
 	public:
-		void Start(SDL_Renderer* Renderer);
+		UIComponent(SDL_Renderer* Renderer, SDL_Color colour, SDL_Rect PosFromImage, SDL_Rect PosOnScreen, const char* fontname, int size, string text);
+		void Start();
 		void Update();
-		void SelectFont(const char* fontName, int size);
 		void SetAnchor(int xcoord, int ycoord);
+		void DrawText();
 	};
 }

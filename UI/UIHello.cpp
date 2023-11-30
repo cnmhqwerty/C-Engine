@@ -89,10 +89,10 @@ namespace UI
 
 		if (FontChoice == 1) 
 		{
-			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, max_width);
+			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, 800);
 		}
 		else {
-			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, max_width);
+			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, 800);
 		} 
 
 		// as TTF_RenderText_Solid could only be used on

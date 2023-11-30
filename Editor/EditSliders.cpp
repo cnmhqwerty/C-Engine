@@ -12,6 +12,7 @@ void EditSliders::SlideSlider()
 	}
 	else if (!store) 
 	{
+		redoStack->Empty();
 		undoStack->Add(new SliderCommand(&storedInput, &input, min));
 		storedInput = input;
 		store = true;

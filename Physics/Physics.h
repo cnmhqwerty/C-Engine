@@ -212,7 +212,7 @@ namespace Physics
 
 		//Rotation and constraints go here -->
 		void ToggleRotation(bool rotate) {
-			myBody->SetFixedRotation(rotate);
+			rigidBody->SetFixedRotation(rotate);
 		}
 
 

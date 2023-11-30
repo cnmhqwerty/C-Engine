@@ -7,6 +7,7 @@
 #include "imgui_impl_opengl3.h"
 #include <EditorUtil.h>
 #include <EditVariables.h>
+#include <UIComponent.h>
 //#include <PhysicsWorld.cpp>
 //#include <Physics.h>
 
@@ -29,6 +30,11 @@ void Inspector::RunInspector(EditorUtil& values)
                     ImGui::SeparatorText("Transform Position");
                     ImGui::InputFloat("X:", &transformComp->m_xPos);
                     ImGui::InputFloat("Y:", &transformComp->m_yPos);
+                }
+                if (dynamic_cast<UI::UITextComponent*>(comp)) {
+                    // Is UI Text component
+                    UI::UITextComponent* TextComp = dynamic_cast<UI::UITextComponent*>(comp);
+                    ImGui::SeparatorText("UI Text Component");
                 }
                 if (dynamic_cast<Graphics::SpriteRenderComponent*>(comp)) {
                     // Is Sprite Render component
@@ -188,14 +194,18 @@ void Inspector::RunInspector(EditorUtil& values)
                 }
                 if (ImGui::Button("Add Physics Rigidbody") /* && (object->GetComponent<Physics::Box2dComponent>() == nullptr)*/) //if there isn't already a sprite renderer component
                 {
-                    //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true,1.0,1.0));
-                    cout << "should add Rigidbody" << endl;
-                    if (ImGui::Button("Add Music Component") && (object->GetComponent<Audio::MusicComponent>() == nullptr)) //if there isn't already a sprite renderer component
-                    {
-                        //object->AddComponent(new Audio::MusicComponent());
-                    }
-                    ImGui::EndPopup();
+                    //object->AddComponent(new Physics::Rigidbody Component(1.0, 1.0,true,1.0,1.0));
                 }
+                if (ImGui::Button("Add Music Component") && (object->GetComponent<Audio::MusicComponent>() == nullptr)) //if there isn't already a sprite renderer component
+                {
+                    cout << "should add Music" << endl;
+                    //object->AddComponent(new Audio::MusicComponent());
+                }
+                if (ImGui::Button("Add UI Text Component") && (object->GetComponent<Audio::MusicComponent>() == nullptr)) //if there isn't already a sprite renderer component
+                {
+                    object->AddComponent(new UI::UITextComponent());
+                }
+                ImGui::EndPopup();
             }
         }
         ImGui::End();

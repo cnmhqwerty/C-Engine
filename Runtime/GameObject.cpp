@@ -6,23 +6,45 @@
 using namespace Runtime;
 //std::set<string> Runtime::GameObject::usedNames;
 
-Runtime::GameObject::GameObject(HierachyManager* owner)
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, string tag) : owner(owner), m_id(id), tag(tag)
+{
+	ChangeName(name);
+	Init(m_id);
+}
+
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, string tag, uint32_t parentID) : owner(owner), m_id(id), tag(tag)
+{
+	ChangeName(name);
+	Init(m_id);
+	// Search the hierarchy for the parent (by ID)
+	if (parentID != 0) { parent = owner->FindObjectByID(owner->GetObjects(), parentID); }
+}
+
+Runtime::GameObject::GameObject(HierachyManager* owner, uint32_t id) : m_id(id)
 {
 	this->owner = owner;
 	ChangeName("Object");
-	parent = nullptr;
+	Init(m_id);
 }
 
-Runtime::GameObject::GameObject(string name, HierachyManager* owner)
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id) : m_id(id)
 {
 	this->owner = owner;
 	ChangeName(name);
-	parent = nullptr;
+	Init(m_id);
 }
 Runtime::GameObject::~GameObject()
 {
 	set<string>::iterator previousName = owner->usedNames.find(this->name);
 	owner->usedNames.erase(previousName);
+}
+
+void Runtime::GameObject::Init(uint32_t objectID)
+{
+	parent = nullptr;
+	// Create Transform component (Add to component list)
+
+	components.push_back(new TransformComponent(objectID, 0.0f, 0.0f,1.0f, 1.0f,0.0f));
 }
 
 void Runtime::GameObject::ChangeName(string name)
@@ -52,18 +74,28 @@ void Runtime::GameObject::ChangeName(string name)
 
 void Runtime::GameObject::Start()
 {
+	
 	for (auto component : components)
 	{
 		component->Start();
 	}
 }
+//if box is checked 
+
+//create bool if the component is checked in the inspector
 
 void Runtime::GameObject::Update()
 {
+	
 	for (auto component : components)
 	{
 		component->Update();
 	}
+}
+
+std::vector<Component*> Runtime::GameObject::GetComponents()
+{
+	return components;
 }
 
 void Runtime::GameObject::SetParent(GameObject* parent)
@@ -76,3 +108,73 @@ GameObject* Runtime::GameObject::GetParent()
 {
 	return parent;
 }
+
+void Runtime::GameObject::SetChild(GameObject* child)
+{
+	this->children.push_back(child); //adds a new child
+	this->children.back()->parent = this; //sets that child's parent to this object
+}
+
+std::vector<GameObject*> Runtime::GameObject::GetChildren()
+{
+	return children;
+}
+
+GameObject* Runtime::GameObject::Find(string name)
+{
+	for (auto child : children)
+	{
+		if (child->name == name)
+			return child;
+		GameObject* found = child->Find(name);
+		if (found != nullptr)
+			return found;
+	}
+	return nullptr;
+}
+
+bool Runtime::GameObject::RemoveComponent(Component *comp){
+
+	auto it = components.begin();
+	while (it != components.end())
+	{
+		if ((*it) == comp)
+		{
+			delete* it;
+			it = components.erase(it);
+			return true;
+		}
+		it++;
+	}
+	return false;
+}
+
+bool Runtime::GameObject::RemoveChild(string name)
+{
+	auto it = children.begin();
+	while (it != children.end())
+	{
+		if ((*it)->name == name)
+		{
+			delete* it;
+			it = children.erase(it);
+			return true;
+		}
+		if ((*it)->RemoveChild(name))
+			return true;
+		it++;
+	}
+	return false;
+}
+/*
+bool Runtime::GameObject::ExcludeComponent(Component* comp) {
+	
+	auto it = components.begin();
+	while (it != components.end()) {
+		
+		
+
+	}
+	
+}
+*/

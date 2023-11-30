@@ -2,14 +2,24 @@
 #include "MenuBar.h"
 #include "ShortcutHandler.h"
 #include "Preferences.h"
-#include "EditVariables.h"
+#include "EditColors.h"
 #include "Editor.h"
+#include "EditPhysics.h"
+#include "Commands.h"
 #include "Audio.h"
 #include "AssetWindow.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 #include <stdio.h>
+#include <string>
+//---
+#include "Commands.h"
+#include "Stack.h"
+#include "EditVariables.h"
+#include "EditCheckboxes.h"
+#include "StackTest.h"
+//---
 #define GL_SILENCE_DEPRECATION
 #if defined(IMGUI_IMPL_OPENGL_ES2)
 #include <GLES2/gl2.h>
@@ -18,12 +28,20 @@
 #include "Hierarchy.h"
 
 using namespace Editor;
-#include "AudioValues.h"
+
+#include "EditorUtil.h"
+#include "PhysicsValues.h"
+#include "Inspector.h"
+
 //extern Editor::EditVariables editVar;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
 Editor::Hierarchy Editor::hierarchy;
+Inspector inspector;
+static EditColors editColorsInitial;
+
+Editor::stackTestWindow stackWind;
 
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
 // To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
@@ -45,6 +63,7 @@ static void glfw_error_callback(int error, const char* description)
 // Main code
 void Editor::RunDemo()
 {
+
     glfwSetErrorCallback(glfw_error_callback);
     if (!glfwInit())
         return;
@@ -124,12 +143,29 @@ void Editor::RunDemo()
     //IM_ASSERT(font != nullptr);
 
     // Our state
+    int count = 0;
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
+    Stack* undoStack = new Stack();
+    Stack* redoStack = new Stack();
 
-    AudioValues audioValues;
-    EditVariables* audioPriorityBox = new EditVariables("Priority");
+    stackWind = stackTestWindow(undoStack,redoStack);
+
+    
+    EditorUtil audioValues;
+    //EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
+
+    EditCheckboxes testCheck = *new EditCheckboxes("test", undoStack, redoStack);
+    StackTest testWind = *new StackTest(testCheck);
+
+    shortcutHandler = *new ShortcutHandler(undoStack,redoStack);
+    menuBar = *new MenuBar(undoStack,redoStack);
+
+    PhysicsValues physicsValues;
+    EditVariables* physicsPriorityBox = new EditVariables(count,"Width", undoStack, redoStack);
+    EditVariables* physicsPriorityBox2 = new EditVariables(count,"Height", undoStack, redoStack);
+
     // Main loop
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
@@ -155,10 +191,13 @@ void Editor::RunDemo()
         menuBar.RenderMenuBar();
         shortcutHandler.ManageShortcuts();
         preferences.DisplayPreferences();
+        editColorsInitial.SyncColors(0);
+        editColorsInitial.SyncColors(1);
+        editColorsInitial.SyncColors(2);
 
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)
-            ImGui::ShowDemoWindow(&show_demo_window);
+            //ImGui::ShowDemoWindow(&show_demo_window);
 
         // 2. Show a simple window that we create ourselves. We use a Begin/End pair to create a named window.
         {
@@ -194,13 +233,16 @@ void Editor::RunDemo()
         }
 
         //editVar.InputVar();
-
+        testWind.Run();
+        stackWind.OpenWindow();
         //Editor::InputVar();
 
         //Audio
         hierarchy.runHierarchy();
-        Audio::Audio(audioValues, *audioPriorityBox);
-        assetwindow:assetwindow();
+        inspector.RunInspector(audioValues);
+        Audio::Audio(audioValues);
+        EditPhysics::EditPhysics(physicsValues, *physicsPriorityBox, *physicsPriorityBox2);
+        assetwindow::assetwindow(audioValues);
         
         // Rendering
         ImGui::Render();
@@ -235,6 +277,8 @@ void Editor::RunDemo()
 
     glfwDestroyWindow(window);
     glfwTerminate();
+
+
 
     return;
 }

@@ -2,11 +2,21 @@
 #include <iostream>
 #include "imgui.h"
 #include "Preferences.h"
+
+//---
+#include "Stack.h"
+#include "Commands.h"
+//---
+
 namespace Editor {
 
 	class ShortcutHandler {
+		Stack* undoStack;
+		Stack* redoStack;
+
 	public:
-		ShortcutHandler();
+		ShortcutHandler() : undoStack(nullptr), redoStack(nullptr) {};
+		ShortcutHandler(Stack* undo, Stack* redo);
 		bool CheckShortcut(int optionID);
 		void ManageShortcuts();
 

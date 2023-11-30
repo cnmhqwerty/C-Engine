@@ -1,7 +1,48 @@
 #pragma once
+#include <fstream>
+#include <sstream>
+#include "../Runtime/Component.h"
+#include "../Runtime/HierachyManager.h"
+#include "../Input/Input.h"
+#include <map>
 // main header file for the rutime library which exposes the API for the runtime system
 namespace Scripting
 {
 	void ScriptingHello(); // placeholder
+
+	class ScriptComponent : public Runtime::Component
+	{
+	public:
+		ScriptComponent(const std::string& fileName) : Component(), scriptText(scriptText)
+		{
+			std::ifstream in_file(fileName);
+			if (in_file.is_open())
+			{
+				// load the whole file into a string
+				std::stringstream buffer;
+				buffer << in_file.rdbuf();
+				scriptText = buffer.str();
+			}
+			else
+			{
+				scriptText = "{}"; // empty table
+			}
+		}
+		void SetVariableInScript(const std::string& varName, const std::string& value);
+		void SetVariableInScript(const std::string& varName, double value);
+		void SetVariableInScript(const std::string& varName, bool value);
+
+		std::map<std::string, std::string> GetVariables();
+
+		virtual void Start() override;
+		virtual void Update() override;
+
+	private:
+		std::string scriptText;
+		std::string objectName;
+	};
+
+	void InitScripting();
+
 }
 

@@ -1,17 +1,21 @@
 #pragma once
 #include "EditVariables.h"
+
 #include <iostream>
 
 using namespace std;
 
 namespace Editor
 {
-	class AudioValues;
-	class EditVariables;
+	class EditorUtil;
 	class Audio
 	{
+	private:
+		void SetSelectedItem(EditorUtil& values, const std::wstring& selectedItem);
+		
+
 	public:
-		Audio(AudioValues& values, EditVariables& inputBox);
+		Audio(EditorUtil& values);
 		virtual ~Audio();
 	};
 }

@@ -1,4 +1,5 @@
 #include "AssetWindow.h"
+#include "EditorUtil.h"
 #include "Editor.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
@@ -7,89 +8,106 @@
 #include <vector>
 #include <windows.h>
 #include <Commdlg.h> 
+#include <codecvt>
+
 
 using namespace Editor;
 
-std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audios"), asset_folders("Scripts") };
-char newFolderNameBuffer[256] = "";
+//folders declaration & init
+std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audio"), asset_folders("Scripts") };
 
+//variable declaration
+char newFolderNameBuffer[256] = "";//emmpty string char array
+OPENFILENAME ofn;//OPENFILENAME object
+wchar_t szFile[100] ;//array of wide characters
 
-OPENFILENAME ofn;
+//function declarations
 
-WCHAR szFile[100] ;
-
-
-
-
-assetwindow::assetwindow()
+assetwindow::assetwindow(EditorUtil& values)
 {
-    unsigned int fSize = folders.size();
-
+    unsigned int fSize = folders.size();//number of folders
+    
     if (ImGui::Begin("Asset Window"))
     {
         ImGui::Separator();
 
-        // Tree node to display folder information
-        for (unsigned int i = 0; i < fSize; i++)
-        {
-            if (ImGui::TreeNode((folders[i].name + "##" + std::to_string(i)).c_str()))
-            {
-                ImGui::Text("Folder Name: %s", folders[i].name.c_str());
-                ImGui::TreePop();
-            }
-        }
-        if (ImGui::Button("Search"))
-        {
-            std::cout << "Button clicked!" << std::endl;
-        }
-
         if (ImGui::BeginPopupContextWindow()) // Right click options 
         {
-            if (ImGui::MenuItem("Add Folder"))
-            {
-                ImGui::OpenPopup("Add Folder Popup");
-            }
-
             if (ImGui::MenuItem("Import..."))
             {
-                std::cout << "Import" << std::endl;
-                ZeroMemory( &ofn , sizeof( ofn));
-                ofn.lStructSize = sizeof ( ofn );
-                ofn.hwndOwner = NULL  ;
-                ofn.lpstrFile = szFile ;
-                ofn.lpstrFile[0] = '\0';
-                ofn.nMaxFile = sizeof( szFile );
-                ofn.lpstrFilter = __TEXT("All\0*.*\0Text\0*.TXT\0");
-                ofn.nFilterIndex =1;
-                ofn.lpstrFileTitle = NULL ;
-                ofn.nMaxFileTitle = 0 ;
-                ofn.lpstrInitialDir=NULL ;
-                ofn.Flags = OFN_PATHMUSTEXIST|OFN_FILEMUSTEXIST ;
+               //Configure the OPENFILENAME structure for displaying an Open File dialog
+                ZeroMemory(&ofn, sizeof(ofn));//clear garbage data
+                ofn.lStructSize = sizeof(ofn);//set size
+                ofn.hwndOwner = NULL;//no window is the corner of the dialog
+                ofn.lpstrFile = szFile;//buffer to save file path
+                ofn.lpstrFile[0] = '\0';//set the init buffer to empty
+                ofn.nMaxFile = sizeof(szFile);//max size file path buffer
+                ofn.lpstrFilter = __TEXT("All\0");//filter set to all types of files
+                ofn.nFilterIndex = 1;//1 for all types
+                ofn.lpstrFileTitle = NULL;//file tytle not used
+                ofn.nMaxFileTitle = 0;//max buffer for file title
+                ofn.lpstrInitialDir = NULL;//current directory for dialog
+                ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;//ensure the path and the file exist
 
+                //Save File dialog
                 if (GetSaveFileNameW(&ofn))
                 {
-                    std::wstring selectedFilePath(szFile);
 
-                    std::wstring destinationFolder = L"D:\\GameEngine\\GamesEngines2324\\Assets\\";
+                    std::wstring selectedFilePath(szFile);//get the file path of the selected file
+                    std::wstring fileExtension = values.getFileExtension(selectedFilePath);
+                    std::wstring importDestinationFolder = values.destinationFolder;
 
-                    std::wstring destinationPath = destinationFolder + selectedFilePath.substr(selectedFilePath.find_last_of(L"\\") + 1);
+                    //supported file type check
+                    bool isSupported = false;
+                    
+                    //check the type and redirect to correct folder
+                    if (fileExtension == L"png") {
+                        importDestinationFolder += L"Images\\";
+                        isSupported = true;
+                    }
+                    else if (fileExtension == L"wav") {
+                        importDestinationFolder += L"Audio\\";
+                        isSupported = true;
+                    }
+                    else if (fileExtension == L"lua") {
+                        importDestinationFolder += L"Scripts\\";
+                        isSupported = true;
+                    }
 
-                    if (CopyFile(selectedFilePath.c_str(), destinationPath.c_str(), FALSE))
+                    //copy selected to destinationFolder
+                    if (isSupported)
                     {
-                        wprintf(L"File saved to: %s\n", destinationPath.c_str());
+                        std::wstring destinationPath = importDestinationFolder + selectedFilePath.substr(selectedFilePath.find_last_of(L"\\") + 1);
+
+                        if (CopyFile(selectedFilePath.c_str(), destinationPath.c_str(), FALSE))
+                        {
+                            wprintf(L"File saved to: %s\n", destinationPath.c_str());
+                        }
+                        else
+                        {
+                            DWORD error = GetLastError();//last failed operation error code
+
+                            LPVOID errorMessage;//error code receiving pointer
+
+                            //format error based on code
+                            FormatMessage(
+                                FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
+                                NULL,
+                                error,
+                                0,
+                                (LPWSTR)&errorMessage,
+                                0,
+                                NULL);
+
+                            wprintf(L"File copy failed with error %d: %s\n", error, static_cast<LPWSTR>(errorMessage));
+
+                            // Release the allocated memory for the error message
+                            LocalFree(errorMessage);
+                        }
                     }
                     else
                     {
-                        DWORD error = GetLastError();
-                        LPVOID errorMessage;
-                        FormatMessage(
-                            FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
-                            NULL,
-                            error,
-                            0,
-                            (LPWSTR)&errorMessage,
-                            0,
-                            NULL);
+                        wprintf(L"Unsupported file type.\n");
                     }
                 }
                 else
@@ -106,26 +124,108 @@ assetwindow::assetwindow()
                     }
                 }
 
+                
             }
 
             ImGui::EndPopup();
         }
+    }
 
+
+    // Tree node to display folder information
+    for (unsigned int i = 0; i < fSize; i++)
+    {
+        if (ImGui::TreeNode((folders[i].name + "##" + std::to_string(i)).c_str()))
+        {
+            std::wstring folderIndex = L"\\"+ std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes(folders[i].name);
+            std::wstring displayDestinationFolder = values.destinationFolder;
+            displayDestinationFolder += folderIndex;
+            std::wstring fileList = values.ListFilesInFolder(displayDestinationFolder);
+            ImGui::Text("%ls", fileList.c_str());
+            // Right-click on a folder to show options
+            if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+                ImGui::OpenPopup("FolderContextMenu");
+
+            // Context menu for folders
+            if (ImGui::BeginPopup("FolderContextMenu"))
+            {
+                // Add sub-folder option
+                if (ImGui::MenuItem("Add Sub-Folder"))
+                {
+                        
+                        
+                    std::string newSubFolderName = "New Sub-Folder"; // Replace with user input
+                    folders[i].subFolders.push_back(asset_folders(newSubFolderName));
+                }
+
+                ImGui::EndPopup();
+            }
+
+            // Recursively display sub-folders
+            DisplaySubFolders(folders[i]);
+
+            ImGui::TreePop();
+        }
+    }
+
+
+    static char searchBuffer[256] = "";
+    ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
+
+    // Interactable box
+    if (ImGui::Button("Search"))
+    {
+        std::cout << "Button clicked! Searching for: " << searchBuffer << std::endl;
     }
 
     ImGui::End();
 }
 
-wchar_t *convertCharArrayToLPCWSTR(const char* charArray)
+
+
+void assetwindow::DisplaySubFolders(asset_folders& folder)
 {
-    wchar_t* wString=new wchar_t[4096];
-    MultiByteToWideChar(CP_ACP, 0, charArray, -1, wString, 4096);
-    return wString;
+    for (unsigned int i = 0; i < folder.subFolders.size(); i++)
+    {
+        if (ImGui::TreeNode((folder.subFolders[i].name + "##" + std::to_string(i)).c_str()))
+        {
+            ImGui::Text("Folder Name: %s", folder.subFolders[i].name.c_str());
+
+
+            // Right-click on a sub-folder to show options
+            if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+                ImGui::OpenPopup("SubFolderContextMenu");
+
+            
+            if (ImGui::BeginPopup("SubFolderContextMenu"))
+            {
+                // Add sub-folder option
+                if (ImGui::MenuItem("Add Sub-Folder"))
+                {
+                    
+                    
+                    std::string newSubFolderName = "New Sub-Folder"; // Replace with user input
+                    folder.subFolders[i].subFolders.push_back(asset_folders(newSubFolderName));
+                }
+
+                ImGui::EndPopup();
+            }
+
+            
+            DisplaySubFolders(folder.subFolders[i]);
+
+            ImGui::TreePop();
+        }
+    }
 }
+
+///////////////////////////////////////////////////////////////////////////////////////
+
 assetwindow::~assetwindow()
 {
 
 }
+
 
 
 
@@ -137,3 +237,4 @@ assetwindow::~assetwindow()
 // Have pre-made folders when running the code (E.G. Image folders, audio folders...)
 // PNG, WAV, LUA (IMAGES, AUDIOS, SCRIPTS)...
 // 3 - Being able to drag and move files & folders around in the asset window.
+

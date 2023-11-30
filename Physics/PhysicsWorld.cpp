@@ -158,5 +158,9 @@ namespace Physics
 		void TransformObject(float transformX, float transformY) {
         	box2dBody->SetTransform( b2Vec2(transformX,transformY), 0 );
 		}
+
+
+		//Rotation and constraints here -->
+		
 	};
 }

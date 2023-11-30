@@ -7,6 +7,8 @@
 #include "imgui_impl_opengl3.h"
 #include <EditorUtil.h>
 #include <EditVariables.h>
+//#include <PhysicsWorld.cpp>
+//#include <Physics.h>
 
 using namespace Editor;
 Runtime::GameObject* object;
@@ -68,8 +70,6 @@ void Inspector::RunInspector(EditorUtil& values) {
                                 // Set the selected item in the search buffer
                                 strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
 
-                                // Import the selected audio file
-
                                 ImGui::CloseCurrentPopup();
                             }
                         }
@@ -78,10 +78,37 @@ void Inspector::RunInspector(EditorUtil& values) {
                         ImGui::EndPopup();
                     }       //end of texture search dropdown
                 }
+                //if (dynamic_cast<Physics::Box2dComponent*>(comp)) {
+                    // Is Transform component
+                    //Physics::Box2dComponent* box2dComp = dynamic_cast<Physics::Box2dComponent*>(comp);
+                    //ImGui::SeparatorText("Physics Box2D");
+                    //ImGui::Checkbox("Box 2D", box2dComp->);
+                    //inputBox.InputVar();
+                    //inputBox2.InputVar();
+                    //ImGui::Checkbox("World Gravity", &values.WorldGravity);
+                //}
             }
             if (ImGui::Button("Add Component"))
             {
                 ImGui::OpenPopup("Add New Component");
+            }
+            if (ImGui::BeginPopupContextItem("Add New Component"))
+            {
+                    if (ImGui::Button("Add Sprite Renderer") && (object->GetComponent<Graphics::SpriteRenderComponent>() == nullptr)) //if there isn't already a sprite renderer component
+                    {
+                        object->AddComponent(new Graphics::SpriteRenderComponent(1.0, 1.0));
+                    }
+                    if (ImGui::Button("Add Physics Box2D") /* && (object->GetComponent<Physics::Box2dComponent>() == nullptr)*/) //if there isn't already a sprite renderer component
+                    {
+                        //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true,1.0,1.0));
+                        cout << "should add box2d" << endl;
+                    }
+                    if (ImGui::Button("Add Physics Rigidbody") /* && (object->GetComponent<Physics::Box2dComponent>() == nullptr)*/) //if there isn't already a sprite renderer component
+                    {
+                        //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true,1.0,1.0));
+                        cout << "should add Rigidbody" << endl;
+                    }
+                ImGui::EndPopup();
             }
         }
         ImGui::End();

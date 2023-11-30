@@ -75,14 +75,7 @@ namespace Physics
 		b2Body* box2dBody;
 		bool updateComponent = false;
 
-		//Generic vars
-		float g_posX = 0;
-		float g_posY = 0;
-		bool g_dynamic = true;
-		float g_width = 0;
-		float g_height = 0;
-
-		//Inspector variables (CHLOE HERE)
+		//Inspector variables
 		float posX = 0;
 		float posY = 0;
 		bool dynamic = true;
@@ -94,34 +87,11 @@ namespace Physics
 
 		//Initialise blank voids
 		virtual void Start() override {
-			//Initialise generic shape
+			//Initialise physics shape
 			CreateShape(posX,posY,dynamic,width,height);
 		}
-		virtual void Update() override {
-			//Check if variables updated
-			if ((g_posX != posX) || (g_posY != posY) || (g_dynamic != dynamic) || (g_width != width) || (g_height != height)) {
-				//Vars changed 
-				updateComponent = true;
-				//Update gen vars
-				g_posX = posX;
-				g_posY = posY;
-				g_dynamic = dynamic;
-				g_width = width;
-				g_height = height;
-			}
-
-			//Update box 2d
-			if (updateComponent) {
-				updateComponent = false;
-
-				//Deconstruct box2d component -->
-				DeconstructShape();
-
-				//Create new shape
-				CreateShape(posX,posY,dynamic,width,height);
-				
-			}
-		}
+		
+		virtual void Update() override;
 
 		//Shape functions
 		void CreateShape(float x, float y, bool dyn, float w, float h) {
@@ -150,10 +120,6 @@ namespace Physics
 			box2dBody->CreateFixture(&boxFixtureDef);
 
 			box2dBody->GetUserData();
-		}
-
-		void DeconstructShape() {
-
 		}
 
 		//Contact functions

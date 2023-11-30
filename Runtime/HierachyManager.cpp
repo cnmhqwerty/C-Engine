@@ -194,6 +194,41 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		*/
 }
 
+void AddSpritesToList(vector<Runtime::GameObject*>& spriteList, vector<Runtime::GameObject*> objectList)
+{
+	Graphics::SpriteRenderComponent* pSprite = nullptr;
+	for (Runtime::GameObject* object : objectList)
+	{
+		pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+		if (pSprite != nullptr)
+		{
+			//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
+			spriteList.push_back(object);
+		}
+	}
+}
+vector<Runtime::GameObject*> Runtime::HierachyManager::AddSpritesToList()
+{
+
+	vector<Runtime::GameObject*> spriteList;
+	Graphics::SpriteRenderComponent* pSprite = nullptr;
+	for (Runtime::GameObject* object : m_objects)
+	{
+		pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+		if (pSprite != nullptr)
+		{
+			//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
+			spriteList.push_back(object);
+		}
+
+		//do same for children
+		AddSpritesToList(spriteList, object->children);
+	}
+	std::sort(spriteList.begin(), spriteList.end());
+	return spriteList;
+}
+
+
 void Runtime::HierachyManager::RenderHierarchy()
 {
 	vector<GameObject*> spritesList = AddSpritesToList();

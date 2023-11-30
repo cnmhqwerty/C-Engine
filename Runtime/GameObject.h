@@ -100,6 +100,7 @@ namespace Runtime
 			return nullptr;
 		}
 
+		bool RemoveComponent(Component *comp);
 		std::vector<Component*> GetComponents();
 
 		void SetParent(GameObject* parent);

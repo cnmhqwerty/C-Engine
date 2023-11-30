@@ -74,8 +74,7 @@ namespace UI
 		else {
 			Colour = { 0, 0, 255 };
 		}
-		/*
-			TTF_STYLE_NORMAL
+		/*           
 			No application of a certain style
 
 			TTF_STYLE_BOLD

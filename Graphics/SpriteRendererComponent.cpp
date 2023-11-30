@@ -34,4 +34,9 @@ void Graphics::SpriteRenderComponent::DrawSprite() {
 	SDL_RenderCopyEx(renderer, txt, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
 }
 
+SDL_Rect Graphics::SpriteRenderComponent::GetDestinationRect()
+{
+	return DestinationRect;
+}
+
 

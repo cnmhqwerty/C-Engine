@@ -138,6 +138,18 @@ std::vector<std::wstring> Editor::EditorUtil::ListFilesInFolderAsVector(const st
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
+std::string Editor::EditorUtil::wstringTochar(const wchar_t* passable)
+{
+    constexpr int bufferSize = 32;
+    char buffer[bufferSize];
+    errno_t ret;
+    size_t converted;
+    ret = wcstombs_s(&converted, buffer, bufferSize, passable, bufferSize);
+    if (ret == 32)
+        buffer[31] = '\0';
+
+    return buffer;
+}
 Editor::EditorUtil::~EditorUtil()
 {
 }

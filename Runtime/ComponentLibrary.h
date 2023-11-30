@@ -4,7 +4,7 @@
 #include "../Graphics/SpriteRendererComponent.h"
 #include "../Audio/EffectComponent.h"
 #include "../Audio/MusicComponent.h"
-
+#include "../Physics/Physics.h"
 namespace Runtime {
 	class TransformComponent : public Component
 	{

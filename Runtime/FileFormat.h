@@ -58,6 +58,19 @@ namespace Runtime {
 			file << "Height\t> " << spriteRenderCom->h << std::endl;
 			file << "Texture Name\t> " << spriteRenderCom->TextureName << std::endl;
 		}
+
+		static void SerializeColliderComponent(std::ofstream& file, Component* component) {
+			Physics::Box2dComponent* box2dcomponent = (Physics::Box2dComponent*)component;
+			file << "\n#5: Collider Component" << std::endl;
+			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
+			file << "PosX\t" << box2dcomponent->posX << std::endl;
+			file << "PosY\t" << box2dcomponent->posY << std::endl;
+			file << "Dynamic\t" << box2dcomponent->dynamic << std::endl;
+			file << "Width\t" << box2dcomponent->width<<std::endl;
+			file << "Height\t" << box2dcomponent->height << std::endl;
+	
+
+		}
 	#pragma endregion
 #pragma endregion
 
@@ -159,6 +172,19 @@ namespace Runtime {
 			spriteRendererComponent->SetGraphics(EngineRuntime::GetGraphics());
 			spriteRendererComponent->SetRenderer(EngineRuntime::GetGraphics()->GetRenderer());
 			spriteRendererComponent->SetTexture();
+		}
+		static void ReadColliderComponent(HierachyManager& objectManager) {
+			// Create a sprite renderer component
+			int ownerID = Tokenizer::NextTokenInt();
+			GameObject* ownerObj = objectManager.FindObjectByID(objectManager.GetObjects(), ownerID);
+			Physics::Box2dComponent* box2dcomponent = dynamic_cast<Physics::Box2dComponent*>(ownerObj->GetComponent<Graphics::SpriteRenderComponent>());
+			// Change transform component values on owner object
+			if (box2dcomponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
+			box2dcomponent->posX = Tokenizer::NextTokenFloat();
+			box2dcomponent->posY = Tokenizer::NextTokenFloat();
+			box2dcomponent->dynamic = Tokenizer::NextTokenBool();
+			box2dcomponent->width = Tokenizer::NextTokenFloat();
+			box2dcomponent->height = Tokenizer::NextTokenFloat();
 		}
 	#pragma endregion
 #pragma endregion

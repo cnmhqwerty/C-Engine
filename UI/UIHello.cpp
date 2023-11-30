@@ -95,18 +95,12 @@ namespace UI
 
 		if (FontChoice == 1) 
 		{
-<<<<<<< Updated upstream
 			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, 800);
 		}
-		else {
+		else 
+		{
 			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, 800);
-=======
-			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, Width);
 		}
-		else {
-			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, Width);
->>>>>>> Stashed changes
-		} 
 
 		// as TTF_RenderText_Solid could only be used on
 			// SDL_Surface then you have to create the surface first

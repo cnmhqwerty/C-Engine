@@ -37,8 +37,8 @@ int main(int argc, char* argv[])
 
 	//Audio::AudioMain();
 	//UI::UIHello();
-	Graphics::GraphicsHello();
-	//Input::InputMain();
+	//Graphics::GraphicsHello();
+	Input::InputMain();
   
 	// Runtime call
 	//Runtime::RuntimeHello();

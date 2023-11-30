@@ -27,10 +27,12 @@ namespace Input
 				Mouse::Button(INPUT_MOUSE_RIGHT),
 				Mouse::Button(INPUT_MOUSE_X1),
 				Mouse::Button(INPUT_MOUSE_X2)) << std::endl;*/
-			
-
-			std::cout << "Keyboard Input:" << Input::Keyboard::Button << std::endl;
 			Keyboard::Update();
+
+			if ( Input::Keyboard::Button("up")) {
+				std::cout << "up!" << std::endl;
+			}
+			
 
 
 			/*std::cout << "Left Stick X:"<< Input::Joystick::GetAxis(0, Input::Joystick::Axis::LeftStickHorizontal) << 

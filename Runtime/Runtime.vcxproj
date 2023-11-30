@@ -148,7 +148,6 @@
     <ClInclude Include="Observer.h" />
     <ClInclude Include="PhysicsEventPayload.h" />
     <ClInclude Include="Runtime.h" />
-    <ClInclude Include="FileManager.h" />
     <ClInclude Include="Serializer.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Subject.h" />
@@ -156,9 +155,7 @@
     <ClInclude Include="Tokenizer.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="AudioComponent.cpp" />
     <ClCompile Include="CameraComponent.cpp" />
-    <ClCompile Include="ColliderComponent.cpp" />
     <ClCompile Include="Event.cpp" />
     <ClCompile Include="EventQueue.cpp" />
     <ClCompile Include="GameLoop.cpp" />

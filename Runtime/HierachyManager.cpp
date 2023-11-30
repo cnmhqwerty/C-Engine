@@ -54,10 +54,19 @@ Runtime::GameObject* Runtime::HierachyManager::DuplicateObject(GameObject* objec
 
 void Runtime::HierachyManager::DuplicateComponents(GameObject* newObject, GameObject* originalObject)
 {
+	// Loop through components in object passed in and create a new instance of each component to add to the new object
 	for (int i = 0; i < originalObject->GetComponents().size(); i++) {
-		newObject->AddComponent(originalObject->GetComponents()[i]->DuplicateComponent(newObject->GetID()));
+		Component* newComponent = originalObject->GetComponents()[i]->DuplicateComponent(newObject->GetID());
+		// Skip to next component if it cannot be duplicated
+		if (newComponent == nullptr) { continue; }
+		else {
+			// Assign new component created
+			newObject->AddComponent(newComponent);
+			//newObject->AddComponent(originalObject->GetComponents()[i]->DuplicateComponent(newObject->GetID()));
+		}
 	}
 }
+
 void Runtime::HierachyManager::DuplicateChild(GameObject* dupeObject, GameObject* objectParent)
 {
 	// Recurse through children

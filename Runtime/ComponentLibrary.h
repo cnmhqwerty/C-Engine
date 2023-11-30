@@ -9,21 +9,29 @@ namespace Runtime {
 	class TransformComponent : public Component
 	{
 	public:
-		float xPos;
-		float yPos;
-		float xScale;
-		float yScale;
-		float rotation;
+		float m_xPos;
+		float m_yPos;
+		float m_xScale;
+		float m_yScale;
+		float m_rotation;
 
-		TransformComponent(uint32_t ownerID) : Component(ownerID), xPos(0.0f), yPos(0.0f), xScale(1.0f), yScale(1.0f), rotation(0.0f) {}
-		TransformComponent(uint32_t ownerID, float x, float y, float xscale, float yscale, float m_rotate) : Component(ownerID), xPos(x), yPos(y), xScale(xscale), yScale(yscale), rotation(m_rotate) { }
+		TransformComponent(uint32_t ownerID) : Component(ownerID), m_xPos(0.0f), m_yPos(0.0f), m_xScale(1.0f), m_yScale(1.0f), m_rotation(0.0f) {}
+		TransformComponent(uint32_t ownerID, float x, float y, float xscale, float yscale, float rotate) : Component(ownerID), m_xPos(x), m_yPos(y), m_xScale(xscale), m_yScale(yscale), m_rotation(rotate) { }
 		~TransformComponent() {}
 
 		void Start() override {}
 		void Update() override {}
 
+		void AssignNewValues(float xpos, float ypos, float xscale, float yscale, float rotation) {
+			m_xPos = xpos;
+			m_yPos = ypos;
+			m_xScale = xscale;
+			m_yScale = yscale;
+			m_rotation = rotation;
+		}
+
 		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override { return nullptr; }
+		Component* DuplicateComponent(uint32_t newID) override { return new TransformComponent(ownerID, m_xPos, m_yPos, m_xScale, m_yScale, m_rotation); }
 	};
 
 	class CameraComponent : public Component {
@@ -40,56 +48,4 @@ namespace Runtime {
 		// Function to duplicate component from an existing object
 		Component* DuplicateComponent(uint32_t newID) override { return nullptr; }
 	};
-
-	class ColliderComponent : public Component {
-		ColliderComponent() : Component() {}
-		virtual ~ColliderComponent();
-
-		void Start() override;
-		void Update() override;
-
-		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override { return nullptr; }
-	};
-
-	class SpriteRendererComponent : Component {
-	public:
-		SpriteRendererComponent() : Component() {}
-		virtual ~SpriteRendererComponent();
-		void Start() override;
-		void Update() override;
-
-		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override {}
-	};
-
-	class AudioSourceComponent : public Component {
-		AudioSourceComponent() : Component() {}
-		virtual ~AudioSourceComponent();
-
-		void Start() override;
-		void Update() override;
-
-	};
-
-	class AudioListenerComponent : public Component {
-		AudioListenerComponent() : Component() {}
-		virtual ~AudioListenerComponent();
-
-		void Start() override;
-		void Update() override;
-
-	};
-
-	class GravityComponent : public Component {
-		GravityComponent() : Component() {}
-		virtual ~GravityComponent();
-
-		void Start() override;
-		void Update() override;
-
-		// Function to duplicate component from an existing object
-		Component* DuplicateComponent(uint32_t newID) override {}
-	};
-	
 }

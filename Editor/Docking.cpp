@@ -26,15 +26,11 @@ void Editor::DefaultLayout()
 
 }
 
-
-
 void Editor::Docking() 
 {
 	ImGui::DockSpaceOverViewport(ImGui::GetMainViewport());
 	
 }
-
-
 
 
 void Editor::PreDockTest()

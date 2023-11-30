@@ -39,7 +39,6 @@ int ExecuteLuaCode(const std::string & code)
 		lua_pop(luaState, 1);
 	}
 	return error;
-	//return luaL_loadstring(luaState, code.c_str()) || lua_pcall(luaState, 0, 0, 0);
 }
 
 double GetGlobalNumberValue(const std::string & varName)

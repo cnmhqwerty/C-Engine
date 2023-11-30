@@ -13,10 +13,12 @@ namespace Graphics
 		Graphics* pGraphics;
 		vector<SDL_Rect> AnimationFrames;
 		SDL_Renderer* renderer;
-		SDL_Rect StartRect, DestinationRect;
+		SDL_Rect StartRect, DestinationRect, SourceRect;
+		SDL_Rect* SpritePosAndSize;
 		double angle;
 		SDL_Texture* txt;
 		int currentframe = 1, framecounter, framespeed;
+		const std::vector<SDL_Rect> animationFrames;
 		SpriteRenderComponent() {} // only used by duplicate, keep private
 	public:
 		float w, h; // width and height on screen, can be affected by object scale.
@@ -31,7 +33,7 @@ namespace Graphics
 		{
 		}
 
-		SpriteRenderComponent(Graphics* graphics, string animationFilename, vector<SDL_Rect> animationFrames, SDL_Rect DestinationRect, int frameCounter, int frameSpeed) : pGraphics(graphics), AnimationFrames(animationFrames), DestinationRect(DestinationRect) {
+		SpriteRenderComponent(Graphics* graphics, string animationFilename, const std::vector<SDL_Rect>& animationFrames, SDL_Rect DestinationRect, int& frameCounter, int& frameSpeed) : pGraphics(graphics), AnimationFrames(animationFrames), DestinationRect(DestinationRect) {
 			TextureName = animationFilename;
 			framecounter = frameCounter;
 			framespeed = frameSpeed;
@@ -54,5 +56,8 @@ namespace Graphics
 		void PrepareTexture();
 		void DrawSprite();
 		SDL_Rect GetDestinationRect();
+
+		void DrawAnimation();
+		void CycleAnimation();
 	};
 }

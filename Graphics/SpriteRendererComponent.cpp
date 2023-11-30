@@ -45,4 +45,20 @@ SDL_Rect Graphics::SpriteRenderComponent::GetDestinationRect()
 	return DestinationRect;
 }
 
+void Graphics::SpriteRenderComponent::DrawAnimation() {
 
+	SDL_RenderCopy(renderer, txt, &SourceRect, SpritePosAndSize);
+}
+
+void Graphics::SpriteRenderComponent::CycleAnimation()
+{
+	framecounter++;
+	pGraphics->sheetmanager->addanimsheet(TextureName.c_str());
+	txt = pGraphics->sheetmanager->getAnimSheet(TextureName.c_str(), true);
+
+	if (framecounter >= framespeed)
+	{ 
+		currentframe = (currentframe + 1) % animationFrames.size();
+		framecounter = 0;
+	}
+}

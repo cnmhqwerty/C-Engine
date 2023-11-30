@@ -1,0 +1,295 @@
+@21:
+
+#1: GameObject
+ Name		> Object
+ FileID		> 1
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 1
+ Position X	> 2542
+ Position Y	> 65
+ Scale X	> 2
+ Scale Y	> 2
+ Rotation	> 80
+
+#1: GameObject
+ Name		> Object1
+ FileID		> 2
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 2
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object6
+ FileID		> 7
+ Tag		> None
+ ParentID	> 2
+
+#2: Transform Component
+ ParentID	> 7
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object7
+ FileID		> 8
+ Tag		> None
+ ParentID	> 2
+
+#2: Transform Component
+ ParentID	> 8
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object11
+ FileID		> 12
+ Tag		> None
+ ParentID	> 8
+
+#2: Transform Component
+ ParentID	> 12
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object12
+ FileID		> 13
+ Tag		> None
+ ParentID	> 8
+
+#2: Transform Component
+ ParentID	> 13
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object8
+ FileID		> 9
+ Tag		> None
+ ParentID	> 2
+
+#2: Transform Component
+ ParentID	> 9
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object9
+ FileID		> 10
+ Tag		> None
+ ParentID	> 2
+
+#2: Transform Component
+ ParentID	> 10
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object10
+ FileID		> 11
+ Tag		> None
+ ParentID	> 2
+
+#2: Transform Component
+ ParentID	> 11
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object2
+ FileID		> 3
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 3
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object3
+ FileID		> 4
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 4
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object4
+ FileID		> 5
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 5
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object5
+ FileID		> 6
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 6
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object13
+ FileID		> 14
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 14
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object14
+ FileID		> 15
+ Tag		> None
+ ParentID	> 14
+
+#2: Transform Component
+ ParentID	> 15
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object15
+ FileID		> 16
+ Tag		> None
+ ParentID	> 14
+
+#2: Transform Component
+ ParentID	> 16
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object16
+ FileID		> 17
+ Tag		> None
+ ParentID	> 16
+
+#2: Transform Component
+ ParentID	> 17
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object17
+ FileID		> 18
+ Tag		> None
+ ParentID	> 16
+
+#2: Transform Component
+ ParentID	> 18
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object18
+ FileID		> 19
+ Tag		> None
+ ParentID	> 14
+
+#2: Transform Component
+ ParentID	> 19
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object19
+ FileID		> 20
+ Tag		> None
+ ParentID	> 14
+
+#2: Transform Component
+ ParentID	> 20
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object20
+ FileID		> 21
+ Tag		> None
+ ParentID	> 14
+
+#2: Transform Component
+ ParentID	> 21
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0

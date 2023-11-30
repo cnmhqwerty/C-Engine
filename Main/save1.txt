@@ -1,0 +1,37 @@
+@2:
+
+#1: GameObject
+ Name		> Object
+ FileID		> 1
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 1
+ Position X	> 4
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#2: Transform Component
+ ParentID	> 0
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 0
+ Scale Y	> 0
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object1
+ FileID		> 2
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 2
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0

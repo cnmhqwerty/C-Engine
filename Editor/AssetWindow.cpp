@@ -1,4 +1,5 @@
 #include "AssetWindow.h"
+#include "EditorUtil.h"
 #include "Editor.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
@@ -7,93 +8,76 @@
 #include <vector>
 #include <windows.h>
 #include <Commdlg.h> 
-
+#include <codecvt>
 
 
 using namespace Editor;
 
-std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audios"), asset_folders("Scripts") };
-char newFolderNameBuffer[256] = "";
+//folders declaration & init
+std::vector<asset_folders> folders = { asset_folders("Images"), asset_folders("Audio"), asset_folders("Scripts") };
 
-std::wstring getFileExtension(const std::wstring& filePath);
+//variable declaration
+char newFolderNameBuffer[256] = "";//emmpty string char array
+OPENFILENAME ofn;//OPENFILENAME object
+wchar_t szFile[100] ;//array of wide characters
 
-OPENFILENAME ofn;
+//function declarations
 
-WCHAR szFile[100] ;
-wchar_t projectPath[MAX_PATH];
-
-
-assetwindow::assetwindow()
+assetwindow::assetwindow(EditorUtil& values)
 {
-    unsigned int fSize = folders.size();
-
+    unsigned int fSize = folders.size();//number of folders
+    
     if (ImGui::Begin("Asset Window"))
     {
         ImGui::Separator();
 
-
         if (ImGui::BeginPopupContextWindow()) // Right click options 
         {
-
-
             if (ImGui::MenuItem("Import..."))
             {
-                std::cout << "Import" << std::endl;
-               
-                ZeroMemory(&ofn, sizeof(ofn));
-                ofn.lStructSize = sizeof(ofn);
-                ofn.hwndOwner = NULL;
-                ofn.lpstrFile = szFile;
-                ofn.lpstrFile[0] = '\0';
-                ofn.nMaxFile = sizeof(szFile);
-                ofn.lpstrFilter = __TEXT("All\0*.*\0Text\0*.TXT\0");
-                ofn.nFilterIndex = 1;
-                ofn.lpstrFileTitle = NULL;
-                ofn.nMaxFileTitle = 0;
-                ofn.lpstrInitialDir = NULL;
-                ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
+               //Configure the OPENFILENAME structure for displaying an Open File dialog
+                ZeroMemory(&ofn, sizeof(ofn));//clear garbage data
+                ofn.lStructSize = sizeof(ofn);//set size
+                ofn.hwndOwner = NULL;//no window is the corner of the dialog
+                ofn.lpstrFile = szFile;//buffer to save file path
+                ofn.lpstrFile[0] = '\0';//set the init buffer to empty
+                ofn.nMaxFile = sizeof(szFile);//max size file path buffer
+                ofn.lpstrFilter = __TEXT("All\0");//filter set to all types of files
+                ofn.nFilterIndex = 1;//1 for all types
+                ofn.lpstrFileTitle = NULL;//file tytle not used
+                ofn.nMaxFileTitle = 0;//max buffer for file title
+                ofn.lpstrInitialDir = NULL;//current directory for dialog
+                ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;//ensure the path and the file exist
 
+                //Save File dialog
                 if (GetSaveFileNameW(&ofn))
                 {
-                    std::wstring selectedFilePath(szFile);
 
-                    GetModuleFileName(NULL, projectPath, MAX_PATH);
+                    std::wstring selectedFilePath(szFile);//get the file path of the selected file
+                    std::wstring fileExtension = values.getFileExtension(selectedFilePath);
+                    std::wstring importDestinationFolder = values.destinationFolder;
 
-
-                    std::wstring searchString = L"\\x64\\Editor Debug\\Main.exe";
-
-                    size_t position = std::wstring(projectPath).find(searchString);
-
-                    if (position != std::wstring::npos)
-                    {
-                        projectPath[position] = L'\0';
-                    }
-
-                    std::wstring destinationFolder = projectPath;
-
-                    if (destinationFolder.back() != L'\\')
-                    {
-                        destinationFolder += L"\\";
-                    }
-                    std::wstring fileExtension = getFileExtension(selectedFilePath);
+                    //supported file type check
                     bool isSupported = false;
-
+                    
+                    //check the type and redirect to correct folder
                     if (fileExtension == L"png") {
-                        destinationFolder += L"Assets\\Images\\";
+                        importDestinationFolder += L"Images\\";
                         isSupported = true;
                     }
                     else if (fileExtension == L"wav") {
-                        destinationFolder += L"Assets\\Audio\\";
+                        importDestinationFolder += L"Audio\\";
                         isSupported = true;
                     }
                     else if (fileExtension == L"lua") {
-                        destinationFolder += L"Assets\\Scripts\\";
+                        importDestinationFolder += L"Scripts\\";
                         isSupported = true;
                     }
 
+                    //copy selected to destinationFolder
                     if (isSupported)
                     {
-                        std::wstring destinationPath = destinationFolder + selectedFilePath.substr(selectedFilePath.find_last_of(L"\\") + 1);
+                        std::wstring destinationPath = importDestinationFolder + selectedFilePath.substr(selectedFilePath.find_last_of(L"\\") + 1);
 
                         if (CopyFile(selectedFilePath.c_str(), destinationPath.c_str(), FALSE))
                         {
@@ -101,8 +85,11 @@ assetwindow::assetwindow()
                         }
                         else
                         {
-                            DWORD error = GetLastError();
-                            LPVOID errorMessage;
+                            DWORD error = GetLastError();//last failed operation error code
+
+                            LPVOID errorMessage;//error code receiving pointer
+
+                            //format error based on code
                             FormatMessage(
                                 FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
                                 NULL,
@@ -111,6 +98,11 @@ assetwindow::assetwindow()
                                 (LPWSTR)&errorMessage,
                                 0,
                                 NULL);
+
+                            wprintf(L"File copy failed with error %d: %s\n", error, static_cast<LPWSTR>(errorMessage));
+
+                            // Release the allocated memory for the error message
+                            LocalFree(errorMessage);
                         }
                     }
                     else
@@ -145,8 +137,11 @@ assetwindow::assetwindow()
     {
         if (ImGui::TreeNode((folders[i].name + "##" + std::to_string(i)).c_str()))
         {
-            ImGui::Text("Folder Name: %s", folders[i].name.c_str());
-
+            std::wstring folderIndex = L"\\"+ std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes(folders[i].name);
+            std::wstring displayDestinationFolder = values.destinationFolder;
+            displayDestinationFolder += folderIndex;
+            std::wstring fileList = values.ListFilesInFolder(displayDestinationFolder);
+            ImGui::Text("%ls", fileList.c_str());
             // Right-click on a folder to show options
             if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
                 ImGui::OpenPopup("FolderContextMenu");
@@ -174,8 +169,6 @@ assetwindow::assetwindow()
     }
 
 
-
-
     static char searchBuffer[256] = "";
     ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
 
@@ -185,27 +178,9 @@ assetwindow::assetwindow()
         std::cout << "Button clicked! Searching for: " << searchBuffer << std::endl;
     }
 
-        
-    
-
     ImGui::End();
 }
 
-
-std::wstring getFileExtension(const std::wstring& filePath) {
-    size_t dotPosition = filePath.find_last_of(L'.');
-    if (dotPosition != std::wstring::npos) {
-        return filePath.substr(dotPosition + 1);
-    }
-    return L"";
-}
-
-wchar_t *convertCharArrayToLPCWSTR(const char* charArray)
-{
-    wchar_t* wString=new wchar_t[4096];
-    MultiByteToWideChar(CP_ACP, 0, charArray, -1, wString, 4096);
-    return wString;
-}
 
 
 void assetwindow::DisplaySubFolders(asset_folders& folder)
@@ -215,6 +190,7 @@ void assetwindow::DisplaySubFolders(asset_folders& folder)
         if (ImGui::TreeNode((folder.subFolders[i].name + "##" + std::to_string(i)).c_str()))
         {
             ImGui::Text("Folder Name: %s", folder.subFolders[i].name.c_str());
+
 
             // Right-click on a sub-folder to show options
             if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
@@ -243,7 +219,7 @@ void assetwindow::DisplaySubFolders(asset_folders& folder)
     }
 }
 
-
+///////////////////////////////////////////////////////////////////////////////////////
 
 assetwindow::~assetwindow()
 {

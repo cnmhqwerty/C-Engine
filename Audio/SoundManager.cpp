@@ -2,6 +2,7 @@
 #include "SDL_mixer.h"
 #include "test.cpp"
 
+
 SoundManager* SoundManager::s_Instance = nullptr;
 
 SoundManager::SoundManager() 
@@ -10,11 +11,24 @@ SoundManager::SoundManager()
 		std::cerr << Mix_GetError() << std::endl;
 }
 
-int volume;
+void SoundManager::SetVolume(Mix_Music* music, int v) 
+{
+	//Mix_Volume(MIX_CHANNEL_POST, v);
+	//Mix_GetMusicVolume(music);
+	//Mix_Volume(MIX_CHANNEL_POST , v);
+	Mix_SetPanning(MIX_CHANNEL_POST, v, v);
+
+
+}
+
+
+
+/*int volume;
 void SoundManager::SetVolume(int v) {
 	volume = ((MIX_MAX_VOLUME * (v)) / 100);
 	std::cout << volume;
-}
+	
+}*/
 //music
 
 
@@ -42,17 +56,53 @@ void SoundManager::LoadEffect(std::string id, std::string source)
 		std::cerr << "Failed to load sound effect from file: " << source << " - " << Mix_GetError() << std::endl;
 }
 
-void SoundManager::PlayEffect(std::string id)
+void SoundManager::PlayEffect(std::string id, int loops)
 {
-	if (Mix_PlayChannel(-1, m_EffectMap[id], 0) == -1)
+	if (Mix_PlayChannel(-1, m_EffectMap[id], loops) == -1)
 		std::cerr << Mix_GetError() << ":" << id << std::endl;
+
 }
 
-void SoundManager::SetPanning()
+void SoundManager::SetPanning(int left, int right)
 {
-	Mix_SetPanning(-1, 0, 0);
+	Mix_SetPanning(MIX_CHANNEL_POST, left, right);
 }
 
+void SoundManager::SetDistance(int distance) 
+{
+	Mix_SetDistance(MIX_CHANNEL_POST,  distance);
+	/*Cause a channel to reverse its stereo.
+		*
+		* This is handy if the user has his speakers hooked up backwards, or you
+		* would like to have a trippy sound effect.
+		*
+		*Calling this function with `flip` set to non - zero reverses the chunks's
+		* usual channels.If `flip` is zero, the effect is unregistered.*/
+}
+
+
+
+void SoundManager::SetPosition(int angle, int distance)
+{
+	Mix_SetPosition(MIX_CHANNEL_POST, angle, distance);
+	//*Set the "distance" of a channel.
+	//*
+	//*`distance` is an integer from 0 to 255 that specifies the location of the
+	//* sound in relation to the listener.Distance 0 is overlapping the listener,
+	//*and 255 is as far away as possible
+	
+}
+
+void SoundManager::SetMusicPosition(double position)
+{
+	Mix_SetMusicPosition(position);
+	
+}
+
+void SoundManager::GetMusicPosition(Mix_Music* music)
+{
+	Mix_GetMusicPosition(music);
+}
 
 /*
 * File types
@@ -94,11 +144,7 @@ int SoundManager::InitMixer() {
 	return 0;
 }
 
-void SoundManager::Looping() 
-{
 
-
-}
 
 void SoundManager::Clean()
 {

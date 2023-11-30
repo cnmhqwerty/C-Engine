@@ -1,3 +1,4 @@
+#include "stdafx.h"
 #include "EventHandler.h"
 
 Runtime::EventHandler::EventHandler() : m_eventQueue(new std::list<Event>())

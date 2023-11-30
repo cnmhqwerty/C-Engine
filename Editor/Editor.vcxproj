@@ -59,15 +59,19 @@
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\SolutionWideIncludes.props" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\SolutionWideIncludes.props" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\SolutionWideIncludes.props" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\SolutionWideIncludes.props" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -104,7 +108,6 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>.\imgui-docking;.\imgui-docking\libs\glfw\include;.\imgui-docking\backends</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -119,7 +122,6 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>.\imgui-docking;.\imgui-docking\libs\glfw\include;.\imgui-docking\backends</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -131,14 +133,17 @@
   <ItemGroup>
     <ClInclude Include="AssetWindow.h" />
     <ClInclude Include="Audio.h" />
-    <ClInclude Include="AudioValues.h" />
+    <ClInclude Include="EditorUtil.h" />
     <ClInclude Include="Commands.h" />
     <ClInclude Include="Demo.h" />
     <ClInclude Include="Docking.h" />
+    <ClInclude Include="EditCheckboxes.h" />
     <ClInclude Include="EditColors.h" />
     <ClInclude Include="Editor.h" />
     <ClInclude Include="EditPhysics.h" />
     <ClInclude Include="EditShortcuts.h" />
+    <ClInclude Include="EditUI.h" />
+    <ClInclude Include="EditUIVars.h" />
     <ClInclude Include="EditVariables.h" />
     <ClInclude Include="Hierarchy.h" />
     <ClInclude Include="imgui-docking\imconfig.h" />
@@ -148,23 +153,32 @@
     <ClInclude Include="imgui-docking\imstb_textedit.h" />
     <ClInclude Include="imgui-docking\imstb_truetype.h" />
     <ClInclude Include="Layout.h" />
+    <ClInclude Include="imgui_stdlib.h" />
+    <ClInclude Include="Inspector.h" />
+    <ClInclude Include="PhysicsValues.h" />
     <ClInclude Include="Preferences.h" />
     <ClInclude Include="ShortcutHandler.h" />
     <ClInclude Include="MenuBar.h" />
     <ClInclude Include="Stack.h" />
+    <ClInclude Include="StackTest.h" />
     <ClInclude Include="stdafx.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AssetWindow.cpp" />
-    <ClCompile Include="Audio.cpp" />
-    <ClCompile Include="AudioValues.cpp" />
+    <ClCompile Include="Audio.cpp">
+      <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Default</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="EditorUtil.cpp" />
     <ClCompile Include="Commands.cpp" />
     <ClCompile Include="Demo.cpp" />
     <ClCompile Include="Docking.cpp" />
+    <ClCompile Include="EditCheckboxes.cpp" />
     <ClCompile Include="EditColors.cpp" />
     <ClCompile Include="EditorHello.cpp" />
     <ClCompile Include="EditPhysics.cpp" />
     <ClCompile Include="EditShortcuts.cpp" />
+    <ClCompile Include="EditUI.cpp" />
+    <ClCompile Include="EditUIVars.cpp" />
     <ClCompile Include="EditVariables.cpp" />
     <ClCompile Include="Hierarchy.cpp" />
     <ClCompile Include="imgui-docking\backends\imgui_impl_glfw.cpp" />
@@ -175,6 +189,9 @@
     <ClCompile Include="imgui-docking\imgui_tables.cpp" />
     <ClCompile Include="imgui-docking\imgui_widgets.cpp" />
     <ClCompile Include="Layout.cpp" />
+    <ClCompile Include="imgui_stdlib.cpp" />
+    <ClCompile Include="Inspector.cpp" />
+    <ClCompile Include="PhysicsValues.cpp" />
     <ClCompile Include="Preferences.cpp" />
     <ClCompile Include="MenuBar.cpp" />
     <ClCompile Include="ShortcutHandler.cpp" />

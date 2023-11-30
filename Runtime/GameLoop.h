@@ -4,6 +4,9 @@
 #include <chrono>
 #include <thread>
 #include "Timer.h"
+#include "HierachyManager.h"
+#include "../Graphics/graphics.h"
+#include "EngineRuntime.h"
 
 class GameLoop {
 public:
@@ -12,10 +15,11 @@ public:
 	~GameLoop();
 	void RunLoop();
 
+
 private:
 	// Loop Functions
 	void HandleEvents();
-	void Update();
+	void Update(double const fixedUpdate);
 	void Render();
 	void Start();
 

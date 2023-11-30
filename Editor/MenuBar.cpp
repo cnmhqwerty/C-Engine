@@ -1,5 +1,6 @@
 #include "imgui.h"
 #include "MenuBar.h"
+#include "imgui_stdlib.h"
 #include <iostream>
 #include <fstream>
 #include <String>
@@ -108,7 +109,7 @@ void Editor::MenuBar::FileDropdown() {
 
         //Save
         if (ImGui::MenuItem("Save", SetShortcutText(2).c_str())) {
-            hierarchy.save();
+            hierarchy.saveMenuOpen = true;
             printf("SAVE!\n");
         }
 
@@ -136,7 +137,11 @@ void Editor::MenuBar::EditDropdown() {
 
         //Undo
         if (ImGui::MenuItem("Undo", SetShortcutText(4).c_str())) {
-            printf("UNDO!\n");
+            if (!undoStack->IsEmpty()) 
+            {
+                undoStack->ReturnAndRemove()->Undo();
+                printf("UNDO!\n");//-----------------------------------------------------------------------------------------
+            }
         }
 
         //Undo
@@ -298,7 +303,7 @@ void Editor::MenuBar::HelpDropdown() {
 std::string Editor::MenuBar::SetShortcutText(int optionID) {
     
     std::string shortcutText = "";
-    std::string readShortcutsContent;
+    std::string readShortcutsContent = "";
     char savedShortcut[4];
     std::string CtrlString = "";
     std::string ShiftString = "";
@@ -306,9 +311,11 @@ std::string Editor::MenuBar::SetShortcutText(int optionID) {
     std::string CharString = "";
     std::ifstream readShortcuts("shortcuts.txt");
 
+    // Check file was found
+    if (!readShortcuts.is_open()) { return ""; }
+
     readShortcuts >> readShortcutsContent;
 
-    
     savedShortcut[0] = readShortcutsContent[(optionID * 14)]; //CTRL
     savedShortcut[1] = readShortcutsContent[(optionID * 14) + 1]; //SHIFT
     savedShortcut[2] = readShortcutsContent[(optionID * 14) + 2]; //ALT

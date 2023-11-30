@@ -1,5 +1,6 @@
 #pragma once
 #include "Editor.h"
+#include "EditorUtil.h"
 #include <string>
 #include <vector>
 
@@ -11,6 +12,7 @@ namespace Editor
     public:
         std::string name;
         std::vector<asset_folders> subFolders;  // Add this line for sub-folders
+
 
         asset_folders()
         {
@@ -26,7 +28,7 @@ namespace Editor
     class assetwindow
     {
     public:
-        assetwindow();
+        assetwindow(EditorUtil& values);
         virtual ~assetwindow();
 
         // Function to display sub-folders recursively

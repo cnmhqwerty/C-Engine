@@ -3,6 +3,7 @@
 
 #include <SDL.h>
 #include "SheetManager.h"
+#include <vector>
 // main header file for the graphics library which exposes the API for the graphics system
 namespace Graphics
 {
@@ -11,17 +12,23 @@ namespace Graphics
 
 	class Graphics
 	{
+		friend class SpriteRenderComponent;
 		int windowW, windowH;
 		SDL_Window* window = NULL;
 		SDL_Renderer* renderer = NULL;
 		SheetManager* sheetmanager;
 
+		const char* currentImage;
+		const char* currentAnimation;
+
 		void InitWindow(int Width, int Height)
 		{
 			SDL_Init(SDL_INIT_EVERYTHING);
-			window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, 0);
-			renderer = SDL_CreateRenderer(window, NULL, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+			window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
+			renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 			sheetmanager = new SheetManager(renderer);
+			int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
+			IMG_Init(imgFlags);
 		}
 	public:
 		Graphics(int w, int h)
@@ -29,14 +36,19 @@ namespace Graphics
 			InitWindow(w, h);
 			windowW = w;
 			windowH = h;
+			currentImage = "../Graphics/Images/image1.png"; //for now the first image we had before
+			currentAnimation = "../Graphics/Chicken/tile0.png";
 		}
 
 		void AddSheet(const char* FileName, bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
-			if (IsSpriteSheet) {
+			if (FileName) {
 				sheetmanager->addspritesheet(FileName);
 			}
 			else {
 				sheetmanager->addtexturesheet(FileName);
+			}
+			if (currentAnimation) {
+				sheetmanager->addanimsheet(currentAnimation);
 			}
 		}
 
@@ -47,26 +59,155 @@ namespace Graphics
 			SDL_Quit();
 		}
 
+		SDL_Window* GetWindow() { return window;  }
 		void StartRender()
 		{
 			SDL_RenderClear(renderer);
 		}
+		
+		
 
-		void DrawSprite(const char* Filename, int X, int Y, int W, int H) {// give the filepath and the start x,y position and the size on the screen
-			SDL_Texture* txt{};
-			if (sheetmanager->getSheet(Filename, true)) {
-				txt = sheetmanager->getSheet(Filename, true);
-			}
-			else {//failsafe if sprite image isnt added
+		// return a new texture that is a part of the original texture.
+
+		SDL_Texture* clipText(SDL_Rect rect, SDL_Renderer* renderer, SDL_Texture* source)
+		{
+			SDL_Texture* result = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888,
+				SDL_TEXTUREACCESS_TARGET, rect.w, rect.h);
+			SDL_SetRenderTarget(renderer, result);
+			SDL_SetTextureBlendMode(source, SDL_BLENDMODE_NONE);
+			SDL_RenderCopy(renderer, source, &rect, NULL);
+
+			return result;
+		}
+
+
+		// save png to disk
+		void save_text(const char* file_name, SDL_Renderer* renderer, SDL_Texture* texture)
+		{
+			int width, height;
+			SDL_QueryTexture(texture, NULL, NULL, &width, &height);
+
+			Uint32 rmask, gmask, bmask, amask;
+#if SDL_BYTEORDER == SDL_BIG_ENDIAN
+			rmask = 0xff000000;
+			gmask = 0x00ff0000;
+			bmask = 0x0000ff00;
+			amask = 0x000000ff;
+#else
+			rmask = 0x000000ff;
+			gmask = 0x0000ff00;
+			bmask = 0x00ff0000;
+			amask = 0xff000000;
+#endif
+
+			SDL_Surface* surface = SDL_CreateRGBSurface(0, width, height, 32, rmask, gmask, bmask, amask);
+
+			SDL_RenderReadPixels(renderer, NULL, surface->format->format, surface->pixels, surface->pitch);
+			IMG_SavePNG(surface, file_name);
+			SDL_FreeSurface(surface);
+		}
+
+		void DrawSprite(const char* Filename,int X, int Y, int W, int H, double angle = 0.0) {// give the filepath and the start x,y position and the size on the screen
+			SDL_Texture* txt;
+			if ((txt = sheetmanager->getSheet(Filename, true)) == nullptr)
 				sheetmanager->addspritesheet(Filename);
-				DrawSprite(Filename, X, Y, W, H);
-			}
+			
+			//DrawSprite(X, Y, W, H, angle);
 			SDL_Rect rect{};
 			rect.x = X;
 			rect.y = Y;
 			rect.w = W;
 			rect.h = H;
-			SDL_RenderCopy(renderer, txt, NULL, &rect);
+
+			SDL_Point center = { W / 2, H / 2 }; // rotation center is the center of the sprite
+
+			SDL_RenderCopyEx(renderer, txt, NULL, &rect, angle, &center, SDL_FLIP_NONE);
+			//SDL_RenderCopy(renderer, txt, NULL, &rect);
+		}
+
+		void DrawAnim(int X, int Y, int W, int H, double angle = 0.0) {
+			SDL_Texture* txt;
+			if ((txt = sheetmanager->getAnimSheet(currentAnimation, true)) == nullptr)
+				sheetmanager->addanimsheet(currentAnimation);
+			SDL_Rect rect{};
+			rect.x = X;
+			rect.y = Y;
+			rect.w = W;
+			rect.h = H;
+			SDL_Point center = { W / 2, H / 2 }; // rotation center is the center of the sprite
+
+			SDL_RenderCopyEx(renderer, txt, NULL, &rect, angle, &center, SDL_FLIP_NONE);
+		}
+		
+		/*void SwitchImage(const char* newImage)
+		{
+			currentImage = newImage;
+		}*/
+
+		void SwitchImage(const std::vector<std::string>& imagePaths)
+		{
+			static size_t currentIndex = 0;
+
+			if (!imagePaths.empty())
+			{
+				currentImage = imagePaths[currentIndex].c_str();
+				currentIndex = (currentIndex + 1) % imagePaths.size();
+			}
+		}
+		void Animation(const std::vector<std::string>& chickenPaths)
+		{
+			static size_t currentIndex = 0;
+
+			if (!chickenPaths.empty())
+			{
+				SDL_Delay(70);
+				currentAnimation = chickenPaths[currentIndex].c_str();
+				currentIndex = (currentIndex + 1) % chickenPaths.size();
+			}
+		}
+
+		void AnimFromSheet(const std::vector<SDL_Rect>& animationFrames, int& currentFrame, int& frameCounter, int frameSpeed) 
+		{
+			frameCounter++;
+
+			if (frameCounter >= frameSpeed) 
+			{
+				currentFrame = (currentFrame + 1) % animationFrames.size();
+				frameCounter = 0;
+			}
+		}
+
+		void DrawAnimFromSheet(const char* Sheetname, const SDL_Rect& sourceRect, SDL_Rect* SpritePosAndSize) {
+			SDL_Texture* txt{};
+			if (sheetmanager->getSheet(Sheetname, true)) {
+				txt = sheetmanager->getSheet(Sheetname, true);
+			}
+			else {
+				sheetmanager->addspritesheet(Sheetname);
+				DrawAnimFromSheet(Sheetname, sourceRect, SpritePosAndSize);
+			}
+
+			SDL_RenderCopy(renderer, txt, &sourceRect, SpritePosAndSize);
+
+		}
+
+		void DrawSpriteFromSheet(const char* Sheetname, SDL_Rect* PosAndSize, SDL_Rect* SpritePosAndSize) {
+			SDL_Texture* txt{};
+			if (sheetmanager->getSheet(Sheetname, true)) {
+				txt = sheetmanager->getSheet(Sheetname, true);
+			}
+			else {
+				sheetmanager->addspritesheet(Sheetname);
+				DrawSpriteFromSheet(Sheetname, PosAndSize, SpritePosAndSize);
+			}
+
+			SDL_RenderCopy(renderer, txt, PosAndSize, SpritePosAndSize);
+
+		}
+
+		SDL_Renderer* GetRenderer() 
+		{
+			return renderer;
 		}
 
 		void FinishRender()

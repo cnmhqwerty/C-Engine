@@ -57,7 +57,7 @@
     <ClInclude Include="EditVariables.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="AudioValues.h">
+    <ClInclude Include="EditorUtil.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="AssetWindow.h">
@@ -88,6 +88,25 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Layout.h">
+    <ClInclude Include="PhysicsValues.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="imgui_stdlib.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EditCheckboxes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StackTest.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Inspector.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EditUI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EditUIVars.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -134,7 +153,7 @@
     <ClCompile Include="Docking.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="AudioValues.cpp">
+    <ClCompile Include="EditorUtil.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="AssetWindow.cpp">
@@ -165,6 +184,22 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Layout.cpp">
+    <ClCompile Include="PhysicsValues.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui_stdlib.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EditCheckboxes.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Inspector.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EditUI.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EditUIVars.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

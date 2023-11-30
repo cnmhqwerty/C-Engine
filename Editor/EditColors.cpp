@@ -266,7 +266,6 @@ void Editor::EditColors::SyncColors(int optionID) {
             }
         }
     } else {
-        std::cout << "CANT OPEN FILE" << std::endl;
     }
 }
 

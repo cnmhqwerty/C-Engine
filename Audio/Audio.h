@@ -4,6 +4,6 @@ namespace Audio
 {
 	void AudioHello(); // placeholder
 
-	void AudioMain();
+	int AudioMain();
 
 }

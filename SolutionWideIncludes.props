@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ImportGroup Label="PropertySheets" />
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\audio;..\editor;..\graphics;..\input;..\physics;..\runtime;..\scripting;..\ui;..\audio\SDL2_Mixer\include;..\graphics\SDL2\include;..\editor\imgui-docking;..\editor\imgui-docking\libs\glfw\include;..\editor\imgui-docking\backends;..\graphics\SDL2_Image\include;..\graphics\SDL_TTF\include;..\physics\box2d\include\box2d;..\scripting\lua;</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup />
+</Project>

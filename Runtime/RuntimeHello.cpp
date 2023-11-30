@@ -6,7 +6,10 @@
 #include "EventHandler.h"
 #include "Event.h"
 #include "GameLoop.h"
-#include "FileManager.h"
+
+#include "Serializer.h"
+
+#include <codecvt>
 
 // placeholder file with a single function which says hello
 
@@ -14,27 +17,32 @@ namespace Runtime
 {
 	void RuntimeHello()
 	{
-		#pragma region File Manager
 
-		// Serialisation - Create temporary hierarchy
-		string fileName = "Project2.txt";
+		//// Serialisation
+		//HierachyManager* myHierarchy = new HierachyManager();
+		//myHierarchy->AddObject("Object1");
+		//myHierarchy->AddObject("Object2");
+		//myHierarchy->AddObject("Object3");
 
-		HierachyManager* tempHierarchy = new HierachyManager();
-		tempHierarchy->AddObject("Obj1");
-		tempHierarchy->FindObject("Obj1")->AddChild(new GameObject("ChildOfObj1", tempHierarchy));
-		tempHierarchy->AddObject("Obj2");
-		tempHierarchy->AddObject("Obj3");
-		tempHierarchy->AddObject("Obj4");
-		tempHierarchy->AddObject("Obj5");
+		//string serialiseFile = "Project999.txt";
 
-		FileManager::Serialise(*tempHierarchy, fileName);
+		//Serializer::SerializeHierarchy(myHierarchy, serialiseFile);
+
+		//return;
 
 
-		//string fileName = "Project1.txt";
-		//FileManager::CreateTemporaryScene(fileName);
-		//FileManager::Deserialise(fileName);
+		// Deserialisation
+		HierachyManager* testH = new HierachyManager();
+		wstring testFileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("Project999.txt");
+		//string testFileName = "Project999.txt";
+		*testH = Serializer::DeserializeFile(testFileName);
 
-		#pragma endregion
+		//TransformComponent* t = dynamic_cast<TransformComponent*>(testH->GetObjects()[0]->GetComponents()[0]);
+		//std::cout << "\nx = " << t->xPos << "\ny = " << t->yPos << std::endl;
+
+		testH->AddObject("testObject");
+
+		return;
 
 
 		#pragma region Event System

@@ -1,0 +1,40 @@
+@3:
+
+#1: GameObject
+ Name		> Object1
+ FileID		> 1
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 1
+ Position X	> 32
+ Position Y	> 42
+
+#1: GameObject
+ Name		> Object5
+ FileID		> 4
+ Tag		> None
+ ParentID	> 1
+
+#1: GameObject
+ Name		> Object2
+ FileID		> 2
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 2
+ Position X	> 0
+ Position Y	> 0
+
+#1: GameObject
+ Name		> Object3
+ FileID		> 3
+ Tag		> None
+ ParentID	> 0
+
+#2: Transform Component
+ ParentID	> 3
+ Position X	> 0
+ Position Y	> 0

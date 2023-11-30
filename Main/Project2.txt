@@ -1,5 +1,0 @@
-Obj1[ComponentName0{ComponentData0,ComponentData1}ComponentName1{ComponentData0,ComponentData1}ChildOfObj1[ComponentName0{ComponentData0,ComponentData1}ComponentName1{ComponentData0,ComponentData1}]]
-Obj2[ComponentName0{ComponentData0,ComponentData1}ComponentName1{ComponentData0,ComponentData1}]
-Obj3[ComponentName0{ComponentData0,ComponentData1}ComponentName1{ComponentData0,ComponentData1}]
-Obj4[ComponentName0{ComponentData0,ComponentData1}ComponentName1{ComponentData0,ComponentData1}]
-Obj5[ComponentName0{ComponentData0,ComponentData1}ComponentName1{ComponentData0,ComponentData1}]

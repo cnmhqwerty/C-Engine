@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ComponentLibrary.h"
 #include "Tokenizer.h"
 #include "HierachyManager.h"
 
@@ -25,27 +26,38 @@ namespace Runtime {
 
 			// Loop Objects Components
 			for (int i = 0; i < object->GetComponents().size(); i++) {
-				//Component* component = object->GetComponents()[i];
 				Component* component = object->GetComponents()[i];
-				if ((TransformComponent*)component != nullptr) {
+				if (dynamic_cast<TransformComponent*>(component) != nullptr) {
 					SerializeTransformComponent(file, component);
 				}
-				// ELSE IF - For other components
-
+				else if (dynamic_cast<Graphics::SpriteRenderComponent*>(component) != nullptr) {
+					SerializeTransformComponent(file, component);
+				}
 			}
 		}
+	#pragma region Serialize Components
 	private:
-		static void SerializeTransformComponent(std::ofstream& file, Component* componenet) {
+		static void SerializeTransformComponent(std::ofstream& file, Component* component) {
 			// Create a transform component to text
-			TransformComponent* transformCom = (TransformComponent*)componenet;
+			TransformComponent* transformCom = (TransformComponent*)component;
 			file << "\n#2: Transform Component" << std::endl;
-			file << " ParentID\t> " << componenet->GetOwnerID() << std::endl;
+			file << " Parent ID\t> " << component->GetOwnerID() << std::endl;
 			file << " Position X\t> " << transformCom->m_xPos << std::endl;
 			file << " Position Y\t> " << transformCom->m_yPos << std::endl;
 			file << " Scale X\t> " << transformCom->m_xScale << std::endl;
 			file << " Scale Y\t> " << transformCom->m_yScale << std::endl;
 			file << " Rotation\t> " << transformCom->m_rotation << std::endl;
 		}
+		static void SerializeSpriteRenderer(std::ofstream& file, Component* component) {
+			// Create sprite renderer component to text format
+			Graphics::SpriteRenderComponent* spriteRenderCom = (Graphics::SpriteRenderComponent*)component;
+			file << "\n#3: Sprite Renderer Component" << std::endl;
+			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
+			file << "Width\t> " << spriteRenderCom->w << std::endl;
+			file << "Height\t> " << spriteRenderCom->h << std::endl;
+			file << "Texture Name\t> " << spriteRenderCom->TextureName << std::endl;
+		}
+	#pragma endregion
 #pragma endregion
 
 #pragma region Deserialisation
@@ -64,13 +76,18 @@ namespace Runtime {
 				case 2:	// Transform Component
 					ReadTransformComponent(objectManager);
 					break;
-				case 3:	// Physics Component
+				case 3:	// Sprite Renderer Component
+					ReadSpriteRendererComponent(objectManager);
 					break;
-				case 4:	// Sprite Renderer Component
+				case 4:	// Rigidbody Component
 					break;
-				case 5:	// Audio Component
+				case 5:	// Collider Component
 					break;
 				case 6:	// Script Component
+					break;
+				case 7: // Music Component
+					break;
+				case 8: // Sound Effect Component
 					break;
 				}
 			}
@@ -114,6 +131,7 @@ namespace Runtime {
 				);
 			}
 		}
+	#pragma region Deserialize Components
 		static void ReadTransformComponent(HierachyManager& objectManager) {
 			int ownerID = Tokenizer::NextTokenInt();
 			GameObject* ownerObj = objectManager.FindObjectByID(objectManager.GetObjects(), ownerID);
@@ -126,6 +144,18 @@ namespace Runtime {
 			transformComponent->m_yScale = Tokenizer::NextTokenFloat();
 			transformComponent->m_rotation = Tokenizer::NextTokenFloat();
 		}
+		static void ReadSpriteRendererComponent(HierachyManager& objectManager) {
+			// Create a sprite renderer component
+			int ownerID = Tokenizer::NextTokenInt();
+			GameObject* ownerObj = objectManager.FindObjectByID(objectManager.GetObjects(), ownerID);
+			Graphics::SpriteRenderComponent* spriteRendererComponent = dynamic_cast<Graphics::SpriteRenderComponent*>(ownerObj->GetComponent<Graphics::SpriteRenderComponent>());
+			// Change transform component values on owner object
+			if (spriteRendererComponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
+			spriteRendererComponent->w = Tokenizer::NextTokenFloat();
+			spriteRendererComponent->h = Tokenizer::NextTokenFloat();
+			spriteRendererComponent->TextureName = Tokenizer::NextTokenString();
+		}
+	#pragma endregion
 #pragma endregion
 	};
 }

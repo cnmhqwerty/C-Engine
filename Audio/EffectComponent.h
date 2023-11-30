@@ -14,6 +14,8 @@ namespace Audio
 		bool isDelayed;
 
 	public:
+		EffectComponent(SoundManager* sound, const string& fileName, bool isDelayed) : Component(), sound(sound), fileName(fileName), loop(loop), delay(delay), isDelayed(isDelayed) { }
+
 		EffectComponent(SoundManager* sound, const string& fileName, bool, int delay, bool isDelayed) :
 			Component(), sound(sound), fileName(fileName), loop(loop), delay(delay), isDelayed(isDelayed)
 		{
@@ -29,6 +31,11 @@ namespace Audio
 		{
 			
 		}
+
+		/*
+		* This needs populating - currently returns to prevent error
+		*/
+		void Sleep(int delay) { return; }
 
 		void PlaySfx() 
 		{

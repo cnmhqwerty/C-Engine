@@ -175,6 +175,5 @@ bool Runtime::GameObject::ExcludeComponent(Component* comp) {
 		
 
 	}
-	
 }
 */

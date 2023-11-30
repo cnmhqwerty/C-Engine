@@ -8,6 +8,7 @@ static ImVec4 barColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f,
 static ImVec4 windowBgColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static ImVec4 textColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static ImVec4 buttonHoverColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
+static ImVec4 buttonHoverColor2 = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static ImVec4 buttonActiveColor = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static ImVec4 color3 = ImVec4(28.0f / 255.0f, 67.0f / 255.0f, 137.0f / 255.0f, 255.0f / 255.0f);
 static bool ref_color = false;
@@ -147,6 +148,30 @@ void Editor::EditColors::UpdateAutomaticColors() {
         buttonHoverColor.z = (barColor.z + 0.2f);
     }
     buttonHoverColor.w = (1.0f);
+
+    //BUTTON HOVER COLOR 2
+    if (barColor.x >= 0.5f) {
+        buttonHoverColor2.x = (barColor.x - 0.25f);
+    }
+    else {
+        buttonHoverColor2.x = (barColor.x + 0.25f);
+    }
+
+    if (barColor.y >= 0.5f) {
+        buttonHoverColor2.y = (barColor.y - 0.25f);
+    }
+    else {
+        buttonHoverColor2.y = (barColor.y + 0.25f);
+    }
+
+    if (barColor.z >= 0.5f) {
+        buttonHoverColor2.z = (barColor.z - 0.25f);
+    }
+    else {
+        buttonHoverColor2.z = (barColor.z + 0.25f);
+    }
+    buttonHoverColor.w = (1.0f);
+
 
     //BUTTON ACTIVE COLOR
     if (barColor.x >= 0.5f) {

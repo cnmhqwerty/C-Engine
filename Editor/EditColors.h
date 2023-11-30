@@ -13,6 +13,7 @@ namespace Editor{
 		ImVec4 windowBgColor;
 		ImVec4 textColor;
 		ImVec4 buttonHoverColor;
+		ImVec4 buttonHoverColor2;
 		ImVec4 buttonActiveColor;
 		ImVec4 barColorBackground;
 

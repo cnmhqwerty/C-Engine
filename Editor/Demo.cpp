@@ -180,6 +180,8 @@ void Editor::RunDemo()
         // Generally you may always pass all inputs to dear imgui, and hide them from your application based on those two flags.
         glfwPollEvents();
 
+        PushColors();
+
         // Start the Dear ImGui frame
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
@@ -200,7 +202,7 @@ void Editor::RunDemo()
         editColorsInitial.SyncColors(1);
         editColorsInitial.SyncColors(2);
 
-        PushColors();
+        //PUSHCOLORS
 
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)
@@ -299,7 +301,7 @@ void Editor::RunDemo()
  
 void Editor::PushColors() {
     editColorsInitial.UpdateAutomaticColors();
-    ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColor); //put these in main (push and pop styles)
+    ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColorBackground); //put these in main (push and pop styles)
     ImGui::PushStyleColor(ImGuiCol_WindowBg, editColorsInitial.windowBgColor);
     ImGui::PushStyleColor(ImGuiCol_Text, editColorsInitial.textColor);
     ImGui::PushStyleColor(ImGuiCol_Button, editColorsInitial.barColor);
@@ -313,11 +315,26 @@ void Editor::PushColors() {
     ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabActive, editColorsInitial.buttonActiveColor);
     ImGui::PushStyleColor(ImGuiCol_TitleBg, editColorsInitial.barColor);
     ImGui::PushStyleColor(ImGuiCol_TitleBgActive, editColorsInitial.barColorBackground);
+    ImGui::PushStyleColor(ImGuiCol_Tab, editColorsInitial.barColor);
+    ImGui::PushStyleColor(ImGuiCol_TabActive, editColorsInitial.buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_TabHovered, editColorsInitial.buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_TabUnfocused, editColorsInitial.barColorBackground);
+    ImGui::PushStyleColor(ImGuiCol_TabUnfocusedActive, editColorsInitial.barColorBackground);
+    ImGui::PushStyleColor(ImGuiCol_HeaderActive, editColorsInitial.buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, editColorsInitial.buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_SliderGrab, editColorsInitial.buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_SliderGrabActive, editColorsInitial.buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_FrameBg, editColorsInitial.barColor);
+    ImGui::PushStyleColor(ImGuiCol_FrameBgActive, editColorsInitial.buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, editColorsInitial.buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_CheckMark, editColorsInitial.buttonHoverColor);
+
+
 }
 
 void Editor::PopColors() {
 
-    for (int i = 0; i < 14; i++) {
+    for (int i = 0; i < 25; i++) {
         ImGui::PopStyleColor();
     }
 

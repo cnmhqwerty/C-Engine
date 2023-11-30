@@ -163,7 +163,6 @@ void Editor::RunDemo()
     menuBar = *new MenuBar(undoStack,redoStack);
 
     PhysicsValues physicsValues;
-    EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
     EditVariables* physicsPriorityBox = new EditVariables(count,"Width", undoStack, redoStack);
     EditVariables* physicsPriorityBox2 = new EditVariables(count,"Height", undoStack, redoStack);
 
@@ -240,8 +239,13 @@ void Editor::RunDemo()
 
         //Audio
         hierarchy.runHierarchy();
+<<<<<<< Updated upstream
         inspector.RunInspector(audioValues);
         Audio::Audio(audioValues, *audioPriorityBox);
+=======
+        inspector.RunInspector();
+        Audio::Audio(audioValues);
+>>>>>>> Stashed changes
         EditPhysics::EditPhysics(physicsValues, *physicsPriorityBox, *physicsPriorityBox2);
         assetwindow::assetwindow(audioValues);
         

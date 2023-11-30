@@ -33,6 +33,7 @@ Editor::Preferences::Preferences() {
     editColors.SyncColors(0);
     editColors.SyncColors(1);
     editColors.SyncColors(2);
+    editColors.UpdateAutomaticColors();
 
 }
 
@@ -54,36 +55,54 @@ void Editor::Preferences::DisplayPreferences() {
         ImGui::PushStyleColor(ImGuiCol_Header, editColors.barColor); //put these in main (push and pop styles)
         ImGui::PushStyleColor(ImGuiCol_WindowBg, editColors.windowBgColor);
         ImGui::PushStyleColor(ImGuiCol_Text, editColors.textColor);
+        ImGui::PushStyleColor(ImGuiCol_Button, editColors.barColor);
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, editColors.buttonHoverColor);
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, editColors.buttonActiveColor);
+        ImGui::PushStyleColor(ImGuiCol_MenuBarBg, editColors.barColor);
+        ImGui::PushStyleColor(ImGuiCol_Header, editColors.barColor);
+        ImGui::PushStyleColor(ImGuiCol_ScrollbarBg, editColors.barColorBackground);
+        ImGui::PushStyleColor(ImGuiCol_ScrollbarGrab, editColors.barColor);
+        ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabHovered, editColors.buttonHoverColor);
+        ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabActive, editColors.buttonActiveColor);
+        ImGui::PushStyleColor(ImGuiCol_TitleBg, editColors.barColor);
+        
 
         if (ImGui::Begin("Preferences"))
         { 
 
             ImGui::Text("User Preferences & Settings");
+            if (ImGui::CollapsingHeader("Keyboard Shortcuts:")) {
+                editShortcuts.DisplayEditShortcuts();
+            }
             
-            editShortcuts.DisplayEditShortcuts();
-
             if (ImGui::CollapsingHeader("Graphics Settings")) {
             }
+
             if (ImGui::CollapsingHeader("Audio Settings")) {
             }
+
             if (ImGui::CollapsingHeader("Colors")) {
-
                 editColors.DisplayEditColors();
-
-
-
-            }
-            if (ImGui::CollapsingHeader("hiiiiSTEVE :3")){
             }
 
-            if (ImGui::CollapsingHeader("hii hi hiiiii =3")) {
-            }
 
         }
+        
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleColor();
         ImGui::PopStyleColor();
         ImGui::PopStyleColor();
         ImGui::PopStyleColor();
         ImGui::End();
+        
 
     }
     else {

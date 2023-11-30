@@ -29,7 +29,7 @@ namespace Audio
 			{
 				if (isDelayed) 
 				{
-					Sleep(delay);
+					//Sleep(delay);
 				}
 				SoundManager::Instance()->PlayMusic("Sound1");
 				

@@ -1,5 +1,6 @@
 #pragma once
 #include "stdafx.h"
+#include <vector>
 #include "../Runtime/Component.h"
 #include "SDL2_Image/include/SDL_image.h"
 #include "SheetManager.h"
@@ -10,10 +11,12 @@ namespace Graphics
 	{
 	private:
 		Graphics* pGraphics;
+		vector<SDL_Rect> AnimationFrames;
 		SDL_Renderer* renderer;
 		SDL_Rect StartRect, DestinationRect;
 		double angle;
 		SDL_Texture* txt;
+		int currentframe = 1, framecounter, framespeed;
 		SpriteRenderComponent() {} // only used by duplicate, keep private
 	public:
 		float w, h; // width and height on screen, can be affected by object scale.
@@ -27,6 +30,13 @@ namespace Graphics
 		SpriteRenderComponent(float w, float h) : w(w), h(h)
 		{
 		}
+
+		SpriteRenderComponent(Graphics* graphics, string animationFilename, vector<SDL_Rect> animationFrames, SDL_Rect DestinationRect, int frameCounter, int frameSpeed) : pGraphics(graphics), AnimationFrames(animationFrames), DestinationRect(DestinationRect) {
+			TextureName = animationFilename;
+			framecounter = frameCounter;
+			framespeed = frameSpeed;
+		}
+
 		void Start() override;
 		void Update() override;
 		Runtime::Component* DuplicateComponent(uint32_t id) override

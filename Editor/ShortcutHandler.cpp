@@ -243,7 +243,7 @@ void Editor::ShortcutHandler::SCHSettings() {
 
     if (CheckShortcut(11)) { // preferences
         preferences.TogglePreferences();
-        std::cout << "keyboard shortcut: preferences" << std::endl;
+        cout << "keyboard shortcut: preferences" << std::endl;
     }
 
     if (CheckShortcut(12)) { //project settings
@@ -267,7 +267,7 @@ void Editor::ShortcutHandler::SCHOther() {
     ImGuiIO& io = ImGui::GetIO();
 }
 
-/*
+/* 
 bool Editor::ShortcutHandler::getSavedShortcut(int optionID) {
 
 
@@ -416,6 +416,7 @@ bool Editor::ShortcutHandler::CheckShortcut(int optionID) {
 
         if (CSA && keyCharPressed(keyChar)) {
             //std::cout << keyChar << std::endl;
+
             return true;
         }
     
@@ -435,7 +436,12 @@ bool Editor::ShortcutHandler::keyCharPressed(char keyChar) {
     
     
     */
-
+    if (pauseInput) {
+        //std::cout << "Pause Input = TRUE" << std::endl;
+    }
+    else {
+        //std::cout << "Pause Input = false" << std::endl;
+    }
     ImGuiIO& io = ImGui::GetIO();
     for (const auto& mapping : keyMap) {
         if (mapping.second == keyChar) {

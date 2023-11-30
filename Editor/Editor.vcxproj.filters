@@ -87,6 +87,7 @@
     <ClInclude Include="EditPhysics.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Layout.h">
     <ClInclude Include="PhysicsValues.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -182,6 +183,7 @@
     <ClCompile Include="EditPhysics.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Layout.cpp">
     <ClCompile Include="PhysicsValues.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

@@ -220,7 +220,7 @@ namespace Physics
 			//Update object position
 			if ( tr != nullptr )
 			{
-				tr->AssignNewValues(rigidBody::GetTransform.x,rigidBody::GetTransform.y,1,1,0);
+				tr->AssignNewValues(rigidBody->GetPosition().x, rigidBody->GetPosition().y, 1, 1, 0);
 			}
 		}
 

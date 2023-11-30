@@ -174,8 +174,7 @@ namespace Physics
 			//Update object position
 			if ( tr != nullptr )
 			{
-				tr->xPos = rigidBody.xPos;
-				tr->yPos = rigidBody.yPos;
+				tr->AssignNewValues(rigidBody.position.x,rigidBody.position.y,1,1,0);
 			}
 		}
 

@@ -68,9 +68,6 @@ static void glfw_error_callback(int error, const char* description)
 // Main code
 void Editor::RunDemo()
 {
-    char buffer[256];
-    std::cout << "Current working directory: " << GetCWD(buffer, sizeof(buffer)) << std::endl;
-
     glfwSetErrorCallback(glfw_error_callback);
     if (!glfwInit())
         return;
@@ -109,7 +106,7 @@ void Editor::RunDemo()
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
 
-    ImGui::LoadIniSettingsFromDisk("io.IniFilename");/////////////////////////////////////////////////
+    ImGui::LoadIniSettingsFromDisk("io.IniFilename");
 
     ImGuiIO& io = ImGui::GetIO(); (void)io;
     io.IniFilename = "layout.ini";
@@ -192,7 +189,7 @@ void Editor::RunDemo()
 
         if (ImGui::IsKeyDown(ImGuiKey_D) && ImGui::IsKeyDown(ImGuiKey_1)) {
             std::cout << "1" << std::endl;
-            ImGui::SaveIniSettingsToDisk("io.IniFilename");/////////////////////////////////////////////////////
+            ImGui::SaveIniSettingsToDisk("io.IniFilename");
 
         }
 
@@ -203,21 +200,7 @@ void Editor::RunDemo()
         editColorsInitial.SyncColors(1);
         editColorsInitial.SyncColors(2);
 
-        editColorsInitial.UpdateAutomaticColors();
-        ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColor); //put these in main (push and pop styles)
-        ImGui::PushStyleColor(ImGuiCol_WindowBg, editColorsInitial.windowBgColor);
-        ImGui::PushStyleColor(ImGuiCol_Text, editColorsInitial.textColor);
-        ImGui::PushStyleColor(ImGuiCol_Button, editColorsInitial.barColor);
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, editColorsInitial.buttonHoverColor);
-        ImGui::PushStyleColor(ImGuiCol_ButtonActive, editColorsInitial.buttonActiveColor);
-        ImGui::PushStyleColor(ImGuiCol_MenuBarBg, editColorsInitial.barColor);
-        ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColor);
-        ImGui::PushStyleColor(ImGuiCol_ScrollbarBg, editColorsInitial.barColorBackground);
-        ImGui::PushStyleColor(ImGuiCol_ScrollbarGrab, editColorsInitial.barColor);
-        ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabHovered, editColorsInitial.buttonHoverColor);
-        ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabActive, editColorsInitial.buttonActiveColor);
-        ImGui::PushStyleColor(ImGuiCol_TitleBg, editColorsInitial.barColor);
-        ImGui::PushStyleColor(ImGuiCol_TitleBgActive, editColorsInitial.barColorBackground);
+        PushColors();
 
         // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
         if (show_demo_window)
@@ -270,20 +253,7 @@ void Editor::RunDemo()
         Audio::Audio(audioValues, *audioPriorityBox);
         assetwindow:assetwindow();
 
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleColor();
+        PopColors();
         
         // Rendering
         ImGui::Render();
@@ -327,3 +297,30 @@ void Editor::RunDemo()
     return;
 }
  
+void Editor::PushColors() {
+    editColorsInitial.UpdateAutomaticColors();
+    ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColor); //put these in main (push and pop styles)
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, editColorsInitial.windowBgColor);
+    ImGui::PushStyleColor(ImGuiCol_Text, editColorsInitial.textColor);
+    ImGui::PushStyleColor(ImGuiCol_Button, editColorsInitial.barColor);
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, editColorsInitial.buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, editColorsInitial.buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_MenuBarBg, editColorsInitial.barColor);
+    ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColor);
+    ImGui::PushStyleColor(ImGuiCol_ScrollbarBg, editColorsInitial.barColorBackground);
+    ImGui::PushStyleColor(ImGuiCol_ScrollbarGrab, editColorsInitial.barColor);
+    ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabHovered, editColorsInitial.buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabActive, editColorsInitial.buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_TitleBg, editColorsInitial.barColor);
+    ImGui::PushStyleColor(ImGuiCol_TitleBgActive, editColorsInitial.barColorBackground);
+}
+
+void Editor::PopColors() {
+
+    for (int i = 0; i < 14; i++) {
+        ImGui::PopStyleColor();
+    }
+
+
+
+}

@@ -163,9 +163,26 @@ namespace Physics
 		b2Body* rigidBody;
 		Runtime::TransformComponent *tr = nullptr;
 
+		//Inspector variables
+		float mass;
+
 	public:
-		RigidbodyComponent(float mass)
-		{
+
+		virtual void Start() override {
+			RigidbodySetup(mass);
+		}
+
+		virtual void Update() override {
+			//Update object position
+			if ( tr != nullptr )
+			{
+				tr->AssignNewValues(rigidBody->GetPosition().x, rigidBody->GetPosition().y, 1, 1, 0);
+			}
+		}
+
+		//Setup
+		void RigidbodySetup(float mMass) {
+			///Rigidbody setup
 			//Get Box2D
 			rigidBody = owner->GetComponent<Box2dComponent>()->box2dBody;
 
@@ -178,17 +195,6 @@ namespace Physics
 			tr = owner->GetComponent<Runtime::TransformComponent>();
 		}
 
-		virtual void Start() override {
-
-		}
-
-		virtual void Update() override {
-			//Update object position
-			if ( tr != nullptr )
-			{
-				tr->AssignNewValues(rigidBody->GetPosition().x, rigidBody->GetPosition().y, 1, 1, 0);
-			}
-		}
 
 		//Physics functions
 		void AddForce(float force, float angle) {

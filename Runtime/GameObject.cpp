@@ -74,14 +74,19 @@ void Runtime::GameObject::ChangeName(string name)
 
 void Runtime::GameObject::Start()
 {
+	
 	for (auto component : components)
 	{
 		component->Start();
 	}
 }
+//if box is checked 
+
+//create bool if the component is checked in the inspector
 
 void Runtime::GameObject::Update()
 {
+	
 	for (auto component : components)
 	{
 		component->Update();
@@ -160,4 +165,15 @@ bool Runtime::GameObject::RemoveChild(string name)
 		it++;
 	}
 	return false;
+}
+
+bool Runtime::GameObject::ExcludeComponent(Component* comp) {
+	
+	auto it = components.begin();
+	while (it != components.end()) {
+		
+		
+
+	}
+	
 }

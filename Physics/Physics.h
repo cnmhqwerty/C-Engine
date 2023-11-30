@@ -3,9 +3,24 @@
 #include <stdio.h>
 #include <iostream>
 
+#include <fstream>
+#include <sstream>
+#include "../Runtime/Component.h"
+#include "../Runtime/HierachyManager.h"
+
+#include "Physics.h"
+
+#include <b2_world.h>
+#include <b2_body.h>
+#include <b2_polygon_shape.h>
+#include <b2_fixture.h>
+#include <b2_circle_shape.h>
+#include <b2_contact.h>
+#include <b2_contact_manager.h>
+#include <b2_settings.h>
+
 // main header file for the physics library which exposes the API for the physics system
 namespace Physics
-
 {	
 	//void PhysicsWorld();
 	//void CreateShape(float posX, float posY, bool dynamic, float width, float height);

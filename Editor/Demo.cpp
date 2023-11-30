@@ -13,6 +13,7 @@
 #include "imgui_impl_opengl3.h"
 #include <stdio.h>
 #include <string>
+#include <fstream>
 //---
 #include "Stack.h"
 //---
@@ -106,7 +107,27 @@ void Editor::RunDemo()
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
 
-    ImGui::LoadIniSettingsFromDisk("io.IniFilename");
+    //read selectedLayout
+    //write to string
+    //merge string with layout
+    //load
+
+    std::ifstream selectedLayout("selectedLayout.txt");
+    std::string content;
+    std::string layoutToRead = "layout";
+
+    if (selectedLayout.is_open()) {
+
+        selectedLayout >> content;
+        selectedLayout.close();
+
+    }
+
+    //Hi Summer! - the oogly boogly maN
+
+    layoutToRead = "layout" + content + ".ini";
+    std::cout << "layout to read: /" + layoutToRead  + "/" << std::endl;
+    ImGui::LoadIniSettingsFromDisk(layoutToRead.c_str());
 
     ImGuiIO& io = ImGui::GetIO(); (void)io;
     io.IniFilename = "layout.ini";
@@ -193,6 +214,21 @@ void Editor::RunDemo()
             std::cout << "1" << std::endl;
             ImGui::SaveIniSettingsToDisk("io.IniFilename");
 
+        }
+
+        if (ImGui::IsKeyDown(ImGuiKey_L) && ImGui::IsKeyDown(ImGuiKey_1)) {
+            std::cout << "LOAD 1" << std::endl;
+            ImGui::LoadIniSettingsFromDisk("layout1.ini");
+        }
+
+        if (ImGui::IsKeyDown(ImGuiKey_L) && ImGui::IsKeyDown(ImGuiKey_2)) {
+            std::cout << "LOAD 2" << std::endl;
+            ImGui::LoadIniSettingsFromDisk("layout2.ini");
+        }
+
+        if (ImGui::IsKeyDown(ImGuiKey_L) && ImGui::IsKeyDown(ImGuiKey_3)) {
+            std::cout << "LOAD 3" << std::endl;
+            ImGui::LoadIniSettingsFromDisk("layout3.ini");
         }
 
         menuBar.RenderMenuBar();

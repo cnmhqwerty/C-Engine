@@ -1,6 +1,6 @@
 #pragma once
 #include "Preferences.h"
-
+#include "Layout.h"
 
 namespace Editor {
 
@@ -10,6 +10,7 @@ namespace Editor {
 
 	private:
 		Preferences preferences;
+		Layout layout;
 
 		void FileDropdown();
 		void EditDropdown();

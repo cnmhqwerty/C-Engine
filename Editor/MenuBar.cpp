@@ -257,8 +257,11 @@ void Editor::MenuBar::ViewDropdown() {
         }
 
         //Layout
-        if (ImGui::MenuItem("Layout")) {
-            printf("LAYOUT!\n");
+        if (ImGui::BeginMenu("Layout"))
+        {
+            //printf("LAYOUT!\n");
+            layout.DisplayLayouts();
+            ImGui::EndMenu();
         }
 
         ImGui::EndMenu();

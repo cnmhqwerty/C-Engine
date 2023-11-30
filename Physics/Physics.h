@@ -209,5 +209,14 @@ namespace Physics
 			vel.x = velocityX;
 			vel.y = velocityY;
 		}
+
+		void TransformObject(float transformX, float transformY) {
+			bodies->SetTransform( b2Vec2(transformX,transformY), 0 );
+		}
+
+		//Rotation and constraints go here -->
+
+
+		
 	};
 }

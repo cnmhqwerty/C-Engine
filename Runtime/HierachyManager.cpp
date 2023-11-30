@@ -194,6 +194,25 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		*/
 }
 
+void Runtime::HierachyManager::RenderHierarchy()
+{
+	vector<GameObject*> spritesList = AddSpritesToList();
+	for (GameObject* object : spritesList)
+	{
+		// set the sprite position based on transform component
+		TransformComponent* t = object->GetComponent<Runtime::TransformComponent>();
+		Graphics::SpriteRenderComponent* pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+		if (t != nullptr)
+		{
+			pSprite->SetPosOnScreen(t->m_xPos, t->m_yPos, t->m_xScale, t->m_yScale);
+			pSprite->SetAngle(t->m_rotation);
+		}
+		pSprite->DrawSprite();
+	}
+}
+
+
+
 #pragma region ID Functions
 void Runtime::HierachyManager::SetCurrentID(uint32_t newID)
 {

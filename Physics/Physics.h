@@ -6,10 +6,8 @@
 #include <fstream>
 #include <sstream>
 #include "../Runtime/Component.h"
+#include "../Runtime/TransformComponent.h"
 #include "../Runtime/HierachyManager.h"
-
-#include "Physics.h"
-
 #include <b2_world.h>
 #include <b2_body.h>
 #include <b2_polygon_shape.h>
@@ -168,33 +166,11 @@ namespace Physics
 
 	public:
 
-		virtual void Start() override {
-			RigidbodySetup(mass);
-		}
-
-		virtual void Update() override {
-			//Update object position
-			if ( tr != nullptr )
-			{
-				tr->AssignNewValues(rigidBody->GetPosition().x, rigidBody->GetPosition().y, 1, 1, 0);
-			}
-		}
-
+		virtual void Start();
+		virtual void Update();
+		virtual void Duplicate() {} // needs implementing
 		//Setup
-		void RigidbodySetup(float mMass) {
-			///Rigidbody setup
-			//Get Box2D
-			rigidBody = owner->GetComponent<Box2dComponent>()->box2dBody;
-
-			//Apply mass
-			b2Fixture* fixture;
-			fixture->SetDensity(mass);
-			rigidBody->ResetMassData();
-
-			// get transform component
-			tr = owner->GetComponent<Runtime::TransformComponent>();
-		}
-
+		void RigidbodySetup(float mMass);
 
 		//Physics functions
 		void AddForce(float force, float angle) {

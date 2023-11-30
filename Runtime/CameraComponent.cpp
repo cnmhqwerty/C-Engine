@@ -1,5 +1,5 @@
-#include "ComponentLibrary.h"
 #include "stdafx.h"
+#include "ComponentLibrary.h"
 
 Runtime::CameraComponent::~CameraComponent()
 {

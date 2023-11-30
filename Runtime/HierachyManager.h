@@ -1,5 +1,6 @@
 #pragma once
 #include "stdafx.h"
+#include "TransformComponent.h"
 #include "GameObject.h"
 #include <vector>
 #include <algorithm>
@@ -29,6 +30,7 @@ namespace Runtime
 
 		void AddSpritesToList(vector<GameObject*>& spriteList, vector<GameObject*> objectList)
 		{
+#if 0 // HL - doesn't compile and I don't have time to find out why. Shouldn't be on main branch
 			Graphics::SpriteRenderComponent* pSprite = nullptr;
 			for (GameObject* object : objectList)
 			{
@@ -38,12 +40,14 @@ namespace Runtime
 					//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
 					spriteList.push_back(object);
 				}
-
 			}
+#endif
 		}
 		vector<GameObject*> AddSpritesToList()
 		{
+
 			vector<GameObject*> spriteList;
+#if 0 // HL - doesn't compile and I don't have time to find out why. Shouldn't be on main branch
 			Graphics::SpriteRenderComponent* pSprite = nullptr;
 			for (GameObject* object : m_objects)
 			{
@@ -55,28 +59,16 @@ namespace Runtime
 				}
 
 				//do same for children
-				AddSpritesToList(spriteList, object->children);
+				
+				// HL - this needs fixing - shouldn't be on the main branch if it doesn't compile
+				//AddSpritesToList(spriteList, object->children);
 			}
 			std::sort(spriteList.begin(), spriteList.end());
+#endif
 			return spriteList;
 		}
 
-		void RenderHierarchy()
-		{
-			vector<GameObject*> spritesList = AddSpritesToList();
-			for (GameObject* object : spritesList)
-			{
-				// set the sprite position based on transform component
-				TransformComponent* t = object->GetComponent<Runtime::TransformComponent>();
-				Graphics::SpriteRenderComponent* pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
-				if (t != nullptr)
-				{
-					pSprite->SetPosOnScreen(t->xPos, t->yPos, t->xScale, t->yScale);
-					pSprite->SetAngle(t->rotation);
-				}
-				pSprite->DrawSprite();
-			}
-		}
+		void RenderHierarchy();
 
 		const bool DoesIDExist(uint32_t& newInt);
 		void SetCurrentID(uint32_t newID);

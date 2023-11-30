@@ -2,13 +2,14 @@
 #include "Editor.h"
 #include <string>
 #include <vector>
+#include <EditorUtil.h>
 
 namespace Editor
 {
     class Inspector
     {
     public:
-        void RunInspector();
+        void RunInspector(EditorUtil& values);
         //virtual ~Inspector();
         //static void UpdateSelection();
     };

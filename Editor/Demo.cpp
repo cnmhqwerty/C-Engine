@@ -240,7 +240,7 @@ void Editor::RunDemo()
 
         //Audio
         hierarchy.runHierarchy();
-        inspector.RunInspector();
+        inspector.RunInspector(audioValues);
         Audio::Audio(audioValues, *audioPriorityBox);
         EditPhysics::EditPhysics(physicsValues, *physicsPriorityBox, *physicsPriorityBox2);
         assetwindow::assetwindow(audioValues);

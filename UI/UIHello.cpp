@@ -14,13 +14,16 @@ namespace UI
 	//int x, y;
 	void UIHello()
 	{
-
-		TTF_Init();
-		TTF_Font* font = TTF_OpenFont("fonts\\Pixel Font.ttf", 24);
-		TTF_Font* font2 = TTF_OpenFont("fonts\\MouldyCheese.ttf", 24);
-
+		cout << "\n";
 		cout << "\n";
 
+		int FontSize;
+		cout << "Font size: ";
+		cin >> FontSize;
+
+		TTF_Init();
+		TTF_Font* font = TTF_OpenFont("fonts\\Pixel Font.ttf", FontSize);
+		TTF_Font* font2 = TTF_OpenFont("fonts\\MouldyCheese.ttf", FontSize);
 
 		int FontChoice;
 		cout << "(1) Pixel,(2) Cheese: ";
@@ -50,7 +53,9 @@ namespace UI
 
 		bool quit = false;
 
-		Graphics::Graphics *graphics = new Graphics::Graphics(800,800);
+		int Width = 800;
+
+		Graphics::Graphics *graphics = new Graphics::Graphics(800,Width);
 		//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
 		// this is the color in rgb format,
 		// maxing out all would give you the color white,
@@ -90,10 +95,17 @@ namespace UI
 
 		if (FontChoice == 1) 
 		{
+<<<<<<< Updated upstream
 			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, 800);
 		}
 		else {
 			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, 800);
+=======
+			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, Width);
+		}
+		else {
+			surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, Width);
+>>>>>>> Stashed changes
 		} 
 
 		// as TTF_RenderText_Solid could only be used on

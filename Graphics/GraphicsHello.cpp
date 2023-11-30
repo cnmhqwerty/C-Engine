@@ -13,6 +13,7 @@
 
 namespace Graphics
 {
+	std::vector<SDL_Rect> animationFrames;
 	void GraphicsHello()
 	{
 		Graphics* pGraphics = new Graphics(800, 600);
@@ -20,6 +21,17 @@ namespace Graphics
 		x = 0; y = 0; angle = 0;
 		//checked if user has clicked for the switch/case statement that rotates image
 		bool clicked = false;
+
+		std::string animRect;
+		std::vector<SDL_Rect> animationFrames;
+		animationFrames.push_back({0,0,64,205});
+		animationFrames.push_back({64,0,64,205});
+		animationFrames.push_back({128,0,64,205});
+		animationFrames.push_back({192,0,64,205});
+
+		int currentFrame = 1;
+		int frameCounter = 10;
+		int frameSpeed = 2;
 
 		std::vector<std::string> imagePaths = {
 			"../Graphics/Images/image1.png",
@@ -59,6 +71,9 @@ namespace Graphics
 		{
 			SDL_Rect* spritelocation = new SDL_Rect{};
 			SDL_Rect* spritedestination = new SDL_Rect{};
+
+			SDL_Rect* animDestination = new SDL_Rect{};
+
 			spritelocation->x = 10;
 			spritelocation->y = 10;
 			spritelocation->h = 150;
@@ -68,11 +83,22 @@ namespace Graphics
 			spritedestination->h = 100;
 			spritedestination->w = 200;
 
+			animDestination->x = 600;
+			animDestination->y = 200;
+			animDestination->h = 300;
+			animDestination->w = 100;
+
 			pGraphics->StartRender();
+
 			pGraphics->DrawSprite("../Graphics/Images/image1.png", x, y, 150, 150, angle);
-			pGraphics->DrawSpriteFromSheet("../Graphics/Images/image1.png", spritelocation, spritedestination);
+			//pGraphics->DrawSpriteFromSheet("../Graphics/Images/image1.png", spritelocation, spritedestination);
 			pGraphics->DrawAnim(300, 100, 150, 150, angle);
 			pGraphics->Animation(chickenIdlePaths);
+			pGraphics->DrawSpriteFromSheet("../Graphics/Images/image1.png", spritelocation, spritedestination);
+			pGraphics->AnimFromSheet(animationFrames, currentFrame, frameCounter, frameSpeed);
+			SDL_Rect currentSourceRect = animationFrames[currentFrame];
+			pGraphics->DrawAnimFromSheet("../Graphics/Images/foo.png", currentSourceRect, animDestination);
+
 			pGraphics->FinishRender();
 
 			SDL_Event event;

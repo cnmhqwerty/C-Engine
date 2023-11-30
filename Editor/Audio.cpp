@@ -17,6 +17,7 @@ namespace Editor
     {
         values.selectedAudioFile = selectedItem;
     }
+
     Audio::Audio(EditorUtil& values)
     {
         std::wstring audioDestinationFolder = values.destinationFolder;
@@ -25,7 +26,6 @@ namespace Editor
 
         if (ImGui::Begin("Audio Source"))
         {
-
             static char searchBuffer[256] = "";
             ImGui::InputText("Sound File", searchBuffer, sizeof(searchBuffer));
 

@@ -37,18 +37,22 @@ int main(int argc, char* argv[])
 
 	//Audio::AudioMain();
 	//UI::UIHello();
-	//Graphics::GraphicsHello();
+	Graphics::GraphicsHello();
 	//Input::InputMain();
   
 	// Runtime call
-	Runtime::RuntimeHello();
+	//Runtime::RuntimeHello();
 	//Graphics::GraphicsHello();
 	//UI::UIHello();
 
 #elif _ENGINE
 	// engine configuration
-
-
+	if (argc != 2)
+	{
+		cerr << "expecting hierarchy filename" << endl;
+		exit(-1);
+	}
+	const char* hierarchyFile = argv[1];
 #elif _EDITOR
 	// editor configuration
 	//editVar.SetupVariableInput();

@@ -2,6 +2,7 @@
 #include <iostream>
 #include <sstream>
 #include <regex>
+#include "EngineRuntime.h"
 #include "../Runtime/HierachyManager.h"
 #include "scripting.h"
 #include "Keyboard.h"
@@ -16,8 +17,6 @@ using namespace std;
 
 // global lua state
 lua_State* luaState;
-// globals
-Runtime::HierachyManager* scene;
 
 void InitLua()
 {
@@ -111,7 +110,7 @@ extern "C" {
 			string objName = lua_tostring(L, 1);
 			float x = lua_tonumber(L, 2);
 			float y = lua_tonumber(L, 3);
-			Runtime::GameObject* obj = scene->FindObject(objName);
+			Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objName);
 			if (obj != nullptr)
 			{
 				// todo: needs setposition in object class
@@ -141,7 +140,7 @@ extern "C" {
 		else
 		{
 			string objName = lua_tostring(L, 1);
-			Runtime::GameObject* obj = scene->FindObject(objName);
+			Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objName);
 
 			if (obj != nullptr)
 			{
@@ -303,9 +302,8 @@ void Scripting::ScriptComponent::Update() {
 	ExecuteLuaCode(ss.str());
 }
 
-void Scripting::InitScripting(Runtime::HierachyManager * hm)
+void Scripting::InitScripting()
 {
-	scene = hm;
 	InitLua();   // start the VM    
 	// bind the engine functions
 	BindFunction(SetObjectPosition, "set_object_position");

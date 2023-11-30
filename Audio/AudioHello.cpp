@@ -82,10 +82,12 @@ namespace Audio
 		char const* music = "..\\Assets\\Audio\\TTE_March.wav";
 		char const* sound = "..\\Assets\\Audio\\GunHit.wav";
 		bool playOnAwake = true;
+		int delay= 4;
+		bool isDelayed = true;
 		Mix_Music* Music;
 		Music = Mix_LoadMUS(music);
 
-		MusicComponent comp(SoundManager::Instance(), music, playOnAwake, Music);
+		MusicComponent comp(SoundManager::Instance(), music, playOnAwake, Music, delay, isDelayed);
 		EffectComponent Ecomp(SoundManager::Instance(), sound, false);
 
 		testEditor::init();

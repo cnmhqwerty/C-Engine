@@ -10,7 +10,5 @@ namespace Editor
     {
     public:
         void RunInspector(EditorUtil& values);
-        //virtual ~Inspector();
-        //static void UpdateSelection();
     };
 }

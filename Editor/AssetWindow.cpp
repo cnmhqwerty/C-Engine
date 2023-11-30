@@ -61,15 +61,15 @@ assetwindow::assetwindow(EditorUtil& values)
                     bool isSupported = false;
                     
                     //check the type and redirect to correct folder
-                    if (fileExtension == L"png") {
+                    if ((fileExtension == L"png") || (fileExtension == L"PNG")) {
                         importDestinationFolder += L"Images\\";
                         isSupported = true;
                     }
-                    else if (fileExtension == L"wav") {
+                    else if ((fileExtension == L"wav") || (fileExtension == L"WAV")) {
                         importDestinationFolder += L"Audio\\";
                         isSupported = true;
                     }
-                    else if (fileExtension == L"lua") {
+                    else if ((fileExtension == L"lua") || (fileExtension == L"LUA")) {
                         importDestinationFolder += L"Scripts\\";
                         isSupported = true;
                     }

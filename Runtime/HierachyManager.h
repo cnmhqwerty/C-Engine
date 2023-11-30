@@ -28,45 +28,8 @@ namespace Runtime
 			return m_objects;
 		}
 
-		void AddSpritesToList(vector<GameObject*>& spriteList, vector<GameObject*> objectList)
-		{
-#if 0 // HL - doesn't compile and I don't have time to find out why. Shouldn't be on main branch
-			Graphics::SpriteRenderComponent* pSprite = nullptr;
-			for (GameObject* object : objectList)
-			{
-				pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
-				if (pSprite != nullptr)
-				{
-					//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
-					spriteList.push_back(object);
-				}
-			}
-#endif
-		}
-		vector<GameObject*> AddSpritesToList()
-		{
-
-			vector<GameObject*> spriteList;
-#if 0 // HL - doesn't compile and I don't have time to find out why. Shouldn't be on main branch
-			Graphics::SpriteRenderComponent* pSprite = nullptr;
-			for (GameObject* object : m_objects)
-			{
-				pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
-				if (pSprite != nullptr)
-				{
-					//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
-					spriteList.push_back(object);
-				}
-
-				//do same for children
-				
-				// HL - this needs fixing - shouldn't be on the main branch if it doesn't compile
-				//AddSpritesToList(spriteList, object->children);
-			}
-			std::sort(spriteList.begin(), spriteList.end());
-#endif
-			return spriteList;
-		}
+		void AddSpritesToList(vector<GameObject*>& spriteList, vector<GameObject*> objectList);
+		vector<GameObject*> AddSpritesToList();
 
 		void RenderHierarchy();
 

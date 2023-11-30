@@ -102,7 +102,7 @@ namespace Runtime
 			return nullptr;
 		}
 
-		bool ExcludeComponent(Component* comp);
+		//bool ExcludeComponent(Component* comp);
 
 		bool RemoveComponent(Component *comp);
 		std::vector<Component*> GetComponents();

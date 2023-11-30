@@ -10,10 +10,12 @@ namespace Audio
 		SoundManager* sound;
 		string fileName;
 		bool loop;
+		int delay;
+		bool isDelayed;
 
 	public:
-		EffectComponent(SoundManager* sound, const string& fileName, bool loop) :
-			Component(), sound(sound), fileName(fileName), loop(loop)
+		EffectComponent(SoundManager* sound, const string& fileName, bool, int delay, bool isDelayed) :
+			Component(), sound(sound), fileName(fileName), loop(loop), delay(delay), isDelayed(isDelayed)
 		{
 		}
 
@@ -38,6 +40,10 @@ namespace Audio
 			}
 			else if (!loop) 
 			{
+				if (isDelayed)
+				{
+					Sleep(delay);
+				}
 				SoundManager::Instance()->PlayEffect("Sound1", 0);
 			}
 			

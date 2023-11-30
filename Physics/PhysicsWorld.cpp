@@ -154,5 +154,9 @@ namespace Physics
 			vel.x = velocityX;
 			vel.y = velocityY;
 		}
+
+		void TransformObject(float transformX, float transformY) {
+        	box2dBody->SetTransform( b2Vec2(transformX,transformY), 0 );
+		}
 	};
 }

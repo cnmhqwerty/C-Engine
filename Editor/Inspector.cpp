@@ -25,19 +25,64 @@ void Inspector::RunInspector(EditorUtil& values)
             ImGui::SeparatorText(object->name.c_str());
             for (Runtime::Component* comp : object->GetComponents()) {
                 if (dynamic_cast<Runtime::TransformComponent*>(comp)) {
-                    // Is Transform component
+                    // Is Transform component //
                     Runtime::TransformComponent* transformComp = dynamic_cast<Runtime::TransformComponent*>(comp);
                     ImGui::SeparatorText("Transform Position");
                     ImGui::InputFloat("X:", &transformComp->m_xPos);
                     ImGui::InputFloat("Y:", &transformComp->m_yPos);
                 }
+
+                //////////////////////////////////////////////////////////
                 if (dynamic_cast<UI::UITextComponent*>(comp)) {
-                    // Is UI Text component
+                    // Is UI Text component //
                     UI::UITextComponent* TextComp = dynamic_cast<UI::UITextComponent*>(comp);
-                    ImGui::SeparatorText("UI Text Component");
+                    ImGui::Selectable("UI Text Component");
+
+                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    {
+                        if (ImGui::Button("Remove Component"))
+                            object->RemoveComponent(TextComp);
+                        ImGui::EndPopup();
+                    }
+                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+
+                    ImGui::InputText("Text", (char*)TextComp->textToDraw.c_str(), sizeof((char*)TextComp->textToDraw.c_str()));
+                    ImGui::InputInt("Font Size", &TextComp->FontSize);
+                    ImGui::InputInt("Font Choice", &TextComp->FontChoice);
+
+                    if (ImGui::BeginPopupContextItem("Font Choice"))
+                    {
+                        ImGui::Text("(1) Pixel,(2) Cheese");
+                        ImGui::EndPopup();
+                    }
+                    if (TextComp->FontChoice > 2) {
+                        TextComp->FontChoice = 2;
+                    }
+                    else if (TextComp->FontChoice < 1) {
+                        TextComp->FontChoice = 1;
+                    }
+
+                    ImGui::InputInt("Anchor Choice", &TextComp->AnchorChoice);
+
+                    if (ImGui::BeginPopupContextItem("Anchor Choice"))
+                    {
+                        ImGui::Text("(1)Top Left,(2)Top Right,(3)Bottom Left,(4)Bottom Right");
+                        ImGui::EndPopup();
+                    }
+                    if (TextComp->AnchorChoice > 4) {
+                        TextComp->AnchorChoice = 4;
+                    }
+                    else if (TextComp->AnchorChoice < 1) {
+                        TextComp->AnchorChoice = 1;
+                    }
+                    ImGui::InputInt("Anchor Offset X", &TextComp->OffsetChoiceX);
+                    ImGui::InputInt("Anchor Offset Y", &TextComp->OffsetChoiceY);
+                    ImGui::ColorEdit3("Colour", TextComp->ColourChoice);
                 }
+
+                ///////////////////////////////////////////////////////////
                 if (dynamic_cast<Graphics::SpriteRenderComponent*>(comp)) {
-                    // Is Sprite Render component
+                    // Is Sprite Render component //
                     Graphics::SpriteRenderComponent* SpriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
                     ImGui::Selectable("Sprite Renderer");
                     if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
@@ -95,7 +140,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     //ImGui::Checkbox("World Gravity", &values.WorldGravity);
                 //}
 
-
+                //////////////////////////////////////////////////////////
 
                 if (dynamic_cast<Audio::MusicComponent*>(comp)) {
                     // Is Sprite Render component
@@ -158,23 +203,13 @@ void Inspector::RunInspector(EditorUtil& values)
 
                     // Display the selected item next to the search bar 
                     //ImGui::Text("Selected Item: %ls", values.selectedAudioFile.c_str());
-
-
-
-                //ImGui::Checkbox("Mute", /*&values.isMuted*/ MusicComp->isMuted);
+                    //ImGui::Checkbox("Mute", /*&values.isMuted*/ MusicComp->isMuted);
                     ImGui::Checkbox("Play On Awake", &values.playOnAwake);
                     ImGui::SliderInt("% Volume", &values.volume, 0, 100);
 
                 }
 
-
-
-
-
-
-
-
-
+                //////////////////////////////////////////////////////////
 
             }
             if (ImGui::Button("Add Component"))

@@ -6,6 +6,7 @@
 #include<iostream>
 
 GameLoop::GameLoop() : m_timer(Timer()) {}
+
 GameLoop::~GameLoop() {}
 
 void GameLoop::RunLoop()
@@ -31,14 +32,9 @@ void GameLoop::RunLoop()
 void GameLoop::Start()
 {
 	std::cout << "START" << std::endl;
-
-	//initialising graphics
-	graphics = new Graphics::Graphics(500, 500);
-	//find the heirarchy manager
-	hierarchy = new Runtime::HierachyManager();
 	
 	//loop through object and components and run start
-	for (Runtime::GameObject* o : hierarchy->GetObjects())
+	for (Runtime::GameObject* o : Runtime::EngineRuntime::GetHierarchy()->GetObjects())
 	{
 		o->Start();
 		for (Runtime::Component* c : o->GetComponents())
@@ -65,7 +61,7 @@ void GameLoop::Update(double const deltaTime)
 	std::cout << "UPDATE" << std::endl;
 
 	//loop through all the objects and update them and all its components excluding the sprite renderer
-	for (Runtime::GameObject* o : hierarchy->GetObjects())
+	for (Runtime::GameObject* o : Runtime::EngineRuntime::GetHierarchy()->GetObjects())
 	{
 		o->Update();
 		for (Runtime::Component* c : o->GetComponents())
@@ -81,10 +77,10 @@ void GameLoop::Render()
 	std::cout << "RENDER" << std::endl;
 
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
-	graphics->StartRender();
+	Runtime::EngineRuntime::GetGraphics()->StartRender();
 
-	hierarchy->RenderHierarchy(hierarchy->GetObjects());
+	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy(Runtime::EngineRuntime::GetHierarchy()->GetObjects());
 
-	graphics->FinishRender();
+	Runtime::EngineRuntime::GetGraphics()->FinishRender();
 }
 

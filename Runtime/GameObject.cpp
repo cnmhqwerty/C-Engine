@@ -166,7 +166,7 @@ bool Runtime::GameObject::RemoveChild(string name)
 	}
 	return false;
 }
-
+/*
 bool Runtime::GameObject::ExcludeComponent(Component* comp) {
 	
 	auto it = components.begin();
@@ -177,3 +177,4 @@ bool Runtime::GameObject::ExcludeComponent(Component* comp) {
 	}
 	
 }
+*/

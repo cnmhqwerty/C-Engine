@@ -1,0 +1,109 @@
+[Window][Debug##Default]
+Pos=476,109
+Size=400,400
+Collapsed=0
+
+[Window][Dear ImGui Demo]
+Pos=308,214
+Size=395,379
+Collapsed=0
+
+[Window][Hello, world!]
+Pos=0,542
+Size=1280,178
+Collapsed=0
+DockId=0x00000007,0
+
+[Window][testWindow]
+Pos=278,20
+Size=317,149
+Collapsed=0
+
+[Window][Audio]
+Pos=162,434
+Size=357,188
+Collapsed=0
+
+[Window][Hierarchy]
+Pos=168,19
+Size=234,521
+Collapsed=0
+DockId=0x00000006,0
+
+[Window][Audio Source]
+Pos=1020,19
+Size=260,445
+Collapsed=0
+DockId=0x00000008,0
+
+[Window][a]
+Pos=60,60
+Size=268,111
+Collapsed=0
+
+[Window][Asset Window]
+Pos=0,19
+Size=166,521
+Collapsed=0
+DockId=0x00000005,0
+
+[Window][DockSpace Demo]
+Pos=0,19
+Size=1280,701
+Collapsed=0
+
+[Window][Example: Simple layout]
+ViewportPos=616,238
+ViewportId=0x32FFF4A6
+Size=500,440
+Collapsed=0
+
+[Window][Preferences]
+ViewportPos=1211,186
+ViewportId=0x6FAD2922
+Size=1224,897
+Collapsed=0
+
+[Window][Stack]
+Pos=1020,508
+Size=260,32
+Collapsed=0
+DockId=0x0000000C,0
+
+[Window][Audio2]
+Pos=1020,466
+Size=260,40
+Collapsed=0
+DockId=0x00000001,0
+
+[Window][Example: Documents]
+ViewportPos=188,79
+ViewportId=0x1FD64BEB
+Size=607,944
+Collapsed=0
+
+[Window][Example: Auto-resizing window]
+Pos=60,60
+Size=451,267
+Collapsed=0
+
+[Window][DockSpaceViewport_11111111]
+Pos=0,19
+Size=1280,701
+Collapsed=0
+
+[Docking][Data]
+DockSpace             ID=0x8B93E3BD Window=0xA787BDB4 Pos=456,118 Size=1280,701 Split=Y
+  DockNode            ID=0x00000004 Parent=0x8B93E3BD SizeRef=1280,521 Split=X
+    DockNode          ID=0x00000005 Parent=0x00000004 SizeRef=166,701 Selected=0x54CC7FC1
+    DockNode          ID=0x0000000D Parent=0x00000004 SizeRef=1112,701 Split=X
+      DockNode        ID=0x00000006 Parent=0x0000000D SizeRef=234,701 Selected=0x29EABFBD
+      DockNode        ID=0x0000000A Parent=0x0000000D SizeRef=876,701 Split=X
+        DockNode      ID=0x00000002 Parent=0x0000000A SizeRef=614,701 CentralNode=1
+        DockNode      ID=0x00000003 Parent=0x0000000A SizeRef=260,701 Split=Y Selected=0xA0B59476
+          DockNode    ID=0x00000008 Parent=0x00000003 SizeRef=260,445 Selected=0xA0B59476
+          DockNode    ID=0x0000000B Parent=0x00000003 SizeRef=260,74 Split=Y Selected=0xE888AB28
+            DockNode  ID=0x00000001 Parent=0x0000000B SizeRef=260,40 Selected=0xE888AB28
+            DockNode  ID=0x0000000C Parent=0x0000000B SizeRef=260,32 Selected=0x600D52CA
+  DockNode            ID=0x00000007 Parent=0x8B93E3BD SizeRef=1280,178 Selected=0xD00C9CD4
+

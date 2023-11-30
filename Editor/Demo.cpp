@@ -23,6 +23,17 @@
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
 #include "Hierarchy.h"
 
+#include <iostream>
+#ifdef _WIN32
+#include <direct.h>
+#define GetCWD _getcwd
+#else
+#include <unistd.h>
+#define GetCWD getcwd
+#endif
+
+
+
 using namespace Editor;
 #include "AudioValues.h"
 //extern Editor::EditVariables editVar;
@@ -52,10 +63,13 @@ static void glfw_error_callback(int error, const char* description)
     fprintf(stderr, "GLFW Error %d: %s\n", error, description);
 }
 
+
+
 // Main code
 void Editor::RunDemo()
 {
-
+    char buffer[256];
+    std::cout << "Current working directory: " << GetCWD(buffer, sizeof(buffer)) << std::endl;
 
     glfwSetErrorCallback(glfw_error_callback);
     if (!glfwInit())
@@ -94,7 +108,12 @@ void Editor::RunDemo()
     // Setup Dear ImGui context
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
+
+    ImGui::LoadIniSettingsFromDisk("io.IniFilename");/////////////////////////////////////////////////
+
     ImGuiIO& io = ImGui::GetIO(); (void)io;
+    io.IniFilename = "layout.ini";
+
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;         // Enable Docking
@@ -136,7 +155,7 @@ void Editor::RunDemo()
     //IM_ASSERT(font != nullptr);
 
     // Our state
-    bool show_demo_window = true;
+    bool show_demo_window = false;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
     Stack* undoStack = new Stack();
@@ -168,6 +187,14 @@ void Editor::RunDemo()
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
+
+        ImGui::DockSpaceOverViewport(ImGui::GetMainViewport());
+
+        if (ImGui::IsKeyDown(ImGuiKey_D) && ImGui::IsKeyDown(ImGuiKey_1)) {
+            std::cout << "1" << std::endl;
+            ImGui::SaveIniSettingsToDisk("io.IniFilename");/////////////////////////////////////////////////////
+
+        }
 
         menuBar.RenderMenuBar();
         shortcutHandler.ManageShortcuts();

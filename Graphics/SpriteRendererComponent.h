@@ -18,6 +18,7 @@ namespace Graphics
 		float w, h; // width and height on screen, can be affected by object scale.
 		SpriteRenderComponent(Graphics* graphics, std::string textureName, float w, float h) : w(w), h(h)
 		{
+			
 			graphics->sheetmanager->addspritesheet(textureName.c_str());
 			txt = graphics->sheetmanager->getSheet(textureName.c_str(), true);
 			renderer = graphics->GetRenderer();

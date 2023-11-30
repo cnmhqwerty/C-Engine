@@ -32,6 +32,7 @@ void Graphics::SpriteRenderComponent::DrawSprite() {
 	
 	SDL_Point center = { DestinationRect.w / 2, DestinationRect.h / 2 }; // rotation center is the center of the sprite
 	SDL_RenderCopyEx(renderer, txt, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
+	SDL_RenderPresent(renderer);
 }
 
 SDL_Rect Graphics::SpriteRenderComponent::GetDestinationRect()

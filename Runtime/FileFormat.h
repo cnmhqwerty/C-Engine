@@ -40,11 +40,11 @@ namespace Runtime {
 			TransformComponent* transformCom = (TransformComponent*)componenet;
 			file << "\n#2: Transform Component" << std::endl;
 			file << " ParentID\t> " << componenet->GetOwnerID() << std::endl;
-			file << " Position X\t> " << transformCom->xPos << std::endl;
-			file << " Position Y\t> " << transformCom->yPos << std::endl;
-			file << " Scale X\t> " << transformCom->xScale << std::endl;
-			file << " Scale Y\t> " << transformCom->yScale << std::endl;
-			file << " Rotation\t> " << transformCom->rotation << std::endl;
+			file << " Position X\t> " << transformCom->m_xPos << std::endl;
+			file << " Position Y\t> " << transformCom->m_yPos << std::endl;
+			file << " Scale X\t> " << transformCom->m_xScale << std::endl;
+			file << " Scale Y\t> " << transformCom->m_yScale << std::endl;
+			file << " Rotation\t> " << transformCom->m_rotation << std::endl;
 		}
 #pragma endregion
 
@@ -120,11 +120,11 @@ namespace Runtime {
 			// Change transform component values on owner object
 			TransformComponent* transformComponent = dynamic_cast<TransformComponent*>(ownerObj->GetComponent<TransformComponent>());
 			if (transformComponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
-			transformComponent->xPos = Tokenizer::NextTokenFloat();
-			transformComponent->yPos = Tokenizer::NextTokenFloat();
-			transformComponent->xScale = Tokenizer::NextTokenFloat();
-			transformComponent->yScale = Tokenizer::NextTokenFloat();
-			transformComponent->rotation = Tokenizer::NextTokenFloat();
+			transformComponent->m_xPos = Tokenizer::NextTokenFloat();
+			transformComponent->m_yPos = Tokenizer::NextTokenFloat();
+			transformComponent->m_xScale = Tokenizer::NextTokenFloat();
+			transformComponent->m_yScale = Tokenizer::NextTokenFloat();
+			transformComponent->m_rotation = Tokenizer::NextTokenFloat();
 		}
 #pragma endregion
 	};

@@ -27,7 +27,6 @@ namespace Audio
 			{
 				SoundManager::Instance()->PlayMusic("Sound1");
 			}
-			
 		}
 
 
@@ -60,8 +59,6 @@ namespace Audio
 		{
 			SoundManager::Instance()->SetMusicPosition(pos);
 		}
-
-		
 
 		void Clean()
 		{

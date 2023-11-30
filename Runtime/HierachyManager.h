@@ -44,8 +44,8 @@ namespace Runtime
 					TransformComponent* t = object->GetComponent<Runtime::TransformComponent>();
 					if (t != nullptr)
 					{
-						pSprite->SetPosOnScreen(t->xPos, t->yPos, t->xScale, t->yScale);
-						pSprite->SetAngle(t->rotation);
+						pSprite->SetPosOnScreen(t->m_xPos, t->m_yPos, t->m_xScale, t->m_yScale);
+						pSprite->SetAngle(t->m_rotation);
 					}
 					pSprite->DrawSprite();
 				}

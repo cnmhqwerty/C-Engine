@@ -1,5 +1,6 @@
 #pragma once
 
+#include "EngineRuntime.h"
 #include "ComponentLibrary.h"
 #include "Tokenizer.h"
 #include "HierachyManager.h"
@@ -150,10 +151,14 @@ namespace Runtime {
 			GameObject* ownerObj = objectManager.FindObjectByID(objectManager.GetObjects(), ownerID);
 			Graphics::SpriteRenderComponent* spriteRendererComponent = dynamic_cast<Graphics::SpriteRenderComponent*>(ownerObj->GetComponent<Graphics::SpriteRenderComponent>());
 			// Change transform component values on owner object
-			if (spriteRendererComponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
+			if (spriteRendererComponent == nullptr) { return; }
 			spriteRendererComponent->w = Tokenizer::NextTokenFloat();
 			spriteRendererComponent->h = Tokenizer::NextTokenFloat();
 			spriteRendererComponent->TextureName = Tokenizer::NextTokenString();
+			// Assign other variables
+			spriteRendererComponent->SetGraphics(EngineRuntime::GetGraphics());
+			spriteRendererComponent->SetRenderer(EngineRuntime::GetGraphics()->GetRenderer());
+			spriteRendererComponent->SetTexture();
 		}
 	#pragma endregion
 #pragma endregion

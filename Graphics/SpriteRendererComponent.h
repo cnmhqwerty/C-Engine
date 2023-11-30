@@ -21,6 +21,11 @@ namespace Graphics
 		const std::vector<SDL_Rect> animationFrames;
 		SpriteRenderComponent() {} // only used by duplicate, keep private
 	public:
+		// Setter
+		void SetGraphics(Graphics* graphics) { pGraphics = graphics; }
+		void SetRenderer(SDL_Renderer* rend) { renderer = rend; }
+		void SetTexture() { txt = pGraphics->sheetmanager->getSheet(TextureName.c_str(), true); }
+
 		float w, h; // width and height on screen, can be affected by object scale.
 		string TextureName;
 		SpriteRenderComponent(Graphics* graphics, std::string textureName, float w, float h) : w(w), h(h), TextureName(textureName), pGraphics(graphics)

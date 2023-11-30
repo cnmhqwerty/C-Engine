@@ -71,34 +71,80 @@ namespace Physics
 	public:
 		//Member variables
 		b2BodyDef myBodyDef;
-		bool m_contacting;
+		bool m_contacting = false;
 		b2Body* box2dBody;
+		bool updateComponent = false;
+
+		//Generic vars
+		float g_posX = 0;
+		float g_posY = 0;
+		bool g_dynamic = true;
+		float g_width = 0;
+		float g_height = 0;
+
+		//Inspector variables (CHLOE HERE)
+		float posX = 0;
+		float posY = 0;
+		bool dynamic = true;
+		float width = 0;
+		float height = 0;
 
 	public:
-		Box2dComponent(float posX, float posY, bool dynamic, float width, float height)
-		{
-			m_contacting = false;
+		
 
+		//Initialise blank voids
+		virtual void Start() override {
+			//Initialise generic shape
+			CreateShape(posX,posY,dynamic,width,height);
+		}
+		virtual void Update() override {
+			//Check if variables updated
+			if ((g_posX != posX) || (g_posY != posY) || (g_dynamic != dynamic) || (g_width != width) || (g_height != height)) {
+				//Vars changed 
+				updateComponent = true;
+				//Update gen vars
+				g_posX = posX;
+				g_posY = posY;
+				g_dynamic = dynamic;
+				g_width = width;
+				g_height = height;
+			}
+
+			//Update box 2d
+			if (updateComponent) {
+				updateComponent = false;
+
+				//Deconstruct box2d component -->
+				DeconstructShape();
+
+				//Create new shape
+				CreateShape(posX,posY,dynamic,width,height);
+				
+			}
+		}
+
+		//Shape functions
+		void CreateShape(float x, float y, bool dyn, float w, float h) {
 			///Create shape
 			//Body type
-			myBodyDef.type = (dynamic) ? b2_dynamicBody : b2_staticBody;
-			myBodyDef.position.Set(posX, posY);
+			myBodyDef.type = (dyn) ? b2_dynamicBody : b2_staticBody;
+			myBodyDef.position.Set(x, y);
 			myBodyDef.angle = 0;
 
 			box2dBody = myWorld.CreateBody(&myBodyDef);
 
-			//Shape types
+			///Shape types
 			//Box
 			b2PolygonShape shapeBox;
-			shapeBox.SetAsBox(height, width);
+			shapeBox.SetAsBox(h, w);
 			//Circle
 			b2CircleShape shapeCircle;
 			shapeCircle.m_p.Set(0, 0);
-			shapeCircle.m_radius = width;
+			shapeCircle.m_radius = w;
 
 			//Fixture
 			b2FixtureDef boxFixtureDef;
-			if (height == 0) boxFixtureDef.shape = &shapeCircle;
+			if (h == 0) boxFixtureDef.shape = &shapeCircle;
 			else boxFixtureDef.shape = &shapeBox;
 			boxFixtureDef.density = 1;
 			box2dBody->CreateFixture(&boxFixtureDef);
@@ -106,9 +152,9 @@ namespace Physics
 			box2dBody->GetUserData();
 		}
 
-		//Initialise blank voids
-		virtual void Start() override;
-		virtual void Update() override;
+		void DeconstructShape() {
+
+		}
 
 		//Contact functions
 		void startContact() { m_contacting = true; }
@@ -174,7 +220,7 @@ namespace Physics
 			//Update object position
 			if ( tr != nullptr )
 			{
-				tr->AssignNewValues(rigidBody.position.x,rigidBody.position.y,1,1,0);
+				tr->AssignNewValues(rigidBody::GetTransform.x,rigidBody::GetTransform.y,1,1,0);
 			}
 		}
 

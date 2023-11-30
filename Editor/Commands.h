@@ -32,8 +32,6 @@ namespace Editor {
 
 	class InputCommand : public Commands 
 	{
-		const char* BLANKCHAR[20];
-
 		char* storedLocation;
 		char* inputLocation;
 
@@ -52,6 +50,23 @@ namespace Editor {
 		virtual void Undo() override;
 		virtual void Redo() override;
 
+	};
+
+	class InputFloat : public Commands 
+	{
+		float* storedLocation;
+		float* inputLocation;
+
+		float prevVal;
+		float curVal;
+		float nextVal;
+
+	public:
+		InputFloat(float* inputVar, float* storedVar);
+
+		virtual ~InputFloat() {}
+		virtual void Undo() override;
+		virtual void Redo() override;
 	};
 
 	class SliderCommand : public Commands

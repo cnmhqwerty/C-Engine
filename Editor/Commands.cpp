@@ -17,7 +17,7 @@ void Editor::CheckboxCommand::Redo()
 }
 
 
-//--- Input ---
+//--- Input Char ---
 Editor::InputCommand::InputCommand(char* storedVar, char* inputVar)
 {
 	storedLocation = storedVar;
@@ -91,6 +91,35 @@ void Editor::SliderCommand::Redo()
 	curVal = nextVal;
 
 	nextVal = minVal - 1;
+
+	*storedLocation = curVal;
+	*inputLocation = curVal;
+}
+
+
+//--- Input Float ---
+Editor::InputFloat::InputFloat(float* storedVar, float* inputVar)
+{
+	storedLocation = storedVar;
+	inputLocation = inputVar;
+
+	prevVal = *storedVar;
+	curVal = *inputVar;
+}
+
+void Editor::InputFloat::Undo()
+{
+	nextVal = curVal;
+	curVal = prevVal;
+
+	*storedLocation = curVal;
+	*inputLocation = curVal;
+}
+
+void Editor::InputFloat::Redo()
+{
+	prevVal = curVal;
+	curVal = nextVal;
 
 	*storedLocation = curVal;
 	*inputLocation = curVal;

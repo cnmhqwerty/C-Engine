@@ -14,7 +14,6 @@ using namespace Editor;
     storedInput = '0';
 }*/
 
-//change so initialiser takes type and sets as that type. atoi() converts from string to int, atof
 void EditVariables::InputVar()
 {
     ImGui::Text(widgetName.c_str());

@@ -17,9 +17,15 @@ namespace Editor
 
     public:
 
-        StackTest(EditCheckboxes& testCheck, EditSliders& testSlider)
+        //StackTest(EditCheckboxes& testCheck, EditSliders& testSlider)
+        //{
+        //    widget = testCheck;
+        //    widget2 = testSlider;
+        //};
+
+        StackTest(EditSliders& testSlider, Stack* undoStack, Stack* redoStack)
         {
-            widget = testCheck;
+            widget = EditCheckboxes("test", undoStack, redoStack);
             widget2 = testSlider;
         };
 

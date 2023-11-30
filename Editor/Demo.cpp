@@ -39,7 +39,6 @@ Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
 Editor::Hierarchy Editor::hierarchy;
-Inspector inspector;
 static EditColors editColorsInitial;
 
 Editor::stackTestWindow stackWind;
@@ -151,15 +150,17 @@ void Editor::RunDemo()
     Stack* undoStack = new Stack();
     Stack* redoStack = new Stack();
 
+    Inspector inspector = Inspector(undoStack,redoStack);
+
     stackWind = stackTestWindow(undoStack,redoStack);
 
     
     EditorUtil audioValues;
     //EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
 
-    EditCheckboxes testCheck = *new EditCheckboxes("test", undoStack, redoStack);
+    //EditCheckboxes testCheck = *new EditCheckboxes("test", undoStack, redoStack);
     EditSliders testSlide = *new EditSliders("test2", undoStack, redoStack,0,10);
-    StackTest testWind = *new StackTest(testCheck, testSlide);
+    StackTest testWind = *new StackTest(testSlide, undoStack,redoStack);
 
     shortcutHandler = *new ShortcutHandler(undoStack,redoStack);
     menuBar = *new MenuBar(undoStack,redoStack);

@@ -6,7 +6,7 @@ void EditSliders::SlideSlider()
 {
 	ImGui::SliderInt(label.c_str(), &input, min, max);
 
-	if (ImGui::IsMouseDown(0)) 
+	if (ImGui::IsMouseDown(0)&&ImGui::IsWindowFocused())
 	{
 		store = false;
 	}

@@ -108,6 +108,9 @@
     <ClInclude Include="EditUIVars.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="EditFloat.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="EditorHello.cpp">
@@ -198,6 +201,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="EditUIVars.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EditSliders.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

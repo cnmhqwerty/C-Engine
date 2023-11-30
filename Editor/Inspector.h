@@ -1,13 +1,31 @@
 #pragma once
 #include "Editor.h"
+
+#include "Stack.h"
+#include "Commands.h"
+
+//#include "EditFloatVar.h"
+#include "EditVariables.h"
+#include "EditSliders.h"
+#include "EditCheckboxes.h"
+
 #include <string>
 #include <vector>
+#include <limits>
 
 namespace Editor
 {
     class Inspector
     {
+        Stack* undoStack;
+        Stack* redoStack;
+
+        float tXStore = 0;
+        float tYStore = 0;
+
     public:
+        Inspector() : undoStack(nullptr), redoStack(nullptr) {};
+        Inspector(Stack* undo, Stack* redo) : undoStack(undo), redoStack(redo) {};
         void RunInspector();
         //virtual ~Inspector();
         //static void UpdateSelection();

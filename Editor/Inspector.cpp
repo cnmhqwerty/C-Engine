@@ -22,7 +22,15 @@ void Inspector::RunInspector() {
                     // Is Transform component
                     Runtime::TransformComponent* transformComp = dynamic_cast<Runtime::TransformComponent*>(comp);
                     ImGui::SeparatorText("Transform Position");
+                   
                     ImGui::InputFloat("X:", &transformComp->xPos);
+                    if (tXStore != transformComp->xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tXStore, &(transformComp->xPos)));
+                        tXStore = transformComp->xPos;
+                        tXStore = 0;
+                    }
+
                     ImGui::InputFloat("Y:", &transformComp->yPos);
                 }
                 if (dynamic_cast<Graphics::SpriteRenderComponent*>(comp)) {

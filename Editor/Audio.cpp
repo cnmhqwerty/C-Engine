@@ -6,6 +6,8 @@
 #include <iostream>
 #include <filesystem>
 #include <Windows.h>
+#include "MusicComponent.h"
+#include "SoundManager.h"
 
 
 
@@ -15,6 +17,7 @@ namespace Editor
     {
         values.selectedAudioFile = selectedItem;
     }
+
     Audio::Audio(EditorUtil& values)
     {
         std::wstring audioDestinationFolder = values.destinationFolder;
@@ -23,7 +26,6 @@ namespace Editor
 
         if (ImGui::Begin("Audio Source"))
         {
-
             static char searchBuffer[256] = "";
             ImGui::InputText("Sound File", searchBuffer, sizeof(searchBuffer));
 
@@ -59,6 +61,12 @@ namespace Editor
                 ImGui::EndChild();
                 ImGui::EndPopup();
             }
+
+            Mix_Music* Music;
+            string test= values.wstringTochar(values.selectedAudioFile.c_str());
+            Music = Mix_LoadMUS(test.c_str());
+
+            ::Audio::MusicComponent comp(SoundManager::Instance(), test.c_str(), &values.playOnAwake, Music);
 
             // Display the selected item next to the search bar 
             //ImGui::Text("Selected Item: %ls", values.selectedAudioFile.c_str());

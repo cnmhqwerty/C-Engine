@@ -23,11 +23,13 @@ namespace Physics
 	//void PhysicsWorld();
 	//void CreateShape(float posX, float posY, bool dynamic, float width, float height);
 
-	b2Vec2 gravity(0.0f, 0.0f);
-	b2World myWorld(gravity);
 
-	b2BodyDef myBodyDef;
-	b2Body* myBody;	
+	// HL these need to be in a class, rather than global
+	extern b2Vec2 gravity;
+	extern b2World myWorld;
+
+	extern b2BodyDef myBodyDef;
+	extern b2Body* myBody;
 
 	class PhysicsManager {
 		void Start() {

@@ -1,6 +1,10 @@
 #include "stdafx.h"
 #include "GameLoop.h"
+#include "GameObject.h"
+#include "Component.h"
+#include "ComponentLibrary.h"
 #include<iostream>
+
 GameLoop::GameLoop() : m_timer(Timer()) {}
 GameLoop::~GameLoop() {}
 
@@ -9,6 +13,7 @@ void GameLoop::RunLoop()
 	m_timer.Reset();
 	double previousTime = m_timer.Elapsed() * 1000.0;
 	double lag = 0.0f;
+	Start();
 	while (true) {
 
 		double currentTime = m_timer.Elapsed() * 1000.0;
@@ -16,7 +21,7 @@ void GameLoop::RunLoop()
 		previousTime = currentTime;
 		lag += elapsed;
 		while (lag >= m_msPerUpdate) {
-			Update();
+			Update(m_msPerUpdate);
 			lag -= m_msPerUpdate;
 		}
 		Render();
@@ -27,7 +32,20 @@ void GameLoop::Start()
 {
 	std::cout << "START" << std::endl;
 
-	//Things that only need to be activated once such as background music for audio
+	//initialising graphics
+	graphics = new Graphics::Graphics(500, 500);
+	//find the heirarchy manager
+	hierarchy = new Runtime::HierachyManager();
+	
+	//loop through object and components and run start
+	for (Runtime::GameObject* o : hierarchy->GetObjects())
+	{
+		o->Start();
+		for (Runtime::Component* c : o->GetComponents())
+		{
+			c->Start();
+		}
+	}
 }
 
 void GameLoop::HandleEvents()
@@ -39,25 +57,34 @@ void GameLoop::HandleEvents()
 	//      - Input
 }
 
-void GameLoop::Update()
+
+//add a fixedTime parameter to update  
+void GameLoop::Update(double const deltaTime)
 {
 	HandleEvents();
 	std::cout << "UPDATE" << std::endl;
 
-	// Loop stuff like:
-	//  - Components
-	//  - Objects
-	//  - Generic script that scipring language can inherit (e.g. Monobehaviour in Unity)
-	//  - Different audio sounds
+	//loop through all the objects and update them and all its components excluding the sprite renderer
+	for (Runtime::GameObject* o : hierarchy->GetObjects())
+	{
+		o->Update();
+		for (Runtime::Component* c : o->GetComponents())
+		{	
+			c->Update();
+		}
+	}
 }
 
 
 void GameLoop::Render()
 {
-	// Loop stuff like:
-	//  - Sprites
 	std::cout << "RENDER" << std::endl;
 
-	// VSYNC ? - Wouldn't impact the game as it is capped to update physics at 60fps
+	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
+	graphics->StartRender();
+
+	hierarchy->RenderHierarchy(hierarchy->GetObjects());
+
+	graphics->FinishRender();
 }
 

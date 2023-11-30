@@ -5,7 +5,7 @@
 // this file should stay small, just a skeleton to manage the different entry points and no actual functionality
 //
 #include <iostream>
-//#include "audio.h"
+#include "audio.h"
 #include "editor.h"
 #include "graphics.h"
 #include "input.h"
@@ -20,8 +20,6 @@
 #include "GameObject.h"
 #include "Component.h"
 
-
-
 #include "Docking.h"
 
 #include <Hierarchy.h>
@@ -33,6 +31,7 @@ int main(int argc, char* argv[])
 
 	std::cout << "hello, world\n my name Thomas The snacc engine\n Gis a quid";
 
+
 #ifdef _ENGINE_TEST
 	// engine test configuration
 
@@ -43,6 +42,9 @@ int main(int argc, char* argv[])
   
 	// Runtime call
 	Runtime::RuntimeHello();
+	//Graphics::GraphicsHello();
+	//UI::UIHello();
+
 #elif _ENGINE
 	// engine configuration
 

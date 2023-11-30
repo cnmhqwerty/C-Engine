@@ -6,24 +6,11 @@
 
 namespace Editor
 {
-
-    class hierarchy_objects
-    {
-    public:
-        std::string name;
-        hierarchy_objects()
-        {
-            name = "empty";
-        }
-        hierarchy_objects(std::string Name)
-        {
-            name = Name;
-        }
-    };
-
     class Hierarchy
     {
     public:
+        static Runtime::GameObject* node_clicked;
+
         void runHierarchy();
         virtual ~Hierarchy();
         bool saveMenuOpen = false;

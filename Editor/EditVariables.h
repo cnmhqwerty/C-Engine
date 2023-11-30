@@ -32,7 +32,7 @@ namespace Editor
 			strcpy_s(storedInput, "0");
 			widgetName = name;
 
-			widgetLabel = "editVar" + number;
+			widgetLabel = "##editVar" + number;
 
 			undoStack = undo;
 			redoStack = redo;

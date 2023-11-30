@@ -6,12 +6,17 @@ using namespace std;
 
 namespace Editor
 {
-	class AudioValues;
+	class EditorUtil;
 	class EditVariables;
 	class Audio
 	{
+	private:
+		void SetSelectedItem(EditorUtil& values, const std::wstring& selectedItem);
+		
+
 	public:
-		Audio(AudioValues& values, EditVariables& inputBox);
+		Audio(EditorUtil& values, EditVariables& inputBox);
+		void ImportAudioFile(const std::wstring& filePath);
 		virtual ~Audio();
 	};
 }

@@ -6,23 +6,45 @@
 using namespace Runtime;
 //std::set<string> Runtime::GameObject::usedNames;
 
-Runtime::GameObject::GameObject(HierachyManager* owner)
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, string tag) : owner(owner), m_id(id), tag(tag)
+{
+	ChangeName(name);
+	Init(m_id);
+}
+
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, string tag, uint32_t parentID) : owner(owner), m_id(id), tag(tag)
+{
+	ChangeName(name);
+	Init(m_id);
+	// Search the hierarchy for the parent (by ID)
+	if (parentID != 0) { parent = owner->FindObjectByID(owner->GetObjects(), parentID); }
+}
+
+Runtime::GameObject::GameObject(HierachyManager* owner, uint32_t id) : m_id(id)
 {
 	this->owner = owner;
 	ChangeName("Object");
-	parent = nullptr;
+	Init(m_id);
 }
 
-Runtime::GameObject::GameObject(string name, HierachyManager* owner)
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id) : m_id(id)
 {
 	this->owner = owner;
 	ChangeName(name);
-	parent = nullptr;
+	Init(m_id);
 }
 Runtime::GameObject::~GameObject()
 {
 	set<string>::iterator previousName = owner->usedNames.find(this->name);
 	owner->usedNames.erase(previousName);
+}
+
+void Runtime::GameObject::Init(uint32_t objectID)
+{
+	parent = nullptr;
+	// Create Transform component (Add to component list)
+
+	components.push_back(new TransformComponent(objectID, 0.0f, 0.0f,1.0f, 1.0f,0.0f));
 }
 
 void Runtime::GameObject::ChangeName(string name)
@@ -104,6 +126,22 @@ GameObject* Runtime::GameObject::Find(string name)
 			return found;
 	}
 	return nullptr;
+}
+
+bool Runtime::GameObject::RemoveComponent(Component *comp){
+
+	auto it = components.begin();
+	while (it != components.end())
+	{
+		if ((*it) == comp)
+		{
+			delete* it;
+			it = components.erase(it);
+			return true;
+		}
+		it++;
+	}
+	return false;
 }
 
 bool Runtime::GameObject::RemoveChild(string name)

@@ -1,60 +1,74 @@
 #include "Audio.h"
-#include "AudioValues.h"
+#include "EditorUtil.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 #include <iostream>
+#include <filesystem>
+#include <Windows.h>
+
+
 
 namespace Editor
 {
-   Audio::Audio(AudioValues& values, EditVariables& inputBox)
+    void Audio::SetSelectedItem(EditorUtil& values, const std::wstring& selectedItem) 
     {
+        values.selectedAudioFile = selectedItem;
+    }
+
+    void Audio::ImportAudioFile(const std::wstring& filePath)
+    {
+        //Need logic to import audio file
+
+    }
+
+    Audio::Audio(EditorUtil& values, EditVariables& inputBox)
+    {
+        std::wstring audioDestinationFolder = values.destinationFolder;
+        audioDestinationFolder += L"Audio";
+        std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(audioDestinationFolder);
+
         if (ImGui::Begin("Audio Source"))
         {
             static char searchBuffer[256] = "";
             ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
-            
-            // Check if mouse is on the search box. Then check if right button is clicked. If it has, open context menu.
+
+            // Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
             if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
                 ImGui::OpenPopup("SearchBarContextMenu");
 
-            ImGui::SameLine();
+            //ImGui::SameLine();
 
-            if (ImGui::Button("Search"))
-            {
-                std::cout << "Searching for: " << searchBuffer << std::endl;
-
-            }
-
-
-
-            // Always show the context menu (even if not right-clicked) if it's open
             if (ImGui::BeginPopup("SearchBarContextMenu"))
-
             {
-                if (ImGui::BeginMenu("WAV/AUDIO"))
+                ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
+
+                for (const auto& menuItem : contextMenuItems)
                 {
-                    if (ImGui::MenuItem("Option 1"))
+                    std::string narrowMenuItem(menuItem.begin(), menuItem.end());
+
+                    if (ImGui::Selectable(narrowMenuItem.c_str()))
                     {
+                        std::wcout << L"Selected file: " << menuItem << std::endl;
+                        SetSelectedItem(values, menuItem);
 
+                        // Set the selected item in the search buffer
+                        strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
 
+                        // Import the selected audio file
+                        ImportAudioFile(audioDestinationFolder + L"\\" + menuItem);
+
+                        ImGui::CloseCurrentPopup();
                     }
-
-                    if (ImGui::MenuItem("Option 2"))
-                    {
-
-                    }
-
-                    if (ImGui::MenuItem("Option 3"))
-                    {
-
-                    }
-
-                    ImGui::EndMenu();
                 }
 
+                ImGui::EndChild();
                 ImGui::EndPopup();
             }
+
+            // Display the selected item in your audio window
+            //ImGui::Text("Selected Item: %ls", values.selectedAudioFile.c_str());
+
 
 
             ImGui::Checkbox("Mute", &values.isMuted);
@@ -72,3 +86,8 @@ namespace Editor
     {
     }
 }
+
+
+
+
+

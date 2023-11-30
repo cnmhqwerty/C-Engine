@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include "Component.h"
+#include "ComponentLibrary.h"
 #include <set>
 
 namespace Runtime
@@ -14,20 +15,29 @@ namespace Runtime
 	private:
 		HierachyManager* owner;
 		GameObject* parent;
+
+		GameObject(HierachyManager* owner, string name, uint32_t id, string tag);
+		GameObject(HierachyManager* owner, string name, uint32_t id, string tag, uint32_t parentID);
+		GameObject(HierachyManager* owner, uint32_t id);
+		GameObject(HierachyManager* owner, string name, uint32_t id);
 	public:
+		friend class HierachyManager;
 		std::string name;
 		std::string tag;
 
 		std::vector<GameObject*> children;
 
-		GameObject(HierachyManager* owner);
-		GameObject(string name, HierachyManager* owner);
 		void ChangeName(string name);
 		~GameObject();
+		int GetID() const { return m_id; }
+		int GetParentID() const { return parent != nullptr ? parent->GetID() : 0; }
+		void SetID(uint32_t value) { m_id = value; }
 	private:
+		uint32_t m_id;
+
 		std::vector<Component*> components;
 		//static std::set<string> usedNames;
-
+		void Init(uint32_t id);
 		int seperateNumberFromString(string& name)
 		{
 			string number;
@@ -64,24 +74,25 @@ namespace Runtime
 			newChild->SetParent(this);
 		}
 		bool RemoveChild(string name);
-		
+
 		GameObject* GetChildByIndex(int index) { return children[index]; }
 
 		template<class T>
-		Component* GetComponent(/*const T& comp*/)
+		T* GetComponent(/*const T& comp*/)
 		{
 			for (auto componentAuto : components)
 			{
 				Component* component = componentAuto;
-				if (dynamic_cast<T*>(component) != nullptr)
+				T* specificComponent = dynamic_cast<T*>(component);
+				if (specificComponent != nullptr)
 				{
-					return component;
+					return specificComponent;
 				}
 			}
-
 			return nullptr;
 		}
 
+		bool RemoveComponent(Component *comp);
 		std::vector<Component*> GetComponents();
 
 		void SetParent(GameObject* parent);
@@ -90,7 +101,7 @@ namespace Runtime
 		std::vector<GameObject*> GetChildren();
 
 		template<class T>
-		Component* GetComponentInParent()
+		T* GetComponentInParent()
 		{
 			if (parent != nullptr)
 			{
@@ -110,7 +121,7 @@ namespace Runtime
 		}
 
 		template<class T>
-		std::vector<Component*> GetComponentsInParent()
+		std::vector<T*> GetComponentsInParent()
 		{
 			std::vector<Component*> parentsComponents;
 
@@ -132,7 +143,7 @@ namespace Runtime
 		}
 
 		template<class T>
-		Component* GetComponentInChild()
+		T* GetComponentInChild()
 		{
 			for (auto gameObjectAuto : children)
 			{
@@ -152,7 +163,7 @@ namespace Runtime
 		}
 
 		template<class T>
-		std::vector<Component*> GetComponentsInChild()
+		std::vector<T*> GetComponentsInChild()
 		{
 			std::vector<Component*> childsComponents;
 

@@ -350,7 +350,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>audio.lib;editor.lib;graphics.lib;input.lib;physics.lib;runtime.lib;scripting.lib;ui.lib;glfw3.lib;opengl32.lib;SDL2.lib;sdl2main.lib;sdl2_mixer.lib;sdl2_image.lib;lua54.lib;SDL2_TTF.lib;box2d.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL2\lib;D:..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib;..\scripting\lua;..\graphics\SDL_TTF\lib;..\physics\box2d\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\x64\Release;..\graphics\SDL2\lib;..\Editor\imgui-docking\libs\glfw\lib-vc2010-64;..\audio\SDL2_mixer\lib;..\graphics\SDL2_image\lib;..\scripting\lua;..\graphics\SDL_TTF\lib;..\physics\box2d\lib</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Engine Release|x64'">

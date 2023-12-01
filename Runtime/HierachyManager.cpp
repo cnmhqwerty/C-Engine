@@ -194,7 +194,7 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		*/
 }
 
-void AddSpritesToList(vector<Runtime::GameObject*>& spriteList, vector<Runtime::GameObject*> objectList)
+void Runtime::HierachyManager::AddSpritesToList(vector<Runtime::GameObject*>& spriteList, vector<Runtime::GameObject*> objectList)
 {
 	Graphics::SpriteRenderComponent* pSprite = nullptr;
 	for (Runtime::GameObject* object : objectList)

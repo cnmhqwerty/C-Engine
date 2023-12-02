@@ -5,7 +5,7 @@
 #include "ComponentLibrary.h"
 #include<iostream>
 
-Runtime::GameLoop::GameLoop() : m_timer(Timer()) {}
+Runtime::GameLoop::GameLoop() : m_timer(Timer()), m_pausedLoop(false), m_exitLoop(false) {}
 
 Runtime::GameLoop::~GameLoop() {}
 
@@ -17,6 +17,12 @@ void Runtime::GameLoop::RunLoop()
 	Start();
 	while (true) {
 
+		// Check to stop game loop
+		if (m_exitLoop) { break; }
+
+		// Check to pause game loop (Not fully implemented
+		if (m_pausedLoop) { return; }
+
 		double currentTime = m_timer.Elapsed() * 1000.0;
 		double elapsed = currentTime - previousTime;
 		previousTime = currentTime;
@@ -27,6 +33,21 @@ void Runtime::GameLoop::RunLoop()
 		}
 		Render();
 	}
+}
+
+void Runtime::GameLoop::PauseLoop()
+{
+	m_pausedLoop = true;
+}
+
+void Runtime::GameLoop::UnpauseLoop()
+{
+	m_pausedLoop = false;
+}
+
+void Runtime::GameLoop::ExitLoop()
+{
+	m_exitLoop = true;
 }
 
 void Runtime::GameLoop::Start()

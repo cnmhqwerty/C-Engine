@@ -16,6 +16,10 @@ namespace Runtime {
 		~GameLoop();
 		void RunLoop();
 
+		void PauseLoop();
+		void UnpauseLoop();
+		void ExitLoop();
+
 	private:
 		// Loop Functions
 		void HandleEvents();
@@ -23,9 +27,11 @@ namespace Runtime {
 		void Render();
 		void Start();
 
-		// Time variables
+		// Time variabless
 		Timer m_timer;
 		double const m_msPerUpdate = 16.6f;
+
+		bool m_pausedLoop, m_exitLoop;
 
 		// Singleton instance
 		static GameLoop* sm_instance;

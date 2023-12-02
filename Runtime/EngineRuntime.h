@@ -16,14 +16,16 @@ namespace Runtime {
 		static void SetHierarchy(HierachyManager* newHierarchy) 
 		{
 			delete sm_hierarchy;
-			sm_hierarchy = newHierarchy; 
+			sm_hierarchy = newHierarchy;
 		}
-
-
 
 	private:
 		EngineRuntime() {}
-		~EngineRuntime() {}
+		~EngineRuntime() {
+			delete sm_hierarchy;
+			delete sm_eventQueue;
+			delete sm_graphics;
+		}
 
 		// Static members
 		static HierachyManager* sm_hierarchy;

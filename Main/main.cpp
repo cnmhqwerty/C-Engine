@@ -5,6 +5,8 @@
 // this file should stay small, just a skeleton to manage the different entry points and no actual functionality
 //
 #include <iostream>
+#include <codecvt>
+
 #include "audio.h"
 #include "editor.h"
 #include "graphics.h"
@@ -19,6 +21,9 @@
 
 #include "GameObject.h"
 #include "Component.h"
+#include "GameLoop.h"
+#include "EngineRuntime.h"
+#include "Serializer.h"
 
 #include "Docking.h"
 
@@ -34,13 +39,21 @@ int main(int argc, char* argv[])
 
 #ifdef _ENGINE_TEST
 	// engine test configuration
-
+	
 	//Audio::AudioMain();
 	//UI::UIHello();
-	Graphics::GraphicsHello();
+	//Graphics::GraphicsHello();
 	//Input::InputMain();
   
-	// Runtime call
+	// Testing Game Loop
+	wstring fileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("J-File.txt");
+	Runtime::HierachyManager newHierarchy = Runtime::Serializer::DeserializeFile(fileName);
+	// Set read file
+	Runtime::EngineRuntime::SetHierarchy(&newHierarchy);
+	// Loop game
+	Runtime::GameLoop* gameLoop = new Runtime::GameLoop;
+	gameLoop->RunLoop();
+
 	//Runtime::RuntimeHello();
 	//Graphics::GraphicsHello();
 	//UI::UIHello();

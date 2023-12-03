@@ -305,11 +305,20 @@ void Editor::MenuBar::HelpDropdown() {
 void Editor::MenuBar::PlayDropdown() {
     if (ImGui::BeginMenu("Play")) {
 
-        //Help
         if (ImGui::MenuItem("Start")) {
             std::cout << "Start" << std::endl;
 
             Editor::GameWindow::OpenWindow();
+        }
+        if (ImGui::MenuItem("Stop")) {
+            std::cout << "Stop" << std::endl;
+
+            Editor::GameWindow::CloseWindow();
+        }
+        if (ImGui::MenuItem("Pause")) {
+            std::cout << "Pause" << std::endl;
+
+            Editor::GameWindow::PauseWindow();
         }
         ImGui::EndMenu();
     }

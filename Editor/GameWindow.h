@@ -14,7 +14,7 @@ namespace Editor {
 		static void OpenWindow()
 		{
 			// Check if the window is open
-			if (sm_windowOpen) { CloseWindow(); return; }
+			if (sm_windowOpen) { return; }
 			sm_windowOpen = true;
 
 			// Open window

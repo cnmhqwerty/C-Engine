@@ -1,6 +1,6 @@
 #pragma once
-
 #include "../Runtime/GameLoop.h"
+#include "../Runtime/EngineRuntime.h"
 
 namespace Editor {
 	class GameWindow {
@@ -11,7 +11,6 @@ namespace Editor {
 		static bool sm_windowOpen;
 	public:
 
-
 		static void OpenWindow()
 		{
 			// Check if the window is open
@@ -19,15 +18,14 @@ namespace Editor {
 			sm_windowOpen = true;
 
 			// Open window
+			Runtime::EngineRuntime::GetGraphics()->ShowGraphicsWindow();
+
+			// Create loop instance
 			sm_activeLoop = new Runtime::GameLoop();
 
 			// Create thread
 			std::thread gameWindowThread(&Runtime::GameLoop::RunLoop, sm_activeLoop);
-
-			// Join thread
-			gameWindowThread.join();
-
-			// Open Window (UI)
+			gameWindowThread.detach();
 		}
 
 		static void CloseWindow()
@@ -43,7 +41,7 @@ namespace Editor {
 			if (sm_activeLoop) { delete sm_activeLoop; }
 
 			// Close window (UI)
-
+			Runtime::EngineRuntime::GetGraphics()->HideGraphicsWindow();
 		}
 
 		static void PauseWindow()

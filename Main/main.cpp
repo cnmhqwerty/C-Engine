@@ -70,6 +70,10 @@ int main(int argc, char* argv[])
 	// editor configuration
 	//editVar.SetupVariableInput();
 
+	// Set graphics window to be hidden on start up
+	Runtime::EngineRuntime::GetGraphics()->HideGraphicsWindow();
+
+	// Editor
 	Editor::RunDemo();
 	Editor::Docking();
 	Editor::PreDockTest();

@@ -5,6 +5,7 @@
 #include <fstream>
 #include <String>
 #include "Editor.h"
+#include "GameWindow.h"
 
 std::string testString = "hie";
 
@@ -307,6 +308,8 @@ void Editor::MenuBar::PlayDropdown() {
         //Help
         if (ImGui::MenuItem("Start")) {
             std::cout << "Start" << std::endl;
+
+            Editor::GameWindow::OpenWindow();
         }
         ImGui::EndMenu();
     }

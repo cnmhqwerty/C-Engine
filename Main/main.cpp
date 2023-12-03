@@ -69,13 +69,13 @@ int main(int argc, char* argv[])
 #elif _EDITOR
 	// editor configuration
 	//editVar.SetupVariableInput();
+
 	Editor::RunDemo();
 	Editor::Docking();
 	Editor::PreDockTest();
 	Editor::DefaultLayout();
+
 	//Editor::SaveLayout(bool*p_open);
 #endif
-
 	return 0;
-
 }

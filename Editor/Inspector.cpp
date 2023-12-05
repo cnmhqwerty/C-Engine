@@ -105,8 +105,6 @@ void Inspector::RunInspector(EditorUtil& values)
                     if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
                         ImGui::OpenPopup("SearchBarContextMenu");
 
-                    //ImGui::SameLine();
-
                     if (ImGui::BeginPopup("SearchBarContextMenu"))
                     {
                         ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
@@ -118,7 +116,8 @@ void Inspector::RunInspector(EditorUtil& values)
                             if (ImGui::Selectable(narrowMenuItem.c_str()))
                             {
                                 std::wcout << L"Selected file: " << menuItem << std::endl;
-
+                                SpriteComp->TextureName = narrowMenuItem;
+                                //SpriteComp->SetTexture(); <<----- needs global graphics first
                                 // Set the selected item in the search buffer
                                 strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
 

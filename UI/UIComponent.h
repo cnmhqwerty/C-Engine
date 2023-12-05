@@ -13,8 +13,8 @@ namespace UI
 		int FontSize;
 		int FontChoice;
 			//cout << "(1) Pixel,(2) Cheese: ";
-		int ColourChoice;
-			//cout << "(1) White,(2) Red,(3) Green,(4) Blue: ";
+		float ColourChoice[3] = { 1.0f, 0.0f, 0.2f };
+
 		int AnchorChoice;
 			//cout << "(1)Top Left,(2)Top Right,(3)Bottom Left,(4)Bottom Right: ";
 		int OffsetChoiceX;
@@ -29,18 +29,18 @@ namespace UI
 		int Width;
 		SDL_Color Colour;
 		SDL_Renderer* renderer;
+		TTF_Font* font;
+		TTF_Font* font2;
 
 		virtual ~UITextComponent() {}
 		UITextComponent()
 		{
 			TTF_Init();
-			TTF_Font* font = TTF_OpenFont("fonts\\Pixel Font.ttf", FontSize);
-			TTF_Font* font2 = TTF_OpenFont("fonts\\MouldyCheese.ttf", FontSize);
+			font = TTF_OpenFont("fonts\\Pixel Font.ttf", FontSize);
+			font2 = TTF_OpenFont("fonts\\MouldyCheese.ttf", FontSize);
 			FontSize = 15;
 			FontChoice = 1;
 			//cout << "(1) Pixel,(2) Cheese: ";
-
-			ColourChoice = 1;
 			//cout << "(1) White,(2) Red,(3) Green,(4) Blue: ";
 
 			AnchorChoice = 1;
@@ -62,16 +62,14 @@ namespace UI
 
 			Width = 800;
 
-			SDL_Color Colour = { 0, 0, 0 };
-
 			SDL_Renderer* renderer = NULL;
 		}
-		//int x, y;
-		void UIComponent()
-		{
 
-			//Graphics::Graphics* graphics = new Graphics::Graphics(800, Width);
+		void Start() override {}
+		void Update() override {
+
 			//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
+			//Graphics::Graphics* graphics = new Graphics::Graphics(800, Width);
 			// this is the color in rgb format,
 			// maxing out all would give you the color white,
 			// and it will be your text's color
@@ -102,8 +100,8 @@ namespace UI
 
 				TTF_STYLE_STRIKETHROUGH
 				Have the text stroken through
-			
 
+			*/
 			SDL_Surface* surfaceMessage = nullptr;
 
 			if (FontChoice == 1)
@@ -112,11 +110,12 @@ namespace UI
 			}
 			else
 			{
-				surfaceMessage = TTF_RenderText_Blended_Wrapped(font, textToDraw.c_str(), Colour, 800);
+				surfaceMessage = TTF_RenderText_Blended_Wrapped(font2, textToDraw.c_str(), Colour, 800);
 			}
 
+			/*
 			// as TTF_RenderText_Solid could only be used on
-				// SDL_Surface then you have to create the surface first
+		    // SDL_Surface then you have to create the surface first
 			// now you can convert it into a texture
 			SDL_Texture* Message = SDL_CreateTextureFromSurface(graphics->GetRenderer(), surfaceMessage);
 
@@ -188,10 +187,9 @@ namespace UI
 			delete graphics;
 			SDL_FreeSurface(surfaceMessage);
 			*/
+			SDL_Color Colour = { ColourChoice[1],ColourChoice[2],ColourChoice[3] };
 		}
 
-		void Start() override {}
-		void Update() override {}
 		Runtime::Component* DuplicateComponent(uint32_t id) override
 		{
 			UITextComponent* newComp = new UITextComponent();

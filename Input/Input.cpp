@@ -10,7 +10,7 @@
 
 namespace Input
 {
-	void InputMain() 
+	void InputMain()
 	{
 		Tester::init();
 		Mouse::Init();

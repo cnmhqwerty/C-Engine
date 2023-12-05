@@ -30,7 +30,7 @@ namespace Runtime
 
 		//return;
 
-
+		return;
 		// Deserialisation
 		HierachyManager* testH = new HierachyManager();
 		wstring testFileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("Project999.txt");

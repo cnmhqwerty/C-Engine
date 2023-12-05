@@ -5,17 +5,23 @@
 #include "ComponentLibrary.h"
 #include<iostream>
 
-GameLoop::GameLoop() : m_timer(Timer()) {}
+Runtime::GameLoop::GameLoop() : m_timer(Timer()), m_pausedLoop(false), m_exitLoop(false) {}
 
-GameLoop::~GameLoop() {}
+Runtime::GameLoop::~GameLoop() {}
 
-void GameLoop::RunLoop()
+void Runtime::GameLoop::RunLoop()
 {
 	m_timer.Reset();
 	double previousTime = m_timer.Elapsed() * 1000.0;
 	double lag = 0.0f;
 	Start();
 	while (true) {
+
+		// Check to stop game loop
+		if (m_exitLoop) { break; }
+
+		// Check to pause game loop (Not fully implemented
+		if (m_pausedLoop) { return; }
 
 		double currentTime = m_timer.Elapsed() * 1000.0;
 		double elapsed = currentTime - previousTime;
@@ -29,10 +35,23 @@ void GameLoop::RunLoop()
 	}
 }
 
-void GameLoop::Start()
+void Runtime::GameLoop::PauseLoop()
 {
-	std::cout << "START" << std::endl;
-	
+	m_pausedLoop = true;
+}
+
+void Runtime::GameLoop::UnpauseLoop()
+{
+	m_pausedLoop = false;
+}
+
+void Runtime::GameLoop::ExitLoop()
+{
+	m_exitLoop = true;
+}
+
+void Runtime::GameLoop::Start()
+{
 	//loop through object and components and run start
 	for (Runtime::GameObject* o : Runtime::EngineRuntime::GetHierarchy()->GetObjects())
 	{
@@ -44,10 +63,8 @@ void GameLoop::Start()
 	}
 }
 
-void GameLoop::HandleEvents()
+void Runtime::GameLoop::HandleEvents()
 {
-	std::cout << "HANDLE EVENTS" << std::endl;
-
 	// Loop stuff like:
 	//  - Event system
 	//      - Input
@@ -55,11 +72,9 @@ void GameLoop::HandleEvents()
 
 
 //add a fixedTime parameter to update  
-void GameLoop::Update(double const deltaTime)
+void Runtime::GameLoop::Update(double const deltaTime)
 {
 	HandleEvents();
-	std::cout << "UPDATE" << std::endl;
-
 	//loop through all the objects and update them and all its components excluding the sprite renderer
 	for (Runtime::GameObject* o : Runtime::EngineRuntime::GetHierarchy()->GetObjects())
 	{
@@ -72,12 +87,12 @@ void GameLoop::Update(double const deltaTime)
 }
 
 
-void GameLoop::Render()
+void Runtime::GameLoop::Render()
 {
-	std::cout << "RENDER" << std::endl;
-
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
 	Runtime::EngineRuntime::GetGraphics()->StartRender();
+
+	Runtime::EngineRuntime::GetGraphics()->DrawSprite("../Graphics/Images/image1.png", 10, 10, 150, 150, 0.0f);
 
 	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy();
 

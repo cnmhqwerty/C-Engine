@@ -40,6 +40,15 @@ namespace Graphics
 			currentAnimation = "../Graphics/Chicken/tile0.png";
 		}
 
+		void HideGraphicsWindow() {
+			// Hide graphics window
+			SDL_HideWindow(window);
+		}
+		void ShowGraphicsWindow() {
+			// Display graphics window
+			SDL_ShowWindow(window);
+		}
+
 		void AddSheet(const char* FileName, bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
 			if (FileName) {
 				sheetmanager->addspritesheet(FileName);

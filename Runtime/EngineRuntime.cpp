@@ -5,4 +5,4 @@ Runtime::HierachyManager* Runtime::EngineRuntime::sm_hierarchy = new Runtime::Hi
 
 Runtime::EventQueue* Runtime::EngineRuntime::sm_eventQueue = new Runtime::EventQueue();
 
-Graphics::Graphics* Runtime::EngineRuntime::sm_graphics = new Graphics::Graphics(1080, 1920);
+Graphics::Graphics* Runtime::EngineRuntime::sm_graphics = new Graphics::Graphics(800, 600);

@@ -2,6 +2,7 @@
 #include "Hierarchy.h"
 #include "Editor.h"
 #include "../Runtime/GameObject.h"
+#include "../Scripting/Scripting.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
@@ -79,6 +80,22 @@ void Inspector::RunInspector(EditorUtil& values)
                     ImGui::InputInt("Anchor Offset Y", &TextComp->OffsetChoiceY);
                     ImGui::ColorEdit3("Colour", TextComp->ColourChoice);
                 }
+                if (dynamic_cast<Scripting::ScriptComponent*>(comp)) {
+                    // Is UI Text component //
+                    Scripting::ScriptComponent* ScriptComp = dynamic_cast<Scripting::ScriptComponent*>(comp);
+
+                    ImGui::Selectable("Script");
+
+                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    {
+                        if (ImGui::Button("Remove Component"))
+                            object->RemoveComponent(ScriptComp);
+                        ImGui::EndPopup();
+                    }
+
+                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+
+                }
 
                 ///////////////////////////////////////////////////////////
                 if (dynamic_cast<Graphics::SpriteRenderComponent*>(comp)) {
@@ -96,7 +113,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     ImGui::InputFloat("Height:", &SpriteComp->h);
 
                     std::wstring spriteDestinationFolder = values.destinationFolder;
-                    spriteDestinationFolder += L"Images";
+                    spriteDestinationFolder += L"/Images";
                     std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(spriteDestinationFolder);
                     static char searchBuffer[256] = "";
                     ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
@@ -146,7 +163,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     Audio::MusicComponent* MusicComp = dynamic_cast<Audio::MusicComponent*>(comp);
 
                     std::wstring audioDestinationFolder = values.destinationFolder;
-                    audioDestinationFolder += L"Audio"; //Folder location/destination
+                    audioDestinationFolder += L"/Audio"; //Folder location/destination
                     std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(audioDestinationFolder); //Implemented in EditorUtil  
 
                     ImGui::Selectable("Music Source");
@@ -181,7 +198,6 @@ void Inspector::RunInspector(EditorUtil& values)
                             {
                                 std::wcout << L"Selected file: " << menuItem << std::endl;
                                 //SetSelectedItem(values, menuItem);
-
                                 // Set the selected item in the search buffer
                                 strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
 
@@ -219,23 +235,27 @@ void Inspector::RunInspector(EditorUtil& values)
             {
                 if (ImGui::Button("Add Sprite Renderer") && (object->GetComponent<Graphics::SpriteRenderComponent>() == nullptr)) //if there isn't already a sprite renderer component
                 {
-                    object->AddComponent(new Graphics::SpriteRenderComponent(1.0, 1.0));
+                    object->AddComponent(new Graphics::SpriteRenderComponent());
                 }
-                if (ImGui::Button("Add Physics Box2D") /* && (object->GetComponent<Physics::Box2dComponent>() == nullptr)*/) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Physics Box2D")) //if there isn't already a sprite renderer component
                 {
                     //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true,1.0,1.0));
                     cout << "should add box2d" << endl;
                 }
-                if (ImGui::Button("Add Physics Rigidbody") /* && (object->GetComponent<Physics::Box2dComponent>() == nullptr)*/) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Physics Rigidbody")) //if there isn't already a sprite renderer component
                 {
-                    //object->AddComponent(new Physics::Rigidbody Component(1.0, 1.0,true,1.0,1.0));
+                    //object->AddComponent(new Physics::RigidbodyComponent(1.0, 1.0,true,1.0,1.0));
+                    cout << "should add ridigbody" << endl;
                 }
-                if (ImGui::Button("Add Music Component") && (object->GetComponent<Audio::MusicComponent>() == nullptr)) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Script")) //if there isn't already a sprite renderer component
                 {
-                    cout << "should add Music" << endl;
-                    //object->AddComponent(new Audio::MusicComponent());
+                    object->AddComponent(new Scripting::ScriptComponent());
                 }
-                if (ImGui::Button("Add UI Text Component") && (object->GetComponent<Audio::MusicComponent>() == nullptr)) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Music Component")) //if there isn't already a sprite renderer component
+                {
+                    object->AddComponent(new Audio::MusicComponent());
+                }
+                if (ImGui::Button("Add UI Text Component")) //if there isn't already a sprite renderer component
                 {
                     object->AddComponent(new UI::UITextComponent());
                 }

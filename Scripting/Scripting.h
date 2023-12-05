@@ -13,7 +13,18 @@ namespace Scripting
 	class ScriptComponent : public Runtime::Component
 	{
 	public:
+
 		ScriptComponent(const std::string& fileName) : Component(), scriptText(scriptText)
+		{
+			UpdateScriptFileName(fileName);
+		}
+
+		ScriptComponent() : Component(), scriptText(scriptText)
+		{
+
+		}
+
+		void UpdateScriptFileName(const std::string& fileName)
 		{
 			std::ifstream in_file(fileName);
 			if (in_file.is_open())
@@ -28,6 +39,7 @@ namespace Scripting
 				scriptText = "{}"; // empty table
 			}
 		}
+
 		void SetVariableInScript(const std::string& varName, const std::string& value);
 		void SetVariableInScript(const std::string& varName, double value);
 		void SetVariableInScript(const std::string& varName, bool value);
@@ -36,6 +48,12 @@ namespace Scripting
 
 		virtual void Start() override;
 		virtual void Update() override;
+		
+		Runtime::Component* DuplicateComponent(uint32_t id) override
+		{
+			ScriptComponent* newComp = new ScriptComponent();
+			return nullptr;
+		}
 
 	private:
 		std::string scriptText;

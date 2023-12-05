@@ -19,7 +19,6 @@ namespace Graphics
 		SDL_Texture* txt;
 		int currentframe = 1, framecounter, framespeed;
 		const std::vector<SDL_Rect> animationFrames;
-		SpriteRenderComponent() {} // only used by duplicate, keep private
 	public:
 		// Setter
 		void SetGraphics(Graphics* graphics) { pGraphics = graphics; }
@@ -28,14 +27,18 @@ namespace Graphics
 
 		float w, h; // width and height on screen, can be affected by object scale.
 		string TextureName;
+
 		SpriteRenderComponent(Graphics* graphics, std::string textureName, float w, float h) : w(w), h(h), TextureName(textureName), pGraphics(graphics)
 		{
 			graphics->sheetmanager->addspritesheet(TextureName.c_str());
 			txt = graphics->sheetmanager->getSheet(TextureName.c_str(), true);
 			renderer = graphics->GetRenderer();
 		}
-		SpriteRenderComponent(float w, float h) : w(w), h(h)
+
+		SpriteRenderComponent()
 		{
+			w = 1.0f;
+			h = 1.0f;
 		}
 
 		SpriteRenderComponent(Graphics* graphics, string animationFilename, const std::vector<SDL_Rect>& animationFrames, SDL_Rect DestinationRect, int& frameCounter, int& frameSpeed) : pGraphics(graphics), AnimationFrames(animationFrames), DestinationRect(DestinationRect) {

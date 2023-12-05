@@ -13,10 +13,10 @@ namespace Runtime {
 		static Graphics::Graphics* GetGraphics() { return sm_graphics; }
 
 		// Setters
-		static void SetHierarchy(HierachyManager* newHierarchy) 
+		static void SetHierarchy(HierachyManager newHierarchy)
 		{
 			delete sm_hierarchy;
-			sm_hierarchy = newHierarchy;
+			sm_hierarchy = &newHierarchy;
 		}
 
 	private:

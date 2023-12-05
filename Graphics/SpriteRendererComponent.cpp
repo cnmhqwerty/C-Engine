@@ -35,9 +35,12 @@ void Graphics::SpriteRenderComponent::PrepareTexture()
 }
 
 void Graphics::SpriteRenderComponent::DrawSprite() {
-	
 	SDL_Point center = { DestinationRect.w / 2, DestinationRect.h / 2 }; // rotation center is the center of the sprite
 	SDL_RenderCopyEx(renderer, txt, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
+
+	// Set the graphics sprite
+	pGraphics->DrawSprite(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);
+	//Runtime::EngineRuntime::GetGraphics()->DrawSprite(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);
 }
 
 SDL_Rect Graphics::SpriteRenderComponent::GetDestinationRect()

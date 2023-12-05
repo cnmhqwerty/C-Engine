@@ -2,6 +2,7 @@
 #include "stdafx.h"
 #include <vector>
 #include "../Runtime/Component.h"
+//include "../Runtime/EngineRuntime.h"
 #include "SDL2_Image/include/SDL_image.h"
 #include "SheetManager.h"
 #include "Graphics.h"

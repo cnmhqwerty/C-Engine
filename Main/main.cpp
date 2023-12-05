@@ -31,6 +31,8 @@
 
 //Editor::EditVariables editVar;
 
+#include "Physics.h"
+
 int main(int argc, char* argv[])
 {
 
@@ -44,7 +46,40 @@ int main(int argc, char* argv[])
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
 	//Input::InputMain();
-  
+
+	Physics::PhysicsManager *phys = new Physics::PhysicsManager();
+
+	phys->Start();
+
+	// make some physics components
+	vector<Runtime::GameObject*> objList;
+
+	Runtime::HierachyManager physTest;
+	Runtime::GameObject* obj = physTest.AddObject();
+	Runtime::TransformComponent* tr = obj->GetComponent<Runtime::TransformComponent>();
+	tr->m_xPos = 100.0f; tr->m_yPos = 300.0f;
+	obj->AddComponent(new Physics::Box2dComponent(20.0f, 20.0f, true));
+	objList.push_back(obj);
+
+
+
+	obj = physTest.AddObject();
+	tr = obj->GetComponent<Runtime::TransformComponent>();
+	tr->m_xPos = 400.0f; tr->m_yPos = 400.0f;
+	obj->AddComponent(new Physics::Box2dComponent(400.0f, 10.0f, false));
+	objList.push_back(obj);
+
+	
+	for (auto o : objList)
+		o->Start();
+	while (1)
+	{
+		phys->Update();
+		for (auto o : objList)
+			o->Update();
+		Runtime::TransformComponent* tr = objList[0]->GetComponent<Runtime::TransformComponent>();
+		cout << tr->m_xPos << " " << tr->m_yPos << endl;
+	}
 	// Testing Game Loop
 	wstring fileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("J-File.txt");
 	Runtime::HierachyManager newHierarchy = Runtime::Serializer::DeserializeFile(fileName);

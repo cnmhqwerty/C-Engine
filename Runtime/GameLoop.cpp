@@ -101,7 +101,8 @@ void Runtime::GameLoop::Render()
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
 
 	Runtime::EngineRuntime::GetGraphics()->StartRender();
-	//Runtime::EngineRuntime::GetGraphics()->DrawSprite("assets/images/test512.png", 0, 0, 150, 150, -20.0f);
+	//Runtime::EngineRuntime::GetGraphics()->DrawSprite("../Graphics/Images/image1.png", 10, 10, 150, 150, 0.0f);
+
 	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy();
 	Runtime::EngineRuntime::GetGraphics()->FinishRender();
 

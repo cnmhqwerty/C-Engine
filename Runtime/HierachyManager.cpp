@@ -247,8 +247,6 @@ void Runtime::HierachyManager::RenderHierarchy()
 	}
 }
 
-
-
 #pragma region ID Functions
 void Runtime::HierachyManager::SetCurrentID(uint32_t newID)
 {

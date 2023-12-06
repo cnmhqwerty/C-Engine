@@ -133,8 +133,13 @@ void Inspector::RunInspector(EditorUtil& values)
                             if (ImGui::Selectable(narrowMenuItem.c_str()))
                             {
                                 std::wcout << L"Selected file: " << menuItem << std::endl;
-                                SpriteComp->TextureName = narrowMenuItem;
-                                //SpriteComp->SetTexture(); <<----- needs global graphics first
+
+                                // Set the file name to the component
+                                Graphics::SpriteRenderComponent* spriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
+                                std::string filePath = "../Assets/Images/" + narrowMenuItem;
+                                spriteComp->TextureName = filePath;
+                                //spriteComp->TextureName = narrowMenuItem;
+                                
                                 // Set the selected item in the search buffer
                                 strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
 

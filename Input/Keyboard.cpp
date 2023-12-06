@@ -11,6 +11,8 @@ namespace Input
 
 	std::map<std::string, SDL_Keycode> Keyboard::keyMap;
 	std::map<SDL_Keycode, uint32_t> Keyboard::keyIndices;
+	uint8_t* Keyboard::keyStates = nullptr;
+
 	void Keyboard::Init()
 	{
 		std::fill(buttons.begin(), buttons.end(), false);
@@ -97,22 +99,21 @@ namespace Input
 			return false; // unmapped key0
 		uint32_t index = keyIndices[keyMap[button]];
 		return buttons[index];
-
 	}
 
-	bool Keyboard::ButtonDown(std::string buttondown)
+	bool Keyboard::ButtonDown(std::string buttonDown)
 	{
-		if (keyMap.find(buttondown) == keyMap.end())
+		if (keyMap.find(buttonDown) == keyMap.end())
 			return false; // unmapped key0
-		uint32_t index = keyIndices[keyMap[buttondown]];
+		uint32_t index = keyIndices[keyMap[buttonDown]];
 		return buttonsDown[index];
 	}
 
-	bool Keyboard::ButtonUp(std::string buttonup)
+	bool Keyboard::ButtonUp(std::string buttonUp)
 	{
-		if (keyMap.find(buttonup) == keyMap.end())
+		if (keyMap.find(buttonUp) == keyMap.end())
 			return false; // unmapped key0
-		uint32_t index = keyIndices[keyMap[buttonup]];
+		uint32_t index = keyIndices[keyMap[buttonUp]];
 		return buttonsUp[index];
 	}
 }

@@ -24,11 +24,11 @@ namespace Input
 		static std::array<bool, ButtonCountMax> buttons;
 		static std::array<bool, ButtonCountMax> buttonsDown;
 		static std::array<bool, ButtonCountMax> buttonsUp;
-		uint8_t* keyStates;
+		static uint8_t* keyStates;
 
 		static std::map<std::string, SDL_Keycode> keyMap;
 		static std::map<SDL_Keycode, uint32_t> keyIndices;
-		int32_t ConvertSDLCode(int32_t code)
+		static int32_t ConvertSDLCode(int32_t code)
 		{			
 			int32_t codeVal = (uint32_t)code;
 			if (codeVal & (1 << 30))

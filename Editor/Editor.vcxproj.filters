@@ -32,6 +32,7 @@
     <ClCompile Include="ShortcutHandler.cpp" />
     <ClCompile Include="Stack.cpp" />
     <ClCompile Include="GameWindow.cpp" />
+    <ClCompile Include="Effect.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AssetWindow.h" />
@@ -66,5 +67,6 @@
     <ClInclude Include="StackTest.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="GameWindow.h" />
+    <ClInclude Include="Effect.h" />
   </ItemGroup>
 </Project>

@@ -1,6 +1,12 @@
 #include "SpriteRendererComponent.h"
+#include "../Runtime/EngineRuntime.h"
 
-void Graphics::SpriteRenderComponent::Start() 
+void Graphics::SpriteRenderComponent::SetTexture()
+{
+	txt = Runtime::EngineRuntime::GetGraphics()->sheetmanager->getSheet(TextureName.c_str(), true);
+}
+
+void Graphics::SpriteRenderComponent::Start()
 {
 }
 
@@ -30,8 +36,8 @@ void Graphics::SpriteRenderComponent::SetAngle(double Angle) {
 
 void Graphics::SpriteRenderComponent::PrepareTexture()
 {
-	pGraphics->sheetmanager->addspritesheet(TextureName.c_str());
-	txt = pGraphics->sheetmanager->getSheet(TextureName.c_str(), true);
+	Runtime::EngineRuntime::GetGraphics()->sheetmanager->addspritesheet(TextureName.c_str());
+	txt = Runtime::EngineRuntime::GetGraphics()->sheetmanager->getSheet(TextureName.c_str(), true);
 }
 
 void Graphics::SpriteRenderComponent::DrawSprite() {
@@ -39,8 +45,7 @@ void Graphics::SpriteRenderComponent::DrawSprite() {
 	SDL_RenderCopyEx(renderer, txt, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
 
 	// Set the graphics sprite
-	pGraphics->DrawSprite(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);
-	//Runtime::EngineRuntime::GetGraphics()->DrawSprite(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);
+	Runtime::EngineRuntime::GetGraphics()->DrawSprite(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);
 }
 
 SDL_Rect Graphics::SpriteRenderComponent::GetDestinationRect()
@@ -56,8 +61,8 @@ void Graphics::SpriteRenderComponent::DrawAnimation() {
 void Graphics::SpriteRenderComponent::CycleAnimation()
 {
 	framecounter++;
-	pGraphics->sheetmanager->addanimsheet(TextureName.c_str());
-	txt = pGraphics->sheetmanager->getAnimSheet(TextureName.c_str(), true);
+	Runtime::EngineRuntime::GetGraphics()->sheetmanager->addanimsheet(TextureName.c_str());
+	txt = Runtime::EngineRuntime::GetGraphics()->sheetmanager->getAnimSheet(TextureName.c_str(), true);
 
 	if (framecounter >= framespeed)
 	{ 

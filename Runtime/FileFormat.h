@@ -169,7 +169,6 @@ namespace Runtime {
 			spriteRendererComponent->h = Tokenizer::NextTokenFloat();
 			spriteRendererComponent->TextureName = Tokenizer::NextTokenString();
 			// Assign other variables
-			spriteRendererComponent->SetGraphics(EngineRuntime::GetGraphics());
 			spriteRendererComponent->SetRenderer(EngineRuntime::GetGraphics()->GetRenderer());
 			spriteRendererComponent->SetTexture();
 		}

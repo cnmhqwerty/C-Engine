@@ -87,6 +87,10 @@ namespace Physics
 		//box2dBody->GetUserData();
 	}
 
+	void Box2dComponent::ApplyImpulse(float x, float y) {
+		box2dBody->ApplyLinearImpulse(b2Vec2(x, y), box2dBody->GetWorldCenter(), true);
+	}
+
 	Runtime::Component* Box2dComponent::DuplicateComponent(uint32_t newID)
 	{
 		Box2dComponent* newComp = new Box2dComponent(width, height, dynamic);

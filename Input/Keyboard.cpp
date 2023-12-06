@@ -19,12 +19,6 @@ namespace Input
 		std::fill(buttonsDown.begin(), buttonsDown.end(), false);
 		std::fill(buttonsUp.begin(), buttonsUp.end(), false);
 
-
-		int numKeyTypes = ConvertSDLCode(SDL_KeyCode::SDLK_ENDCALL);
-		keyStates = new uint8_t[numKeyTypes];
-		for (int i = 0; i < numKeyTypes; i++)
-			keyStates[i] = 0;
-
 		// a simple key map, optional to use, maybe easier for scripts
 		keyMap["left"] = SDLK_LEFT;
 		keyMap["right"] = SDLK_RIGHT;
@@ -104,32 +98,22 @@ namespace Input
 		if (keyMap.find(button) == keyMap.end())
 			return false; // unmapped key0
 		uint32_t index = keyIndices[keyMap[button]];
-
-		
 		return buttons[index];
-		
-
 	}
 
-	bool Keyboard::ButtonDown(std::string buttonsDown)
+	bool Keyboard::ButtonDown(std::string buttonDown)
 	{
-		if (keyMap.find(buttonsDown) == keyMap.end())
+		if (keyMap.find(buttonDown) == keyMap.end())
 			return false; // unmapped key0
-		uint32_t index = keyIndices[keyMap[buttonsDown]];
-		
-
-		return false;
-
-
+		uint32_t index = keyIndices[keyMap[buttonDown]];
+		return buttonsDown[index];
 	}
 
-	bool Keyboard::ButtonUp(std::string buttonsUp)
+	bool Keyboard::ButtonUp(std::string buttonUp)
 	{
-		if (keyMap.find(buttonsUp) == keyMap.end())
+		if (keyMap.find(buttonUp) == keyMap.end())
 			return false; // unmapped key0
-		uint32_t index = keyIndices[keyMap[buttonsUp]];
-
-		
-		return false;
+		uint32_t index = keyIndices[keyMap[buttonUp]];
+		return buttonsUp[index];
 	}
 }

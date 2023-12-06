@@ -40,7 +40,6 @@ namespace Input
 		}
 		Keyboard()
 		{
-
 		}
 
 		bool IsKeyDown(SDL_Keycode key)

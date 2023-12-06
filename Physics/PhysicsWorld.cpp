@@ -18,7 +18,7 @@
 namespace Physics
 {
 
-	b2Vec2 gravity(0.0f, 0.0f);
+	b2Vec2 gravity(0.0f, 10.0f); // y is up
 	b2World myWorld(gravity);
 
 	b2BodyDef myBodyDef;

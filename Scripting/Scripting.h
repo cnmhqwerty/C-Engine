@@ -48,7 +48,7 @@ namespace Scripting
 
 		virtual void Start() override;
 		virtual void Update() override;
-		
+
 		Runtime::Component* DuplicateComponent(uint32_t id) override
 		{
 			ScriptComponent* newComp = new ScriptComponent();

@@ -18,6 +18,8 @@ using namespace std;
 // global lua state
 lua_State* luaState;
 
+void BindAllFunctions(lua_State *L);
+
 void InitLua()
 {
 	luaState = luaL_newstate();
@@ -94,93 +96,6 @@ extern "C" {
 	}
 }
 
-extern "C" {
-	static int SetObjectPosition(lua_State* L)
-	{
-		// expects three paramters, object name, x, y
-		int n = lua_gettop(L);
-		if (n != 3 || !(lua_isstring(L, 1) && lua_isnumber(L, 2) && lua_isnumber(L, 3)))
-		{
-			lua_pushliteral(L, "incorrect arguments");
-			lua_error(L);
-		}
-		else
-		{
-			string objName = lua_tostring(L, 1);
-			float x = lua_tonumber(L, 2);
-			float y = lua_tonumber(L, 3);
-			Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objName);
-			if (obj != nullptr)
-			{
-				// todo: needs setposition in object class
-				Runtime::TransformComponent* tr = obj->GetComponent<Runtime::TransformComponent>();
-				tr->m_xPos = x;
-				tr->m_yPos = y;
-			}
-		}
-
-		// no return value
-		return 0;
-	}
-}
-
-extern "C" {
-	static int GetObjectPosition(lua_State* L)
-	{
-		// expects one paramter, object name
-		int n = lua_gettop(L);
-		double x = 0;
-		double y = 0;
-		if (n != 1 || !lua_isstring(L, 1))
-		{
-			lua_pushliteral(L, "incorrect arguments");
-			lua_error(L);
-		}
-		else
-		{
-			string objName = lua_tostring(L, 1);
-			Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objName);
-
-			if (obj != nullptr)
-			{
-
-				// todo: needs setposition in object class
-				Runtime::TransformComponent* tr = obj->GetComponent<Runtime::TransformComponent>();
-				x = tr->m_xPos;
-				y = tr->m_yPos;
-			}
-		}
-		// put the two return values on the stack
-		lua_pushnumber(L, x);
-		lua_pushnumber(L, y);
-		return 2;
-	}
-}
-
-extern "C" {
-	int GetKeyPressed(lua_State* L)
-	{
-		// expects a single string argument (name of the key)
-		// queries global engine state for input, and returns a boolean
-		int n = lua_gettop(L);
-		if (n != 1 || !lua_isstring(L, 1))
-		{
-			lua_pushliteral(L, "incorrect arguments");
-			lua_error(L);
-		}
-		string argument = lua_tostring(L, 1);
-		bool result = Input::Keyboard::Button(argument); 
-		lua_pushboolean(L, result);        // push the result to the Lua stack
-		return 1;						// return the number of results 
-	}
-}
-
-// add a C function to the Lua VM, and bind it to a global name.
-void BindFunction(lua_CFunction func, const string & luaName)
-{
-	lua_pushcfunction(luaState, func);
-	lua_setglobal(luaState, luaName.c_str());
-}
 
 void Scripting::ScriptComponent::SetVariableInScript(const std::string & varName, const std::string & value) {
 	std::string script = objectName + "." + varName + " = " + value + "\n";
@@ -279,6 +194,7 @@ void Scripting::ScriptComponent::Start() {
 
 	std::map<std::string, std::string> scriptVariables = ExtractScriptVariables(metadataScript);
 
+#if 0 // commenting this out for now because it's blanking variables in scripts after start has been called - review
 	for (const auto& variable : scriptVariables) {
 		std::cout << "Variable Name: " << variable.first << ", Type: " << variable.second << std::endl;
 
@@ -293,6 +209,7 @@ void Scripting::ScriptComponent::Start() {
 			SetVariableInScript(variable.first, false);
 		}
 	}
+#endif
 }
 
 void Scripting::ScriptComponent::Update() {
@@ -304,10 +221,7 @@ void Scripting::ScriptComponent::Update() {
 void Scripting::InitScripting()
 {
 	InitLua();   // start the VM    
-	// bind the engine functions
-	BindFunction(SetObjectPosition, "set_object_position");
-	BindFunction(GetObjectPosition, "get_object_position");
-	BindFunction(GetKeyPressed, "get_key_down");
+	BindAllFunctions(luaState);
 }
 
 namespace Scripting

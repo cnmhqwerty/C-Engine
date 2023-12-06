@@ -224,7 +224,8 @@ vector<Runtime::GameObject*> Runtime::HierachyManager::AddSpritesToList()
 		//do same for children
 		AddSpritesToList(spriteList, object->children);
 	}
-	std::sort(spriteList.begin(), spriteList.end());
+	// HL commented this out for now until sprites have a z element added
+	//std::sort(spriteList.begin(), spriteList.end());
 	return spriteList;
 }
 
@@ -239,8 +240,8 @@ void Runtime::HierachyManager::RenderHierarchy()
 		Graphics::SpriteRenderComponent* pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
 		if (t != nullptr)
 		{
-			pSprite->SetPosOnScreen(t->m_xPos, t->m_yPos, t->m_xScale, t->m_yScale);
-			pSprite->SetAngle(t->m_rotation);
+			pSprite->SetPosOnScreen(t->m_xAbs, t->m_yAbs, t->m_xScaleAbs, t->m_yScaleAbs);
+			pSprite->SetAngle(t->m_rotAbs);
 		}
 		pSprite->DrawSprite();
 	}

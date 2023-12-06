@@ -45,6 +45,8 @@ void Runtime::GameObject::Init(uint32_t objectID)
 	// Create Transform component (Add to component list)
 
 	components.push_back(new TransformComponent(objectID, 0.0f, 0.0f,1.0f, 1.0f,0.0f));
+	// need to set owner for this component, since it isn't going through the AddComponent mechanism
+	components.back()->SetOwner(this);
 }
 
 void Runtime::GameObject::ChangeName(string name)
@@ -86,10 +88,14 @@ void Runtime::GameObject::Start()
 
 void Runtime::GameObject::Update()
 {
-	
 	for (auto component : components)
 	{
 		component->Update();
+	}
+	// HL - update children here
+	for (auto c : children)
+	{
+		c->Update();
 	}
 }
 

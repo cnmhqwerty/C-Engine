@@ -28,7 +28,7 @@ namespace Editor {
 	Runtime::GameObject* Hierarchy::node_clicked;
 	void Hierarchy::runHierarchy()
 	{
-		
+
 		if (ImGui::Begin("Hierarchy"))
 		{
 			ImGui::SeparatorText("Tools");

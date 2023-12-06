@@ -31,7 +31,7 @@ namespace Runtime
 		void AddSpritesToList(vector<GameObject*>& spriteList, vector<GameObject*> objectList);
 		vector<GameObject*> AddSpritesToList();
 
-		void RenderHierarchy();
+		void RenderHierarchy(bool isViewer);
 
 		const bool DoesIDExist(uint32_t& newInt);
 		void SetCurrentID(uint32_t newID);

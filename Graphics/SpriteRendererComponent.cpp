@@ -40,12 +40,17 @@ void Graphics::SpriteRenderComponent::PrepareTexture()
 	txt = Runtime::EngineRuntime::GetGraphics()->sheetmanager->getSheet(TextureName.c_str(), true);
 }
 
-void Graphics::SpriteRenderComponent::DrawSprite() {
+void Graphics::SpriteRenderComponent::DrawSprite(bool isViewer) {
 	SDL_Point center = { DestinationRect.w / 2, DestinationRect.h / 2 }; // rotation center is the center of the sprite
 	SDL_RenderCopyEx(renderer, txt, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
 
-	// Set the graphics sprite
-	Runtime::EngineRuntime::GetGraphics()->DrawSprite(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);
+	// Set the graphics sprite depending on viewer
+	if (isViewer) {
+		Runtime::EngineRuntime::GetGraphics()->DrawSpriteOnViewer(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);
+	}
+	else {
+		Runtime::EngineRuntime::GetGraphics()->DrawSprite(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);
+	}
 }
 
 SDL_Rect Graphics::SpriteRenderComponent::GetDestinationRect()

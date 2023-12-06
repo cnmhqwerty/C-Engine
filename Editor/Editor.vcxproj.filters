@@ -31,7 +31,7 @@
     <ClCompile Include="MenuBar.cpp" />
     <ClCompile Include="ShortcutHandler.cpp" />
     <ClCompile Include="Stack.cpp" />
-    <ClCompile Include="GameWindow.cpp" />
+    <ClCompile Include="SceneWindowManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AssetWindow.h" />
@@ -65,6 +65,6 @@
     <ClInclude Include="Stack.h" />
     <ClInclude Include="StackTest.h" />
     <ClInclude Include="stdafx.h" />
-    <ClInclude Include="GameWindow.h" />
+    <ClInclude Include="SceneWindowManager.h" />
   </ItemGroup>
 </Project>

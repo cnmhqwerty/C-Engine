@@ -229,7 +229,7 @@ vector<Runtime::GameObject*> Runtime::HierachyManager::AddSpritesToList()
 }
 
 
-void Runtime::HierachyManager::RenderHierarchy()
+void Runtime::HierachyManager::RenderHierarchy(bool isViewer)
 {
 	vector<GameObject*> spritesList = AddSpritesToList();
 	for (GameObject* object : spritesList)
@@ -242,7 +242,7 @@ void Runtime::HierachyManager::RenderHierarchy()
 			pSprite->SetPosOnScreen(t->m_xPos, t->m_yPos, t->m_xScale, t->m_yScale);
 			pSprite->SetAngle(t->m_rotation);
 		}
-		pSprite->DrawSprite();
+		pSprite->DrawSprite(isViewer);
 	}
 }
 

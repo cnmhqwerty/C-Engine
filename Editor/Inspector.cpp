@@ -172,16 +172,6 @@ void Inspector::RunInspector(EditorUtil& values)
                     ImGui::SliderInt("% Volume", &values.volume, 0, 100);
 
                 }
-
-
-
-
-
-
-
-
-
-
             }
             if (ImGui::Button("Add Component"))
             {

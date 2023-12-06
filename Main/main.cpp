@@ -31,6 +31,10 @@
 
 //Editor::EditVariables editVar;
 
+#include "Physics.h"
+
+#include <random>
+
 int main(int argc, char* argv[])
 {
 
@@ -44,7 +48,7 @@ int main(int argc, char* argv[])
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
 	//Input::InputMain();
-  
+
 	// Testing Game Loop
 	wstring fileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("J-File.txt");
 	Runtime::HierachyManager newHierarchy = Runtime::Serializer::DeserializeFile(fileName);

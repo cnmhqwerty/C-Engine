@@ -3,6 +3,7 @@
 #include "HierachyManager.h"
 #include "EventQueue.h"
 #include "graphics.h"
+#include "Physics.h"
 
 namespace Runtime {
 	struct EngineRuntime {
@@ -11,7 +12,7 @@ namespace Runtime {
 		static HierachyManager* GetHierarchy() { return sm_hierarchy; }
 		static EventQueue* GetEventQueue() { return sm_eventQueue; }
 		static Graphics::Graphics* GetGraphics() { return sm_graphics; }
-
+		static Physics::PhysicsManager* GetPhysics() { return sm_physics; }
 		// Setters
 		static void SetHierarchy(HierachyManager* newHierarchy) 
 		{
@@ -25,11 +26,13 @@ namespace Runtime {
 			delete sm_hierarchy;
 			delete sm_eventQueue;
 			delete sm_graphics;
+			delete sm_physics;
 		}
 
 		// Static members
 		static HierachyManager* sm_hierarchy;
 		static EventQueue* sm_eventQueue;
 		static Graphics::Graphics* sm_graphics;
+		static Physics::PhysicsManager* sm_physics;
 	};
 }

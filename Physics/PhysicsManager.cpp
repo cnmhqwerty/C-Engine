@@ -37,7 +37,7 @@ namespace Physics
 	void PhysicsManager::Update() {
 
 		// step the world
-		myWorld.Step(1.0f / 60.0f, 1, 1); // to do - find out sensible defaults for the iteration counts
+		myWorld.Step(1.0f / 60.0f, 8, 3); 
 	}
 
 }

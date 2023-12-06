@@ -31,6 +31,8 @@ namespace Physics
 	extern b2BodyDef myBodyDef;
 	extern b2Body* myBody;
 
+	constexpr float physScale = 0.025f;
+	constexpr float invPhysScale = 1.0f / physScale;
 
 	class Box2dComponent : public Runtime::Component
 	{
@@ -55,9 +57,9 @@ namespace Physics
 		//Initialise blank voids
 		virtual void Start() override; 
 		virtual void Update() override;
-		virtual Runtime::Component* DuplicateComponent(uint32_t newID) override { return nullptr; }//TODO
+		virtual Runtime::Component* DuplicateComponent(uint32_t newID) override;
 		//Shape functions
-		void CreateShape(float x, float y, bool dyn, float w, float h);
+		void CreateShape(float x, float y, bool dyn, float w, float h, float angle);
 		//Contact functions
 		void startContact() { m_contacting = true; }
 		void endContact() { m_contacting = false; }

@@ -42,7 +42,7 @@ namespace Physics
 		if (tr != nullptr)
 		{
 			//Initialise physics shape
-			CreateShape(tr->m_xPos, tr->m_yPos, dynamic, width*tr->m_xScale, height*tr->m_yScale);
+			CreateShape(tr->m_xPos*physScale, tr->m_yPos*physScale, dynamic, width*tr->m_xScale*physScale, height*tr->m_yScale*physScale, tr->m_rotation);
 			// TODO: deal with rotation
 		}
 	}
@@ -50,19 +50,20 @@ namespace Physics
 	void Box2dComponent::Update()
 	{
 		// get the position out of the transform and update the transform component
-		tr->m_xPos = box2dBody->GetPosition().x;
-		tr->m_yPos = box2dBody->GetPosition().y;
+		tr->m_xPos = box2dBody->GetPosition().x * invPhysScale;
+		tr->m_yPos = box2dBody->GetPosition().y * invPhysScale;
+		tr->m_rotation = box2dBody->GetAngle() * 180.0f / 3.1415926f;
 	}
 
 
 	//Shape functions
-	void Box2dComponent::CreateShape(float x, float y, bool dyn, float w, float h) 
+	void Box2dComponent::CreateShape(float x, float y, bool dyn, float w, float h, float angle) 
 	{
 		///Create shape
 		//Body type
 		myBodyDef.type = (dyn) ? b2_dynamicBody : b2_staticBody;
 		myBodyDef.position.Set(x, y);
-		myBodyDef.angle = 0;
+		myBodyDef.angle = angle * 3.1415926f / 180.0f;
 
 		box2dBody = myWorld.CreateBody(&myBodyDef);
 
@@ -77,12 +78,20 @@ namespace Physics
 
 		//Fixture
 		b2FixtureDef boxFixtureDef;
-		boxFixtureDef.restitution = 0.9f;
+		boxFixtureDef.restitution = 0.3f;
 		if (h == 0) boxFixtureDef.shape = &shapeCircle;
 		else boxFixtureDef.shape = &shapeBox;
 		boxFixtureDef.density = 1;
 		boxFixtureDef.isSensor = false;
 		box2dBody->CreateFixture(&boxFixtureDef);
-		box2dBody->GetUserData();
+		//box2dBody->GetUserData();
 	}
+
+	Runtime::Component* Box2dComponent::DuplicateComponent(uint32_t newID)
+	{
+		Box2dComponent* newComp = new Box2dComponent(width, height, dynamic);
+		return static_cast<Runtime::Component*>(newComp);
+
+	}
+
 }

@@ -18,8 +18,8 @@ void Graphics::SpriteRenderComponent::SetPosOnImage(int x, int y, int width, int
 }
 */
 void Graphics::SpriteRenderComponent::SetPosOnScreen(float x, float y, float xScale, float yScale) {
-	DestinationRect.x = x;
-	DestinationRect.y = y;
+	DestinationRect.x = x-w*xScale*0.5f;
+	DestinationRect.y = y-h*yScale*0.5f;
 	DestinationRect.w = w*xScale;
 	DestinationRect.h = h*yScale;
 }

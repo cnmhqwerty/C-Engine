@@ -33,6 +33,8 @@
 
 #include "Physics.h"
 
+#include <random>
+
 int main(int argc, char* argv[])
 {
 
@@ -54,22 +56,56 @@ int main(int argc, char* argv[])
 	// make some physics components
 	vector<Runtime::GameObject*> objList;
 
+
 	Runtime::HierachyManager physTest;
-	Runtime::GameObject* obj = physTest.AddObject();
-	Runtime::TransformComponent* tr = obj->GetComponent<Runtime::TransformComponent>();
-	tr->m_xPos = 100.0f; tr->m_yPos = 300.0f;
+	Runtime::GameObject* obj; 
+	Runtime::TransformComponent* tr; 
+	
+	std::mt19937 rng;
+	std::uniform_real_distribution<float> dist(0.0f, 1.0f);
+
+#if 0
+	for (int i = 0; i < 50; i++)
+	{
+		obj = physTest.AddObject();
+		tr = obj->GetComponent<Runtime::TransformComponent>();
+		tr->m_xPos = 800 * dist(rng); tr->m_yPos = 300.0f*dist(rng); tr->m_rotation = 360.0f*dist(rng);
+		float size = 30.0f * dist(rng);
+		obj->AddComponent(new Physics::Box2dComponent(size,size, true));
+		obj->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", size*2, size*2));
+	}
+#endif
+
+	// test duplicate object
+	obj = physTest.AddObject();
+	tr = obj->GetComponent<Runtime::TransformComponent>();
+	tr->m_xPos = 800 * dist(rng); tr->m_yPos = 300.0f * dist(rng); tr->m_rotation = 360.0f * dist(rng);
+	float size = 30.0f * dist(rng);
+	obj->AddComponent(new Physics::Box2dComponent(size, size, true));
+	obj->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", size * 2, size * 2));
+
+	obj = physTest.DuplicateObject(obj);
+	tr = obj->GetComponent<Runtime::TransformComponent>();
+	tr->m_xPos = 800 * dist(rng); tr->m_yPos = 300.0f * dist(rng); tr->m_rotation = 360.0f * dist(rng);
+
+
+	//objList.push_back(obj);
+	/*
+	obj = physTest.AddObject();
+	tr = obj->GetComponent<Runtime::TransformComponent>();
+	tr->m_xPos = 380.0f; tr->m_yPos = 200.0f;
 	obj->AddComponent(new Physics::Box2dComponent(20.0f, 20.0f, true));
-	objList.push_back(obj);
-
-
+	obj->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 40, 40));
+	*/
 
 	obj = physTest.AddObject();
 	tr = obj->GetComponent<Runtime::TransformComponent>();
-	tr->m_xPos = 400.0f; tr->m_yPos = 400.0f;
+	tr->m_xPos = 400.0f; tr->m_yPos = 500.0f;
 	obj->AddComponent(new Physics::Box2dComponent(400.0f, 10.0f, false));
-	objList.push_back(obj);
+	obj->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 800, 20));
+	//objList.push_back(obj);
 
-	
+#if 0
 	for (auto o : objList)
 		o->Start();
 	while (1)
@@ -80,11 +116,16 @@ int main(int argc, char* argv[])
 		Runtime::TransformComponent* tr = objList[0]->GetComponent<Runtime::TransformComponent>();
 		cout << tr->m_xPos << " " << tr->m_yPos << endl;
 	}
+#endif
 	// Testing Game Loop
 	wstring fileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("J-File.txt");
 	Runtime::HierachyManager newHierarchy = Runtime::Serializer::DeserializeFile(fileName);
 	// Set read file
+#if 0
 	Runtime::EngineRuntime::SetHierarchy(&newHierarchy);
+#else
+	Runtime::EngineRuntime::SetHierarchy(&physTest);
+#endif
 	// Loop game
 	Runtime::GameLoop* gameLoop = new Runtime::GameLoop;
 	gameLoop->RunLoop();

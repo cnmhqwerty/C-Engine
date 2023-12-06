@@ -13,6 +13,7 @@ namespace Editor
         EditorUtil();
         virtual ~EditorUtil();
 
+        //sound
         const static int MAX_SIZE=10;
         bool isMuted;
         bool isLooped;
@@ -22,10 +23,17 @@ namespace Editor
         int  priority;
         int  pitch;
         int  reverb;
-        int volume;
+        int  volume;
         std::wstring selectedAudioFile;
         static std::wstring destinationFolder;
         static wchar_t projectPath[MAX_PATH];
+
+        //effect
+        int  effectVolume;
+        bool effectIsLooped;
+        bool effectIsMuted;
+        std::wstring selectedEffectFile;
+
 
         static std::wstring getFilePath(const std::wstring& folderName);
         static std::wstring getFileExtension(const std::wstring& filePath);

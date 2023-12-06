@@ -12,6 +12,7 @@ wchar_t Editor::EditorUtil::projectPath[MAX_PATH];
 
 Editor::EditorUtil::EditorUtil()
 {
+    //audio
     isMuted=false;
     isLooped=false;
     playOnAwake=false;
@@ -23,6 +24,12 @@ Editor::EditorUtil::EditorUtil()
     selectedAudioFile = L"";
     GetModuleFileName(NULL, projectPath, MAX_PATH);
     destinationFolder = getFilePath(L"\\Assets\\");
+
+    //effect
+    effectIsMuted = false;
+    effectIsLooped = false;
+    effectVolume = 0;
+    selectedEffectFile = L"";
     
     
 }

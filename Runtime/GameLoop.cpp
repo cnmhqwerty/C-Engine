@@ -3,6 +3,7 @@
 #include "GameObject.h"
 #include "Component.h"
 #include "ComponentLibrary.h"
+#include "keyboard.h"
 #include<iostream>
 
 Runtime::GameLoop::GameLoop() : m_timer(Timer()), m_pausedLoop(false), m_exitLoop(false) {}
@@ -78,6 +79,8 @@ void Runtime::GameLoop::Update(double const deltaTime)
 	HandleEvents();
 	// physics update
 	Runtime::EngineRuntime::GetPhysics()->Update();
+	// keyboard input update - this is the only place that processes SDL events, which is needed for the window to behave properly
+	Input::Keyboard::Update();
 	//loop through all the objects and update them and all its components excluding the sprite renderer
 	for (Runtime::GameObject* o : Runtime::EngineRuntime::GetHierarchy()->GetObjects())
 	{

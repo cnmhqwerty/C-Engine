@@ -140,9 +140,11 @@ void Runtime::HierachyManager::Start()
 }
 void Runtime::HierachyManager::Update()
 {
-	for (auto object : m_objects)
+	auto it = m_objects.begin();
+	while ( it != m_objects.end() )
 	{
-		object->Update();
+		(*it)->Update();
+		++it;
 	}
 }
 

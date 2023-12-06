@@ -26,6 +26,7 @@
 #include "Serializer.h"
 
 #include "Docking.h"
+#include "SoundManager.h"
 
 #include <Hierarchy.h>
 
@@ -41,14 +42,55 @@ Runtime::HierachyManager* TankGameScene()
 	Runtime::GameObject* pObjTankBody = ph->AddObject();
 	Runtime::GameObject* pObjTankTurret = ph->CreateObject();
 
-	pObjTankBody->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(),"assets/images/tank_base.png", 128, 128));
+	// tank
+	pObjTankBody->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(),"assets/images/tank_base.png", 80, 80));
 	pObjTankBody->AddComponent(new Scripting::ScriptComponent("assets/scripts/TankScript.lua"));
-	pObjTankTurret->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/tank_turret.png", 128, 128));
+	pObjTankTurret->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/tank_turret.png", 80, 80));
 	pObjTankBody->AddChild(pObjTankTurret);
-
 	Runtime::TransformComponent* tr = pObjTankBody->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 400.0f;
 	tr->m_yPos = 300.0f;
+	
+	// bullet
+	Runtime::GameObject* pBulletPrototype = ph->AddObject();
+	pBulletPrototype->ChangeName("bullet_prefab");
+	pBulletPrototype->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 16, 16));
+	pBulletPrototype->AddComponent(new Physics::Box2dComponent(8, 8, true));
+	// put it off screen
+	tr = pBulletPrototype->GetComponent<Runtime::TransformComponent>();
+	tr->m_xPos = 1000.0f;
+	tr->m_yPos = 1000.0f;
+
+	//walls
+	Runtime::GameObject* wall;
+	wall = ph->AddObject();
+	wall->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 20, 600));
+	tr = wall->GetComponent<Runtime::TransformComponent>();
+	tr->m_xPos = 10; tr->m_yPos = 300;
+	wall->AddComponent(new Physics::Box2dComponent(10, 300, false));
+
+	wall = ph->AddObject();
+	wall->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 800, 20));
+	tr = wall->GetComponent<Runtime::TransformComponent>();
+	tr->m_xPos = 400; tr->m_yPos = 10;
+	wall->AddComponent(new Physics::Box2dComponent(400, 10, false));
+
+	wall = ph->AddObject();
+	wall->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 20, 600));
+	tr = wall->GetComponent<Runtime::TransformComponent>();
+	tr->m_xPos = 790; tr->m_yPos = 300;
+	wall->AddComponent(new Physics::Box2dComponent(10, 300, false));
+
+	wall = ph->AddObject();
+	wall->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 800, 20));
+	tr = wall->GetComponent<Runtime::TransformComponent>();
+	tr->m_xPos = 400; tr->m_yPos = 590;
+	wall->AddComponent(new Physics::Box2dComponent(400, 10, false));
+
+	// try to add a sound
+	Runtime::GameObject* sound = ph->AddObject();
+	sound->ChangeName("gunshot_sound");
+	sound->AddComponent(new Audio::EffectComponent(SoundManager::Instance(), "assets/sounds/gun-gunshot-01.wav", false));
 
 	return ph;
 }
@@ -75,8 +117,11 @@ int main(int argc, char* argv[])
 	// Set read file
 	Runtime::EngineRuntime::SetHierarchy(&newHierarchy);
 
-	//Runtime::HierachyManager* ph = TankGameScene();
-	//Runtime::EngineRuntime::SetHierarchy(ph);
+#if 0
+	// *the* TTE Demo
+	Runtime::HierachyManager* ph = TankGameScene();
+	Runtime::EngineRuntime::SetHierarchy(ph);
+#endif
 	// Loop game
 	Runtime::GameLoop* gameLoop = new Runtime::GameLoop;
 	gameLoop->RunLoop();

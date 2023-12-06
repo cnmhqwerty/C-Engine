@@ -49,12 +49,25 @@ namespace Physics
 
 	void Box2dComponent::Update()
 	{
-		// get the position out of the transform and update the transform component
+		// get the position out of the transform and update the transform component	
 		tr->m_xPos = box2dBody->GetPosition().x * invPhysScale;
 		tr->m_yPos = box2dBody->GetPosition().y * invPhysScale;
 		tr->m_rotation = box2dBody->GetAngle() * 180.0f / 3.1415926f;
 	}
 
+	void Box2dComponent::SetPosition( float x, float y )
+	{
+		b2Vec2 pos;
+		pos.Set(x*physScale, y*physScale);
+		box2dBody->SetTransform(pos, box2dBody->GetAngle());
+	}
+
+	void Box2dComponent::SetVelocity(float x, float y)
+	{
+		b2Vec2 vel;
+		vel.Set(x, y);
+		box2dBody->SetLinearVelocity(vel);
+	}
 
 	//Shape functions
 	void Box2dComponent::CreateShape(float x, float y, bool dyn, float w, float h, float angle) 
@@ -95,7 +108,6 @@ namespace Physics
 	{
 		Box2dComponent* newComp = new Box2dComponent(width, height, dynamic);
 		return static_cast<Runtime::Component*>(newComp);
-
 	}
 
 }

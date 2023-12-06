@@ -64,6 +64,8 @@ namespace Physics
 		void startContact() { m_contacting = true; }
 		void endContact() { m_contacting = false; }
 		void ApplyImpulse(float x, float y);
+		void SetPosition(float x, float y);
+		void SetVelocity(float x, float y);
 	};	
 
 	class MyContactListener :public b2ContactListener

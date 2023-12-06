@@ -24,6 +24,9 @@ namespace Input
 		keyMap["right"] = SDLK_RIGHT;
 		keyMap["up"] = SDLK_UP;
 		keyMap["down"] = SDLK_DOWN;
+		keyMap["space"] = SDLK_SPACE;
+		keyMap["return"] = SDLK_RETURN;
+		keyMap["escape"] = SDLK_ESCAPE;
 		keyMap["a"] = SDLK_a;
 		keyMap["b"] = SDLK_b;
 		keyMap["c"] = SDLK_c;

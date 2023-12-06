@@ -32,6 +32,8 @@ namespace Runtime
 		int GetID() const { return m_id; }
 		int GetParentID() const { return parent != nullptr ? parent->GetID() : 0; }
 		void SetID(uint32_t value) { m_id = value; }
+		bool isEnabled = true;
+
 	private:
 		uint32_t m_id;
 
@@ -63,9 +65,17 @@ namespace Runtime
 		/*template<class T>*/
 		void AddComponent(Component* c)
 		{
-			c->SetOwner(this);
-			components.push_back(c);
-			//dynamic_cast<Component*>(new T(this))
+			// Check component is Transform (only 1 can exist & it is created on initialisation)
+			if (dynamic_cast<TransformComponent*>(c) != nullptr) {
+				// Reassign transform variables
+				TransformComponent* newTransform = dynamic_cast<TransformComponent*>(c);
+				TransformComponent* foundCom = GetComponent<TransformComponent>();
+				foundCom->AssignNewValues(newTransform->m_xPos, newTransform->m_yPos, newTransform->m_xScale, newTransform->m_yScale, newTransform->m_rotation);
+			}
+			else {
+				c->SetOwner(this);
+				components.push_back(c);
+			}
 		}
 
 		GameObject* Find(string name);
@@ -91,6 +101,8 @@ namespace Runtime
 			}
 			return nullptr;
 		}
+
+		//bool ExcludeComponent(Component* comp);
 
 		bool RemoveComponent(Component *comp);
 		std::vector<Component*> GetComponents();

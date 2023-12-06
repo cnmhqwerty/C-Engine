@@ -6,7 +6,7 @@ void Graphics::SpriteRenderComponent::Start()
 
 void Graphics::SpriteRenderComponent::Update()
 {
-
+	
 }
 
 /*
@@ -18,8 +18,8 @@ void Graphics::SpriteRenderComponent::SetPosOnImage(int x, int y, int width, int
 }
 */
 void Graphics::SpriteRenderComponent::SetPosOnScreen(float x, float y, float xScale, float yScale) {
-	DestinationRect.x = x;
-	DestinationRect.y = y;
+	DestinationRect.x = x-w*xScale*0.5f;
+	DestinationRect.y = y-h*yScale*0.5f;
 	DestinationRect.w = w*xScale;
 	DestinationRect.h = h*yScale;
 }
@@ -28,10 +28,37 @@ void Graphics::SpriteRenderComponent::SetAngle(double Angle) {
 	angle = Angle;
 }
 
+void Graphics::SpriteRenderComponent::PrepareTexture()
+{
+	pGraphics->sheetmanager->addspritesheet(TextureName.c_str());
+	txt = pGraphics->sheetmanager->getSheet(TextureName.c_str(), true);
+}
+
 void Graphics::SpriteRenderComponent::DrawSprite() {
 	
 	SDL_Point center = { DestinationRect.w / 2, DestinationRect.h / 2 }; // rotation center is the center of the sprite
 	SDL_RenderCopyEx(renderer, txt, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
 }
 
+SDL_Rect Graphics::SpriteRenderComponent::GetDestinationRect()
+{
+	return DestinationRect;
+}
 
+void Graphics::SpriteRenderComponent::DrawAnimation() {
+
+	SDL_RenderCopy(renderer, txt, &SourceRect, SpritePosAndSize);
+}
+
+void Graphics::SpriteRenderComponent::CycleAnimation()
+{
+	framecounter++;
+	pGraphics->sheetmanager->addanimsheet(TextureName.c_str());
+	txt = pGraphics->sheetmanager->getAnimSheet(TextureName.c_str(), true);
+
+	if (framecounter >= framespeed)
+	{ 
+		currentframe = (currentframe + 1) % animationFrames.size();
+		framecounter = 0;
+	}
+}

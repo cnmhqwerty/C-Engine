@@ -12,6 +12,7 @@ wchar_t Editor::EditorUtil::projectPath[MAX_PATH];
 
 Editor::EditorUtil::EditorUtil()
 {
+    //audio
     isMuted=false;
     isLooped=false;
     playOnAwake=false;
@@ -23,6 +24,13 @@ Editor::EditorUtil::EditorUtil()
     selectedAudioFile = L"";
     GetModuleFileName(NULL, projectPath, MAX_PATH);
     destinationFolder = getFilePath(L"\\Assets\\");
+
+
+    //effect
+    effectIsMuted = false;
+    effectIsLooped = false;
+    effectVolume = 0;
+    selectedEffectFile = L"";
     
     
 }
@@ -137,6 +145,63 @@ std::vector<std::wstring> Editor::EditorUtil::ListFilesInFolderAsVector(const st
 ///////////////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////////////
+
+std::string Editor::EditorUtil::wstringTochar(const wchar_t* passable)
+{
+    constexpr int bufferSize = 32;
+    char buffer[bufferSize];
+    errno_t ret;
+    size_t converted;
+    ret = wcstombs_s(&converted, buffer, bufferSize, passable, bufferSize);
+    if (ret == 32)
+        buffer[31] = '\0';
+
+    return buffer;
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////////
+
+//Searchbox function to search for audio files. 
+//When an audio item is selected from the context menu, it updates the selectedAudioFile variable
+namespace Editor {
+
+    // Function to display context menu for audio items
+    void EditorUtil::ShowAudioContextMenu() {
+
+        if (ImGui::BeginPopup("SearchBarContextMenu"))
+        {
+            std::vector<std::wstring> audioItems = ListFilesInFolderAsVector(destinationFolder);
+
+            ImGui::BeginChild("ContextChild", ImVec2(200, audioItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
+
+            for (const auto& menuItem : audioItems) {
+                std::string narrowMenuItem(menuItem.begin(), menuItem.end());
+
+                // Item selected
+                if (ImGui::Selectable(narrowMenuItem.c_str())) {
+                    // Handle item selection here
+                    selectedAudioFile = menuItem;
+
+                    
+                    ImGui::CloseCurrentPopup(); // Close the popup automatically after selecting an item.
+                }
+            }
+
+            ImGui::EndChild();
+            ImGui::EndPopup();
+        }
+    }
+
+    void EditorUtil::SetSelectedItem(EditorUtil& values, const std::wstring& selectedItem)
+    {
+        values.selectedAudioFile = selectedItem;
+    }
+}
+
+
 
 Editor::EditorUtil::~EditorUtil()
 {

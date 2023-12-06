@@ -40,6 +40,15 @@ namespace Graphics
 			currentAnimation = "../Graphics/Chicken/tile0.png";
 		}
 
+		void HideGraphicsWindow() {
+			// Hide graphics window
+			SDL_HideWindow(window);
+		}
+		void ShowGraphicsWindow() {
+			// Display graphics window
+			SDL_ShowWindow(window);
+		}
+
 		void AddSheet(const char* FileName, bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
 			if (FileName) {
 				sheetmanager->addspritesheet(FileName);
@@ -164,6 +173,31 @@ namespace Graphics
 				currentAnimation = chickenPaths[currentIndex].c_str();
 				currentIndex = (currentIndex + 1) % chickenPaths.size();
 			}
+		}
+
+		void AnimFromSheet(const std::vector<SDL_Rect>& animationFrames, int& currentFrame, int& frameCounter, int frameSpeed) 
+		{
+			frameCounter++;
+
+			if (frameCounter >= frameSpeed) 
+			{
+				currentFrame = (currentFrame + 1) % animationFrames.size();
+				frameCounter = 0;
+			}
+		}
+
+		void DrawAnimFromSheet(const char* Sheetname, const SDL_Rect& sourceRect, SDL_Rect* SpritePosAndSize) {
+			SDL_Texture* txt{};
+			if (sheetmanager->getSheet(Sheetname, true)) {
+				txt = sheetmanager->getSheet(Sheetname, true);
+			}
+			else {
+				sheetmanager->addspritesheet(Sheetname);
+				DrawAnimFromSheet(Sheetname, sourceRect, SpritePosAndSize);
+			}
+
+			SDL_RenderCopy(renderer, txt, &sourceRect, SpritePosAndSize);
+
 		}
 
 		void DrawSpriteFromSheet(const char* Sheetname, SDL_Rect* PosAndSize, SDL_Rect* SpritePosAndSize) {

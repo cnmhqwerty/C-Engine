@@ -3,18 +3,27 @@
 #include "GameObject.h"
 #include "Component.h"
 #include "ComponentLibrary.h"
+#include "keyboard.h"
+#include "scripting.h"
 #include<iostream>
 
-GameLoop::GameLoop() : m_timer(Timer()) {}
-GameLoop::~GameLoop() {}
+Runtime::GameLoop::GameLoop() : m_timer(Timer()), m_pausedLoop(false), m_exitLoop(false) {}
 
-void GameLoop::RunLoop()
+Runtime::GameLoop::~GameLoop() {}
+
+void Runtime::GameLoop::RunLoop()
 {
 	m_timer.Reset();
 	double previousTime = m_timer.Elapsed() * 1000.0;
 	double lag = 0.0f;
 	Start();
 	while (true) {
+
+		// Check to stop game loop
+		if (m_exitLoop) { break; }
+
+		// Check to pause game loop (Not fully implemented
+		if (m_pausedLoop) { return; }
 
 		double currentTime = m_timer.Elapsed() * 1000.0;
 		double elapsed = currentTime - previousTime;
@@ -28,19 +37,30 @@ void GameLoop::RunLoop()
 	}
 }
 
-void GameLoop::Start()
+void Runtime::GameLoop::PauseLoop()
 {
-	std::cout << "START" << std::endl;
+	m_pausedLoop = true;
+}
 
-	//initialising graphics
-	graphics = new Graphics::Graphics(500, 500);
-	//find the heirarchy manager
-	hierarchy = new Runtime::HierachyManager();
-	
+void Runtime::GameLoop::UnpauseLoop()
+{
+	m_pausedLoop = false;
+}
+
+void Runtime::GameLoop::ExitLoop()
+{
+	m_exitLoop = true;
+}
+
+void Runtime::GameLoop::Start()
+{
+	// physics manager has a start method
+	Runtime::EngineRuntime::GetPhysics()->Start();
+	// initalize input
+	Input::Keyboard::Init();
 	//loop through object and components and run start
-	for (Runtime::GameObject* o : hierarchy->GetObjects())
+	for (Runtime::GameObject* o : Runtime::EngineRuntime::GetHierarchy()->GetObjects())
 	{
-		o->Start();
 		for (Runtime::Component* c : o->GetComponents())
 		{
 			c->Start();
@@ -48,10 +68,8 @@ void GameLoop::Start()
 	}
 }
 
-void GameLoop::HandleEvents()
+void Runtime::GameLoop::HandleEvents()
 {
-	std::cout << "HANDLE EVENTS" << std::endl;
-
 	// Loop stuff like:
 	//  - Event system
 	//      - Input
@@ -59,13 +77,15 @@ void GameLoop::HandleEvents()
 
 
 //add a fixedTime parameter to update  
-void GameLoop::Update(double const deltaTime)
+void Runtime::GameLoop::Update(double const deltaTime)
 {
 	HandleEvents();
-	std::cout << "UPDATE" << std::endl;
-
+	// physics update
+	Runtime::EngineRuntime::GetPhysics()->Update();
+	// keyboard input update - this is the only place that processes SDL events, which is needed for the window to behave properly
+	Input::Keyboard::Update();
 	//loop through all the objects and update them and all its components excluding the sprite renderer
-	for (Runtime::GameObject* o : hierarchy->GetObjects())
+	for (Runtime::GameObject* o : Runtime::EngineRuntime::GetHierarchy()->GetObjects())
 	{
 		o->Update();
 		for (Runtime::Component* c : o->GetComponents())
@@ -76,15 +96,14 @@ void GameLoop::Update(double const deltaTime)
 }
 
 
-void GameLoop::Render()
+void Runtime::GameLoop::Render()
 {
-	std::cout << "RENDER" << std::endl;
-
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
-	graphics->StartRender();
 
-	hierarchy->RenderHierarchy(hierarchy->GetObjects());
+	Runtime::EngineRuntime::GetGraphics()->StartRender();
+	//Runtime::EngineRuntime::GetGraphics()->DrawSprite("assets/images/test512.png", 0, 0, 150, 150, -20.0f);
+	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy();
+	Runtime::EngineRuntime::GetGraphics()->FinishRender();
 
-	graphics->FinishRender();
 }
 

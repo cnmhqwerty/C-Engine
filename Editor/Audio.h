@@ -1,5 +1,6 @@
 #pragma once
 #include "EditVariables.h"
+
 #include <iostream>
 
 using namespace std;
@@ -7,7 +8,6 @@ using namespace std;
 namespace Editor
 {
 	class EditorUtil;
-	class EditVariables;
 	class Audio
 	{
 	private:
@@ -15,8 +15,7 @@ namespace Editor
 		
 
 	public:
-		Audio(EditorUtil& values, EditVariables& inputBox);
-		void ImportAudioFile(const std::wstring& filePath);
+		Audio(EditorUtil& values);
 		virtual ~Audio();
 	};
 }

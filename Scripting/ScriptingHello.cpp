@@ -1,6 +1,11 @@
 #include "stdafx.h"
 #include <iostream>
-
+#include <sstream>
+#include <regex>
+#include "EngineRuntime.h"
+#include "../Runtime/HierachyManager.h"
+#include "scripting.h"
+#include "Keyboard.h"
 extern "C"
 {
 #include "lua.h"
@@ -13,6 +18,8 @@ using namespace std;
 // global lua state
 lua_State* luaState;
 
+void BindAllFunctions(lua_State *L);
+
 void InitLua()
 {
 	luaState = luaL_newstate();
@@ -24,12 +31,19 @@ void CloseLua()
 	lua_close(luaState);
 }
 
-int ExecuteLuaCode(const std::string& code)
+int ExecuteLuaCode(const std::string & code)
 {
-	return luaL_loadstring(luaState, code.c_str()) || lua_pcall(luaState, 0, 0, 0);
+	int error = luaL_loadstring(luaState, code.c_str()) || lua_pcall(luaState, 0, 0, 0);
+
+	if (error) {
+		const char* errorMessage = lua_tostring(luaState, -1);
+		cerr << "Lua error: " << errorMessage << endl;
+		lua_pop(luaState, 1);
+	}
+	return error;
 }
 
-double GetGlobalNumberValue(const std::string& varName)
+double GetGlobalNumberValue(const std::string & varName)
 {
 	lua_getglobal(luaState, varName.c_str());
 	if (lua_isnumber(luaState, -1))
@@ -39,7 +53,7 @@ double GetGlobalNumberValue(const std::string& varName)
 	return 0.0;
 }
 
-double GetNumberValueFromTable(const std::string& tableName, const std::string& element)
+double GetNumberValueFromTable(const std::string & tableName, const std::string & element)
 {
 	lua_getglobal(luaState, tableName.c_str());
 	if (lua_istable(luaState, -1))
@@ -52,7 +66,7 @@ double GetNumberValueFromTable(const std::string& tableName, const std::string& 
 	return 0.0;
 }
 
-string GetStringValueFromTable(const std::string& tableName, const std::string& element)
+string GetStringValueFromTable(const std::string & tableName, const std::string & element)
 {
 	lua_getglobal(luaState, tableName.c_str());
 	if (lua_istable(luaState, -1))
@@ -82,11 +96,41 @@ extern "C" {
 	}
 }
 
-// add a C function to the Lua VM, and bind it to a global name.
-void BindFunction(lua_CFunction func, const string& luaName)
-{
-	lua_pushcfunction(luaState, func);
-	lua_setglobal(luaState, luaName.c_str());
+
+void Scripting::ScriptComponent::SetVariableInScript(const std::string & varName, const std::string & value) {
+	std::string script = objectName + "." + varName + " = " + value + "\n";
+	ExecuteLuaCode(script);
+}
+
+
+void Scripting::ScriptComponent::SetVariableInScript(const std::string & varName, double value) {
+	std::string script = objectName + "." + varName + " = " + std::to_string(value) + "\n";
+	ExecuteLuaCode(script);
+}
+
+void Scripting::ScriptComponent::SetVariableInScript(const std::string & varName, bool value) {
+	std::string script = objectName + "." + varName + " = " + (value ? "true" : "false") + "\n";
+	ExecuteLuaCode(script);
+}
+
+std::map<std::string, std::string> ExtractScriptVariables(const std::string & script) {
+	std::map<std::string, std::string> variables;
+
+	std::regex pattern("--\\s*var:\\s*(\\w+)\\s*(\\w+)");
+	std::smatch match;
+
+	auto lines = std::sregex_iterator(script.begin(), script.end(), pattern);
+	auto end = std::sregex_iterator();
+
+	for (auto it = lines; it != end; ++it) {
+		std::smatch match = *it;
+		if (match.size() == 3) {
+			std::string varName = match[1];
+			std::string varType = match[2];
+			variables[varName] = varType;
+		}
+	}
+	return variables;
 }
 
 // a sample script. you would load this from a file, rather than have in in the code.
@@ -106,15 +150,106 @@ string sampleScript =
 "	end                              \n"
 "}                                   \n";
 
+string objectScript =
+"{                                    \n"
+"x = 0,                               \n"
+"y = 0,                               \n"
+"initialize = function(self)          \n"
+"--Initialization code for the object \n"
+"end,                                 \n"
+"update = function(self, dt)          \n"
+"--Update code for the object         \n"
+"self.x = self.x + 1                  \n"
+"self.y = self.y + 1                  \n"
+"end                                  \n"
+"}                                    \n";
 
+std::string metadataScript = R"(
+        -- var: x float
+        -- var: y float
+        -- var: bulletPrefab string
+
+        -- rest of script
+        {
+            x = 0, y = 0, bulletPrefab = "",
+
+            Start = function()
+                -- do stuff
+            end,
+
+            Update = function(deltaT)
+                -- do stuff
+            end
+        }
+    )";
+
+void Scripting::ScriptComponent::Start() {
+	//get a unique object name from the game object...
+	objectName = owner->name;
+	string scriptWithObjectName = objectName + " = " + scriptText + "\n";
+	ExecuteLuaCode(scriptWithObjectName);
+	// make sure each script table has a _name member
+	ExecuteLuaCode(objectName + "._name = \"" + objectName + "\"");
+	ExecuteLuaCode(objectName + ":Start()");
+
+	std::map<std::string, std::string> scriptVariables = ExtractScriptVariables(metadataScript);
+
+#if 0 // commenting this out for now because it's blanking variables in scripts after start has been called - review
+	for (const auto& variable : scriptVariables) {
+		std::cout << "Variable Name: " << variable.first << ", Type: " << variable.second << std::endl;
+
+		if (variable.second == "float") {
+			SetVariableInScript(variable.first, 0.0);
+		}
+		else if (variable.second == "string") {
+			SetVariableInScript(variable.first, "");
+		}
+		else if (variable.second == "bool")
+		{
+			SetVariableInScript(variable.first, false);
+		}
+	}
+#endif
+}
+
+void Scripting::ScriptComponent::Update() {
+	stringstream ss;
+	ss << objectName << ":Update(" << ")";
+	ExecuteLuaCode(ss.str());
+}
+
+void Scripting::InitScripting()
+{
+	InitLua();   // start the VM    
+	BindAllFunctions(luaState);
+}
 
 namespace Scripting
 {
+	//Runtime::HierachyManager objectManager = Runtime::HierachyManager();
+
 	void ScriptingHello()
 	{
+		/*
 		// a quick demo of using embedded Lua
 
-		InitLua();   // start the VM    
+		InitLua();   // start the VM
+
+		objectManager.AddObject("MyObject");
+		ScriptComponent scriptComponent(objectScript, "MyObject");
+		scriptComponent.Initialize();
+
+		for (int frame = 0; frame < 3; frame++) {
+			float deltaTime = 0.016;
+
+			scriptComponent.Update(deltaTime);
+
+			double objectXPosition = GetNumberValueFromTable("object", "x");
+			double objectYPosition = GetNumberValueFromTable("object", "y");
+
+			cout << "Frame " << frame + 1 << ": Object position (x, y) = (" << objectXPosition << ", " << objectYPosition << ")" << endl;
+		}
+
 		int ret = 0; // return value, 0 means success, non-zero is a failure.
 		// run some lua code
 		ret = ExecuteLuaCode("print(\"hello, world\")"); // run a single line of Lua
@@ -136,7 +271,7 @@ namespace Scripting
 		cout << "object2.time is " << GetNumberValueFromTable("object2", "time") << endl;
 
 		CloseLua();
-
+		*/
 
 	}
 }

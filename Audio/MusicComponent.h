@@ -11,10 +11,12 @@ namespace Audio
 		char const* fileName;
 		bool playonawake;
 		Mix_Music* music;
+		int delay;
+		bool isDelayed;
 	public:
 
-		MusicComponent(SoundManager* sound, char const* fileName, bool playonawake, Mix_Music* music) :
-			Component(), sound(sound), fileName(fileName), playonawake(playonawake),music()
+		MusicComponent(SoundManager* sound, char const* fileName, bool playonawake, Mix_Music* music, int delay, bool isDelayed) :
+			Component(), sound(sound), fileName(fileName), playonawake(playonawake),music(), delay(delay), isDelayed(isDelayed)
 		{
 
 		}
@@ -25,9 +27,13 @@ namespace Audio
 			SoundManager::Instance()->LoadMusic("Sound1", fileName);
 			if (playonawake) 
 			{
+				if (isDelayed) 
+				{
+					//Sleep(delay);
+				}
 				SoundManager::Instance()->PlayMusic("Sound1");
+				
 			}
-			
 		}
 
 
@@ -60,8 +66,6 @@ namespace Audio
 		{
 			SoundManager::Instance()->SetMusicPosition(pos);
 		}
-
-		
 
 		void Clean()
 		{

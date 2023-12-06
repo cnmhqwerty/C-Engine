@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 #include <limits>
+#include <EditorUtil.h>
 
 namespace Editor
 {
@@ -32,5 +33,6 @@ namespace Editor
         void RunInspector();
         //virtual ~Inspector();
         //static void UpdateSelection();
+        void RunInspector(EditorUtil& values);
     };
 }

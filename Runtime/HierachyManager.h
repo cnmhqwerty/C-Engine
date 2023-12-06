@@ -1,7 +1,9 @@
 #pragma once
 #include "stdafx.h"
+#include "TransformComponent.h"
 #include "GameObject.h"
 #include <vector>
+#include <algorithm>
 #include <string>
 #include <set>
 //#include "../Graphics/SpriteRendererComponent.h"
@@ -26,32 +28,10 @@ namespace Runtime
 			return m_objects;
 		}
 
-		void RenderHierarchy(vector<GameObject*> objects)
-		{
-			Graphics::SpriteRenderComponent* pSprite = nullptr;
-			for (GameObject* object : objects)
-			{
-				//go through all the children and call recursively call to get to all the objects
-				if (object->GetChildren().size() > 0)
-				{
-					RenderHierarchy(object->GetChildren());
-				}
-#if 1
-				//Find the render component and call draw sprite
-				if ((pSprite = object->GetComponent<Graphics::SpriteRenderComponent>()) != nullptr)
-				{
-					// set the sprite position based on transform component
-					TransformComponent* t = object->GetComponent<Runtime::TransformComponent>();
-					if (t != nullptr)
-					{
-						pSprite->SetPosOnScreen(t->xPos, t->yPos, t->xScale, t->yScale);
-						pSprite->SetAngle(t->rotation);
-					}
-					pSprite->DrawSprite();
-				}
-#endif
-			}
-		}
+		void AddSpritesToList(vector<GameObject*>& spriteList, vector<GameObject*> objectList);
+		vector<GameObject*> AddSpritesToList();
+
+		void RenderHierarchy();
 
 		const bool DoesIDExist(uint32_t& newInt);
 		void SetCurrentID(uint32_t newID);

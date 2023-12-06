@@ -1,5 +1,6 @@
 #pragma once
 #include "stdafx.h"
+#include <vector>
 #include "../Runtime/Component.h"
 #include "SDL2_Image/include/SDL_image.h"
 #include "SheetManager.h"
@@ -9,22 +10,40 @@ namespace Graphics
 	class SpriteRenderComponent : public Runtime::Component 
 	{
 	private:
+		Graphics* pGraphics;
+		vector<SDL_Rect> AnimationFrames;
 		SDL_Renderer* renderer;
-		SDL_Rect StartRect, DestinationRect;
+		SDL_Rect StartRect, DestinationRect, SourceRect;
+		SDL_Rect* SpritePosAndSize;
 		double angle;
 		SDL_Texture* txt;
+		int currentframe = 1, framecounter, framespeed;
+		const std::vector<SDL_Rect> animationFrames;
 		SpriteRenderComponent() {} // only used by duplicate, keep private
 	public:
+		// Setter
+		void SetGraphics(Graphics* graphics) { pGraphics = graphics; }
+		void SetRenderer(SDL_Renderer* rend) { renderer = rend; }
+		void SetTexture() { txt = pGraphics->sheetmanager->getSheet(TextureName.c_str(), true); }
+
 		float w, h; // width and height on screen, can be affected by object scale.
-		SpriteRenderComponent(Graphics* graphics, std::string textureName, float w, float h) : w(w), h(h)
+		string TextureName;
+		SpriteRenderComponent(Graphics* graphics, std::string textureName, float w, float h) : w(w), h(h), TextureName(textureName), pGraphics(graphics)
 		{
-			graphics->sheetmanager->addspritesheet(textureName.c_str());
-			txt = graphics->sheetmanager->getSheet(textureName.c_str(), true);
+			graphics->sheetmanager->addspritesheet(TextureName.c_str());
+			txt = graphics->sheetmanager->getSheet(TextureName.c_str(), true);
 			renderer = graphics->GetRenderer();
 		}
 		SpriteRenderComponent(float w, float h) : w(w), h(h)
 		{
 		}
+
+		SpriteRenderComponent(Graphics* graphics, string animationFilename, const std::vector<SDL_Rect>& animationFrames, SDL_Rect DestinationRect, int& frameCounter, int& frameSpeed) : pGraphics(graphics), AnimationFrames(animationFrames), DestinationRect(DestinationRect) {
+			TextureName = animationFilename;
+			framecounter = frameCounter;
+			framespeed = frameSpeed;
+		}
+
 		void Start() override;
 		void Update() override;
 		Runtime::Component* DuplicateComponent(uint32_t id) override
@@ -39,6 +58,11 @@ namespace Graphics
 //		void SetPosOnImage(int x, int y, int width, int height);
 		void SetPosOnScreen(float x, float y, float xScale, float yScale);
 		void SetAngle(double Angle);
+		void PrepareTexture();
 		void DrawSprite();
+		SDL_Rect GetDestinationRect();
+
+		void DrawAnimation();
+		void CycleAnimation();
 	};
 }

@@ -54,10 +54,19 @@ Runtime::GameObject* Runtime::HierachyManager::DuplicateObject(GameObject* objec
 
 void Runtime::HierachyManager::DuplicateComponents(GameObject* newObject, GameObject* originalObject)
 {
+	// Loop through components in object passed in and create a new instance of each component to add to the new object
 	for (int i = 0; i < originalObject->GetComponents().size(); i++) {
-		newObject->AddComponent(originalObject->GetComponents()[i]->DuplicateComponent(newObject->GetID()));
+		Component* newComponent = originalObject->GetComponents()[i]->DuplicateComponent(newObject->GetID());
+		// Skip to next component if it cannot be duplicated
+		if (newComponent == nullptr) { continue; }
+		else {
+			// Assign new component created
+			newObject->AddComponent(newComponent);
+			//newObject->AddComponent(originalObject->GetComponents()[i]->DuplicateComponent(newObject->GetID()));
+		}
 	}
 }
+
 void Runtime::HierachyManager::DuplicateChild(GameObject* dupeObject, GameObject* objectParent)
 {
 	// Recurse through children
@@ -184,6 +193,61 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		}
 		*/
 }
+
+void Runtime::HierachyManager::AddSpritesToList(vector<Runtime::GameObject*>& spriteList, vector<Runtime::GameObject*> objectList)
+{
+	Graphics::SpriteRenderComponent* pSprite = nullptr;
+	for (Runtime::GameObject* object : objectList)
+	{
+		pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+		if (pSprite != nullptr)
+		{
+			//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
+			spriteList.push_back(object);
+		}
+	}
+}
+vector<Runtime::GameObject*> Runtime::HierachyManager::AddSpritesToList()
+{
+
+	vector<Runtime::GameObject*> spriteList;
+	Graphics::SpriteRenderComponent* pSprite = nullptr;
+	for (Runtime::GameObject* object : m_objects)
+	{
+		pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+		if (pSprite != nullptr)
+		{
+			//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
+			spriteList.push_back(object);
+		}
+
+		//do same for children
+		AddSpritesToList(spriteList, object->children);
+	}
+	// HL commented this out for now until sprites have a z element added
+	//std::sort(spriteList.begin(), spriteList.end());
+	return spriteList;
+}
+
+
+void Runtime::HierachyManager::RenderHierarchy()
+{
+	vector<GameObject*> spritesList = AddSpritesToList();
+	for (GameObject* object : spritesList)
+	{
+		// set the sprite position based on transform component
+		TransformComponent* t = object->GetComponent<Runtime::TransformComponent>();
+		Graphics::SpriteRenderComponent* pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+		if (t != nullptr)
+		{
+			pSprite->SetPosOnScreen(t->m_xAbs, t->m_yAbs, t->m_xScaleAbs, t->m_yScaleAbs);
+			pSprite->SetAngle(t->m_rotAbs);
+		}
+		pSprite->DrawSprite();
+	}
+}
+
+
 
 #pragma region ID Functions
 void Runtime::HierachyManager::SetCurrentID(uint32_t newID)

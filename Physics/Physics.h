@@ -63,6 +63,7 @@ namespace Physics
 		//Contact functions
 		void startContact() { m_contacting = true; }
 		void endContact() { m_contacting = false; }
+		void ApplyImpulse(float x, float y);
 	};	
 
 	class MyContactListener :public b2ContactListener

@@ -36,6 +36,7 @@ namespace Scripting
 
 		virtual void Start() override;
 		virtual void Update() override;
+		virtual Runtime::Component* DuplicateComponent(uint32_t id) override { return nullptr; } // for now
 
 	private:
 		std::string scriptText;

@@ -4,6 +4,7 @@
 #include "Component.h"
 #include "ComponentLibrary.h"
 #include "keyboard.h"
+#include "scripting.h"
 #include<iostream>
 
 Runtime::GameLoop::GameLoop() : m_timer(Timer()), m_pausedLoop(false), m_exitLoop(false) {}
@@ -55,6 +56,8 @@ void Runtime::GameLoop::Start()
 {
 	// physics manager has a start method
 	Runtime::EngineRuntime::GetPhysics()->Start();
+	// initalize input
+	Input::Keyboard::Init();
 	//loop through object and components and run start
 	for (Runtime::GameObject* o : Runtime::EngineRuntime::GetHierarchy()->GetObjects())
 	{

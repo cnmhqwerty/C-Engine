@@ -25,6 +25,7 @@ Editor::EditorUtil::EditorUtil()
     GetModuleFileName(NULL, projectPath, MAX_PATH);
     destinationFolder = getFilePath(L"\\Assets\\");
 
+
     //effect
     effectIsMuted = false;
     effectIsLooped = false;
@@ -157,6 +158,51 @@ std::string Editor::EditorUtil::wstringTochar(const wchar_t* passable)
 
     return buffer;
 }
+
+
+///////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////////
+
+//Searchbox function to search for audio files. 
+//When an audio item is selected from the context menu, it updates the selectedAudioFile variable
+namespace Editor {
+
+    // Function to display context menu for audio items
+    void EditorUtil::ShowAudioContextMenu() {
+
+        if (ImGui::BeginPopup("SearchBarContextMenu"))
+        {
+            std::vector<std::wstring> audioItems = ListFilesInFolderAsVector(destinationFolder);
+
+            ImGui::BeginChild("ContextChild", ImVec2(200, audioItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
+
+            for (const auto& menuItem : audioItems) {
+                std::string narrowMenuItem(menuItem.begin(), menuItem.end());
+
+                // Item selected
+                if (ImGui::Selectable(narrowMenuItem.c_str())) {
+                    // Handle item selection here
+                    selectedAudioFile = menuItem;
+
+                    
+                    ImGui::CloseCurrentPopup(); // Close the popup automatically after selecting an item.
+                }
+            }
+
+            ImGui::EndChild();
+            ImGui::EndPopup();
+        }
+    }
+
+    void EditorUtil::SetSelectedItem(EditorUtil& values, const std::wstring& selectedItem)
+    {
+        values.selectedAudioFile = selectedItem;
+    }
+}
+
+
+
 Editor::EditorUtil::~EditorUtil()
 {
 }

@@ -35,12 +35,16 @@ namespace Editor
         std::wstring selectedEffectFile;
 
 
+
         static std::wstring getFilePath(const std::wstring& folderName);
         static std::wstring getFileExtension(const std::wstring& filePath);
         static std::wstring ListFilesInFolder(const std::wstring& folderPath);
         static std::string  wstringTochar(const wchar_t* passable);
         static std::vector<std::wstring> ListFilesInFolderAsVector(const std::wstring& folderPath);
+        static void SetSelectedItem(EditorUtil& values, const std::wstring& selectedItem);
 
+
+        void ShowAudioContextMenu();
 
     };
 }

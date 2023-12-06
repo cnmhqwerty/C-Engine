@@ -8,6 +8,7 @@
 #include "EditVariables.h"
 #include "EditSliders.h"
 #include "EditCheckboxes.h"
+//#include <imgui_internal.h>
 
 #include <string>
 #include <vector>
@@ -22,6 +23,8 @@ namespace Editor
 
         float tXStore = 0;
         float tYStore = 0;
+
+        ImGuiViewport* viewport;
 
     public:
         Inspector() : undoStack(nullptr), redoStack(nullptr) {};

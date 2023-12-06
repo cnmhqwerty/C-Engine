@@ -37,8 +37,6 @@ namespace Editor
                 widget2.SlideSlider();
             }
             ImGui::End();
-
-            std::cout << widget2.ReturnVal() << std::endl;
         }
 
     };

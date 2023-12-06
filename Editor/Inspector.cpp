@@ -6,6 +6,8 @@
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 
+
+
 using namespace Editor;
 Runtime::GameObject* object;
 
@@ -22,9 +24,9 @@ void Inspector::RunInspector() {
                     // Is Transform component
                     Runtime::TransformComponent* transformComp = dynamic_cast<Runtime::TransformComponent*>(comp);
                     ImGui::SeparatorText("Transform Position");
-                   
+
                     ImGui::InputFloat("X:", &transformComp->xPos);
-                    if (tXStore != transformComp->xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    if ((ImGui::IsItemDeactivatedAfterEdit()&& tXStore != transformComp->xPos) || tXStore != transformComp->xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
                         undoStack->Add(new InputFloat(&tXStore, &(transformComp->xPos)));
                         tXStore = transformComp->xPos;
@@ -32,6 +34,12 @@ void Inspector::RunInspector() {
                     }
 
                     ImGui::InputFloat("Y:", &transformComp->yPos);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->yPos) || tYStore != transformComp->yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tYStore, &(transformComp->yPos)));
+                        tYStore = transformComp->yPos;
+                        tYStore = 0;
+                    }
                 }
                 if (dynamic_cast<Graphics::SpriteRenderComponent*>(comp)) {
                     // Is Sprite Render component

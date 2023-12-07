@@ -61,7 +61,7 @@ namespace Runtime
 	public:
 		void Start();
 		void Update();
-
+		void UpdateTransforms();
 		/*template<class T>*/
 		void AddComponent(Component* c)
 		{

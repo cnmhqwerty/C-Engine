@@ -99,6 +99,17 @@ void Runtime::GameObject::Update()
 	}
 }
 
+void Runtime::GameObject::UpdateTransforms()
+{
+	Runtime::TransformComponent* trans = GetComponent<Runtime::TransformComponent>();
+	trans->Update();
+	// HL - update children here
+	for (auto c : children)
+	{
+		c->UpdateTransforms();
+	}
+}
+
 std::vector<Component*> Runtime::GameObject::GetComponents()
 {
 	return components;

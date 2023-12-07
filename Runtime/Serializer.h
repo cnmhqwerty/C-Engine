@@ -3,6 +3,7 @@
 #include <iostream>
 #include <fstream>
 
+#include "EngineRuntime.h"
 #include "HierachyManager.h"
 #include "Tokenizer.h"
 #include "FileFormat.h"
@@ -11,9 +12,33 @@ namespace Runtime {
 	struct Serializer {
 		Serializer();
 		virtual ~Serializer();
-
+	private:
+		static std::string m_tagFileName;
+	public:
 	#pragma region Serialization
+		static void SerializeTags() {
+			// Serialize tags from RuntimeEngine
+			std::ofstream writeToFile(m_tagFileName);
+
+			// Loop tag manager
+			TagManager tagManager = *Runtime::EngineRuntime::GetTagManager();
+			std::list<TagProperty*>::iterator currentTag = tagManager.GetTags().begin();
+
+			if (writeToFile.is_open()) {
+				// Tag name & length
+				writeToFile << "Tags: " << std::to_string(tagManager.GetLength()) << std::endl;
+
+				// Write all tags
+				while (currentTag != tagManager.GetTags().end()) {
+					writeToFile << (*currentTag)->GetName() << " > " << std::to_string((*currentTag)->GetTag()) << std::endl;
+					currentTag++;
+				}
+			}
+		}
 		static void SerializeHierarchy(HierachyManager* objectManager, string fileName) {
+			// Serialize the TagManager
+
+
 			// Read through hierarchy 
 			if (fileName == "") { fileName = "Project1.txt"; }
 			std::ofstream writeToFile(fileName);	// Will create a file if one doesn't exist

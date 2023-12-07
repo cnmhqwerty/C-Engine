@@ -9,6 +9,7 @@ namespace Runtime
 	public:
 		float m_xPos;
 		float m_yPos;
+		float m_zPos;
 		float m_xScale;
 		float m_yScale;
 		float m_rotation;

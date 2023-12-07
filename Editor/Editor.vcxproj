@@ -133,6 +133,7 @@
   <ItemGroup>
     <ClInclude Include="AssetWindow.h" />
     <ClInclude Include="Audio.h" />
+    <ClInclude Include="EditFloat.h" />
     <ClInclude Include="EditorUtil.h" />
     <ClInclude Include="Commands.h" />
     <ClInclude Include="Demo.h" />
@@ -179,6 +180,7 @@
     <ClCompile Include="EditorHello.cpp" />
     <ClCompile Include="EditPhysics.cpp" />
     <ClCompile Include="EditShortcuts.cpp" />
+    <ClCompile Include="EditSliders.cpp" />
     <ClCompile Include="EditUI.cpp" />
     <ClCompile Include="EditUIVars.cpp" />
     <ClCompile Include="EditVariables.cpp" />

@@ -141,14 +141,20 @@ void Editor::MenuBar::EditDropdown() {
         if (ImGui::MenuItem("Undo", SetShortcutText(4).c_str())) {
             if (!undoStack->IsEmpty()) 
             {
-                undoStack->ReturnAndRemove()->Undo();
+                undoStack->ReturnTop()->Undo();
+                redoStack->Add(undoStack->ReturnAndRemove());
                 printf("UNDO!\n");//-----------------------------------------------------------------------------------------
             }
         }
 
         //Undo
         if (ImGui::MenuItem("Redo", SetShortcutText(5).c_str())) {
-            printf("REDO!\n");
+            if (!(redoStack->IsEmpty()))
+            {
+                redoStack->ReturnTop()->Redo();
+                undoStack->Add(redoStack->ReturnAndRemove());
+                printf("REDO!\n");
+            }
         }
 
         //Undo

@@ -30,5 +30,6 @@ namespace Editor
         int ReturnSize();
 		bool IsEmpty();
         Commands* ReturnAndRemove();
+        void Empty();
 	};
 }

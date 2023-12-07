@@ -12,6 +12,8 @@
 //#include <PhysicsWorld.cpp>
 //#include <Physics.h>
 
+
+
 using namespace Editor;
 Runtime::GameObject* object;
 
@@ -29,8 +31,22 @@ void Inspector::RunInspector(EditorUtil& values)
                     // Is Transform component //
                     Runtime::TransformComponent* transformComp = dynamic_cast<Runtime::TransformComponent*>(comp);
                     ImGui::SeparatorText("Transform Position");
+
                     ImGui::InputFloat("X:", &transformComp->m_xPos);
+                    if ((ImGui::IsItemDeactivatedAfterEdit()&& tXStore != transformComp->m_xPos) || tXStore != transformComp->m_xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tXStore, &(transformComp->m_xPos)));
+                        tXStore = transformComp->m_xPos;
+                        //tXStore = 0;
+                    }
+
                     ImGui::InputFloat("Y:", &transformComp->m_yPos);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->m_yPos) || tYStore != transformComp->m_yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tYStore, &(transformComp->m_yPos)));
+                        tYStore = transformComp->m_yPos;
+                        //tYStore = 0;
+                    }
                 }
 
                 //////////////////////////////////////////////////////////
@@ -58,10 +74,48 @@ void Inspector::RunInspector(EditorUtil& values)
                     }
                     ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
 
-                    ImGui::InputText("Text", (char*)TextComp->textToDraw.c_str(), sizeof((char*)TextComp->textToDraw.c_str()));
-                    ImGui::InputInt("Font Size", &TextComp->FontSize);
-                    ImGui::InputInt("Font Choice", &TextComp->FontChoice);
+                    //ImGui::InputTextWithHint("Text", UIText, sizeof((char*)TextComp->textToDraw.c_str())); //the displayed text
 
+                    ImGui::InputTextWithHint("Text", UITextStoredInput, UITextInput, 8);
+
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && UITextInput != UITextStoredInput) || UITextInput[0] != 0 && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new InputCommand(UITextStoredInput, UITextInput,MAX_SIZE));
+                        strcpy_s(UITextStoredInput, UITextInput);
+                        UITextInput[0] = 0;
+
+                        TextComp->textToDraw = string(UITextStoredInput);
+                    }
+
+                    //if ((ImGui::IsItemDeactivatedAfterEdit() && UITextStr != TextComp->textToDraw) || UITextStr != TextComp->textToDraw && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    //{
+                    //    undoStack->Add(new InputString(&UITextStr, &(TextComp->textToDraw)));
+                    //    UITextStr = TextComp->textToDraw;
+                    //    //tYStore = 0;
+                    //}
+                    //UITextStr = string(UIText);
+                    /*
+                    UITextStr = string(UIText);
+
+
+                    if (UITextStr != TextComp->textToDraw) 
+                    {
+                        cout << UITextStr + " : " + TextComp->textToDraw << endl;
+                    }
+
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && UITextStr != TextComp->textToDraw) || UITextStr != TextComp->textToDraw && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputString(&UITextStr, &(TextComp->textToDraw)));
+                        UITextStr = TextComp->textToDraw;
+                        UITextStr = "";
+                        strcpy_s(UIText, BLANKCHAR);
+                    }*/
+
+                    ImGui::InputInt("Font Size", &TextComp->FontSize); //size of displayed text
+
+                    //pick between available font options
+                    ImGui::InputInt("Font Choice", &TextComp->FontChoice);
                     if (ImGui::BeginPopupContextItem("Font Choice"))
                     {
                         ImGui::Text("(1) Pixel,(2) Cheese");
@@ -74,8 +128,8 @@ void Inspector::RunInspector(EditorUtil& values)
                         TextComp->FontChoice = 1;
                     }
 
-                    ImGui::InputInt("Anchor Choice", &TextComp->AnchorChoice);
-
+                    //pick between available anchor points
+                    ImGui::InputInt("Anchor Choice", &TextComp->AnchorChoice); 
                     if (ImGui::BeginPopupContextItem("Anchor Choice"))
                     {
                         ImGui::Text("(1)Top Left,(2)Top Right,(3)Bottom Left,(4)Bottom Right");
@@ -87,9 +141,11 @@ void Inspector::RunInspector(EditorUtil& values)
                     else if (TextComp->AnchorChoice < 1) {
                         TextComp->AnchorChoice = 1;
                     }
-                    ImGui::InputInt("Anchor Offset X", &TextComp->OffsetChoiceX);
-                    ImGui::InputInt("Anchor Offset Y", &TextComp->OffsetChoiceY);
-                    ImGui::ColorEdit3("Colour", TextComp->ColourChoice);
+
+                    ImGui::InputInt("Anchor Offset X", &TextComp->OffsetChoiceX);//anchor offset X
+                    ImGui::InputInt("Anchor Offset Y", &TextComp->OffsetChoiceY);//anchor offset X
+
+                    ImGui::ColorEdit3("Colour", TextComp->ColourChoice);//colour choice
                 }
                 if (dynamic_cast<Scripting::ScriptComponent*>(comp)) {
                     // Is UI Text component //

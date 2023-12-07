@@ -58,3 +58,11 @@ bool Editor::Stack::IsEmpty()
 {
 	return stack.size() == 0;
 }
+
+void Editor::Stack::Empty() 
+{
+	while (!IsEmpty()) 
+	{
+		RemoveTop();
+	}
+}

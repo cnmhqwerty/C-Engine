@@ -207,12 +207,18 @@ void Editor::ShortcutHandler::SCHEdit() {
 
     if (CheckShortcut(4)) { //undo
         if (!undoStack->IsEmpty()) {
-            undoStack->ReturnAndRemove()->Undo();
+            undoStack->ReturnTop()->Undo();
+            redoStack->Add(undoStack->ReturnAndRemove());
             std::cout << "keyboard shortcut: undo HERE" << std::endl; //------------------------------------------------------------------------------------------------------------
         }
     }
     if (CheckShortcut(5)) { //redo
-        std::cout << "keyboard shortcut: redo" << std::endl;
+        if (!(redoStack->IsEmpty()))
+        {
+            redoStack->ReturnTop()->Redo();
+            undoStack->Add(redoStack->ReturnAndRemove());
+            std::cout << "keyboard shortcut: redo" << std::endl;
+        }
     }
     if (CheckShortcut(6)) { //select all
         std::cout << "keyboard shortcut: select all" << std::endl;

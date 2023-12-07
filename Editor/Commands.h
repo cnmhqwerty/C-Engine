@@ -32,12 +32,6 @@ namespace Editor {
 
 	class InputCommand : public Commands 
 	{
-		/*std::string& prevVal;
-		std::string& curVal;
-		std::string& nextVal;*/
-
-		const char* BLANKCHAR[20];
-
 		char* storedLocation;
 		char* inputLocation;
 
@@ -45,14 +39,70 @@ namespace Editor {
 		char curVal[20];
 		char nextVal[20];
 		
-		int storedLen;
-		int curLen;
-		int nextLen;
+		int len;
 
 	public:
-		InputCommand(char* storedVar, char* inputVar);
+		InputCommand(char* storedVar, char* inputVar, int length);
 
 		virtual ~InputCommand() {}
+		virtual void Undo() override;
+		virtual void Redo() override;
+
+	};
+
+	class InputFloat : public Commands 
+	{
+		float* storedLocation;
+		float* inputLocation;
+
+		float prevVal;
+		float curVal;
+		float nextVal;
+
+	public:
+		InputFloat(float* inputVar, float* storedVar);
+
+		virtual ~InputFloat() {}
+		virtual void Undo() override;
+		virtual void Redo() override;
+	};
+
+	class InputString : public Commands
+	{
+		string* storedLocation;
+		string* inputLocation;
+
+		string prevVal;
+		string curVal;
+		string nextVal;
+
+	public:
+		InputString(string* inputVar, string* storedVar);
+
+		virtual ~InputString() {}
+		virtual void Undo() override;
+		virtual void Redo() override;
+	};
+
+	/*class InputString()
+	{
+	};*/
+
+	class SliderCommand : public Commands
+	{
+		int* storedLocation;
+		int* inputLocation;
+
+		int prevVal;
+		int curVal;
+		int nextVal;
+
+		int minVal;
+
+	public:
+		SliderCommand(int *storedVar, int *inputVar, int min);
+
+		virtual ~SliderCommand() {}
 		virtual void Undo() override;
 		virtual void Redo() override;
 
@@ -73,11 +123,12 @@ namespace Editor {
 		{
 			if (ImGui::Begin("Stack")) 
 			{
-				if (ImGui::Button("Undo")) 
+				if (ImGui::Button("Redo")) 
 				{
-					if (!(undoStack->IsEmpty())) 
+					if (!(redoStack->IsEmpty())) 
 					{
-						undoStack->ReturnAndRemove()->Undo();
+						redoStack->ReturnTop()->Redo();
+						undoStack->Add(redoStack->ReturnAndRemove());
 					}
 				}
 			}ImGui::End();

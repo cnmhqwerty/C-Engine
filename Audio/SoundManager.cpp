@@ -59,7 +59,7 @@ void SoundManager::LoadEffect(std::string id, std::string source)
 void SoundManager::PlayEffect(std::string id, int loops)
 {
 
-	if (Mix_PlayChannel(MIX_CHANNEL_POST, m_EffectMap[id], loops) == -1)
+	if (Mix_PlayChannel(0, m_EffectMap[id], loops) == -1)
 		std::cerr << Mix_GetError() << ":" << id << std::endl;
 
 }

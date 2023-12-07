@@ -46,8 +46,6 @@ namespace Audio
 			isDelayed = false;
 		}
 
-		const char* GetFileName() { return fileName; }
-
 		virtual void Start() override
 		{
 			SoundManager::Instance()->InitMixer();

@@ -32,6 +32,15 @@ namespace Runtime {
 		//method to return all tags (id & name)
 		std::list<TagProperty*> GetTags() { return m_tags; }
 
+		TagProperty* FindTagByName(std::string name)
+		{
+			for (TagProperty* tag : m_tags)
+			{
+				if (tag->m_name == name)
+					return tag;
+			}
+		}
+
 		//method to add a name to a tag ID
 		void SetTagName(int32_t index, std::string newName) {
 			auto it = m_tags.begin();

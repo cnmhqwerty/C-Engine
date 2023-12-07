@@ -41,8 +41,8 @@ void Graphics::SpriteRenderComponent::PrepareTexture()
 }
 
 void Graphics::SpriteRenderComponent::DrawSprite(bool isViewer) {
-	SDL_Point center = { DestinationRect.w / 2, DestinationRect.h / 2 }; // rotation center is the center of the sprite
-	SDL_RenderCopyEx(renderer, txt, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
+	//SDL_Point center = { DestinationRect.w / 2, DestinationRect.h / 2 }; // rotation center is the center of the sprite
+	//SDL_RenderCopyEx(renderer, txt, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
 
 	// Set the graphics sprite depending on viewer
 	if (isViewer) {
@@ -74,4 +74,11 @@ void Graphics::SpriteRenderComponent::CycleAnimation()
 		currentframe = (currentframe + 1) % animationFrames.size();
 		framecounter = 0;
 	}
+}
+
+bool Graphics::SpriteRenderComponent::operator<(SpriteRenderComponent* rhs)
+{
+	float rhsZ = rhs->owner->GetComponent<Runtime::TransformComponent>()->m_zPos;
+	float lhsZ = owner->GetComponent<Runtime::TransformComponent>()->m_zPos;
+	return(rhsZ < lhsZ);
 }

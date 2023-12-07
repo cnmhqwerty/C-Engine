@@ -147,6 +147,15 @@ void Runtime::HierachyManager::Update()
 		++it;
 	}
 }
+void Runtime::HierachyManager::UpdateTransforms() //called by the Scene Viewer only
+{
+	auto it = m_objects.begin();
+	while (it != m_objects.end())
+	{
+		(*it)->UpdateTransforms();
+		++it;
+	}
+}
 
 Runtime::GameObject* Runtime::HierachyManager::FindObject(string name)
 {

@@ -47,15 +47,48 @@ void Inspector::RunInspector(EditorUtil& values)
                         tYStore = transformComp->m_yPos;
                         //tYStore = 0;
                     }
+
+                    ImGui::InputFloat("XScale:", &transformComp->m_xScale);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tXStore != transformComp->m_xPos) || tXStore != transformComp->m_xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tXStore, &(transformComp->m_xPos)));
+                        tXStore = transformComp->m_xPos;
+                        //tXStore = 0;
+                    }
+
+                    ImGui::InputFloat("YScale:", &transformComp->m_yScale);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->m_yPos) || tYStore != transformComp->m_yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tYStore, &(transformComp->m_yPos)));
+                        tYStore = transformComp->m_yPos;
+                        //tYStore = 0;
+                    }
+                    ImGui::InputFloat("Rotaton:", &transformComp->m_rotation);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->m_yPos) || tYStore != transformComp->m_yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tYStore, &(transformComp->m_yPos)));
+                        tYStore = transformComp->m_yPos;
+                        //tYStore = 0;
+                    }
                 }
 
                 //////////////////////////////////////////////////////////
                 if (dynamic_cast<Physics::Box2dComponent*>(comp)) {
                     // Is Transform component //
                     Physics::Box2dComponent* physicsComp = dynamic_cast<Physics::Box2dComponent*>(comp);
-                    ImGui::SeparatorText("Physics Box2D");
-                    ImGui::InputFloat("Width:", &physicsComp->width);
-                    ImGui::InputFloat("Height:", &physicsComp->height);
+                    ImGui::Selectable("Physics Box2D");
+                    
+                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    {
+                        if (ImGui::Button("Remove Component"))
+                            object->RemoveComponent(physicsComp);
+                        ImGui::EndPopup();
+                    }
+
+                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+
+                    ImGui::InputFloat("#Width:", &physicsComp->width);
+                    ImGui::InputFloat("#Height:", &physicsComp->height);
                     checkbox.CheckBox();
                     physicsComp->dynamic = checkbox.ReturnBool();
                 }
@@ -161,7 +194,44 @@ void Inspector::RunInspector(EditorUtil& values)
                     }
 
                     ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+                    std::wstring spriteDestinationFolder = values.destinationFolder;
+                    spriteDestinationFolder += L"/Images";
+                    std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(spriteDestinationFolder);
+                    static char searchBuffer[256] = "";
+                    ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
 
+                    // Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
+                    if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+                        ImGui::OpenPopup("SearchBarContextMenu");
+
+                    if (ImGui::BeginPopup("SearchBarContextMenu"))
+                    {
+                        ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
+
+                        for (const auto& menuItem : contextMenuItems)
+                        {
+                            std::string narrowMenuItem(menuItem.begin(), menuItem.end());
+
+                            if (ImGui::Selectable(narrowMenuItem.c_str()))
+                            {
+                                std::wcout << L"Selected file: " << menuItem << std::endl;
+
+                                // Set the file name to the component
+                                Graphics::SpriteRenderComponent* spriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
+                                std::string filePath = "../Assets/Images/" + narrowMenuItem;
+                                spriteComp->TextureName = filePath;
+                                //spriteComp->TextureName = narrowMenuItem;
+                                
+                                // Set the selected item in the search buffer
+                                strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
+
+                                ImGui::CloseCurrentPopup();
+                            }
+                        }
+
+                        ImGui::EndChild();
+                        ImGui::EndPopup();
+                    }       //end of texture search dropdown
                 }
 
                 ///////////////////////////////////////////////////////////
@@ -180,7 +250,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     ImGui::InputFloat("Height:", &SpriteComp->h);
 
                     std::wstring spriteDestinationFolder = values.destinationFolder;
-                    spriteDestinationFolder += L"/Images";
+                    spriteDestinationFolder += L"Images";
                     std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(spriteDestinationFolder);
                     static char searchBuffer[256] = "";
                     ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
@@ -235,9 +305,9 @@ void Inspector::RunInspector(EditorUtil& values)
                     Audio::MusicComponent* MusicComp = dynamic_cast<Audio::MusicComponent*>(comp);
 
                     std::wstring audioDestinationFolder = values.destinationFolder;
-                    audioDestinationFolder += L"/Audio"; //Folder location/destination
+                    audioDestinationFolder += L"Audio"; //Folder location/destination
                     std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(audioDestinationFolder); //Implemented in EditorUtil  
-
+                    wcout << audioDestinationFolder << endl;
                     ImGui::Selectable("Music Source");
 
                     if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
@@ -312,11 +382,6 @@ void Inspector::RunInspector(EditorUtil& values)
                 {
                     //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0, true, 1.0, 1.0));
                     object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true));
-                }
-                if (ImGui::Button("Add Physics Rigidbody")) //if there isn't already a sprite renderer component
-                {
-                    //object->AddComponent(new Physics::RigidbodyComponent(1.0, 1.0,true,1.0,1.0));
-                    cout << "should add ridigbody" << endl;
                 }
                 if (ImGui::Button("Add Script")) //if there isn't already a sprite renderer component
                 {

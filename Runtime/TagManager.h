@@ -18,11 +18,9 @@ namespace Runtime {
 	//containing a list of tags with a max of 20 tags in total
 	class TagManager {
 		std::list<TagProperty*> m_tags;
-		int32_t m_tagLength = 20;
+		uint32_t m_tagLength;
 	public:
-		TagManager() {
-			int32_t index = 0;
-
+		TagManager(uint32_t length) : m_tagLength(length) {
 			//for loop to give each tag its specific ID
 			for (int i = 0; i < m_tagLength; i++) {
 				m_tags.push_back(new TagProperty(i, ""));

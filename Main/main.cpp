@@ -121,7 +121,7 @@ int main(int argc, char* argv[])
 #if 1
 	// *the* TTE Demo
 	Runtime::HierachyManager* ph = TankGameScene();
-	//Runtime::EngineRuntime::SetHierarchy(ph);
+	Runtime::EngineRuntime::SetHierarchy(ph);
 #endif
 	// Loop game
 	Runtime::GameLoop* gameLoop = new Runtime::GameLoop;

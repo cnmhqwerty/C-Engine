@@ -48,7 +48,8 @@ namespace Runtime {
 	public:
 		static HierachyManager* DeserializeFile(wstring fileName) {
 			// Create new Hierarchy
-			HierachyManager* objectManager = new HierachyManager();
+			HierachyManager *objectManager = new HierachyManager();
+
 
 			//Runtime::EngineRuntime::SetHierarchy(&Runtime::Serializer::DeserializeFile(str));
 

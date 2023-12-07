@@ -1,3 +1,4 @@
+#if 0
 #include "GameController.h"
 #include "SDL_log.h"
 
@@ -116,3 +117,4 @@ namespace Input
 
 	}
 };	
+#endif

@@ -57,6 +57,12 @@ namespace Editor
             ImGui::Checkbox("Mute", &values.effectIsMuted);
             ImGui::Checkbox("Loop", &values.effectIsLooped);
             ImGui::SliderInt("% Volume", &values.effectVolume, 0, 100);
+            ImGui::SeparatorText("Panning");
+            ImGui::InputInt("Left", &values.effectPanningLeft);
+            ImGui::InputInt("Right", &values.effectPanningRight);
+            ImGui::SeparatorText("Position");
+            ImGui::InputFloat("Angle", &values.effectPositionAngle);
+            ImGui::InputFloat("Distance", &values.effectPositionDistance);
         }
         ImGui::End();
     }

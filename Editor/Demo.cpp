@@ -54,8 +54,6 @@ Preferences preferences;
 Editor::Hierarchy Editor::hierarchy;
 static EditColors editColorsInitial;
 
-Editor::stackTestWindow stackWind;
-
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
 // To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
 // Your own project should not be affected, as you are likely to link with a newer binary of GLFW that is adequate for your version of Visual Studio.
@@ -191,8 +189,6 @@ void Editor::RunDemo()
 
     Inspector inspector = Inspector(undoStack,redoStack);
 
-    stackWind = stackTestWindow(undoStack,redoStack);
-
     
     EditorUtil audioValues;
     //EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
@@ -305,7 +301,6 @@ void Editor::RunDemo()
 
         //editVar.InputVar();
         testWind.Run();
-        stackWind.OpenWindow();
         //Editor::InputVar();
 
 

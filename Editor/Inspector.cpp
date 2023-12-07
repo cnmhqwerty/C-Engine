@@ -62,45 +62,50 @@ void Inspector::RunInspector(EditorUtil& values)
                     }
                     ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
 
-                    //ImGui::InputTextWithHint("Text", UIText, sizeof((char*)TextComp->textToDraw.c_str())); //the displayed text
+                    //--- INPUT TEXT ---
+                    strcpy_s(UITextStoredInput, (TextComp->textToDraw).c_str());
+                    ImGui::InputText("Text", UITextStoredInput, MAX_SIZE);
 
-                    ImGui::InputTextWithHint("Text", UITextStoredInput, UITextInput, 8);
+                    UITextInputStr = string(UITextStoredInput);
 
-                    if ((ImGui::IsItemDeactivatedAfterEdit() && UITextInput != UITextStoredInput) || UITextInput[0] != 0 && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && UITextInputStr != TextComp->textToDraw) || UITextInputStr != "" && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
                         redoStack->Empty();
-                        undoStack->Add(new InputCommand(UITextStoredInput, UITextInput,MAX_SIZE));
-                        strcpy_s(UITextStoredInput, UITextInput);
-                        UITextInput[0] = 0;
+                        undoStack->Add(new InputString(&(TextComp->textToDraw), &UITextInputStr));
+                        TextComp->textToDraw = UITextInputStr;
 
-                        TextComp->textToDraw = string(UITextStoredInput);
+                        UITextInputStr = "";
                     }
+                    //---
 
-                    //if ((ImGui::IsItemDeactivatedAfterEdit() && UITextStr != TextComp->textToDraw) || UITextStr != TextComp->textToDraw && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    //--- INPUT SIZE ---
+                    UITextSize = TextComp->FontSize;
+                    ImGui::InputInt("Font Size", &UITextSize); //size of displayed text
+
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && UITextSize != TextComp->FontSize) || UITextSize != 0 && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new InputInt(&(TextComp->FontSize), &UITextSize));
+                        TextComp->FontSize = UITextSize;
+
+                        UITextSize = 0;
+                    }
+                    //---
+
+
+                    //--- INPUT FONT ---
+                    //UITextSize = TextComp->FontSize;
+                    //ImGui::InputInt("Font Size", &UITextSize); //size of displayed text
+
+                    //if ((ImGui::IsItemDeactivatedAfterEdit() && UITextSize != TextComp->FontSize) || UITextSize != 0 && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     //{
-                    //    undoStack->Add(new InputString(&UITextStr, &(TextComp->textToDraw)));
-                    //    UITextStr = TextComp->textToDraw;
-                    //    //tYStore = 0;
+                    //    redoStack->Empty();
+                    //    undoStack->Add(new InputInt(&(TextComp->FontSize), &UITextSize));
+                    //    TextComp->FontSize = UITextSize;
+
+                    //    UITextSize = 0;
                     //}
-                    //UITextStr = string(UIText);
-                    /*
-                    UITextStr = string(UIText);
-
-
-                    if (UITextStr != TextComp->textToDraw) 
-                    {
-                        cout << UITextStr + " : " + TextComp->textToDraw << endl;
-                    }
-
-                    if ((ImGui::IsItemDeactivatedAfterEdit() && UITextStr != TextComp->textToDraw) || UITextStr != TextComp->textToDraw && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
-                    {
-                        undoStack->Add(new InputString(&UITextStr, &(TextComp->textToDraw)));
-                        UITextStr = TextComp->textToDraw;
-                        UITextStr = "";
-                        strcpy_s(UIText, BLANKCHAR);
-                    }*/
-
-                    ImGui::InputInt("Font Size", &TextComp->FontSize); //size of displayed text
+                    //---
 
                     //pick between available font options
                     ImGui::InputInt("Font Choice", &TextComp->FontChoice);

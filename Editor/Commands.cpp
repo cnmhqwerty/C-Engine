@@ -151,3 +151,32 @@ void Editor::InputString::Redo()
 	*storedLocation = curVal;
 	*inputLocation = curVal;
 }
+
+
+//--- Input Int ---
+Editor::InputInt::InputInt(int* storedVar, int* inputVar)
+{
+	storedLocation = storedVar;
+	inputLocation = inputVar;
+
+	prevVal = *storedVar;
+	curVal = *inputVar;
+}
+
+void Editor::InputInt::Undo()
+{
+	nextVal = curVal;
+	curVal = prevVal;
+
+	*storedLocation = curVal;
+	*inputLocation = curVal;
+}
+
+void Editor::InputInt::Redo()
+{
+	prevVal = curVal;
+	curVal = nextVal;
+
+	*storedLocation = curVal;
+	*inputLocation = curVal;
+}

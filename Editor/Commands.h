@@ -108,31 +108,20 @@ namespace Editor {
 
 	};
 
-	class stackTestWindow 
+	class InputInt : public Commands
 	{
-		Stack *undoStack;
-		Stack *redoStack;
+		int* storedLocation;
+		int* inputLocation;
 
-		public:
+		int prevVal;
+		int curVal;
+		int nextVal;
 
-		stackTestWindow() : undoStack(nullptr), redoStack(nullptr) {}
+	public:
+		InputInt(int* inputVar, int* storedVar);
 
-		stackTestWindow(Stack *undo, Stack *redo) : undoStack(undo), redoStack(redo) {}
-
-		void OpenWindow() 
-		{
-			if (ImGui::Begin("Stack")) 
-			{
-				if (ImGui::Button("Redo")) 
-				{
-					if (!(redoStack->IsEmpty())) 
-					{
-						redoStack->ReturnTop()->Redo();
-						undoStack->Add(redoStack->ReturnAndRemove());
-					}
-				}
-			}ImGui::End();
-
-		}
+		virtual ~InputInt() {}
+		virtual void Undo() override;
+		virtual void Redo() override;
 	};
 }

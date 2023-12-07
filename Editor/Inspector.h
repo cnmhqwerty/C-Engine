@@ -29,9 +29,16 @@ namespace Editor
         //UITEXT COMPONENT
         const static int MAX_SIZE = 999;
 
-        char BLANKCHAR[MAX_SIZE];
         char UITextInput[MAX_SIZE];
         char UITextStoredInput[MAX_SIZE];
+
+        string UITextInputStr = "";
+
+        //UITEXT SIZE COMPONENT
+        int UITextSize = 15;
+
+        //UITEXT FONT COMPONENT
+        int UITextFont = 1;
 
         //ImGuiViewport* viewport;
 

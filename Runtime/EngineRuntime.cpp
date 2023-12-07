@@ -8,3 +8,4 @@ Runtime::EventQueue* Runtime::EngineRuntime::sm_eventQueue = new Runtime::EventQ
 Graphics::Graphics* Runtime::EngineRuntime::sm_graphics = new Graphics::Graphics(800, 600);
 
 Physics::PhysicsManager* Runtime::EngineRuntime::sm_physics = new Physics::PhysicsManager();
+

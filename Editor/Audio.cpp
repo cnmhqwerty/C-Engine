@@ -26,6 +26,7 @@ namespace Editor
         {
             static char searchBuffer[256] = "";
             ImGui::InputText("Sound File", searchBuffer, sizeof(searchBuffer));
+            
 
             // Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
             if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
@@ -66,6 +67,7 @@ namespace Editor
             ImGui::Checkbox("Mute", &values.isMuted);
             ImGui::Checkbox("Play On Awake", &values.playOnAwake);
             ImGui::SliderInt("% Volume", &values.volume, 0, 100);
+            ImGui::InputDouble("Play from Seconds", &values.soundPlayFromSeconds);
         }
         ImGui::End();
     }

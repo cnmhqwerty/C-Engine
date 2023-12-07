@@ -6,7 +6,7 @@
 //
 #include <iostream>
 #include <codecvt>
-
+#define SDL_MAIN_HANDLED
 #include "audio.h"
 #include "editor.h"
 #include "graphics.h"

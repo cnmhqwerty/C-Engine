@@ -12,6 +12,8 @@ namespace Runtime {
 	public:
 		std::string m_name;
 
+		void SetTagName(std::string newName) { m_name = newName; }
+
 		TagProperty(int32_t _id, std::string _name) : m_id(_id), m_name(_name) {}
 	};
 
@@ -20,6 +22,7 @@ namespace Runtime {
 		std::list<TagProperty*> m_tags;
 		uint32_t m_tagLength;
 	public:
+		uint32_t GetLength() { return m_tagLength; }
 		TagManager(uint32_t length) : m_tagLength(length) {
 			//for loop to give each tag its specific ID
 			for (int i = 0; i < m_tagLength; i++) {

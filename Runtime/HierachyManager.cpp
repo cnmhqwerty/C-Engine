@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "HierachyManager.h"
+#include "EngineRuntime.h"
 
 Runtime::GameObject* Runtime::HierachyManager::FindObjectByID(std::vector<GameObject*> objects, const uint32_t objectID)
 {
@@ -26,7 +27,7 @@ Runtime::GameObject* Runtime::HierachyManager::CreateObject()
 	return new GameObject(this, CreateNewID());
 }
 
-Runtime::GameObject* Runtime::HierachyManager::CreateObject(string name, uint32_t id, string tag, uint32_t parentID)
+Runtime::GameObject* Runtime::HierachyManager::CreateObject(string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID)
 {
 	MakeIDUnique(id);
 	return new GameObject(this, name, id, tag, parentID);
@@ -104,7 +105,7 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject(string name)
 	return newObject;
 }
 
-Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, string tag)
+Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, Runtime::TagProperty* tag)
 {
 	// Check ID is valid/unique
 	MakeIDUnique(id);
@@ -117,7 +118,7 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t i
 	return newObject;
 }
 
-Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, string tag, uint32_t parentID)
+Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID)
 {
 	// Check ID is valid/unique
 	MakeIDUnique(id);

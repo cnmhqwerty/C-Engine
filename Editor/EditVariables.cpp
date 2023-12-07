@@ -23,7 +23,7 @@ void EditVariables::InputVar()
     if (input[0] != 0&&ImGui::IsWindowFocused()&&ImGui::IsKeyPressed(ImGuiKey_Enter))
     {
         redoStack->Empty();
-        undoStack->Add(new InputCommand(storedInput, input));
+        undoStack->Add(new InputCommand(storedInput, input, MAX_SIZE));
         strcpy_s(storedInput, input);
         input[0] = 0;
     }

@@ -39,12 +39,10 @@ namespace Editor {
 		char curVal[20];
 		char nextVal[20];
 		
-		int storedLen;
-		int curLen;
-		int nextLen;
+		int len;
 
 	public:
-		InputCommand(char* storedVar, char* inputVar);
+		InputCommand(char* storedVar, char* inputVar, int length);
 
 		virtual ~InputCommand() {}
 		virtual void Undo() override;
@@ -68,6 +66,27 @@ namespace Editor {
 		virtual void Undo() override;
 		virtual void Redo() override;
 	};
+
+	class InputString : public Commands
+	{
+		string* storedLocation;
+		string* inputLocation;
+
+		string prevVal;
+		string curVal;
+		string nextVal;
+
+	public:
+		InputString(string* inputVar, string* storedVar);
+
+		virtual ~InputString() {}
+		virtual void Undo() override;
+		virtual void Redo() override;
+	};
+
+	/*class InputString()
+	{
+	};*/
 
 	class SliderCommand : public Commands
 	{

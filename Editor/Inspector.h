@@ -22,10 +22,18 @@ namespace Editor
         Stack* undoStack;
         Stack* redoStack;
 
+        //POSITION COMPONENT
         float tXStore = 0;
         float tYStore = 0;
 
-        ImGuiViewport* viewport;
+        //UITEXT COMPONENT
+        const static int MAX_SIZE = 999;
+
+        char BLANKCHAR[MAX_SIZE];
+        char UITextInput[MAX_SIZE];
+        char UITextStoredInput[MAX_SIZE];
+
+        //ImGuiViewport* viewport;
 
     public:
         Inspector() : undoStack(nullptr), redoStack(nullptr) {};

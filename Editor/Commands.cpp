@@ -18,16 +18,15 @@ void Editor::CheckboxCommand::Redo()
 
 
 //--- Input Char ---
-Editor::InputCommand::InputCommand(char* storedVar, char* inputVar)
+Editor::InputCommand::InputCommand(char* storedVar, char* inputVar, int length)
 {
+	len = length;
+
 	storedLocation = storedVar;
 	inputLocation = inputVar;
 
 	strcpy_s(prevVal, storedVar);
 	strcpy_s(curVal, inputVar);
-
-	storedLen = strlen(prevVal);
-	curLen = strlen(inputVar);
 }
 
 void Editor::InputCommand::Undo() 
@@ -37,7 +36,7 @@ void Editor::InputCommand::Undo()
 
 	prevVal[0] = 0;
 
-	for (int i = 0; i < 20; i++) 
+	for (int i = 0; i < len; i++)
 	{
 		storedLocation[i] = curVal[i];
 	}
@@ -52,7 +51,7 @@ void Editor::InputCommand::Redo()
 
 	nextVal[0] = 0;
 
-	for (int i = 0; i < 20; i++)
+	for (int i = 0; i < len; i++)
 	{
 		storedLocation[i] = curVal[i];
 	}
@@ -117,6 +116,34 @@ void Editor::InputFloat::Undo()
 }
 
 void Editor::InputFloat::Redo()
+{
+	prevVal = curVal;
+	curVal = nextVal;
+
+	*storedLocation = curVal;
+	*inputLocation = curVal;
+}
+
+//--- Input String ---
+Editor::InputString::InputString(string* storedVar, string* inputVar)
+{
+	storedLocation = storedVar;
+	inputLocation = inputVar;
+
+	prevVal = *storedVar;
+	curVal = *inputVar;
+}
+
+void Editor::InputString::Undo()
+{
+	nextVal = curVal;
+	curVal = prevVal;
+
+	*storedLocation = curVal;
+	*inputLocation = curVal;
+}
+
+void Editor::InputString::Redo()
 {
 	prevVal = curVal;
 	curVal = nextVal;

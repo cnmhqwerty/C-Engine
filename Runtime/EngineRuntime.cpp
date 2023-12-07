@@ -9,3 +9,4 @@ Graphics::Graphics* Runtime::EngineRuntime::sm_graphics = new Graphics::Graphics
 
 Physics::PhysicsManager* Runtime::EngineRuntime::sm_physics = new Physics::PhysicsManager();
 
+Runtime::TagManager* Runtime::EngineRuntime::sm_tagManager = new Runtime::TagManager(20);

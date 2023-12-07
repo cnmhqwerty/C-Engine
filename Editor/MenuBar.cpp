@@ -12,7 +12,6 @@ std::string testString = "hie";
 void Editor::MenuBar::RenderMenuBar(){
 
     if (ImGui::BeginMainMenuBar()) {
-        
         FileDropdown();
         EditDropdown();
         AssetsDropdown();

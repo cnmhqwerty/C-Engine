@@ -85,6 +85,7 @@ void Runtime::GameLoop::SceneViewerRender()
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
 	Runtime::EngineRuntime::GetGraphics()->StartViewerRender();
 
+	Runtime::EngineRuntime::GetHierarchy()->UpdateTransforms();
 	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy(true);
 
 	Runtime::EngineRuntime::GetGraphics()->FinishViewerRender();

@@ -4,6 +4,8 @@
 #include <SDL.h>
 #include "SheetManager.h"
 #include <vector>
+#include <iostream>
+
 // main header file for the graphics library which exposes the API for the graphics system
 namespace Graphics
 {
@@ -11,7 +13,9 @@ namespace Graphics
 
 	class Graphics
 	{
+
 		friend class SpriteRenderComponent;
+		bool dockSceneView; 
 		int windowW, windowH;
 		SDL_Window* window = NULL;
 		SDL_Renderer* renderer = NULL;
@@ -35,8 +39,9 @@ namespace Graphics
 			IMG_Init(imgFlags);
 
 			// Scene viewer properties
-			sceneViewerWindow = SDL_CreateWindow("Scene Viewer", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
+			sceneViewerWindow = SDL_CreateWindow("Scene Viewer", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, Width, Height, SDL_WINDOW_RESIZABLE);
 			sceneViewerRenderer = SDL_CreateRenderer(sceneViewerWindow, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+
 			sceneSheetManager = new SheetManager(sceneViewerRenderer);
 			SDL_RenderClear(sceneViewerRenderer);
 			SDL_RenderPresent(sceneViewerRenderer);
@@ -250,6 +255,34 @@ namespace Graphics
 			}
 
 			SDL_RenderCopy(renderer, txt, PosAndSize, SpritePosAndSize);
+
+		}
+
+		void SetDockSceneView(bool dock) {
+			dockSceneView = dock;
+		}
+
+		void UpdateWindowPos(int topLeftX, int topLeftY, int windowWidth, int windowHeight) {
+
+			if (dockSceneView) {
+				SDL_SetWindowPosition(sceneViewerWindow, topLeftX, topLeftY);
+				SDL_SetWindowSize(sceneViewerWindow, windowWidth, windowHeight);
+				SDL_SetWindowBordered(sceneViewerWindow, SDL_FALSE);
+				SDL_SetWindowAlwaysOnTop(sceneViewerWindow, SDL_TRUE);
+			}
+			else {
+				SDL_SetWindowBordered(sceneViewerWindow, SDL_TRUE);
+				SDL_SetWindowAlwaysOnTop(sceneViewerWindow, SDL_FALSE);
+			}
+
+			//pp pp
+
+			int tempX;
+			int tempY;
+			SDL_GetWindowPosition(sceneViewerWindow, &tempX, &tempY);
+			//std::cout << tempX << " || " << tempY << std::endl;
+
+
 
 		}
 

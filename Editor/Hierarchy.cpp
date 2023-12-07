@@ -26,6 +26,8 @@ namespace Editor {
 	std::vector<hierarchy_objects> tempObjects;*/
 
 	Runtime::GameObject* Hierarchy::node_clicked;
+	Runtime::GameObject* tempObj;
+
 	void Hierarchy::runHierarchy()
 	{
 
@@ -54,7 +56,10 @@ namespace Editor {
 				ImGui::OpenPopup("Save As"); //imgui ID problems means this has to be done using a bool for some reason idk
 				saveMenuOpen = false;
 			}
-
+			if (RenameOpen) {
+				ImGui::OpenPopup("Rename"); //imgui ID problems means this has to be done using a bool for some reason idk
+				RenameOpen = false;
+			}
 			ImVec2 center = ImGui::GetMainViewport()->GetCenter(); //makes sure the popup shows in the middle of the viewport everytime
 			ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
 
@@ -88,6 +93,31 @@ namespace Editor {
 				if (ImGui::Button("Cancel", ImVec2(120, 0))) { ImGui::CloseCurrentPopup(); } // cancels out otherwise
 				ImGui::EndPopup();
 			}
+
+
+			if (ImGui::BeginPopupModal("Rename", NULL, ImGuiWindowFlags_AlwaysAutoResize)) //popup menu that blocks other interactions
+			{
+				ImGui::Text("Enter the new name for your object");
+				ImGui::Separator(); //text prompt
+
+				static char buf[32] = "";
+
+				ImGui::InputText("Object Name Here", buf, IM_ARRAYSIZE(buf)); //takes file name as char*
+				//ImGui::InputText("File Name Here", &fileName);
+				ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(0, 0));
+				ImGui::PopStyleVar();
+
+				if (ImGui::Button("OK", ImVec2(120, 0))) {
+					tempObj->ChangeName(buf);
+					ImGui::CloseCurrentPopup();
+				}
+
+				ImGui::SetItemDefaultFocus();
+				ImGui::SameLine();
+				if (ImGui::Button("Cancel", ImVec2(120, 0))) { ImGui::CloseCurrentPopup(); } // cancels out otherwise
+				ImGui::EndPopup();
+			}
+
 		}
 		ImGui::End();
 	}
@@ -125,14 +155,22 @@ namespace Editor {
 			{
 				ImGui::Text("This a popup for \"%s\"!", obj->name.c_str());
 
-				if (ImGui::Button("Remove Object"))
+				if (ImGui::Button("Remove Object")) {
 					*markedForRemoval = obj->name;
+				}
 
-				if (ImGui::Button("Add New Child"))
-					obj->SetChild(Runtime::EngineRuntime::GetHierarchy()->CreateObject());
+				if (ImGui::Button("Add New Child")) {
+				obj->SetChild(Runtime::EngineRuntime::GetHierarchy()->CreateObject());
+				}
 					//obj->SetChild(new Runtime::GameObject(&objectManager));
-				if (ImGui::Button("Duplicate Object"))
+				if (ImGui::Button("Duplicate Object")) {
 					Runtime::EngineRuntime::GetHierarchy()->DuplicateObject(obj);
+				}
+
+				if (ImGui::Button("Rename Object")) {
+					RenameOpen = true;
+					tempObj = obj;
+				}
 
 				ImGui::EndPopup();
 			}
@@ -184,6 +222,11 @@ namespace Editor {
 
 				if (ImGui::Button("Duplicate Object")){
 					Runtime::EngineRuntime::GetHierarchy()->DuplicateObject(obj);
+				}
+
+				if (ImGui::Button("Rename Object")) {
+					RenameOpen = true;
+					tempObj = obj;
 				}
 
 				ImGui::EndPopup();

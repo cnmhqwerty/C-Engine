@@ -72,6 +72,7 @@ namespace Graphics
 			newComp->txt = txt;
 			newComp->w = w;
 			newComp->h = h;
+			newComp->TextureName = TextureName;
 			return static_cast<Runtime::Component*>(newComp);
 		}
 //		void SetPosOnImage(int x, int y, int width, int height);

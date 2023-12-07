@@ -3,6 +3,8 @@
 #include "ShortcutHandler.h"
 #include "Preferences.h"
 #include "EditColors.h"
+#include "ImGuiSceneView.h"
+#include "Options.h"
 #include "Editor.h"
 #include "EditPhysics.h"
 #include "Commands.h"
@@ -51,6 +53,8 @@ using namespace Editor;
 Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
+ImGuiSceneView imGuiSceneView;
+Options options;
 Editor::Hierarchy Editor::hierarchy;
 static EditColors editColorsInitial;
 
@@ -238,7 +242,19 @@ void Editor::RunDemo()
 
         if (ImGui::IsKeyDown(ImGuiKey_D) && ImGui::IsKeyDown(ImGuiKey_1)) {
             std::cout << "1" << std::endl;
-            ImGui::SaveIniSettingsToDisk("io.IniFilename");
+            ImGui::SaveIniSettingsToDisk("layout1.ini");
+
+        }
+
+        if (ImGui::IsKeyDown(ImGuiKey_D) && ImGui::IsKeyDown(ImGuiKey_2)) {
+            std::cout << "1" << std::endl;
+            ImGui::SaveIniSettingsToDisk("layout2.ini");
+
+        }
+
+        if (ImGui::IsKeyDown(ImGuiKey_D) && ImGui::IsKeyDown(ImGuiKey_3)) {
+            std::cout << "1" << std::endl;
+            ImGui::SaveIniSettingsToDisk("layout3.ini");
 
         }
 
@@ -257,6 +273,8 @@ void Editor::RunDemo()
             ImGui::LoadIniSettingsFromDisk("layout3.ini");
         }
 
+        imGuiSceneView.UpdateImGuiSceneView();
+        options.RenderOptions();
         menuBar.RenderMenuBar();
         shortcutHandler.ManageShortcuts();
         preferences.DisplayPreferences();
@@ -313,7 +331,7 @@ void Editor::RunDemo()
 
         //Audio
         hierarchy.runHierarchy();
-        PopColors();
+
         inspector.RunInspector(audioValues);
         Audio::Audio(audioValues);
         Effect::Effect(audioValues);
@@ -328,6 +346,8 @@ void Editor::RunDemo()
         glClearColor(clear_color.x * clear_color.w, clear_color.y * clear_color.w, clear_color.z * clear_color.w, clear_color.w);
         glClear(GL_COLOR_BUFFER_BIT);
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+        PopColors();
 
         // Update and Render additional Platform Windows
         // (Platform functions may change the current OpenGL context, so we save/restore it to make it easier to paste this code elsewhere.
@@ -397,7 +417,7 @@ void Editor::PushColors() {
 
 void Editor::PopColors() {
 
-    for (int i = 0; i < 25; i++) {
+    for (int i = 0; i < 27; i++) {
         ImGui::PopStyleColor();
     }
 

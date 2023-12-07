@@ -15,8 +15,8 @@ namespace Runtime {
 			file << " Name\t\t> " << object->name << std::endl;
 			file << " FileID\t\t> " << object->GetID() << std::endl;
 			// Check tag
-			if (object->tag == "") { object->tag = "None"; }
-			file << " Tag\t\t> " << object->tag << std::endl;
+			//if (object->tag == "") { object->tag = "None"; }
+			file << " Tag\t\t> " << object->tag->GetTag() << std::endl;
 			// Check parent
 			if (object->GetParent() == nullptr) {
 				file << " ParentID\t> 0" << std::endl;
@@ -49,6 +49,7 @@ namespace Runtime {
 			file << " Scale Y\t> " << transformCom->m_yScale << std::endl;
 			file << " Rotation\t> " << transformCom->m_rotation << std::endl;
 		}
+
 		static void SerializeSpriteRenderer(std::ofstream& file, Component* component) {
 			// Create sprite renderer component to text format
 			Graphics::SpriteRenderComponent* spriteRenderCom = (Graphics::SpriteRenderComponent*)component;
@@ -60,33 +61,47 @@ namespace Runtime {
 		}
 
 		static void SerializeColliderComponent(std::ofstream& file, Component* component) {
-			Physics::Box2dComponent* box2dcomponent = (Physics::Box2dComponent*)component;
+			Physics::Box2dComponent* box2dComponent = (Physics::Box2dComponent*)component;
 			file << "\n#5: Collider Component" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "PosX\t" << box2dcomponent->posX << std::endl;
-			file << "PosY\t" << box2dcomponent->posY << std::endl;
-			file << "Dynamic\t" << box2dcomponent->dynamic << std::endl;
-			file << "Width\t" << box2dcomponent->width<<std::endl;
-			file << "Height\t" << box2dcomponent->height << std::endl;
-	
-
+			file << "PosX\t" << box2dComponent->posX << std::endl;
+			file << "PosY\t" << box2dComponent->posY << std::endl;
+			file << "Dynamic\t" << box2dComponent->dynamic << std::endl;
+			file << "Width\t" << box2dComponent->width<<std::endl;
+			file << "Height\t" << box2dComponent->height << std::endl;
 		}
+
 		static void SerializeEffectComponent(std::ofstream& file, Component* component) {
-			Audio::EffectComponent* effectcomponent = (Audio::EffectComponent*)component;
+			Audio::EffectComponent* effectComponent = (Audio::EffectComponent*)component;
 			file << "\n#8: Effect component" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "Loop\t" << effectcomponent->GetLoop() << std::endl;
-			file << "delay\t" << effectcomponent->GetDelayed() << std::endl;
-			file << "isdelayed\t" << effectcomponent->GetIsDelayed() << std::endl;
+			file << "Loop\t" << effectComponent->GetLoop() << std::endl;
+			file << "delay\t" << effectComponent->GetDelayed() << std::endl;
+			file << "isdelayed\t" << effectComponent->GetIsDelayed() << std::endl;
 		}
 
 		static void SerializeMusicComponent(std::ofstream& file, Component* component) {
-			Audio::MusicComponent* musiccomponent = (Audio::MusicComponent*)component;
+			Audio::MusicComponent* musicComponent = (Audio::MusicComponent*)component;
 			file << "\n#7: Music Component" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "playonawake\t" << musiccomponent->GetPlayOnAwake() << std::endl;
-			file << "delay\t" << musiccomponent->GetDelayed() << std::endl;
-			file << "isdelayed\t" << musiccomponent->GetIsDelayed() << std::endl;
+			file << "Play On Awake\t" << musicComponent->GetPlayOnAwake() << std::endl;
+			file << "Delay\t" << musicComponent->GetDelayed() << std::endl;
+			file << "Is Delayed\t" << musicComponent->GetIsDelayed() << std::endl;
+		}
+
+		static void SerializeUIComponent(std::ofstream& file, Component* component) {
+			UI::UITextComponent* UIComponent = (UI::UITextComponent*)component;
+			file << "\n#7: Music Component" << std::endl;
+			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
+			file << "Font Size\t" << UIComponent->FontSize << std::endl;
+			file << "Font Choice\t" << UIComponent->FontChoice << std::endl;
+			file << "ColourChoice1\t" << UIComponent->ColourChoice[0] << std::endl;
+			file << "ColourChoice2\t" << UIComponent->ColourChoice[1] << std::endl;
+			file << "ColourChoice3\t" << UIComponent->ColourChoice[2] << std::endl;
+			file << "AnchorChoice\t" << UIComponent->AnchorChoice << std::endl;
+			file << "OffsetChoiceX\t" << UIComponent->OffsetChoiceX << std::endl;
+			file << "OffsetChoiceY\t" << UIComponent->OffsetChoiceY << std::endl;
+			file << "textToDraw\t" << UIComponent->textToDraw << std::endl;
 		}
 
 	#pragma endregion
@@ -112,14 +127,19 @@ namespace Runtime {
 					ReadSpriteRendererComponent(objectManager);
 					break;
 				case 4:	// Rigidbody Component
+
 					break;
 				case 5:	// Collider Component
+					ReadColliderComponent(objectManager);
 					break;
 				case 6:	// Script Component
+
 					break;
 				case 7: // Music Component
+					ReadMusicComponent(objectManager);
 					break;
 				case 8: // Sound Effect Component
+					ReadEffectComponent(objectManager);
 					break;
 				}
 			}
@@ -140,14 +160,18 @@ namespace Runtime {
 			// Create GameObject
 			string objName = Tokenizer::NextTokenString();
 			uint32_t id = Tokenizer::NextTokenInt();
-			string tag = Tokenizer::NextTokenString();
+
+			// Get tag from tag manager
+			uint32_t tagID = Tokenizer::NextTokenInt();
+			
+
 			uint32_t parentID = Tokenizer::NextTokenInt();
 			// Check whether object has a parent
 			if (parentID > 0) {
 				// Add object to existing object
 				GameObject* parentObj = objectManager->FindObjectByID(objectManager->GetObjects(), parentID);
 				if (parentObj != nullptr) {
-					parentObj->SetChild(objectManager->CreateObject(objName, id, tag, parentID));
+					parentObj->SetChild(objectManager->CreateObject(objName, id, Runtime::EngineRuntime::GetTagManager()->FindTagByID(tagID), parentID));
 				}
 				else {
 					std::cout << "ERROR: Parent with ID - " << parentID << ". Does not exist in hierarchy!";
@@ -158,7 +182,7 @@ namespace Runtime {
 				objectManager->AddObject(
 					objName,	// Name
 					id,			// ID
-					tag,		// Tag
+					Runtime::EngineRuntime::GetTagManager()->FindTagByID(tagID),		// Tag
 					parentID	// Parent ID
 				);
 			}
@@ -191,40 +215,56 @@ namespace Runtime {
 			spriteRendererComponent->SetTexture();
 		}
 		static void ReadColliderComponent(HierachyManager* objectManager) {
-			// Create a sprite renderer component
+			// Create a box2d renderer component
 			int ownerID = Tokenizer::NextTokenInt();
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
-			Physics::Box2dComponent* box2dcomponent = dynamic_cast<Physics::Box2dComponent*>(ownerObj->GetComponent<Physics::Box2dComponent>());
-			// Change transform component values on owner object
-			if (box2dcomponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
-			box2dcomponent->posX = Tokenizer::NextTokenFloat();
-			box2dcomponent->posY = Tokenizer::NextTokenFloat();
-			box2dcomponent->dynamic = Tokenizer::NextTokenBool();
-			box2dcomponent->width = Tokenizer::NextTokenFloat();
-			box2dcomponent->height = Tokenizer::NextTokenFloat();
+			Physics::Box2dComponent* box2dComponent = dynamic_cast<Physics::Box2dComponent*>(ownerObj->GetComponent<Physics::Box2dComponent>());
+			// Change component values on owner object
+			if (box2dComponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
+			box2dComponent->posX = Tokenizer::NextTokenFloat();
+			box2dComponent->posY = Tokenizer::NextTokenFloat();
+			box2dComponent->dynamic = Tokenizer::NextTokenBool();
+			box2dComponent->width = Tokenizer::NextTokenFloat();
+			box2dComponent->height = Tokenizer::NextTokenFloat();
 		}
 		static void ReadEffectComponent(HierachyManager* objectManager) {
-		//create  a sprite renderer component
+		//create a effect renderer component
 			int ownerID = Tokenizer::NextTokenInt();
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
-			Audio::EffectComponent* effectcomponent = dynamic_cast<Audio::EffectComponent*>(ownerObj->GetComponent<Audio::EffectComponent>());
-			// Change transform component values on owner object
-			if (effectcomponent == nullptr) { return; }//Prevent error - encase object somehow has no transform
-			effectcomponent->SetLoop(Tokenizer::NextTokenBool());
-			effectcomponent->SetDelayed(Tokenizer::NextTokenFloat());
-			effectcomponent->SetIsDelayed(Tokenizer::NextTokenBool());
+			Audio::EffectComponent* effectComponent = dynamic_cast<Audio::EffectComponent*>(ownerObj->GetComponent<Audio::EffectComponent>());
+			// Change component values on owner object
+			if (effectComponent == nullptr) { return; }//Prevent error - encase object somehow has no transform
+			effectComponent->SetLoop(Tokenizer::NextTokenBool());
+			effectComponent->SetDelayed(Tokenizer::NextTokenFloat());
+			effectComponent->SetIsDelayed(Tokenizer::NextTokenBool());
 		}
 		static void ReadMusicComponent(HierachyManager* objectManager) {
-
+			//create a music renderer component
+			int ownerID = Tokenizer::NextTokenInt();
+			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
+			Audio::MusicComponent* musicComponent = dynamic_cast<Audio::MusicComponent*>(ownerObj->GetComponent<Audio::MusicComponent>());
+			//change component values on owner object
+			if (musicComponent == nullptr) { return; }
+			musicComponent->SetPlayOnAwake(Tokenizer::NextTokenBool());
+			musicComponent->SetDelayed(Tokenizer::NextTokenFloat());
+			musicComponent->SetIsDelayed(Tokenizer::NextTokenBool());
+		}
+		static void ReadUIComponent(HierachyManager* objectManager) {
 			//create a sprite renderer component
 			int ownerID = Tokenizer::NextTokenInt();
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
-			Audio::MusicComponent* musiccomponent = dynamic_cast<Audio::MusicComponent*>(ownerObj->GetComponent<Audio::MusicComponent>());
-			//change transform component values on owner object
-			if (musiccomponent == nullptr) { return; }
-			musiccomponent->SetPlayOnAwake(Tokenizer::NextTokenBool());
-			musiccomponent->SetDelayed(Tokenizer::NextTokenFloat());
-			musiccomponent->SetIsDelayed(Tokenizer::NextTokenBool());
+			UI::UITextComponent* uiComponent = dynamic_cast<UI::UITextComponent*>(ownerObj->GetComponent<UI::UITextComponent>());
+			//change component values on owner object
+			if (uiComponent == nullptr) { return; }
+			uiComponent->FontSize = Tokenizer::NextTokenInt();
+			uiComponent->FontChoice = Tokenizer::NextTokenInt();
+			uiComponent->ColourChoice[0] = Tokenizer::NextTokenFloat();
+			uiComponent->ColourChoice[1] = Tokenizer::NextTokenFloat();
+			uiComponent->ColourChoice[2] = Tokenizer::NextTokenFloat();
+			uiComponent->AnchorChoice = Tokenizer::NextTokenInt();
+			uiComponent->OffsetChoiceX = Tokenizer::NextTokenInt();
+			uiComponent->OffsetChoiceY = Tokenizer::NextTokenInt();
+			uiComponent->textToDraw = Tokenizer::NextTokenString();
 		}
 	#pragma endregion
 #pragma endregion

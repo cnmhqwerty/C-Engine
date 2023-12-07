@@ -39,13 +39,12 @@ namespace Editor
 
     public:
         Inspector() : undoStack(nullptr), redoStack(nullptr) {};
-        Inspector(Stack* undo, Stack* redo) : undoStack(undo), redoStack(redo) {};
+        Inspector(Stack* undo, Stack* redo) : undoStack(undo), redoStack(redo) {
+            checkbox = EditCheckboxes("Is Dynamic?", undoStack, redoStack);
+        };
         void RunInspector();
         //virtual ~Inspector();
         //static void UpdateSelection();
         void RunInspector(EditorUtil& values);
-        Inspector(){
-            checkbox = EditCheckboxes();
-        }
     };
 }

@@ -233,6 +233,80 @@ extern "C"
 		}
 		return 0; // no results, this one's a procedure
 	}
+
+	int PlayMusic(lua_State* L)
+	{
+		// arguments - name (string)
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_error(L);
+		}
+		string objectName = lua_tostring(L, 1);
+		Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objectName);
+		if (obj != nullptr)
+		{
+			// find an effect component
+			Audio::MusicComponent* eff = obj->GetComponent<Audio::MusicComponent>();
+			if (eff != nullptr)
+			{
+				eff->Play();
+			}
+		}
+		return 0; // no results, this one's a procedure
+	}
+
+	int MuteMusic(lua_State* L)
+	{
+		Mix_Music* Music;
+
+		// arguments - name (string)
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_error(L);
+		}
+		string objectName = lua_tostring(L, 1);
+		Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objectName);
+		if (obj != nullptr)
+		{
+			// find an effect component
+			Audio::MusicComponent* eff = obj->GetComponent<Audio::MusicComponent>();
+			Music = Mix_LoadMUS(eff->GetFileName());
+			if (eff != nullptr)
+			{
+				eff->Volume(Music, 0);
+			}
+		}
+		return 0; // no results, this one's a procedure
+	}
+
+	int MuteSfx(lua_State* L)
+	{
+		Mix_Music* Music{};
+
+		// arguments - name (string)
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_error(L);
+		}
+		string objectName = lua_tostring(L, 1);
+		Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objectName);
+		if (obj != nullptr)
+		{
+			// find an effect component
+			Audio::EffectComponent* eff = obj->GetComponent<Audio::EffectComponent>();
+			if (eff != nullptr)
+			{
+				eff->Volume(Music, 0);
+			}
+		}
+		return 0; // no results, this one's a procedure
+	}
 } // extern "C"
 
 // add a C function to the Lua VM, and bind it to a global name.

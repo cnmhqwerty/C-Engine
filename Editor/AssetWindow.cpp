@@ -170,7 +170,7 @@ assetwindow::assetwindow(EditorUtil& values)
 
 
     static char searchBuffer[256] = "";
-    ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
+    ImGui::InputText(" ", searchBuffer, sizeof(searchBuffer));
 
     // Interactable box
     if (ImGui::Button("Search"))

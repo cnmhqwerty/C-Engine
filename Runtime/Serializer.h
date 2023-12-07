@@ -50,6 +50,7 @@ namespace Runtime {
 			// Create new Hierarchy
 			HierachyManager *objectManager = new HierachyManager();
 
+
 			//Runtime::EngineRuntime::SetHierarchy(&Runtime::Serializer::DeserializeFile(str));
 
 			// Create and open file

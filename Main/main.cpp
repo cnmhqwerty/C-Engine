@@ -100,7 +100,7 @@ Runtime::HierachyManager* TankGameScene()
 int main(int argc, char* argv[])
 {
 
-	std::cout << "hello, world\n my name Thomas The snacc engine\n Gis a quid";
+	Scripting::InitScripting();
 
 
 #ifdef _ENGINE_TEST
@@ -111,7 +111,6 @@ int main(int argc, char* argv[])
 	//Graphics::GraphicsHello();
 	//Input::InputMain();
 
-	Scripting::InitScripting();
 	// Testing Game Loop
 	//wstring fileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("J-File.txt");
 	//Runtime::HierachyManager newHierarchy = Runtime::Serializer::DeserializeFile(fileName);

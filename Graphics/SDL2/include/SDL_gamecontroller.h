@@ -663,7 +663,7 @@ extern DECLSPEC const char* SDLCALL SDL_GameControllerGetStringForAxis(SDL_GameC
  *
  * \sa SDL_GameControllerGetBindForButton
  */
-extern DECLSPEC SDL_GameControllerButtonBind SDLCALL
+/*extern DECLSPEC SDL_GameController Bind SDLCALL
 SDL_GameControllerGetBindForAxis(SDL_GameController *gamecontroller,
                                  SDL_GameControllerAxis axis);
 

@@ -219,9 +219,8 @@ void Inspector::RunInspector(EditorUtil& values)
                                 std::wcout << L"Selected file: " << menuItem << std::endl;
 
                                 // Set the file name to the component
-                                Graphics::SpriteRenderComponent* spriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
-                                //std::string filePath = "../Assets/Scripts/" + narrowMenuItem;
-                                ScriptComp->UpdateScriptFileName(narrowMenuItem);
+                                std::string filePath = "Assets/Scripts/" + narrowMenuItem;
+                                ScriptComp->UpdateScriptFileName(filePath);
                                 //spriteComp->TextureName = narrowMenuItem;
                                 
                                 // Set the selected item in the search buffer
@@ -275,7 +274,7 @@ void Inspector::RunInspector(EditorUtil& values)
 
                                 // Set the file name to the component
                                 Graphics::SpriteRenderComponent* spriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
-                                std::string filePath = "../Assets/Images/" + narrowMenuItem;
+                                std::string filePath = "Assets/Images/" + narrowMenuItem;
                                 spriteComp->TextureName = filePath;
                                 //spriteComp->TextureName = narrowMenuItem;
                                 

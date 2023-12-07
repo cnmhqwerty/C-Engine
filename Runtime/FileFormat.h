@@ -15,8 +15,8 @@ namespace Runtime {
 			file << " Name\t\t> " << object->name << std::endl;
 			file << " FileID\t\t> " << object->GetID() << std::endl;
 			// Check tag
-			if (object->tag == "") { object->tag = "None"; }
-			file << " Tag\t\t> " << object->tag << std::endl;
+			//if (object->tag == "") { object->tag = "None"; }
+			file << " Tag\t\t> " << object->tag->GetTag() << std::endl;
 			// Check parent
 			if (object->GetParent() == nullptr) {
 				file << " ParentID\t> 0" << std::endl;
@@ -160,14 +160,18 @@ namespace Runtime {
 			// Create GameObject
 			string objName = Tokenizer::NextTokenString();
 			uint32_t id = Tokenizer::NextTokenInt();
-			string tag = Tokenizer::NextTokenString();
+
+			// Get tag from tag manager
+			uint32_t tagID = Tokenizer::NextTokenInt();
+			
+
 			uint32_t parentID = Tokenizer::NextTokenInt();
 			// Check whether object has a parent
 			if (parentID > 0) {
 				// Add object to existing object
 				GameObject* parentObj = objectManager->FindObjectByID(objectManager->GetObjects(), parentID);
 				if (parentObj != nullptr) {
-					parentObj->SetChild(objectManager->CreateObject(objName, id, tag, parentID));
+					parentObj->SetChild(objectManager->CreateObject(objName, id, Runtime::EngineRuntime::GetTagManager()->FindTagByID(tagID), parentID));
 				}
 				else {
 					std::cout << "ERROR: Parent with ID - " << parentID << ". Does not exist in hierarchy!";
@@ -178,7 +182,7 @@ namespace Runtime {
 				objectManager->AddObject(
 					objName,	// Name
 					id,			// ID
-					tag,		// Tag
+					Runtime::EngineRuntime::GetTagManager()->FindTagByID(tagID),		// Tag
 					parentID	// Parent ID
 				);
 			}

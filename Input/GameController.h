@@ -41,7 +41,7 @@ namespace Input
 		static bool ButtonUp(int button);
 
 	private:
-		constexpr static const int ButtonCount = 23;
+		constexpr static const int ButtonCount = 2;
 
 		static int lx, lastLX;
 		static int ly, lastLY;
@@ -85,27 +85,29 @@ namespace Input
 
 	typedef enum
 	{
+		SDL_CONTROLLER_BUTTON_FIRST = 1,
 		SDL_CONTROLLER_BUTTON_INVALID = -1,
-		SDL_CONTROLLER_BUTTON_A,
-		SDL_CONTROLLER_BUTTON_B,
-		SDL_CONTROLLER_BUTTON_X,
-		SDL_CONTROLLER_BUTTON_Y,
-		SDL_CONTROLLER_BUTTON_BACK,
-		SDL_CONTROLLER_BUTTON_GUIDE,
-		SDL_CONTROLLER_BUTTON_START,
-		SDL_CONTROLLER_BUTTON_LEFTSTICK,
-		SDL_CONTROLLER_BUTTON_RIGHTSTICK,
-		SDL_CONTROLLER_BUTTON_LEFTSHOULDER,
-		SDL_CONTROLLER_BUTTON_RIGHTSHOULDER,
-		SDL_CONTROLLER_BUTTON_DPAD_UP,
-		SDL_CONTROLLER_BUTTON_DPAD_DOWN,
-		SDL_CONTROLLER_BUTTON_DPAD_LEFT,
-		SDL_CONTROLLER_BUTTON_DPAD_RIGHT,
-		SDL_CONTROLLER_BUTTON_MISC1,    /* Xbox Series X share button, PS5 microphone button, Nintendo Switch Pro capture button, Amazon Luna microphone button */
-		SDL_CONTROLLER_BUTTON_PADDLE1,  /* Xbox Elite paddle P1 (upper left, facing the back) */
-		SDL_CONTROLLER_BUTTON_PADDLE2,  /* Xbox Elite paddle P3 (upper right, facing the back) */
-		SDL_CONTROLLER_BUTTON_PADDLE3,  /* Xbox Elite paddle P2 (lower left, facing the back) */
-		SDL_CONTROLLER_BUTTON_PADDLE4,  /* Xbox Elite paddle P4 (lower right, facing the back) */
-		SDL_CONTROLLER_BUTTON_TOUCHPAD, /* PS4/PS5 touchpad button */
-		SDL_CONTROLLER_BUTTON_MAX
+		SDL_CONTROLLER_BUTTON_A = 2,
+		SDL_CONTROLLER_BUTTON_B = 3,
+		SDL_CONTROLLER_BUTTON_X = 4,
+		SDL_CONTROLLER_BUTTON_Y = 5,
+		SDL_CONTROLLER_BUTTON_BACK = 6,
+		SDL_CONTROLLER_BUTTON_GUIDE = 7,
+		SDL_CONTROLLER_BUTTON_START = 8,
+		SDL_CONTROLLER_BUTTON_LEFTSTICK = 9,
+		SDL_CONTROLLER_BUTTON_RIGHTSTICK = 10,
+		SDL_CONTROLLER_BUTTON_LEFTSHOULDER = 11,
+		SDL_CONTROLLER_BUTTON_RIGHTSHOULDER = 12,
+		SDL_CONTROLLER_BUTTON_DPAD_UP = 13,
+		SDL_CONTROLLER_BUTTON_DPAD_DOWN = 14,
+		SDL_CONTROLLER_BUTTON_DPAD_LEFT = 15,
+		SDL_CONTROLLER_BUTTON_DPAD_RIGHT = 16,
+		SDL_CONTROLLER_BUTTON_MISC1= 17,    /* Xbox Series X share button, PS5 microphone button, Nintendo Switch Pro capture button, Amazon Luna microphone button */
+		SDL_CONTROLLER_BUTTON_PADDLE1 = 18,  /* Xbox Elite paddle P1 (upper left, facing the back) */
+		SDL_CONTROLLER_BUTTON_PADDLE2 = 19,  /* Xbox Elite paddle P3 (upper right, facing the back) */
+		SDL_CONTROLLER_BUTTON_PADDLE3 = 20,  /* Xbox Elite paddle P2 (lower left, facing the back) */
+		SDL_CONTROLLER_BUTTON_PADDLE4 = 21,  /* Xbox Elite paddle P4 (lower right, facing the back) */
+		SDL_CONTROLLER_BUTTON_TOUCHPAD = 22, /* PS4/PS5 touchpad button */
+		SDL_CONTROLLER_BUTTON_MAX = 23,
+		SDL_CONTROLLER_BUTTON_LAST = 24
 	} SDL_GameControllerButton;

@@ -34,10 +34,12 @@ namespace Graphics
 			renderer = graphics->GetRenderer();
 		}
 		
+
 		inline bool operator< (SpriteRenderComponent* rhs);
 		inline bool operator> (SpriteRenderComponent* rhs) { return rhs < this; }
 		inline bool operator<=(SpriteRenderComponent* rhs) { return !(this > rhs); }
 		inline bool operator>=(SpriteRenderComponent* rhs) { return !(this < rhs); }
+
 
 		SpriteRenderComponent()
 		{

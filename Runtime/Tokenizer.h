@@ -21,6 +21,7 @@ namespace Runtime {
 
 		// Next Token Functions
 		static std::string NextTokenString() { NextIterator(); return *NextIterator(); }
+		static const char* NextTokenChar() { NextIterator(); return NextIterator()->c_str(); }
 		static uint32_t NextTokenInt() { NextIterator(); return atoi((*NextIterator()).c_str()); }
 		static float NextTokenFloat() { NextIterator(); return atof((*NextIterator()).c_str()); }
 		static bool NextTokenBool() { NextIterator(); return atoi((*NextIterator()).c_str()) == 0 ? false : true; }

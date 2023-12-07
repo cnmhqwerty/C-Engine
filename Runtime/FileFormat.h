@@ -71,6 +71,24 @@ namespace Runtime {
 	
 
 		}
+		static void SerializeEffectComponent(std::ofstream& file, Component* component) {
+			Audio::EffectComponent* effectcomponent = (Audio::EffectComponent*)component;
+			file << "\n#8: Effect component" << std::endl;
+			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
+			file << "Loop\t" << effectcomponent->GetLoop() << std::endl;
+			file << "delay\t" << effectcomponent->GetDelayed() << std::endl;
+			file << "isdelayed\t" << effectcomponent->GetIsDelayed() << std::endl;
+		}
+
+		static void SerializeMusicComponent(std::ofstream& file, Component* component) {
+			Audio::MusicComponent* musiccomponent = (Audio::MusicComponent*)component;
+			file << "\n#7: Music Component" << std::endl;
+			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
+			file << "playonawake\t" << musiccomponent->GetPlayOnAwake() << std::endl;
+			file << "delay\t" << musiccomponent->GetDelayed() << std::endl;
+			file << "isdelayed\t" << musiccomponent->GetIsDelayed() << std::endl;
+		}
+
 	#pragma endregion
 #pragma endregion
 
@@ -176,7 +194,7 @@ namespace Runtime {
 			// Create a sprite renderer component
 			int ownerID = Tokenizer::NextTokenInt();
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
-			Physics::Box2dComponent* box2dcomponent = dynamic_cast<Physics::Box2dComponent*>(ownerObj->GetComponent<Graphics::SpriteRenderComponent>());
+			Physics::Box2dComponent* box2dcomponent = dynamic_cast<Physics::Box2dComponent*>(ownerObj->GetComponent<Physics::Box2dComponent>());
 			// Change transform component values on owner object
 			if (box2dcomponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
 			box2dcomponent->posX = Tokenizer::NextTokenFloat();
@@ -184,6 +202,29 @@ namespace Runtime {
 			box2dcomponent->dynamic = Tokenizer::NextTokenBool();
 			box2dcomponent->width = Tokenizer::NextTokenFloat();
 			box2dcomponent->height = Tokenizer::NextTokenFloat();
+		}
+		static void ReadEffectComponent(HierachyManager* objectManager) {
+		//create  a sprite renderer component
+			int ownerID = Tokenizer::NextTokenInt();
+			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
+			Audio::EffectComponent* effectcomponent = dynamic_cast<Audio::EffectComponent*>(ownerObj->GetComponent<Audio::EffectComponent>());
+			// Change transform component values on owner object
+			if (effectcomponent == nullptr) { return; }//Prevent error - encase object somehow has no transform
+			effectcomponent->SetLoop(Tokenizer::NextTokenBool());
+			effectcomponent->SetDelayed(Tokenizer::NextTokenFloat());
+			effectcomponent->SetIsDelayed(Tokenizer::NextTokenBool());
+		}
+		static void ReadMusicComponent(HierachyManager* objectManager) {
+
+			//create a sprite renderer component
+			int ownerID = Tokenizer::NextTokenInt();
+			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
+			Audio::MusicComponent* musiccomponent = dynamic_cast<Audio::MusicComponent*>(ownerObj->GetComponent<Audio::MusicComponent>());
+			//change transform component values on owner object
+			if (musiccomponent == nullptr) { return; }
+			musiccomponent->SetPlayOnAwake(Tokenizer::NextTokenBool());
+			musiccomponent->SetDelayed(Tokenizer::NextTokenFloat());
+			musiccomponent->SetIsDelayed(Tokenizer::NextTokenBool());
 		}
 	#pragma endregion
 #pragma endregion

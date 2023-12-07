@@ -42,8 +42,8 @@ namespace Graphics
 
 			// Scene viewer properties
 			sceneViewerWindow = SDL_CreateWindow("Scene Viewer", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, Width, Height, SDL_WINDOW_RESIZABLE);
-			SDL_SetWindowBordered(sceneViewerWindow, SDL_FALSE);
-			SDL_SetWindowAlwaysOnTop(sceneViewerWindow, SDL_TRUE);
+			//SDL_SetWindowBordered(sceneViewerWindow, SDL_FALSE);
+			//SDL_SetWindowAlwaysOnTop(sceneViewerWindow, SDL_TRUE);
 			sceneViewerRenderer = SDL_CreateRenderer(sceneViewerWindow, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 
 			sceneSheetManager = new SheetManager(sceneViewerRenderer);

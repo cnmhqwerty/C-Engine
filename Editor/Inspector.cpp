@@ -2,6 +2,7 @@
 #include "Hierarchy.h"
 #include "Editor.h"
 #include "../Runtime/GameObject.h"
+#include "../Scripting/Scripting.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
@@ -10,6 +11,8 @@
 #include <UIComponent.h>
 //#include <PhysicsWorld.cpp>
 //#include <Physics.h>
+
+
 
 using namespace Editor;
 Runtime::GameObject* object;
@@ -28,8 +31,33 @@ void Inspector::RunInspector(EditorUtil& values)
                     // Is Transform component //
                     Runtime::TransformComponent* transformComp = dynamic_cast<Runtime::TransformComponent*>(comp);
                     ImGui::SeparatorText("Transform Position");
+
                     ImGui::InputFloat("X:", &transformComp->m_xPos);
+                    if ((ImGui::IsItemDeactivatedAfterEdit()&& tXStore != transformComp->m_xPos) || tXStore != transformComp->m_xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tXStore, &(transformComp->m_xPos)));
+                        tXStore = transformComp->m_xPos;
+                        //tXStore = 0;
+                    }
+
                     ImGui::InputFloat("Y:", &transformComp->m_yPos);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->m_yPos) || tYStore != transformComp->m_yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tYStore, &(transformComp->m_yPos)));
+                        tYStore = transformComp->m_yPos;
+                        //tYStore = 0;
+                    }
+                }
+
+                //////////////////////////////////////////////////////////
+                if (dynamic_cast<Physics::Box2dComponent*>(comp)) {
+                    // Is Transform component //
+                    Physics::Box2dComponent* physicsComp = dynamic_cast<Physics::Box2dComponent*>(comp);
+                    ImGui::SeparatorText("Physics Box2D");
+                    ImGui::InputFloat("Width:", &physicsComp->width);
+                    ImGui::InputFloat("Height:", &physicsComp->height);
+                    checkbox.CheckBox();
+                    physicsComp->dynamic = checkbox.ReturnBool();
                 }
 
                 //////////////////////////////////////////////////////////
@@ -46,10 +74,48 @@ void Inspector::RunInspector(EditorUtil& values)
                     }
                     ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
 
-                    ImGui::InputText("Text", (char*)TextComp->textToDraw.c_str(), sizeof((char*)TextComp->textToDraw.c_str()));
-                    ImGui::InputInt("Font Size", &TextComp->FontSize);
-                    ImGui::InputInt("Font Choice", &TextComp->FontChoice);
+                    //ImGui::InputTextWithHint("Text", UIText, sizeof((char*)TextComp->textToDraw.c_str())); //the displayed text
 
+                    ImGui::InputTextWithHint("Text", UITextStoredInput, UITextInput, 8);
+
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && UITextInput != UITextStoredInput) || UITextInput[0] != 0 && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new InputCommand(UITextStoredInput, UITextInput,MAX_SIZE));
+                        strcpy_s(UITextStoredInput, UITextInput);
+                        UITextInput[0] = 0;
+
+                        TextComp->textToDraw = string(UITextStoredInput);
+                    }
+
+                    //if ((ImGui::IsItemDeactivatedAfterEdit() && UITextStr != TextComp->textToDraw) || UITextStr != TextComp->textToDraw && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    //{
+                    //    undoStack->Add(new InputString(&UITextStr, &(TextComp->textToDraw)));
+                    //    UITextStr = TextComp->textToDraw;
+                    //    //tYStore = 0;
+                    //}
+                    //UITextStr = string(UIText);
+                    /*
+                    UITextStr = string(UIText);
+
+
+                    if (UITextStr != TextComp->textToDraw) 
+                    {
+                        cout << UITextStr + " : " + TextComp->textToDraw << endl;
+                    }
+
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && UITextStr != TextComp->textToDraw) || UITextStr != TextComp->textToDraw && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputString(&UITextStr, &(TextComp->textToDraw)));
+                        UITextStr = TextComp->textToDraw;
+                        UITextStr = "";
+                        strcpy_s(UIText, BLANKCHAR);
+                    }*/
+
+                    ImGui::InputInt("Font Size", &TextComp->FontSize); //size of displayed text
+
+                    //pick between available font options
+                    ImGui::InputInt("Font Choice", &TextComp->FontChoice);
                     if (ImGui::BeginPopupContextItem("Font Choice"))
                     {
                         ImGui::Text("(1) Pixel,(2) Cheese");
@@ -62,8 +128,8 @@ void Inspector::RunInspector(EditorUtil& values)
                         TextComp->FontChoice = 1;
                     }
 
-                    ImGui::InputInt("Anchor Choice", &TextComp->AnchorChoice);
-
+                    //pick between available anchor points
+                    ImGui::InputInt("Anchor Choice", &TextComp->AnchorChoice); 
                     if (ImGui::BeginPopupContextItem("Anchor Choice"))
                     {
                         ImGui::Text("(1)Top Left,(2)Top Right,(3)Bottom Left,(4)Bottom Right");
@@ -75,9 +141,27 @@ void Inspector::RunInspector(EditorUtil& values)
                     else if (TextComp->AnchorChoice < 1) {
                         TextComp->AnchorChoice = 1;
                     }
-                    ImGui::InputInt("Anchor Offset X", &TextComp->OffsetChoiceX);
-                    ImGui::InputInt("Anchor Offset Y", &TextComp->OffsetChoiceY);
-                    ImGui::ColorEdit3("Colour", TextComp->ColourChoice);
+
+                    ImGui::InputInt("Anchor Offset X", &TextComp->OffsetChoiceX);//anchor offset X
+                    ImGui::InputInt("Anchor Offset Y", &TextComp->OffsetChoiceY);//anchor offset X
+
+                    ImGui::ColorEdit3("Colour", TextComp->ColourChoice);//colour choice
+                }
+                if (dynamic_cast<Scripting::ScriptComponent*>(comp)) {
+                    // Is UI Text component //
+                    Scripting::ScriptComponent* ScriptComp = dynamic_cast<Scripting::ScriptComponent*>(comp);
+
+                    ImGui::Selectable("Script");
+
+                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    {
+                        if (ImGui::Button("Remove Component"))
+                            object->RemoveComponent(ScriptComp);
+                        ImGui::EndPopup();
+                    }
+
+                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+
                 }
 
                 ///////////////////////////////////////////////////////////
@@ -96,7 +180,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     ImGui::InputFloat("Height:", &SpriteComp->h);
 
                     std::wstring spriteDestinationFolder = values.destinationFolder;
-                    spriteDestinationFolder += L"Images";
+                    spriteDestinationFolder += L"/Images";
                     std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(spriteDestinationFolder);
                     static char searchBuffer[256] = "";
                     ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
@@ -116,8 +200,13 @@ void Inspector::RunInspector(EditorUtil& values)
                             if (ImGui::Selectable(narrowMenuItem.c_str()))
                             {
                                 std::wcout << L"Selected file: " << menuItem << std::endl;
-                                SpriteComp->TextureName = narrowMenuItem;
-                                //SpriteComp->SetTexture(); <<----- needs global graphics first
+
+                                // Set the file name to the component
+                                Graphics::SpriteRenderComponent* spriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
+                                std::string filePath = "../Assets/Images/" + narrowMenuItem;
+                                spriteComp->TextureName = filePath;
+                                //spriteComp->TextureName = narrowMenuItem;
+                                
                                 // Set the selected item in the search buffer
                                 strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
 
@@ -146,7 +235,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     Audio::MusicComponent* MusicComp = dynamic_cast<Audio::MusicComponent*>(comp);
 
                     std::wstring audioDestinationFolder = values.destinationFolder;
-                    audioDestinationFolder += L"Audio"; //Folder location/destination
+                    audioDestinationFolder += L"/Audio"; //Folder location/destination
                     std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(audioDestinationFolder); //Implemented in EditorUtil  
 
                     ImGui::Selectable("Music Source");
@@ -181,7 +270,6 @@ void Inspector::RunInspector(EditorUtil& values)
                             {
                                 std::wcout << L"Selected file: " << menuItem << std::endl;
                                 //SetSelectedItem(values, menuItem);
-
                                 // Set the selected item in the search buffer
                                 strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
 
@@ -207,7 +295,6 @@ void Inspector::RunInspector(EditorUtil& values)
                     ImGui::SliderInt("% Volume", &values.volume, 0, 100);
 
                 }
-
                 //////////////////////////////////////////////////////////
 
             }
@@ -219,23 +306,27 @@ void Inspector::RunInspector(EditorUtil& values)
             {
                 if (ImGui::Button("Add Sprite Renderer") && (object->GetComponent<Graphics::SpriteRenderComponent>() == nullptr)) //if there isn't already a sprite renderer component
                 {
-                    object->AddComponent(new Graphics::SpriteRenderComponent(1.0, 1.0));
+                    object->AddComponent(new Graphics::SpriteRenderComponent());
                 }
-                if (ImGui::Button("Add Physics Box2D") /* && (object->GetComponent<Physics::Box2dComponent>() == nullptr)*/) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Physics Box2D")) //if there isn't already a sprite renderer component
                 {
-                    //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true,1.0,1.0));
-                    cout << "should add box2d" << endl;
+                    //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0, true, 1.0, 1.0));
+                    object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true));
                 }
-                if (ImGui::Button("Add Physics Rigidbody") /* && (object->GetComponent<Physics::Box2dComponent>() == nullptr)*/) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Physics Rigidbody")) //if there isn't already a sprite renderer component
                 {
-                    //object->AddComponent(new Physics::Rigidbody Component(1.0, 1.0,true,1.0,1.0));
+                    //object->AddComponent(new Physics::RigidbodyComponent(1.0, 1.0,true,1.0,1.0));
+                    cout << "should add ridigbody" << endl;
                 }
-                if (ImGui::Button("Add Music Component") && (object->GetComponent<Audio::MusicComponent>() == nullptr)) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Script")) //if there isn't already a sprite renderer component
                 {
-                    cout << "should add Music" << endl;
-                    //object->AddComponent(new Audio::MusicComponent());
+                    object->AddComponent(new Scripting::ScriptComponent());
                 }
-                if (ImGui::Button("Add UI Text Component") && (object->GetComponent<Audio::MusicComponent>() == nullptr)) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Music Component")) //if there isn't already a sprite renderer component
+                {
+                    object->AddComponent(new Audio::MusicComponent());
+                }
+                if (ImGui::Button("Add UI Text Component")) //if there isn't already a sprite renderer component
                 {
                     object->AddComponent(new UI::UITextComponent());
                 }

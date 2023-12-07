@@ -5,7 +5,7 @@
 #include <fstream>
 #include <String>
 #include "Editor.h"
-#include "GameWindow.h"
+#include "SceneWindowManager.h"
 
 std::string testString = "hie";
 
@@ -141,14 +141,20 @@ void Editor::MenuBar::EditDropdown() {
         if (ImGui::MenuItem("Undo", SetShortcutText(4).c_str())) {
             if (!undoStack->IsEmpty()) 
             {
-                undoStack->ReturnAndRemove()->Undo();
+                undoStack->ReturnTop()->Undo();
+                redoStack->Add(undoStack->ReturnAndRemove());
                 printf("UNDO!\n");//-----------------------------------------------------------------------------------------
             }
         }
 
         //Undo
         if (ImGui::MenuItem("Redo", SetShortcutText(5).c_str())) {
-            printf("REDO!\n");
+            if (!(redoStack->IsEmpty()))
+            {
+                redoStack->ReturnTop()->Redo();
+                undoStack->Add(redoStack->ReturnAndRemove());
+                printf("REDO!\n");
+            }
         }
 
         //Undo
@@ -308,17 +314,17 @@ void Editor::MenuBar::PlayDropdown() {
         if (ImGui::MenuItem("Start")) {
             std::cout << "Start" << std::endl;
 
-            Editor::GameWindow::OpenWindow();
+            Editor::SceneWindowManager::OpenPlayWindow();
         }
         if (ImGui::MenuItem("Stop")) {
             std::cout << "Stop" << std::endl;
 
-            Editor::GameWindow::CloseWindow();
+            Editor::SceneWindowManager::ClosePlayWindow();
         }
         if (ImGui::MenuItem("Pause")) {
             std::cout << "Pause" << std::endl;
 
-            Editor::GameWindow::PauseWindow();
+            Editor::SceneWindowManager::PausePlayWindow();
         }
         ImGui::EndMenu();
     }

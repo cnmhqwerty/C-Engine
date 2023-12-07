@@ -6,6 +6,7 @@ void EditCheckboxes::CheckBox()
 {
 	if (ImGui::Checkbox(label.c_str(), &value))
 	{
+		redoStack->Empty();
 		undoStack->Add(new CheckboxCommand(value));
 	}
 }

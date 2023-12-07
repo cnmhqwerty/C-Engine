@@ -2,6 +2,7 @@
 #include <string>
 #include "imgui.h"
 #include "../Runtime/Component.h"
+#include "../Runtime/EngineRuntime.h"
 #include <vector>
 
 namespace Editor

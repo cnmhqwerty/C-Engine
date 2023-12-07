@@ -5,6 +5,7 @@
 #include <vector>
 #include "Component.h"
 #include "ComponentLibrary.h"
+#include "TagManager.h"
 #include <set>
 
 namespace Runtime
@@ -16,14 +17,14 @@ namespace Runtime
 		HierachyManager* owner;
 		GameObject* parent;
 
-		GameObject(HierachyManager* owner, string name, uint32_t id, string tag);
-		GameObject(HierachyManager* owner, string name, uint32_t id, string tag, uint32_t parentID);
+		GameObject(HierachyManager* owner, string name, uint32_t id, Runtime::TagProperty* tag);
+		GameObject(HierachyManager* owner, string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID);
 		GameObject(HierachyManager* owner, uint32_t id);
 		GameObject(HierachyManager* owner, string name, uint32_t id);
 	public:
 		friend class HierachyManager;
 		std::string name;
-		std::string tag;
+		Runtime::TagProperty* tag;
 
 		std::vector<GameObject*> children;
 

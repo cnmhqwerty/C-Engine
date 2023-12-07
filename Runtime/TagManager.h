@@ -48,6 +48,17 @@ namespace Runtime {
 			}
 		}
 
+		TagProperty* FindTagByID(uint32_t ID)
+		{
+			for (TagProperty* tag : m_tags)
+			{
+				if (tag->GetTag() == ID)
+				{
+					return tag;
+				}
+			}
+		}
+
 		//method to add a name to a tag ID
 		void SetTagName(uint32_t index, std::string newName) {
 			auto it = m_tags.begin();

@@ -6,13 +6,13 @@
 using namespace Runtime;
 //std::set<string> Runtime::GameObject::usedNames;
 
-Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, string tag) : owner(owner), m_id(id), tag(tag)
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, Runtime::TagProperty* tag) : owner(owner), m_id(id), tag(tag)
 {
 	ChangeName(name);
 	Init(m_id);
 }
 
-Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, string tag, uint32_t parentID) : owner(owner), m_id(id), tag(tag)
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID) : owner(owner), m_id(id), tag(tag)
 {
 	ChangeName(name);
 	Init(m_id);

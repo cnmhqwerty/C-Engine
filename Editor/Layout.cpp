@@ -8,4 +8,12 @@ void Editor::Layout::DisplayLayouts() {
 		
 	}
 
+	if (ImGui::MenuItem("Layout 2")) {
+
+	}
+
+	if (ImGui::MenuItem("Layout 3")) {
+
+	}
+
 }

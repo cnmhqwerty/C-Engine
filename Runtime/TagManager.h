@@ -11,7 +11,7 @@ namespace Runtime {
 		std::string m_name;
 		uint32_t m_id;
 	public:
-		void SetTagName(std::string newName) { m_name = newName; }
+		void SetTagName(std::string newName) { if (m_id != 0) { m_name = newName; } }
 		std::string GetName() { return m_name; }
 		uint32_t GetTag() { return m_id; }
 
@@ -30,6 +30,8 @@ namespace Runtime {
 			for (int i = 0; i < m_tagLength; i++) {
 				m_tags.push_back(new TagProperty(i, ""));
 			}
+			auto it = m_tags.begin();
+			(*it)->SetTagName("default");
 		}
 
 		//method to return all tags (id & name)

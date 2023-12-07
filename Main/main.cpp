@@ -117,7 +117,7 @@ int main(int argc, char* argv[])
 	// Set read file
 	//Runtime::EngineRuntime::SetHierarchy(&newHierarchy);
 
-#if 0
+#if 1
 	// *the* TTE Demo
 	Runtime::HierachyManager* ph = TankGameScene();
 	Runtime::EngineRuntime::SetHierarchy(ph);

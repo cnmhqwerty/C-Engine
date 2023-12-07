@@ -14,7 +14,7 @@ namespace Audio
 		int delay;
 		bool isDelayed;
 	public:
-
+		
 		MusicComponent(SoundManager* sound, char const* fileName, bool playonawake, Mix_Music* music, int delay, bool isDelayed) :
 			Component(), sound(sound), fileName(fileName), playonawake(playonawake),music(), delay(delay), isDelayed(isDelayed)
 		{
@@ -28,6 +28,8 @@ namespace Audio
 			delay = 0;
 			isDelayed = false;
 		}
+
+		const char* GetFileName() { return fileName; }
 
 		virtual void Start() override
 		{

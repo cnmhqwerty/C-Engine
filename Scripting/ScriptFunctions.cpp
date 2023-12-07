@@ -260,7 +260,7 @@ extern "C"
 	int MuteMusic(lua_State* L)
 	{
 		Mix_Music* Music;
-		
+
 		// arguments - name (string)
 		int n = lua_gettop(L);
 		if (n != 1 || !lua_isstring(L, 1))
@@ -274,9 +274,10 @@ extern "C"
 		{
 			// find an effect component
 			Audio::MusicComponent* eff = obj->GetComponent<Audio::MusicComponent>();
+			Music = Mix_LoadMUS(eff->GetFileName());
 			if (eff != nullptr)
 			{
-				eff->Volume(Music,0);
+				eff->Volume(Music, 0);
 			}
 		}
 		return 0; // no results, this one's a procedure
@@ -284,7 +285,7 @@ extern "C"
 
 	int MuteSfx(lua_State* L)
 	{
-		Mix_Music* Music;
+		Mix_Music* Music{};
 
 		// arguments - name (string)
 		int n = lua_gettop(L);

@@ -19,9 +19,9 @@
 
 namespace Editor {
 	//std::vector<Runtime::GameObject*> objects;
-	
 	//Runtime::HierachyManager objectManager = Runtime::HierachyManager();
 	
+	//Runtime::HierachyManager objectManager = Runtime::HierachyManager();
 	/*std::vector<hierarchy_objects> objects;
 	std::vector<hierarchy_objects> tempObjects;*/
 
@@ -239,8 +239,6 @@ namespace Editor {
 		wprintf(str.c_str());
 		
 		Runtime::EngineRuntime::SetHierarchy(Runtime::Serializer::DeserializeFile(str));
-		//objectManager = Runtime::Serializer::DeserializeFile(str);
-		
 		//objectManager = Runtime::FileManager::Deserialise(str);
 	}
 }

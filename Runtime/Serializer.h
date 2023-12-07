@@ -50,6 +50,8 @@ namespace Runtime {
 			// Create new Hierarchy
 			HierachyManager objectManager = HierachyManager();
 
+			//Runtime::EngineRuntime::SetHierarchy(&Runtime::Serializer::DeserializeFile(str));
+
 			// Create and open file
 			std::ifstream readOnlyFile(fileName);
 			if (readOnlyFile.is_open()) {

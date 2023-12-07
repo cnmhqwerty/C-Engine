@@ -14,7 +14,6 @@ using namespace Editor;
     storedInput = '0';
 }*/
 
-//change so initialiser takes type and sets as that type. atoi() converts from string to int, atof
 void EditVariables::InputVar()
 {
     ImGui::Text(widgetName.c_str());
@@ -23,7 +22,8 @@ void EditVariables::InputVar()
 
     if (input[0] != 0&&ImGui::IsWindowFocused()&&ImGui::IsKeyPressed(ImGuiKey_Enter))
     {
-        undoStack->Add(new InputCommand(storedInput, input));
+        redoStack->Empty();
+        undoStack->Add(new InputCommand(storedInput, input, MAX_SIZE));
         strcpy_s(storedInput, input);
         input[0] = 0;
     }

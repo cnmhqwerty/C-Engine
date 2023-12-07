@@ -10,7 +10,6 @@ namespace Graphics
 	class SpriteRenderComponent : public Runtime::Component 
 	{
 	private:
-		Graphics* pGraphics;
 		vector<SDL_Rect> AnimationFrames;
 		SDL_Renderer* renderer;
 		SDL_Rect StartRect, DestinationRect, SourceRect;
@@ -19,26 +18,28 @@ namespace Graphics
 		SDL_Texture* txt;
 		int currentframe = 1, framecounter, framespeed;
 		const std::vector<SDL_Rect> animationFrames;
-		SpriteRenderComponent() {} // only used by duplicate, keep private
 	public:
 		// Setter
-		void SetGraphics(Graphics* graphics) { pGraphics = graphics; }
 		void SetRenderer(SDL_Renderer* rend) { renderer = rend; }
-		void SetTexture() { txt = pGraphics->sheetmanager->getSheet(TextureName.c_str(), true); }
+		void SetTexture();// { txt = pGraphics->sheetmanager->getSheet(TextureName.c_str(), true); }
+		//void SetTexture() { txt = pGraphics->sheetmanager->getSheet(TextureName.c_str(), true); }
 
 		float w, h; // width and height on screen, can be affected by object scale.
 		string TextureName;
-		SpriteRenderComponent(Graphics* graphics, std::string textureName, float w, float h) : w(w), h(h), TextureName(textureName), pGraphics(graphics)
+		SpriteRenderComponent(Graphics* graphics, std::string textureName, float w, float h) : w(w), h(h), TextureName(textureName)
 		{
 			graphics->sheetmanager->addspritesheet(TextureName.c_str());
 			txt = graphics->sheetmanager->getSheet(TextureName.c_str(), true);
 			renderer = graphics->GetRenderer();
 		}
-		SpriteRenderComponent(float w, float h) : w(w), h(h)
+
+		SpriteRenderComponent()
 		{
+			w = 1.0f;
+			h = 1.0f;
 		}
 
-		SpriteRenderComponent(Graphics* graphics, string animationFilename, const std::vector<SDL_Rect>& animationFrames, SDL_Rect DestinationRect, int& frameCounter, int& frameSpeed) : pGraphics(graphics), AnimationFrames(animationFrames), DestinationRect(DestinationRect) {
+		SpriteRenderComponent(string animationFilename, const std::vector<SDL_Rect>& animationFrames, SDL_Rect DestinationRect, int& frameCounter, int& frameSpeed) : AnimationFrames(animationFrames), DestinationRect(DestinationRect) {
 			TextureName = animationFilename;
 			framecounter = frameCounter;
 			framespeed = frameSpeed;
@@ -59,7 +60,7 @@ namespace Graphics
 		void SetPosOnScreen(float x, float y, float xScale, float yScale);
 		void SetAngle(double Angle);
 		void PrepareTexture();
-		void DrawSprite();
+		void DrawSprite(bool isViewer);
 		SDL_Rect GetDestinationRect();
 
 		void DrawAnimation();

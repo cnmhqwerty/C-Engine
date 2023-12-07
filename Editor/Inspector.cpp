@@ -34,6 +34,17 @@ void Inspector::RunInspector(EditorUtil& values)
                 }
 
                 //////////////////////////////////////////////////////////
+                if (dynamic_cast<Physics::Box2dComponent*>(comp)) {
+                    // Is Transform component //
+                    Physics::Box2dComponent* physicsComp = dynamic_cast<Physics::Box2dComponent*>(comp);
+                    ImGui::SeparatorText("Physics Box2D");
+                    ImGui::InputFloat("Width:", &physicsComp->width);
+                    ImGui::InputFloat("Height:", &physicsComp->height);
+                    checkbox.CheckBox();
+                    physicsComp->dynamic = checkbox.ReturnBool();
+                }
+
+                //////////////////////////////////////////////////////////
                 if (dynamic_cast<UI::UITextComponent*>(comp)) {
                     // Is UI Text component //
                     UI::UITextComponent* TextComp = dynamic_cast<UI::UITextComponent*>(comp);
@@ -243,8 +254,8 @@ void Inspector::RunInspector(EditorUtil& values)
                 }
                 if (ImGui::Button("Add Physics Box2D")) //if there isn't already a sprite renderer component
                 {
-                    //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true,1.0,1.0));
-                    cout << "should add box2d" << endl;
+                    //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0, true, 1.0, 1.0));
+                    object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true));
                 }
                 if (ImGui::Button("Add Physics Rigidbody")) //if there isn't already a sprite renderer component
                 {

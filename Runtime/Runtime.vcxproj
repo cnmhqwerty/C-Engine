@@ -165,7 +165,6 @@
     <ClCompile Include="Event.cpp" />
     <ClCompile Include="EventHandler.cpp" />
     <ClCompile Include="EventQueue.cpp" />
-    <ClCompile Include="Flaggable.cpp" />
     <ClCompile Include="GameLoop.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="HierachyManager.cpp" />

@@ -282,7 +282,7 @@ extern "C"
 		return 0; // no results, this one's a procedure
 	}
 
-	int NoSfx(lua_State* L)
+	int MuteSfx(lua_State* L)
 	{
 		Mix_Music* Music;
 

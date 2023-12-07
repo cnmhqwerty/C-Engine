@@ -8,12 +8,29 @@ namespace Audio
 	class MusicComponent : public Runtime::Component
 	{
 		SoundManager* sound;
-		char const* fileName;
+		const char* fileName;
 		bool playonawake;
 		Mix_Music* music;
 		int delay;
 		bool isDelayed;
 	public:
+		bool GetIsDelayed() { return isDelayed; }
+		void SetIsDelayed(bool m_isDelayed) { isDelayed = m_isDelayed; }
+
+		int GetDelayed() { return delay; }
+		void SetDelayed(int m_delay) { delay = m_delay; }
+
+		bool GetPlayOnAwake() { return playonawake; }
+		void SetPlayOnAwake(bool m_playonawake) { playonawake = m_playonawake; }
+
+		const char* GetFileName() { return fileName; }
+		void SetFileName(const char* m_fileName) { fileName = m_fileName; }
+
+		SoundManager* GetSound() { return sound; }
+		void SetSound(SoundManager* m_sound) { sound = m_sound; }
+
+		Mix_Music* GetMusic() { return music; }
+		void SetGetMusic(Mix_Music* m_music) { music = m_music; }
 
 		MusicComponent(SoundManager* sound, char const* fileName, bool playonawake, Mix_Music* music, int delay, bool isDelayed) :
 			Component(), sound(sound), fileName(fileName), playonawake(playonawake),music(), delay(delay), isDelayed(isDelayed)

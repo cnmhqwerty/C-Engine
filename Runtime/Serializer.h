@@ -46,9 +46,10 @@ namespace Runtime {
 
 	#pragma region Deserialisation
 	public:
-		static HierachyManager DeserializeFile(wstring fileName) {
+		static HierachyManager* DeserializeFile(wstring fileName) {
 			// Create new Hierarchy
-			HierachyManager objectManager = HierachyManager();
+			HierachyManager *objectManager = new HierachyManager();
+
 
 			//Runtime::EngineRuntime::SetHierarchy(&Runtime::Serializer::DeserializeFile(str));
 
@@ -65,7 +66,7 @@ namespace Runtime {
 						TokenizeLine(currentLine);
 						// Assign current in by skipping to following iterator and grabbing the value
 						Tokenizer::ResetTokenIterator();
-						objectManager.SetCurrentID(Tokenizer::GetTokenInt());
+						objectManager->SetCurrentID(Tokenizer::GetTokenInt());
 						Tokenizer::m_tokens.clear();
 						continue;
 					}

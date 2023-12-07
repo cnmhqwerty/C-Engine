@@ -21,6 +21,7 @@ Editor::EditorUtil::EditorUtil()
     pitch=0;
     reverb=0;
     volume=0;
+    soundPlayFromSeconds = 0.0;
     selectedAudioFile = L"";
     GetModuleFileName(NULL, projectPath, MAX_PATH);
     destinationFolder = getFilePath(L"\\Assets\\");
@@ -30,6 +31,10 @@ Editor::EditorUtil::EditorUtil()
     effectIsMuted = false;
     effectIsLooped = false;
     effectVolume = 0;
+    effectPanningLeft = 0;
+    effectPanningRight = 0;
+    effectPositionAngle = 0.0f;
+    effectPositionDistance = 0.0f;
     selectedEffectFile = L"";
     
     

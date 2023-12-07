@@ -106,12 +106,12 @@ int main(int argc, char* argv[])
 #ifdef _ENGINE_TEST
 	// engine test configuration
 	
-	Audio::AudioMain();
+	//Audio::AudioMain();
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
 	//Input::InputMain();
 
-	//Scripting::InitScripting();
+	Scripting::InitScripting();
 	// Testing Game Loop
 	//wstring fileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("J-File.txt");
 	//Runtime::HierachyManager newHierarchy = Runtime::Serializer::DeserializeFile(fileName);

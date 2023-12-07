@@ -24,6 +24,7 @@ namespace Editor
         int  pitch;
         int  reverb;
         int  volume;
+        double soundPlayFromSeconds;
         std::wstring selectedAudioFile;
         static std::wstring destinationFolder;
         static wchar_t projectPath[MAX_PATH];
@@ -32,6 +33,10 @@ namespace Editor
         int  effectVolume;
         bool effectIsLooped;
         bool effectIsMuted;
+        int  effectPanningLeft;
+        int  effectPanningRight;
+        float effectPositionAngle;
+        float effectPositionDistance;
         std::wstring selectedEffectFile;
 
 

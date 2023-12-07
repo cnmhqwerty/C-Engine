@@ -71,12 +71,30 @@ namespace Runtime {
 	
 
 		}
+		static void SerializeEffectComponent(std::ofstream& file, Component* component) {
+			Audio::EffectComponent* effectcomponent = (Audio::EffectComponent*)component;
+			file << "\n#8: Effect component" << std::endl;
+			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
+			file << "Loop\t" << effectcomponent->GetLoop() << std::endl;
+			file << "delay\t" << effectcomponent->GetDelayed() << std::endl;
+			file << "isdelayed\t" << effectcomponent->GetIsDelayed() << std::endl;
+		}
+
+		static void SerializeMusicComponent(std::ofstream& file, Component* component) {
+			Audio::MusicComponent* musiccomponent = (Audio::MusicComponent*)component;
+			file << "\n#7: Music Component" << std::endl;
+			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
+			file << "playonawake\t" << musiccomponent->GetPlayOnAwake() << std::endl;
+			file << "delay\t" << musiccomponent->GetDelayed() << std::endl;
+			file << "isdelayed\t" << musiccomponent->GetIsDelayed() << std::endl;
+		}
+
 	#pragma endregion
 #pragma endregion
 
 #pragma region Deserialisation
 	public:
-		static void DeserializeType(HierachyManager& objectManager) {
+		static void DeserializeType(HierachyManager* objectManager) {
 			// Set iterator to first element
 			Tokenizer::ResetTokenIterator();
 			if (*Tokenizer::m_tokenIt == string(1, Tokenizer::m_delimiters[1]))	// # Delimiter
@@ -118,7 +136,7 @@ namespace Runtime {
 		}
 
 	private:
-		static void ReadGameObject(HierachyManager& objectManager) {
+		static void ReadGameObject(HierachyManager* objectManager) {
 			// Create GameObject
 			string objName = Tokenizer::NextTokenString();
 			uint32_t id = Tokenizer::NextTokenInt();
@@ -127,9 +145,9 @@ namespace Runtime {
 			// Check whether object has a parent
 			if (parentID > 0) {
 				// Add object to existing object
-				GameObject* parentObj = objectManager.FindObjectByID(objectManager.GetObjects(), parentID);
+				GameObject* parentObj = objectManager->FindObjectByID(objectManager->GetObjects(), parentID);
 				if (parentObj != nullptr) {
-					parentObj->SetChild(objectManager.CreateObject(objName, id, tag, parentID));
+					parentObj->SetChild(objectManager->CreateObject(objName, id, tag, parentID));
 				}
 				else {
 					std::cout << "ERROR: Parent with ID - " << parentID << ". Does not exist in hierarchy!";
@@ -137,7 +155,7 @@ namespace Runtime {
 			}
 			else {
 				// Add object to hierarchy
-				objectManager.AddObject(
+				objectManager->AddObject(
 					objName,	// Name
 					id,			// ID
 					tag,		// Tag
@@ -146,9 +164,9 @@ namespace Runtime {
 			}
 		}
 	#pragma region Deserialize Components
-		static void ReadTransformComponent(HierachyManager& objectManager) {
+		static void ReadTransformComponent(HierachyManager* objectManager) {
 			int ownerID = Tokenizer::NextTokenInt();
-			GameObject* ownerObj = objectManager.FindObjectByID(objectManager.GetObjects(), ownerID);
+			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
 			// Change transform component values on owner object
 			TransformComponent* transformComponent = dynamic_cast<TransformComponent*>(ownerObj->GetComponent<TransformComponent>());
 			if (transformComponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
@@ -158,10 +176,10 @@ namespace Runtime {
 			transformComponent->m_yScale = Tokenizer::NextTokenFloat();
 			transformComponent->m_rotation = Tokenizer::NextTokenFloat();
 		}
-		static void ReadSpriteRendererComponent(HierachyManager& objectManager) {
+		static void ReadSpriteRendererComponent(HierachyManager* objectManager) {
 			// Create a sprite renderer component
 			int ownerID = Tokenizer::NextTokenInt();
-			GameObject* ownerObj = objectManager.FindObjectByID(objectManager.GetObjects(), ownerID);
+			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
 			Graphics::SpriteRenderComponent* spriteRendererComponent = dynamic_cast<Graphics::SpriteRenderComponent*>(ownerObj->GetComponent<Graphics::SpriteRenderComponent>());
 			// Change transform component values on owner object
 			if (spriteRendererComponent == nullptr) { return; }
@@ -172,11 +190,11 @@ namespace Runtime {
 			spriteRendererComponent->SetRenderer(EngineRuntime::GetGraphics()->GetRenderer());
 			spriteRendererComponent->SetTexture();
 		}
-		static void ReadColliderComponent(HierachyManager& objectManager) {
+		static void ReadColliderComponent(HierachyManager* objectManager) {
 			// Create a sprite renderer component
 			int ownerID = Tokenizer::NextTokenInt();
-			GameObject* ownerObj = objectManager.FindObjectByID(objectManager.GetObjects(), ownerID);
-			Physics::Box2dComponent* box2dcomponent = dynamic_cast<Physics::Box2dComponent*>(ownerObj->GetComponent<Graphics::SpriteRenderComponent>());
+			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
+			Physics::Box2dComponent* box2dcomponent = dynamic_cast<Physics::Box2dComponent*>(ownerObj->GetComponent<Physics::Box2dComponent>());
 			// Change transform component values on owner object
 			if (box2dcomponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
 			box2dcomponent->posX = Tokenizer::NextTokenFloat();
@@ -184,6 +202,29 @@ namespace Runtime {
 			box2dcomponent->dynamic = Tokenizer::NextTokenBool();
 			box2dcomponent->width = Tokenizer::NextTokenFloat();
 			box2dcomponent->height = Tokenizer::NextTokenFloat();
+		}
+		static void ReadEffectComponent(HierachyManager* objectManager) {
+		//create  a sprite renderer component
+			int ownerID = Tokenizer::NextTokenInt();
+			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
+			Audio::EffectComponent* effectcomponent = dynamic_cast<Audio::EffectComponent*>(ownerObj->GetComponent<Audio::EffectComponent>());
+			// Change transform component values on owner object
+			if (effectcomponent == nullptr) { return; }//Prevent error - encase object somehow has no transform
+			effectcomponent->SetLoop(Tokenizer::NextTokenBool());
+			effectcomponent->SetDelayed(Tokenizer::NextTokenFloat());
+			effectcomponent->SetIsDelayed(Tokenizer::NextTokenBool());
+		}
+		static void ReadMusicComponent(HierachyManager* objectManager) {
+
+			//create a sprite renderer component
+			int ownerID = Tokenizer::NextTokenInt();
+			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
+			Audio::MusicComponent* musiccomponent = dynamic_cast<Audio::MusicComponent*>(ownerObj->GetComponent<Audio::MusicComponent>());
+			//change transform component values on owner object
+			if (musiccomponent == nullptr) { return; }
+			musiccomponent->SetPlayOnAwake(Tokenizer::NextTokenBool());
+			musiccomponent->SetDelayed(Tokenizer::NextTokenFloat());
+			musiccomponent->SetIsDelayed(Tokenizer::NextTokenBool());
 		}
 	#pragma endregion
 #pragma endregion

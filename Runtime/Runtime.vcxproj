@@ -153,6 +153,7 @@
     <ClInclude Include="Serializer.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Subject.h" />
+    <ClInclude Include="TagManager.h" />
     <ClInclude Include="Timer.h" />
     <ClInclude Include="Tokenizer.h" />
     <ClInclude Include="TransformComponent.h" />

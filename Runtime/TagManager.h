@@ -8,14 +8,14 @@ namespace Runtime {
 
 	//the properties that each tag should have - an ID and a name
 	class TagProperty {
+		std::string m_name;
 		uint32_t m_id;
 	public:
-		std::string m_name;
-
-		void SetTagName(std::string newName) { m_name = newName; }
+		void SetTagName(std::string newName) { if (m_id != 0) { m_name = newName; } }
+		std::string GetName() { return m_name; }
+		uint32_t GetTag() { return m_id; }
 
 		TagProperty(uint32_t _id, std::string _name) : m_id(_id), m_name(_name) {}
-		uint32_t GetID() { return m_id; }
 	};
 
 	//containing a list of tags with a max of 20 tags in total
@@ -30,6 +30,8 @@ namespace Runtime {
 			for (int i = 0; i < m_tagLength; i++) {
 				m_tags.push_back(new TagProperty(i, ""));
 			}
+			auto it = m_tags.begin();
+			(*it)->SetTagName("default");
 		}
 
 		//method to return all tags (id & name)
@@ -39,7 +41,7 @@ namespace Runtime {
 		{
 			for (TagProperty* tag : m_tags)
 			{
-				if (tag->m_name == name)
+				if (tag->GetName() == name)
 				{
 					return tag;
 				}
@@ -47,10 +49,10 @@ namespace Runtime {
 		}
 
 		//method to add a name to a tag ID
-		void SetTagName(int32_t index, std::string newName) {
+		void SetTagName(uint32_t index, std::string newName) {
 			auto it = m_tags.begin();
 			std::advance(it, index);
-			(*it)->m_name = newName;
+			(*it)->SetTagName(newName);
 		}
 	};
 }

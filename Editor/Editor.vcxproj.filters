@@ -33,6 +33,9 @@
     <ClCompile Include="Stack.cpp" />
     <ClCompile Include="Effect.cpp" />
     <ClCompile Include="SceneWindowManager.cpp" />
+    <ClCompile Include="EditSliders.cpp" />
+    <ClCompile Include="ImGuiSceneView.cpp" />
+    <ClCompile Include="Options.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AssetWindow.h" />
@@ -68,5 +71,8 @@
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Effect.h" />
     <ClInclude Include="SceneWindowManager.h" />
+    <ClInclude Include="EditFloat.h" />
+    <ClInclude Include="ImGuiSceneView.h" />
+    <ClInclude Include="Options.h" />
   </ItemGroup>
 </Project>

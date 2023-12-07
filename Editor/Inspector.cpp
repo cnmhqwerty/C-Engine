@@ -63,7 +63,7 @@ void Inspector::RunInspector(EditorUtil& values)
                         tYStore = transformComp->m_yPos;
                         //tYStore = 0;
                     }
-                    ImGui::InputFloat("Rotaton:", &transformComp->m_rotation);
+                    ImGui::InputFloat("Rotation:", &transformComp->m_rotation);
                     if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->m_yPos) || tYStore != transformComp->m_yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
                         undoStack->Add(new InputFloat(&tYStore, &(transformComp->m_yPos)));
@@ -180,6 +180,8 @@ void Inspector::RunInspector(EditorUtil& values)
 
                     ImGui::ColorEdit3("Colour", TextComp->ColourChoice);//colour choice
                 }
+
+                //////////////////////////////////////////////////////
                 if (dynamic_cast<Scripting::ScriptComponent*>(comp)) {
                     // Is UI Text component //
                     Scripting::ScriptComponent* ScriptComp = dynamic_cast<Scripting::ScriptComponent*>(comp);
@@ -194,9 +196,9 @@ void Inspector::RunInspector(EditorUtil& values)
                     }
 
                     ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
-                    std::wstring spriteDestinationFolder = values.destinationFolder;
-                    spriteDestinationFolder += L"/Images";
-                    std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(spriteDestinationFolder);
+                    std::wstring scriptDestinationFolder = values.destinationFolder;
+                    scriptDestinationFolder += L"Scripts";
+                    std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(scriptDestinationFolder);
                     static char searchBuffer[256] = "";
                     ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
 
@@ -217,9 +219,8 @@ void Inspector::RunInspector(EditorUtil& values)
                                 std::wcout << L"Selected file: " << menuItem << std::endl;
 
                                 // Set the file name to the component
-                                Graphics::SpriteRenderComponent* spriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
-                                std::string filePath = "../Assets/Images/" + narrowMenuItem;
-                                spriteComp->TextureName = filePath;
+                                std::string filePath = "Assets/Scripts/" + narrowMenuItem;
+                                ScriptComp->UpdateScriptFileName(filePath);
                                 //spriteComp->TextureName = narrowMenuItem;
                                 
                                 // Set the selected item in the search buffer
@@ -273,7 +274,7 @@ void Inspector::RunInspector(EditorUtil& values)
 
                                 // Set the file name to the component
                                 Graphics::SpriteRenderComponent* spriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
-                                std::string filePath = "../Assets/Images/" + narrowMenuItem;
+                                std::string filePath = "Assets/Images/" + narrowMenuItem;
                                 spriteComp->TextureName = filePath;
                                 //spriteComp->TextureName = narrowMenuItem;
                                 

@@ -60,7 +60,7 @@ namespace Graphics
 		void SetPosOnScreen(float x, float y, float xScale, float yScale);
 		void SetAngle(double Angle);
 		void PrepareTexture();
-		void DrawSprite();
+		void DrawSprite(bool isViewer);
 		SDL_Rect GetDestinationRect();
 
 		void DrawAnimation();

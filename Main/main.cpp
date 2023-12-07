@@ -18,6 +18,7 @@
 #include "docking.h"
 #include "Commands.h"
 #include "EditVariables.h"
+#include "SceneWindowManager.h"
 
 #include "GameObject.h"
 #include "Component.h"
@@ -144,6 +145,9 @@ int main(int argc, char* argv[])
 
 	// Set graphics window to be hidden on start up
 	Runtime::EngineRuntime::GetGraphics()->HideGraphicsWindow();
+	//Editor::Scene
+	Editor::SceneWindowManager::OpenSceneViewer();
+
 
 	// Editor
 	Editor::RunDemo();

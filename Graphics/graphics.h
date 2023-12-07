@@ -9,7 +9,6 @@ namespace Graphics
 {
 	void GraphicsHello(); // placeholder
 
-
 	class Graphics
 	{
 		friend class SpriteRenderComponent;
@@ -18,17 +17,29 @@ namespace Graphics
 		SDL_Renderer* renderer = NULL;
 		SheetManager* sheetmanager;
 
+		// Scene Viewer
+		SDL_Window* sceneViewerWindow = NULL;
+		SDL_Renderer* sceneViewerRenderer = NULL;
+		SheetManager* sceneSheetManager = NULL;
+
 		const char* currentImage;
 		const char* currentAnimation;
 
 		void InitWindow(int Width, int Height)
 		{
 			SDL_Init(SDL_INIT_EVERYTHING);
-			window = SDL_CreateWindow("Hello SDL", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
+			window = SDL_CreateWindow("Game Viewer", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
 			renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 			sheetmanager = new SheetManager(renderer);
 			int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
 			IMG_Init(imgFlags);
+
+			// Scene viewer properties
+			sceneViewerWindow = SDL_CreateWindow("Scene Viewer", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
+			sceneViewerRenderer = SDL_CreateRenderer(sceneViewerWindow, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+			sceneSheetManager = new SheetManager(sceneViewerRenderer);
+			SDL_RenderClear(sceneViewerRenderer);
+			SDL_RenderPresent(sceneViewerRenderer);
 		}
 	public:
 		Graphics(int w, int h)
@@ -48,6 +59,7 @@ namespace Graphics
 			// Display graphics window
 			SDL_ShowWindow(window);
 		}
+		void SetGraphicsWindowTitle(std::string newTitle) { SDL_SetWindowTitle(window, newTitle.c_str()); }
 
 		void AddSheet(const char* FileName, bool IsSpriteSheet) {//give the filepath and define if its a spritesheet
 			if (FileName) {
@@ -73,8 +85,36 @@ namespace Graphics
 		{
 			SDL_RenderClear(renderer);
 		}
-		
-		
+
+#pragma region Scene Viewer Window
+		void StartViewerRender()
+		{
+			SDL_RenderClear(sceneViewerRenderer);
+		}
+
+		void DrawSpriteOnViewer(const char* Filename, int X, int Y, int W, int H, double angle = 0.0) {// give the filepath and the start x,y position and the size on the screen
+			SDL_Texture* txt;
+			if ((txt = sceneSheetManager->getSheet(Filename, true)) == nullptr)
+				sceneSheetManager->addspritesheet(Filename);
+
+			//DrawSprite(X, Y, W, H, angle);
+			SDL_Rect rect{};
+			rect.x = X;
+			rect.y = Y;
+			rect.w = W;
+			rect.h = H;
+
+			SDL_Point center = { W / 2, H / 2 }; // rotation center is the center of the sprite
+
+			SDL_RenderCopyEx(sceneViewerRenderer, txt, NULL, &rect, angle, &center, SDL_FLIP_NONE);
+			//SDL_RenderCopy(renderer, txt, NULL, &rect);
+		}
+		void FinishViewerRender()
+		{
+			SDL_RenderPresent(sceneViewerRenderer);
+		}
+#pragma endregion
+
 
 		// return a new texture that is a part of the original texture.
 
@@ -108,7 +148,6 @@ namespace Graphics
 			bmask = 0x00ff0000;
 			amask = 0xff000000;
 #endif
-
 			SDL_Surface* surface = SDL_CreateRGBSurface(0, width, height, 32, rmask, gmask, bmask, amask);
 
 			SDL_RenderReadPixels(renderer, NULL, surface->format->format, surface->pixels, surface->pitch);

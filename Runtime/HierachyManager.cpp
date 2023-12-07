@@ -141,10 +141,16 @@ void Runtime::HierachyManager::Start()
 void Runtime::HierachyManager::Update()
 {
 	auto it = m_objects.begin();
-	while ( it != m_objects.end() )
+	for (int i = 0; i < m_objects.size(); )
 	{
-		(*it)->Update();
-		++it;
+		if ((*(it + i))->needsDestroying())
+		{
+			RemoveObject((*(it + i))->name);
+			continue;
+		}
+		if ((*(it+i))->isEnabled())
+			(*(it + i))->Update();
+		i++;
 	}
 }
 
@@ -174,7 +180,7 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		{
 			delete* it;
 			it = m_objects.erase(it);
-			
+
 			return;
 		}
 		if ((*it)->RemoveChild(name))
@@ -201,11 +207,14 @@ void Runtime::HierachyManager::AddSpritesToList(vector<Runtime::GameObject*>& sp
 	Graphics::SpriteRenderComponent* pSprite = nullptr;
 	for (Runtime::GameObject* object : objectList)
 	{
-		pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
-		if (pSprite != nullptr)
+		if (object->isEnabled() && object->isVisible())
 		{
-			//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
-			spriteList.push_back(object);
+			pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+			if (pSprite != nullptr)
+			{
+				//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
+				spriteList.push_back(object);
+			}
 		}
 	}
 }
@@ -216,15 +225,18 @@ vector<Runtime::GameObject*> Runtime::HierachyManager::AddSpritesToList()
 	Graphics::SpriteRenderComponent* pSprite = nullptr;
 	for (Runtime::GameObject* object : m_objects)
 	{
-		pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
-		if (pSprite != nullptr)
+		if (object->isEnabled() && object->isVisible())
 		{
-			//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
-			spriteList.push_back(object);
-		}
+			pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+			if (pSprite != nullptr)
+			{
+				//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
+				spriteList.push_back(object);
+			}
 
-		//do same for children
-		AddSpritesToList(spriteList, object->children);
+			//do same for children
+			AddSpritesToList(spriteList, object->children);
+		}
 	}
 	// HL commented this out for now until sprites have a z element added
 	//std::sort(spriteList.begin(), spriteList.end());

@@ -1,12 +1,13 @@
 #pragma once
 #include <string>
+#include "Flaggable.h"
 
 using namespace std;
 namespace Runtime
 {
 	class GameObject;
 
-	class Component
+	class Component :Flaggable
 	{
 	protected:
 		uint32_t ownerID;
@@ -14,8 +15,8 @@ namespace Runtime
 		GameObject* owner;
 		Component() :owner(nullptr), ownerID(0) {}
 		Component(uint32_t ownID) :owner(nullptr), ownerID(ownID) {}
-		bool isEnabled = true;
-		
+		//bool isEnabled = true;
+		bool isVisible() {}
 
 		virtual void Start() = 0;
 		virtual void Update() = 0;

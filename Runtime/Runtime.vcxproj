@@ -140,6 +140,7 @@
     <ClInclude Include="EventHandler.h" />
     <ClInclude Include="EventQueue.h" />
     <ClInclude Include="FileFormat.h" />
+    <ClInclude Include="Flaggable.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="HierachyManager.h" />
     <ClInclude Include="CollisionEventPayload.h" />
@@ -163,6 +164,7 @@
     <ClCompile Include="Event.cpp" />
     <ClCompile Include="EventHandler.cpp" />
     <ClCompile Include="EventQueue.cpp" />
+    <ClCompile Include="Flaggable.cpp" />
     <ClCompile Include="GameLoop.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="HierachyManager.cpp" />

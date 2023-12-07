@@ -44,7 +44,7 @@ void Runtime::GameObject::Init(uint32_t objectID)
 	parent = nullptr;
 	// Create Transform component (Add to component list)
 
-	components.push_back(new TransformComponent(objectID, 0.0f, 0.0f,1.0f, 1.0f,0.0f));
+	components.push_back(new TransformComponent(objectID, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f));
 	// need to set owner for this component, since it isn't going through the AddComponent mechanism
 	components.back()->SetOwner(this);
 }
@@ -71,12 +71,12 @@ void Runtime::GameObject::ChangeName(string name)
 		this->name = name;
 		owner->usedNames.insert(this->name);
 	}
-	
+
 }
 
 void Runtime::GameObject::Start()
 {
-	
+
 	for (auto component : components)
 	{
 		component->Start();
@@ -93,9 +93,17 @@ void Runtime::GameObject::Update()
 		component->Update();
 	}
 	// HL - update children here
-	for (auto c : children)
+	auto it = children.begin();
+	for (int i = 0; i<children.size();)
 	{
-		c->Update();
+		if ((*(it + i))->needsDestroying())//if marked for destruction, destroy and skip update and iteration (to account for the now missing object)
+		{
+			owner->RemoveObject((*(it + i))->name);
+			continue;
+		}
+		//update and iterate
+		(*(it + i))->Update();
+		i++;
 	}
 }
 
@@ -139,7 +147,7 @@ GameObject* Runtime::GameObject::Find(string name)
 	return nullptr;
 }
 
-bool Runtime::GameObject::RemoveComponent(Component *comp){
+bool Runtime::GameObject::RemoveComponent(Component* comp) {
 
 	auto it = components.begin();
 	while (it != components.end())
@@ -174,11 +182,11 @@ bool Runtime::GameObject::RemoveChild(string name)
 }
 /*
 bool Runtime::GameObject::ExcludeComponent(Component* comp) {
-	
+
 	auto it = components.begin();
 	while (it != components.end()) {
-		
-		
+
+
 
 	}
 }

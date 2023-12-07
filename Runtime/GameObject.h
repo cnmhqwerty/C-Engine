@@ -5,7 +5,6 @@
 #include <vector>
 #include "Component.h"
 #include "ComponentLibrary.h"
-#include "TagSystem.h"
 #include <set>
 
 namespace Runtime
@@ -24,7 +23,7 @@ namespace Runtime
 	public:
 		friend class HierachyManager;
 		std::string name;
-		Runtime::TagProperty* tag;
+		std::string tag;
 
 		std::vector<GameObject*> children;
 

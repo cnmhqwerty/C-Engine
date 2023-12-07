@@ -75,3 +75,10 @@ void Graphics::SpriteRenderComponent::CycleAnimation()
 		framecounter = 0;
 	}
 }
+
+bool Graphics::SpriteRenderComponent::operator<(SpriteRenderComponent* rhs)
+{
+	float rhsZ = rhs->owner->GetComponent<Runtime::TransformComponent>()->m_zPos;
+	float lhsZ = owner->GetComponent<Runtime::TransformComponent>()->m_zPos;
+	return(rhsZ < lhsZ);
+}

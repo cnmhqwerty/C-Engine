@@ -34,11 +34,7 @@ namespace Graphics
 			renderer = graphics->GetRenderer();
 		}
 		
-		inline bool operator< (SpriteRenderComponent* rhs) {
-			float rhsZ = rhs->owner->GetComponent<Runtime::TransformComponent>()->m_zPos;
-			float lhsZ = owner->GetComponent<Runtime::TransformComponent>()->m_zPos;
-			return(rhsZ < lhsZ);
-		}
+		inline bool operator< (SpriteRenderComponent* rhs);
 		inline bool operator> (SpriteRenderComponent* rhs) { return rhs < this; }
 		inline bool operator<=(SpriteRenderComponent* rhs) { return !(this > rhs); }
 		inline bool operator>=(SpriteRenderComponent* rhs) { return !(this < rhs); }

@@ -15,6 +15,21 @@ namespace Audio
 		bool isDelayed;
 
 	public:
+		bool GetIsDelayed() { return isDelayed; }
+		void SetIsDelayed(bool m_isDelayed) { isDelayed = m_isDelayed; }
+
+		int GetDelayed() { return delay; }
+		void SetDelayed(int m_delay) { delay = m_delay; }
+
+		bool GetLoop() { return loop; }
+		void SetLoop(bool m_loop) { loop = m_loop; }
+
+		string GetFileName() { return fileName; }
+		void SetFileName(string m_fileName) { fileName = m_fileName; }
+
+		SoundManager* GetSound() { return sound; }
+		void SetSound(SoundManager* m_sound) { sound = m_sound; }
+
 		EffectComponent(SoundManager* sound, const string& fileName, bool isDelayed) : Component(), sound(sound), fileName(fileName), loop(loop), delay(delay), isDelayed(isDelayed) { }
 
 		EffectComponent(SoundManager* sound, const string& fileName, bool, int delay, bool isDelayed) :

@@ -2,6 +2,7 @@
 #include "stdafx.h"
 #include <vector>
 #include "../Runtime/Component.h"
+#include "../Runtime/TransformComponent.h"
 #include "SDL2_Image/include/SDL_image.h"
 #include "SheetManager.h"
 #include "Graphics.h"
@@ -32,6 +33,15 @@ namespace Graphics
 			txt = graphics->sheetmanager->getSheet(TextureName.c_str(), true);
 			renderer = graphics->GetRenderer();
 		}
+		
+		inline bool operator< (SpriteRenderComponent* rhs) {
+			float rhsZ = rhs->owner->GetComponent<Runtime::TransformComponent>()->m_zPos;
+			float lhsZ = owner->GetComponent<Runtime::TransformComponent>()->m_zPos;
+			return(rhsZ < lhsZ);
+		}
+		inline bool operator> (SpriteRenderComponent* rhs) { return rhs < this; }
+		inline bool operator<=(SpriteRenderComponent* rhs) { return !(this > rhs); }
+		inline bool operator>=(SpriteRenderComponent* rhs) { return !(this < rhs); }
 
 		SpriteRenderComponent()
 		{

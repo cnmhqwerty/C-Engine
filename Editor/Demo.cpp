@@ -4,6 +4,7 @@
 #include "Preferences.h"
 #include "EditColors.h"
 #include "ImGuiSceneView.h"
+#include "Options.h"
 #include "Editor.h"
 #include "EditPhysics.h"
 #include "Commands.h"
@@ -53,6 +54,7 @@ Editor::MenuBar menuBar;
 ShortcutHandler shortcutHandler;
 Preferences preferences;
 ImGuiSceneView imGuiSceneView;
+Options options;
 Editor::Hierarchy Editor::hierarchy;
 static EditColors editColorsInitial;
 
@@ -272,6 +274,7 @@ void Editor::RunDemo()
         }
 
         imGuiSceneView.UpdateImGuiSceneView();
+        options.RenderOptions();
         menuBar.RenderMenuBar();
         shortcutHandler.ManageShortcuts();
         preferences.DisplayPreferences();

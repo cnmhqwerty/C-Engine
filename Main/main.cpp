@@ -6,7 +6,7 @@
 //
 #include <iostream>
 #include <codecvt>
-
+#define SDL_MAIN_HANDLED
 #include "audio.h"
 #include "editor.h"
 #include "graphics.h"
@@ -18,6 +18,7 @@
 #include "docking.h"
 #include "Commands.h"
 #include "EditVariables.h"
+#include "SceneWindowManager.h"
 
 #include "GameObject.h"
 #include "Component.h"
@@ -105,19 +106,19 @@ int main(int argc, char* argv[])
 #ifdef _ENGINE_TEST
 	// engine test configuration
 	
-	//Audio::AudioMain();
+	Audio::AudioMain();
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
 	//Input::InputMain();
 
-	Scripting::InitScripting();
+	//Scripting::InitScripting();
 	// Testing Game Loop
-	wstring fileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("J-File.txt");
-	Runtime::HierachyManager newHierarchy = Runtime::Serializer::DeserializeFile(fileName);
+	//wstring fileName = std::wstring_convert<std::codecvt_utf8<wchar_t>>().from_bytes("J-File.txt");
+	//Runtime::HierachyManager newHierarchy = Runtime::Serializer::DeserializeFile(fileName);
 	// Set read file
-	Runtime::EngineRuntime::SetHierarchy(&newHierarchy);
+	//Runtime::EngineRuntime::SetHierarchy(&newHierarchy);
 
-#if 0
+#if 1
 	// *the* TTE Demo
 	Runtime::HierachyManager* ph = TankGameScene();
 	Runtime::EngineRuntime::SetHierarchy(ph);
@@ -144,6 +145,9 @@ int main(int argc, char* argv[])
 
 	// Set graphics window to be hidden on start up
 	Runtime::EngineRuntime::GetGraphics()->HideGraphicsWindow();
+	//Editor::Scene
+	Editor::SceneWindowManager::OpenSceneViewer();
+
 
 	// Editor
 	Editor::RunDemo();

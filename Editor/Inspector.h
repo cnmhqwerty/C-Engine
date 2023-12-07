@@ -1,14 +1,50 @@
 #pragma once
 #include "Editor.h"
+
+#include "Stack.h"
+#include "Commands.h"
+
+//#include "EditFloatVar.h"
+#include "EditVariables.h"
+#include "EditSliders.h"
+#include "EditCheckboxes.h"
+//#include <imgui_internal.h>
+
 #include <string>
 #include <vector>
+#include <limits>
 #include <EditorUtil.h>
+#include "EditCheckboxes.h"
 
 namespace Editor
 {
     class Inspector
     {
+        EditCheckboxes checkbox;
+        Stack* undoStack;
+        Stack* redoStack;
+
+        //POSITION COMPONENT
+        float tXStore = 0;
+        float tYStore = 0;
+
+        //UITEXT COMPONENT
+        const static int MAX_SIZE = 999;
+
+        char BLANKCHAR[MAX_SIZE];
+        char UITextInput[MAX_SIZE];
+        char UITextStoredInput[MAX_SIZE];
+
+        //ImGuiViewport* viewport;
+
     public:
+        Inspector() : undoStack(nullptr), redoStack(nullptr) {};
+        Inspector(Stack* undo, Stack* redo) : undoStack(undo), redoStack(redo) {
+            checkbox = EditCheckboxes("Is Dynamic?", undoStack, redoStack);
+        };
+        void RunInspector();
+        //virtual ~Inspector();
+        //static void UpdateSelection();
         void RunInspector(EditorUtil& values);
     };
 }

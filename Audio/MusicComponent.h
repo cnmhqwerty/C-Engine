@@ -21,6 +21,14 @@ namespace Audio
 
 		}
 
+		MusicComponent() : Component()
+		{
+			fileName = "";
+			playonawake = false;
+			delay = 0;
+			isDelayed = false;
+		}
+
 		virtual void Start() override
 		{
 			SoundManager::Instance()->InitMixer();

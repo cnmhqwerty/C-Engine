@@ -65,6 +65,9 @@ namespace Physics
 		void endContact() { m_contacting = false; }
 		void ApplyImpulse(float x, float y);
 		void SetPosition(float x, float y);
+		/*void SetSize(float w, float h) { width = w; height = h; }
+		float GetWidth() { return width; }
+		float GetWidth() { return height; }*/
 		void SetVelocity(float x, float y);
 	};	
 

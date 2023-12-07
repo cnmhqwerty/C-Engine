@@ -7,12 +7,14 @@
 #include "HierachyManager.h"
 #include "../Graphics/graphics.h"
 #include "EngineRuntime.h"
+#include <SDL.h>
 
 namespace Runtime {
 	class GameLoop {
 	public:
 		// Singleton
 		GameLoop();
+		GameLoop(bool sceneViewer);
 		~GameLoop();
 		void RunLoop();
 
@@ -27,13 +29,15 @@ namespace Runtime {
 		void Render();
 		void Start();
 
+		void SceneViewerRender();
+
 		// Time variabless
 		Timer m_timer;
 		double const m_msPerUpdate = 16.6f;
 
-		bool m_pausedLoop, m_exitLoop;
+		bool m_pausedLoop, m_exitLoop, m_isSceneViewer;
 
 		// Singleton instance
-		static GameLoop* sm_instance;
+		//static GameLoop* sm_instance;
 	};
 }

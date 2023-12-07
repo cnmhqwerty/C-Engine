@@ -133,6 +133,7 @@
   <ItemGroup>
     <ClInclude Include="AssetWindow.h" />
     <ClInclude Include="Audio.h" />
+    <ClInclude Include="Options.h" />
     <ClInclude Include="EditFloat.h" />
     <ClInclude Include="EditorUtil.h" />
     <ClInclude Include="Commands.h" />
@@ -172,6 +173,7 @@
     <ClCompile Include="Audio.cpp">
       <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Default</LanguageStandard>
     </ClCompile>
+    <ClCompile Include="Options.cpp" />
     <ClCompile Include="EditorUtil.cpp" />
     <ClCompile Include="Commands.cpp" />
     <ClCompile Include="Demo.cpp" />

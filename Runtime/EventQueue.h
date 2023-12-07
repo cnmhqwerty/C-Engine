@@ -9,7 +9,7 @@ namespace Runtime
 		int head;
 		int tail;
 		static const int MAX_QUEUE = 16;
-		Event* queue[MAX_QUEUE];
+		Event queue[MAX_QUEUE];
 
 	public:
 		EventQueue();
@@ -21,7 +21,7 @@ namespace Runtime
 			tail = 0;
 		}
 		
-		void AppendEvent(Event* Event);
+		void AppendEvent(Event Event);
 		void RemoveEvent();
 		void ReadEvent();
 
@@ -32,6 +32,6 @@ namespace Runtime
 		void CreateKeyDownEvent(uint32_t keyCode);
 		void CreateKeyUpEvent(uint32_t keyCode);
 		void CreatePhysicsEvent(uint32_t object1, uint32_t object2);
-		void CreateCollisionEvent(uint32_t object1, uint32_t object2);
+		void CreateCollisionEvent(uint32_t object1, uint32_t object2, bool enterState);
 	};
 }

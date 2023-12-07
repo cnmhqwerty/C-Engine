@@ -102,7 +102,6 @@ void Runtime::GameLoop::HandleEvents()
 //add a fixedTime parameter to update  
 void Runtime::GameLoop::Update(double const deltaTime)
 {
-	HandleEvents();
 	// physics update
 	Runtime::EngineRuntime::GetPhysics()->Update();
 	// keyboard input update - this is the only place that processes SDL events, which is needed for the window to behave properly
@@ -115,6 +114,9 @@ void Runtime::GameLoop::Update(double const deltaTime)
 	{
 		Runtime::EngineRuntime::GetHierarchy()->GetObjects()[i]->Update();
 	}
+
+	// Call events
+	HandleEvents();
 }
 
 

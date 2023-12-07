@@ -6,7 +6,6 @@
 #include <vector>
 #include <iostream>
 
-
 // main header file for the graphics library which exposes the API for the graphics system
 namespace Graphics
 {
@@ -14,8 +13,6 @@ namespace Graphics
 
 	class Graphics
 	{
-
-
 
 		friend class SpriteRenderComponent;
 		int windowW, windowH;

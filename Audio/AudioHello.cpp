@@ -101,7 +101,7 @@ namespace Audio
 			testEditor::loop();
 			testEditor::begin_render();
 			testEditor::end_render();
-			comp.Volume(Music, 60);
+			comp.Volume(Music);
 			if (testEditor::keystates[SDL_SCANCODE_Q]) Ecomp.PlaySfx();
 			//if (testEditor::keystates[SDL_SCANCODE_P]) Ecomp.P
 			/*if (testEditor::keystates[SDL_SCANCODE_V]) */

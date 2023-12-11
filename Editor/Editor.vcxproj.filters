@@ -31,7 +31,6 @@
     <ClCompile Include="MenuBar.cpp" />
     <ClCompile Include="ShortcutHandler.cpp" />
     <ClCompile Include="Stack.cpp" />
-    <ClCompile Include="Effect.cpp" />
     <ClCompile Include="SceneWindowManager.cpp" />
     <ClCompile Include="EditSliders.cpp" />
     <ClCompile Include="ImGuiSceneView.cpp" />
@@ -69,7 +68,6 @@
     <ClInclude Include="Stack.h" />
     <ClInclude Include="StackTest.h" />
     <ClInclude Include="stdafx.h" />
-    <ClInclude Include="Effect.h" />
     <ClInclude Include="SceneWindowManager.h" />
     <ClInclude Include="EditFloat.h" />
     <ClInclude Include="ImGuiSceneView.h" />

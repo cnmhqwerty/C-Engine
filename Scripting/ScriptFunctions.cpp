@@ -274,10 +274,10 @@ extern "C"
 		{
 			// find an effect component
 			Audio::MusicComponent* eff = obj->GetComponent<Audio::MusicComponent>();
-			Music = Mix_LoadMUS(eff->GetFileName());
+			Music = Mix_LoadMUS(eff->GetFileName().c_str());
 			if (eff != nullptr)
 			{
-				eff->Volume(Music, 0);
+				eff->Volume(Music);
 			}
 		}
 		return 0; // no results, this one's a procedure

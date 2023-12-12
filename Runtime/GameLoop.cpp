@@ -6,7 +6,6 @@
 #include "keyboard.h"
 #include "scripting.h"
 #include "EngineRuntime.h"
-#include "EditorRuntime.h"
 #include <iostream>
 
 Runtime::GameLoop::GameLoop() : m_timer(Timer()), m_pausedLoop(false), m_exitLoop(false), m_isSceneViewer(false) {}
@@ -119,14 +118,18 @@ void Runtime::GameLoop::Render()
 {
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
 	Runtime::EngineRuntime::GetGraphics()->StartRender();
-	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy(false);
+	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy();
 	Runtime::EngineRuntime::GetGraphics()->FinishRender();
 }
 
 void Runtime::GameLoop::EditorRender()
 {
+	for (int i = 0; i < Runtime::EngineRuntime::GetHierarchy()->GetObjects().size(); i++)
+	{
+		Runtime::EngineRuntime::GetHierarchy()->GetObjects()[i]->Update();
+	}
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
-	Runtime::EditorRuntime::GetGraphics()->StartRender();
-	Runtime::EditorRuntime::GetHierarchy()->RenderHierarchy(true);
-	Runtime::EditorRuntime::GetGraphics()->FinishRender();
+	Runtime::EngineRuntime::GetGraphics()->StartRender();
+	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy();
+	Runtime::EngineRuntime::GetGraphics()->FinishRender();
 }

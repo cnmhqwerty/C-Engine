@@ -16,21 +16,24 @@ namespace Graphics
 		SDL_Rect StartRect, DestinationRect, SourceRect;
 		SDL_Rect* SpritePosAndSize;
 		double angle;
-		SDL_Texture* txt;
+		SDL_Texture* m_texture;
 		int currentframe = 1, framecounter, framespeed;
 		const std::vector<SDL_Rect> animationFrames;
+		string m_textureName;
 	public:
-		// Setter
+		// Getters
+		std::string GetTextureName() { return m_textureName; }
+		// Setters
 		void SetRenderer(SDL_Renderer* rend) { renderer = rend; }
+		void SetTextureName(std::string name);
 		void SetTexture();// { txt = pGraphics->sheetmanager->getSheet(TextureName.c_str(), true); }
 		//void SetTexture() { txt = pGraphics->sheetmanager->getSheet(TextureName.c_str(), true); }
 
 		float w, h; // width and height on screen, can be affected by object scale.
-		string TextureName;
-		SpriteRenderComponent(Graphics* graphics, std::string textureName, float w, float h) : w(w), h(h), TextureName(textureName)
+		SpriteRenderComponent(uint32_t ownerID, Graphics* graphics, std::string textureName, float w, float h) : Component(ownerID), w(w), h(h), m_textureName(textureName)
 		{
-			graphics->sheetmanager->addspritesheet(TextureName.c_str());
-			txt = graphics->sheetmanager->getSheet(TextureName.c_str(), true);
+			graphics->sheetmanager->addspritesheet(m_textureName.c_str());
+			m_texture = graphics->sheetmanager->getSheet(m_textureName.c_str(), true);
 			renderer = graphics->GetRenderer();
 		}
 		
@@ -50,15 +53,16 @@ namespace Graphics
 		inline bool operator<=(SpriteRenderComponent* rhs) { return !(this > rhs); }
 		inline bool operator>=(SpriteRenderComponent* rhs) { return !(this < rhs); }
 
+		SpriteRenderComponent(uint32_t ownerID);
+		//SpriteRenderComponent(uint32_t ownerID) : Component(ownerID)
+		//{
+		//	w = 1.0f;
+		//	h = 1.0f;
+		//	renderer = Runtime::EngineRuntime::GetGraphics()->GetRenderer();
+		//}
 
-		SpriteRenderComponent()
-		{
-			w = 1.0f;
-			h = 1.0f;
-		}
-
-		SpriteRenderComponent(string animationFilename, const std::vector<SDL_Rect>& animationFrames, SDL_Rect DestinationRect, int& frameCounter, int& frameSpeed) : AnimationFrames(animationFrames), DestinationRect(DestinationRect) {
-			TextureName = animationFilename;
+		SpriteRenderComponent(uint32_t ownerID, string animationFilename, const std::vector<SDL_Rect>& animationFrames, SDL_Rect DestinationRect, int& frameCounter, int& frameSpeed) : Component(ownerID), AnimationFrames(animationFrames), DestinationRect(DestinationRect) {
+			m_textureName = animationFilename;
 			framecounter = frameCounter;
 			framespeed = frameSpeed;
 		}
@@ -67,19 +71,19 @@ namespace Graphics
 		void Update() override;
 		Runtime::Component* DuplicateComponent(uint32_t id) override
 		{
-			SpriteRenderComponent* newComp = new SpriteRenderComponent();
+			SpriteRenderComponent* newComp = new SpriteRenderComponent(id);
 			newComp->renderer = renderer;
-			newComp->txt = txt;
+			newComp->m_texture = m_texture;
 			newComp->w = w;
 			newComp->h = h;
-			newComp->TextureName = TextureName;
+			newComp->m_textureName = m_textureName;
 			return static_cast<Runtime::Component*>(newComp);
 		}
 //		void SetPosOnImage(int x, int y, int width, int height);
 		void SetPosOnScreen(float x, float y, float xScale, float yScale);
 		void SetAngle(double Angle);
 		void PrepareTexture();
-		void DrawSprite(bool isViewer);
+		void DrawSprite();
 		SDL_Rect GetDestinationRect();
 
 		void DrawAnimation();

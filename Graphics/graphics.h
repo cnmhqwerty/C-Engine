@@ -26,7 +26,7 @@ namespace Graphics
 		void InitWindow(int Width, int Height)
 		{
 			SDL_Init(SDL_INIT_EVERYTHING);
-			window = SDL_CreateWindow("Game Viewer", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
+			window = SDL_CreateWindow("TTE: CHOO CHOO!", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
 			renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 			sheetmanager = new SheetManager(renderer);
 			int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
@@ -41,7 +41,9 @@ namespace Graphics
 			currentImage = "../Graphics/Images/image1.png"; //for now the first image we had before
 			currentAnimation = "../Graphics/Chicken/tile0.png";
 		}
-
+		void UpdateWindowTitle(std::string title) {
+			SDL_SetWindowTitle(window, title.c_str());
+		}
 		void HideGraphicsWindow() {
 			// Hide graphics window
 			SDL_HideWindow(window);

@@ -5,7 +5,6 @@
 #include "../Runtime/HierachyManager.h"
 #include "../Runtime/GameObject.h"
 #include "../Runtime/Serializer.h"
-#include "../Runtime/EditorRuntime.h"
 
 #include <vector>
 #include "imgui.h"
@@ -35,7 +34,7 @@ namespace Editor {
 		{
 			ImGui::SeparatorText("Tools");
 			if (ImGui::Button("Add Object")) {
-				Runtime::EditorRuntime::GetHierarchy()->AddObject();
+				Runtime::EngineRuntime::GetHierarchy()->AddObject();
 			}
 			ImGui::SeparatorText("Objects");
 			static int selected = -1;
@@ -44,13 +43,13 @@ namespace Editor {
 
 			string markedForRemoval = "";//objectManager.GetObjects().end();
 
-			for (unsigned int n = 0; n < Runtime::EditorRuntime::GetHierarchy()->GetObjects().size(); n++)
+			for (unsigned int n = 0; n < Runtime::EngineRuntime::GetHierarchy()->GetObjects().size(); n++)
 			{
-				LoadIntoHierarchy(n, Runtime::EditorRuntime::GetHierarchy()->GetObjects()[n], base_flags, &markedForRemoval);
+				LoadIntoHierarchy(n, Runtime::EngineRuntime::GetHierarchy()->GetObjects()[n], base_flags, &markedForRemoval);
 			}
 			// Maya needs to fix this - crashes when object list empty
 			if (markedForRemoval != "")//objectManager.GetObjects().end())
-				Runtime::EditorRuntime::GetHierarchy()->RemoveObject(markedForRemoval);//objects removed from temp for looping, set objects to match these removed
+				Runtime::EngineRuntime::GetHierarchy()->RemoveObject(markedForRemoval);//objects removed from temp for looping, set objects to match these removed
 
 			if (saveMenuOpen) {
 				ImGui::OpenPopup("Save As"); //imgui ID problems means this has to be done using a bool for some reason idk
@@ -83,7 +82,7 @@ namespace Editor {
 
 				if (ImGui::Button("OK", ImVec2(120, 0))) {
 					cout << s << endl;
-					Runtime::Serializer::SerializeHierarchy(Runtime::EditorRuntime::GetHierarchy(), s);
+					Runtime::Serializer::SerializeHierarchy(Runtime::EngineRuntime::GetHierarchy(), s);
 					//Runtime::FileManager::Serialise(objectManager, s); // actually does the saving when pressed
 					ImGui::CloseCurrentPopup();
 				}
@@ -128,7 +127,7 @@ namespace Editor {
 
 	void Hierarchy::AddToHierarchy(std::string name) {
 		//objects.emplace_back(name);
-		Runtime::EditorRuntime::GetHierarchy()->AddObject(name);
+		Runtime::EngineRuntime::GetHierarchy()->AddObject(name);
 	}
 
 	void Hierarchy::LoadIntoHierarchy(int n, Runtime::GameObject* obj, ImGuiTreeNodeFlags base_flags, string* markedForRemoval) {
@@ -160,11 +159,11 @@ namespace Editor {
 				}
 
 				if (ImGui::Button("Add New Child")) {
-				obj->SetChild(Runtime::EditorRuntime::GetHierarchy()->CreateObject());
+				obj->SetChild(Runtime::EngineRuntime::GetHierarchy()->CreateObject());
 				}
 					//obj->SetChild(new Runtime::GameObject(&objectManager));
 				if (ImGui::Button("Duplicate Object")) {
-					Runtime::EditorRuntime::GetHierarchy()->DuplicateObject(obj);
+					Runtime::EngineRuntime::GetHierarchy()->DuplicateObject(obj);
 				}
 
 				if (ImGui::Button("Rename Object")) {
@@ -216,12 +215,12 @@ namespace Editor {
 				}
 
 				if (ImGui::Button("Add New Child")) {
-					obj->SetChild(Runtime::EditorRuntime::GetHierarchy()->CreateObject());
+					obj->SetChild(Runtime::EngineRuntime::GetHierarchy()->CreateObject());
 				}
 					//obj->SetChild(new Runtime::GameObject(&objectManager));
 
 				if (ImGui::Button("Duplicate Object")){
-					Runtime::EditorRuntime::GetHierarchy()->DuplicateObject(obj);
+					Runtime::EngineRuntime::GetHierarchy()->DuplicateObject(obj);
 				}
 
 				if (ImGui::Button("Rename Object")) {
@@ -281,8 +280,7 @@ namespace Editor {
 		std::wstring str = getOpenFileName();
 		wprintf(str.c_str());
 
-		Runtime::EditorRuntime::SetHierarchy(Runtime::Serializer::DeserializeFile(str));
-		//Runtime::EngineRuntime::SetHierarchy(Runtime::Serializer::DeserializeFile(str));
+		Runtime::EngineRuntime::SetHierarchy(Runtime::Serializer::DeserializeFile(str));
 		
 		//objectManager = Runtime::FileManager::Deserialise(str);
 	}

@@ -1,5 +1,4 @@
 #pragma once
-
 #include <iostream>
 #include <fstream>
 
@@ -16,29 +15,28 @@ namespace Runtime {
 		static std::string m_tagFileName;
 	public:
 	#pragma region Serialization
-		static void SerializeTags() {
+		static void SerializeTags(Runtime::TagManager* tagManager) {
 			// Serialize tags from RuntimeEngine
 			std::ofstream writeToFile(m_tagFileName);
 
 			// Loop tag manager
-			TagManager tagManager = *Runtime::EngineRuntime::GetTagManager();
-			std::list<TagProperty*>::iterator currentTag = tagManager.GetTags().begin();
+			std::list<TagProperty*>::iterator currentTag = tagManager->GetTags()->begin();
+			//currentTag = tagManager.GetTags().begin();
 
 			if (writeToFile.is_open()) {
 				// Tag name & length
-				writeToFile << "Tags: " << std::to_string(tagManager.GetLength()) << std::endl;
+				writeToFile << "Tags: " << std::to_string(tagManager->GetLength()) << std::endl;
 
 				// Write all tags
-				while (currentTag != tagManager.GetTags().end()) {
+				while (currentTag != tagManager->GetTags()->end()) {
 					writeToFile << (*currentTag)->GetName() << " > " << std::to_string((*currentTag)->GetTag()) << std::endl;
 					currentTag++;
 				}
 			}
 		}
+
 		static void SerializeHierarchy(HierachyManager* objectManager, string fileName) {
 			// Serialize the TagManager
-
-
 			// Read through hierarchy 
 			if (fileName == "") { fileName = "Project1.txt"; }
 			std::ofstream writeToFile(fileName);	// Will create a file if one doesn't exist
@@ -71,10 +69,44 @@ namespace Runtime {
 
 	#pragma region Deserialisation
 	public:
+		static TagManager* DeserializeTags() {
+			// Deserialize tags from file
+			TagManager* tagManager = new TagManager();
+
+			std::ifstream readOnlyFile(m_tagFileName);
+			if (readOnlyFile.is_open()) {
+				// Read each line
+				std::string currentLine;
+				while (std::getline(readOnlyFile, currentLine)) {
+
+					// Find tag length
+					if (currentLine.find("Tags:") != std::string::npos) {
+						// get index
+						size_t index = currentLine.find(":") + 2;
+						std::string tagSize = currentLine.substr(index, currentLine.length() - index);
+						tagManager->SetLength(atoi(tagSize.c_str()));
+						continue;
+					}
+
+					// Check tag name
+					if (currentLine.find(">") != std::string::npos) {
+
+						uint32_t tagID;
+						std::string tagName;
+						// Get name
+						tagName = currentLine.substr(0, currentLine.find(">") - 1);
+
+						// Get ID
+						tagID = atoi(currentLine.substr(currentLine.find(">") + 1, currentLine.length() - currentLine.find(">") + 1).c_str());
+						tagManager->SetTagName(tagID, tagName);
+					}
+				}
+			}
+			return tagManager;
+		}
 		static HierachyManager* DeserializeFile(wstring fileName) {
 			// Create new Hierarchy
 			HierachyManager *objectManager = new HierachyManager();
-
 
 			//Runtime::EngineRuntime::SetHierarchy(&Runtime::Serializer::DeserializeFile(str));
 
@@ -83,6 +115,7 @@ namespace Runtime {
 			if (readOnlyFile.is_open()) {
 				// Read each line in file
 				string currentLine = "";
+				bool foundObjData = false;
 				while (std::getline(readOnlyFile, currentLine)) {
 					
 					// Check start of file was read
@@ -97,6 +130,7 @@ namespace Runtime {
 					}
 					// Check new line is a new type
 					if (FileFormat::IsNewObjectType(currentLine[0]) && Tokenizer::m_tokens.size() > 0) {
+						foundObjData = true;
 						// Create object type
 						FileFormat::DeserializeType(objectManager);
 						// Reset token list
@@ -105,8 +139,11 @@ namespace Runtime {
 					// Tokenize line
 					TokenizeLine(currentLine);
 				}
-				// Create object after exiting file from last line
-				FileFormat::DeserializeType(objectManager);
+				// Prevent error when file has no object data
+				if (foundObjData) {
+					// Create object after exiting file from last line
+					FileFormat::DeserializeType(objectManager);
+				}
 			}
 			// Return the populated hierarchy (objectManager)
 			readOnlyFile.close();

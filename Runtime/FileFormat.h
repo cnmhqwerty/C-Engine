@@ -16,7 +16,7 @@ namespace Runtime {
 			file << " FileID\t\t> " << object->GetID() << std::endl;
 			// Check tag
 			//if (object->tag == "") { object->tag = "None"; }
-			file << " Tag\t\t> " << object->tag->GetTag() << std::endl;
+			file << " Tag\t\t> " << object->m_tag->GetTag() << std::endl;
 			// Check parent
 			if (object->GetParent() == nullptr) {
 				file << " ParentID\t> 0" << std::endl;
@@ -32,7 +32,7 @@ namespace Runtime {
 					SerializeTransformComponent(file, component);
 				}
 				else if (dynamic_cast<Graphics::SpriteRenderComponent*>(component) != nullptr) {
-					SerializeTransformComponent(file, component);
+					SerializeSpriteRendererComponent(file, component);
 				}
 			}
 		}
@@ -50,14 +50,14 @@ namespace Runtime {
 			file << " Rotation\t> " << transformCom->m_rotation << std::endl;
 		}
 
-		static void SerializeSpriteRenderer(std::ofstream& file, Component* component) {
+		static void SerializeSpriteRendererComponent(std::ofstream& file, Component* component) {
 			// Create sprite renderer component to text format
 			Graphics::SpriteRenderComponent* spriteRenderCom = (Graphics::SpriteRenderComponent*)component;
 			file << "\n#3: Sprite Renderer Component" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "Width\t> " << spriteRenderCom->w << std::endl;
-			file << "Height\t> " << spriteRenderCom->h << std::endl;
-			file << "Texture Name\t> " << spriteRenderCom->TextureName << std::endl;
+			file << "Width\t\t> " << spriteRenderCom->w << std::endl;
+			file << "Height\t\t> " << spriteRenderCom->h << std::endl;
+			file << "Texture Path\t> " << spriteRenderCom->GetTextureName() << std::endl;
 		}
 
 		static void SerializeColliderComponent(std::ofstream& file, Component* component) {
@@ -206,13 +206,18 @@ namespace Runtime {
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
 			Graphics::SpriteRenderComponent* spriteRendererComponent = dynamic_cast<Graphics::SpriteRenderComponent*>(ownerObj->GetComponent<Graphics::SpriteRenderComponent>());
 			// Change transform component values on owner object
-			if (spriteRendererComponent == nullptr) { return; }
+			if (spriteRendererComponent == nullptr) { 
+				// Add new component to object
+				spriteRendererComponent = new Graphics::SpriteRenderComponent(ownerObj->GetID());
+			}
 			spriteRendererComponent->w = Tokenizer::NextTokenFloat();
 			spriteRendererComponent->h = Tokenizer::NextTokenFloat();
-			spriteRendererComponent->TextureName = Tokenizer::NextTokenString();
+			spriteRendererComponent->SetTextureName(Tokenizer::NextTokenString());
 			// Assign other variables
 			spriteRendererComponent->SetRenderer(EngineRuntime::GetGraphics()->GetRenderer());
 			spriteRendererComponent->SetTexture();
+			// Add component to object
+			ownerObj->AddComponent(spriteRendererComponent);
 		}
 		static void ReadColliderComponent(HierachyManager* objectManager) {
 			// Create a box2d renderer component

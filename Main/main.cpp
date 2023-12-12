@@ -44,9 +44,9 @@ Runtime::HierachyManager* TankGameScene()
 	Runtime::GameObject* pObjTankTurret = ph->CreateObject();
 
 	// tank
-	pObjTankBody->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(),"assets/images/tank_base.png", 80, 80));
+	pObjTankBody->AddComponent(new Graphics::SpriteRenderComponent(pObjTankBody->GetID(), Runtime::EngineRuntime::GetGraphics(),"assets/images/tank_base.png", 80, 80));
 	pObjTankBody->AddComponent(new Scripting::ScriptComponent("assets/scripts/TankScript.lua"));
-	pObjTankTurret->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/tank_turret.png", 80, 80));
+	pObjTankTurret->AddComponent(new Graphics::SpriteRenderComponent(pObjTankTurret->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/tank_turret.png", 80, 80));
 	pObjTankBody->AddChild(pObjTankTurret);
 	Runtime::TransformComponent* tr = pObjTankBody->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 400.0f;
@@ -55,7 +55,7 @@ Runtime::HierachyManager* TankGameScene()
 	// bullet
 	Runtime::GameObject* pBulletPrototype = ph->AddObject();
 	pBulletPrototype->ChangeName("bullet_prefab");
-	pBulletPrototype->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 16, 16));
+	pBulletPrototype->AddComponent(new Graphics::SpriteRenderComponent(pBulletPrototype->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 16, 16));
 	pBulletPrototype->AddComponent(new Physics::Box2dComponent(8, 8, true));
 	// put it off screen
 	tr = pBulletPrototype->GetComponent<Runtime::TransformComponent>();
@@ -65,25 +65,25 @@ Runtime::HierachyManager* TankGameScene()
 	//walls
 	Runtime::GameObject* wall;
 	wall = ph->AddObject();
-	wall->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 20, 600));
+	wall->AddComponent(new Graphics::SpriteRenderComponent(wall->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 20, 600));
 	tr = wall->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 10; tr->m_yPos = 300;
 	wall->AddComponent(new Physics::Box2dComponent(10, 300, false));
 
 	wall = ph->AddObject();
-	wall->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 800, 20));
+	wall->AddComponent(new Graphics::SpriteRenderComponent(wall->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 800, 20));
 	tr = wall->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 400; tr->m_yPos = 10;
 	wall->AddComponent(new Physics::Box2dComponent(400, 10, false));
 
 	wall = ph->AddObject();
-	wall->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 20, 600));
+	wall->AddComponent(new Graphics::SpriteRenderComponent(wall->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 20, 600));
 	tr = wall->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 790; tr->m_yPos = 300;
 	wall->AddComponent(new Physics::Box2dComponent(10, 300, false));
 
 	wall = ph->AddObject();
-	wall->AddComponent(new Graphics::SpriteRenderComponent(Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 800, 20));
+	wall->AddComponent(new Graphics::SpriteRenderComponent(wall->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 800, 20));
 	tr = wall->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 400; tr->m_yPos = 590;
 	wall->AddComponent(new Physics::Box2dComponent(400, 10, false));
@@ -142,11 +142,8 @@ int main(int argc, char* argv[])
 	// editor configuration
 	//editVar.SetupVariableInput();
 
-	// Set graphics window to be hidden on start up
-	Runtime::EngineRuntime::GetGraphics()->HideGraphicsWindow();
-	//Editor::Scene
-	Editor::SceneWindowManager::OpenSceneViewer();
-
+	// Set editor game loop
+	Editor::SceneWindowManager::OnEditorLoadUp();
 
 	// Editor
 	Editor::RunDemo();

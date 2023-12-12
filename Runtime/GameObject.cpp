@@ -3,16 +3,17 @@
 #include "Component.h"
 #include <iostream>
 #include "HierachyManager.h"
+#include "EngineRuntime.h"
 using namespace Runtime;
 //std::set<string> Runtime::GameObject::usedNames;
 
-Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, Runtime::TagProperty* tag) : owner(owner), m_id(id), tag(tag)
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, Runtime::TagProperty* tag) : owner(owner), m_id(id), m_tag(tag), Flaggable()
 {
 	ChangeName(name);
 	Init(m_id);
 }
 
-Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID) : owner(owner), m_id(id), tag(tag)
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID) : owner(owner), m_id(id), m_tag(tag), Flaggable()
 {
 	ChangeName(name);
 	Init(m_id);
@@ -20,14 +21,14 @@ Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id
 	if (parentID != 0) { parent = owner->FindObjectByID(owner->GetObjects(), parentID); }
 }
 
-Runtime::GameObject::GameObject(HierachyManager* owner, uint32_t id) : m_id(id)
+Runtime::GameObject::GameObject(HierachyManager* owner, uint32_t id) : m_id(id), Flaggable()
 {
 	this->owner = owner;
 	ChangeName("Object");
 	Init(m_id);
 }
 
-Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id) : m_id(id)
+Runtime::GameObject::GameObject(HierachyManager* owner, string name, uint32_t id) : m_id(id), Flaggable()
 {
 	this->owner = owner;
 	ChangeName(name);
@@ -41,6 +42,9 @@ Runtime::GameObject::~GameObject()
 
 void Runtime::GameObject::Init(uint32_t objectID)
 {
+	// Check tag
+	if (m_tag == nullptr) { m_tag = *Runtime::EngineRuntime::GetTagManager()->GetTags()->begin(); }
+
 	parent = nullptr;
 	// Create Transform component (Add to component list)
 

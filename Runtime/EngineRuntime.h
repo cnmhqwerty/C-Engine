@@ -32,6 +32,10 @@ namespace Runtime {
 			delete sm_gameLoop;
 			sm_gameLoop = newGameLoop;
 		}
+		static void SetTagManager(TagManager* newTagManager) {
+			delete sm_tagManager;
+			sm_tagManager = newTagManager;
+		}
 		#pragma endregion
 
 	private:

@@ -34,9 +34,6 @@
     <ClCompile Include="EventHandler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="EditorRuntime.cpp">
-      <Filter>Source Files\Runtime</Filter>
-    </ClCompile>
     <ClCompile Include="EngineRuntime.cpp">
       <Filter>Source Files\Runtime</Filter>
     </ClCompile>
@@ -134,9 +131,6 @@
     </ClInclude>
     <ClInclude Include="TagManager.h">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="EditorRuntime.h">
-      <Filter>Header Files\Runtime</Filter>
     </ClInclude>
     <ClInclude Include="EngineRuntime.h">
       <Filter>Header Files\Runtime</Filter>

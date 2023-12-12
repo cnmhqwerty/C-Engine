@@ -332,7 +332,8 @@ void Inspector::RunInspector(EditorUtil& values)
                                 // Set the file name to the component
                                 Graphics::SpriteRenderComponent* spriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
                                 std::string filePath = "Assets/Images/" + narrowMenuItem;
-                                spriteComp->TextureName = filePath;
+                                spriteComp->SetTextureName(filePath);
+                                //spriteComp->m_textureName = filePath;
                                 //spriteComp->TextureName = narrowMenuItem;
                                 
                                 // Set the selected item in the search buffer
@@ -433,7 +434,7 @@ void Inspector::RunInspector(EditorUtil& values)
             {
                 if (ImGui::Button("Add Sprite Renderer") && (object->GetComponent<Graphics::SpriteRenderComponent>() == nullptr)) //if there isn't already a sprite renderer component
                 {
-                    object->AddComponent(new Graphics::SpriteRenderComponent());
+                    object->AddComponent(new Graphics::SpriteRenderComponent(object->GetID()));
                 }
                 if (ImGui::Button("Add Physics Box2D")) //if there isn't already a sprite renderer component
                 {

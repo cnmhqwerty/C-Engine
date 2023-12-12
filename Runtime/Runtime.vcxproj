@@ -135,7 +135,6 @@
   <ItemGroup>
     <ClInclude Include="Component.h" />
     <ClInclude Include="ComponentLibrary.h" />
-    <ClInclude Include="EditorRuntime.h" />
     <ClInclude Include="EngineRuntime.h" />
     <ClInclude Include="Event.h" />
     <ClInclude Include="EventHandler.h" />
@@ -162,7 +161,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CameraComponent.cpp" />
-    <ClCompile Include="EditorRuntime.cpp" />
     <ClCompile Include="EngineRuntime.cpp" />
     <ClCompile Include="Event.cpp" />
     <ClCompile Include="EventHandler.cpp" />

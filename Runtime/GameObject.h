@@ -12,7 +12,7 @@
 namespace Runtime
 {
 	class HierachyManager;
-	class GameObject :Flaggable
+	class GameObject : Flaggable
 	{
 	private:
 		HierachyManager* owner;
@@ -25,7 +25,7 @@ namespace Runtime
 	public:
 		friend class HierachyManager;
 		std::string name;
-		Runtime::TagProperty* tag;
+		Runtime::TagProperty* m_tag;
 
 		std::vector<GameObject*> children;
 

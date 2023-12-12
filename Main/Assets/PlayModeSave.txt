@@ -1,0 +1,21 @@
+@1:
+
+#1: GameObject
+ Name		> Object
+ FileID		> 1
+ Tag		> 0
+ ParentID	> 0
+
+#2: Transform Component
+ Parent ID	> 1
+ Position X	> 50
+ Position Y	> 50
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#3: Sprite Renderer Component
+Parent ID	> 1
+Width		> 50
+Height		> 50
+Texture Path	> Assets/Images/Karlach.png

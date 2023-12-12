@@ -1,5 +1,6 @@
 #include "SpriteRendererComponent.h"
 #include "../Runtime/EngineRuntime.h"
+#include "../Runtime/EditorRuntime.h"
 
 void Graphics::SpriteRenderComponent::SetTexture()
 {
@@ -46,7 +47,7 @@ void Graphics::SpriteRenderComponent::DrawSprite(bool isViewer) {
 
 	// Set the graphics sprite depending on viewer
 	if (isViewer) {
-		Runtime::EngineRuntime::GetGraphics()->DrawSpriteOnViewer(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);
+		Runtime::EditorRuntime::GetGraphics()->DrawSprite(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);
 	}
 	else {
 		Runtime::EngineRuntime::GetGraphics()->DrawSprite(TextureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);

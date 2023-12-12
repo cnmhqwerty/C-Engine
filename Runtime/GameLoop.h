@@ -6,7 +6,6 @@
 #include "Timer.h"
 #include "HierachyManager.h"
 #include "../Graphics/graphics.h"
-#include "EngineRuntime.h"
 #include <SDL.h>
 
 namespace Runtime {
@@ -29,15 +28,12 @@ namespace Runtime {
 		void Render();
 		void Start();
 
-		void SceneViewerRender();
+		void EditorRender();
 
 		// Time variabless
 		Timer m_timer;
 		double const m_msPerUpdate = 16.6f;
 
 		bool m_pausedLoop, m_exitLoop, m_isSceneViewer;
-
-		// Singleton instance
-		//static GameLoop* sm_instance;
 	};
 }

@@ -22,14 +22,11 @@ void Editor::DefaultLayout()
 	ImGui::DockBuilderDockWindow("Mesh", dock_id_prop);
 	ImGui::DockBuilderDockWindow("Extra", dock_id_prop);
 	ImGui::DockBuilderFinish(dockspace_id);
-
-
 }
 
 void Editor::Docking() 
 {
 	ImGui::DockSpaceOverViewport(ImGui::GetMainViewport());
-	
 }
 
 

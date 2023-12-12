@@ -1,36 +1,38 @@
 #pragma once
-#include "../Runtime/GameLoop.h"
 #include "../Runtime/EngineRuntime.h"
+#include "../Runtime/EditorRuntime.h"
 
 namespace Editor {
 	class SceneWindowManager {
 		SceneWindowManager();
 		~SceneWindowManager();
 		
-		static Runtime::GameLoop* sm_activePlayLoop;
-		static Runtime::GameLoop* sm_sceneViewerLoop;
 		static bool sm_playWindowOpen;
 		static bool sm_sceneViewerWindowOpen;
 	public:
 
 		static void OpenSceneViewer() {
+			// Run using 'EditorRuntime'
 
 			// Check if window is open
 			if (sm_sceneViewerWindowOpen) { return; }
 			sm_sceneViewerWindowOpen = true;
 
-			if (sm_sceneViewerLoop) {
-				delete sm_sceneViewerLoop;
-			}
-			sm_sceneViewerLoop = new Runtime::GameLoop(true);
+			// Open editor window
+			Runtime::EditorRuntime::GetGraphics()->ShowGraphicsWindow();
 
-			std::thread sceneViewerThread(&Runtime::GameLoop::RunLoop, sm_sceneViewerLoop);
+			// Check editor runtime loop exists
+			Runtime::EditorRuntime::SetGameLoop(new Runtime::GameLoop(true));
+
+			std::thread sceneViewerThread(&Runtime::GameLoop::RunLoop, Runtime::EditorRuntime::GetGameLoop());
 			sceneViewerThread.detach();
 		}
 
 
 		static void OpenPlayWindow()
 		{
+			// Run using 'EngineRuntime'
+
 			// Check if the window is open
 			if (sm_playWindowOpen) { return; }
 			sm_playWindowOpen = true;
@@ -38,11 +40,11 @@ namespace Editor {
 			// Open window
 			Runtime::EngineRuntime::GetGraphics()->ShowGraphicsWindow();
 
-			// Create loop instance
-			sm_activePlayLoop = new Runtime::GameLoop();
+			// Check engine runtime loop exists
+			Runtime::EngineRuntime::SetGameLoop(new Runtime::GameLoop());
 
 			// Create thread
-			std::thread gameWindowThread(&Runtime::GameLoop::RunLoop, sm_activePlayLoop);
+			std::thread gameWindowThread(&Runtime::GameLoop::RunLoop, Runtime::EngineRuntime::GetGameLoop());
 			gameWindowThread.detach();
 		}
 
@@ -53,10 +55,7 @@ namespace Editor {
 			sm_playWindowOpen = false;
 
 			// Exit loop
-			sm_activePlayLoop->ExitLoop();
-
-			// Delete game loop
-			if (sm_activePlayLoop) { delete sm_activePlayLoop; }
+			Runtime::EngineRuntime::GetGameLoop()->ExitLoop();
 
 			// Close window (UI)
 			Runtime::EngineRuntime::GetGraphics()->HideGraphicsWindow();
@@ -68,7 +67,7 @@ namespace Editor {
 			if (!sm_playWindowOpen) { return; }
 
 			// Pause game loop
-			sm_activePlayLoop->PauseLoop();
+			Runtime::EngineRuntime::GetGameLoop()->PauseLoop();
 		}
 	};
 }

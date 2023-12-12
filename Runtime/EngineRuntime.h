@@ -5,26 +5,39 @@
 #include "graphics.h"
 #include "Physics.h"
 #include "TagManager.h"
+#include "GameLoop.h"
 
 namespace Runtime {
 	struct EngineRuntime {
-		// Getters
+
+		#pragma region Getters
+		static GameLoop* GetGameLoop() { return sm_gameLoop; }
 		static HierachyManager* GetHierarchy() { return sm_hierarchy; }
 		static EventQueue* GetEventQueue() { return sm_eventQueue; }
 		static Graphics::Graphics* GetGraphics() { return sm_graphics; }
 		static Physics::PhysicsManager* GetPhysics() { return sm_physics; }
 		static TagManager* GetTagManager() { return sm_tagManager; }
+		#pragma endregion
 
-		// Setters
+		// --------------------------------------------------------------------------------------------------- //
+
+		#pragma region Setters
 		static void SetHierarchy(HierachyManager* newHierarchy)
 		{
 			delete sm_hierarchy;
 			sm_hierarchy = newHierarchy;
 		}
+		static void SetGameLoop(GameLoop* newGameLoop)
+		{
+			delete sm_gameLoop;
+			sm_gameLoop = newGameLoop;
+		}
+		#pragma endregion
 
 	private:
 		EngineRuntime() {}
 		~EngineRuntime() {
+			delete sm_gameLoop;
 			delete sm_hierarchy;
 			delete sm_eventQueue;
 			delete sm_graphics;
@@ -33,6 +46,7 @@ namespace Runtime {
 		}
 
 		// Static members
+		static GameLoop* sm_gameLoop;
 		static HierachyManager* sm_hierarchy;
 		static EventQueue* sm_eventQueue;
 		static Graphics::Graphics* sm_graphics;

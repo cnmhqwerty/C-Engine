@@ -112,7 +112,6 @@ void Editor::InputFloat::Undo()
 	curVal = prevVal;
 
 	*storedLocation = curVal;
-	*inputLocation = curVal;
 }
 
 void Editor::InputFloat::Redo()
@@ -121,7 +120,6 @@ void Editor::InputFloat::Redo()
 	curVal = nextVal;
 
 	*storedLocation = curVal;
-	*inputLocation = curVal;
 }
 
 //--- Input String ---

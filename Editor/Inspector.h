@@ -28,6 +28,21 @@ namespace Editor
         float tXStore = 0;
         float tYStore = 0;
 
+        //SCALE COMPONENT
+        float tXScale = 1;
+        float tYScale = 1;
+
+        //ROTATION COMPONENT
+        float tRot = 0;
+
+        //BOX2D COMPONENT
+        float tBoxWidth = 0;
+        float tBoxHeight = 0;
+
+        //SPRITE RENDERER COMPONENT
+        float tSWidth = 0;
+        float tSHeight = 0;
+
         //UITEXT COMPONENT
         const static int MAX_SIZE = 999;
 

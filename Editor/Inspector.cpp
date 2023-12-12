@@ -32,47 +32,53 @@ void Inspector::RunInspector(EditorUtil& values)
                     Runtime::TransformComponent* transformComp = dynamic_cast<Runtime::TransformComponent*>(comp);
                     ImGui::SeparatorText("Transform Position");
 
-                    ImGui::InputFloat("X:", &transformComp->m_xPos);
+                    tXStore = transformComp->m_xPos;
+                    ImGui::InputFloat("X:", &tXStore);
                     if ((ImGui::IsItemDeactivatedAfterEdit()&& tXStore != transformComp->m_xPos) || tXStore != transformComp->m_xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
-                        undoStack->Add(new InputFloat(&tXStore, &(transformComp->m_xPos)));
-                        tXStore = transformComp->m_xPos;
-                        //tXStore = 0;
+                        redoStack->Empty();
+                        undoStack->Add(new InputFloat(&(transformComp->m_xPos) , &tXStore));
+                        transformComp->m_xPos = tXStore;
                     }
 
-                    ImGui::InputFloat("Y:", &transformComp->m_yPos);
+                    tYStore = transformComp->m_yPos;
+                    ImGui::InputFloat("Y:", &tYStore);
                     if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->m_yPos) || tYStore != transformComp->m_yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
-                        undoStack->Add(new InputFloat(&tYStore, &(transformComp->m_yPos)));
-                        tYStore = transformComp->m_yPos;
-                        //tYStore = 0;
+                        redoStack->Empty();
+                        undoStack->Add(new InputFloat(&(transformComp->m_yPos), &tYStore));
+                        transformComp->m_yPos = tYStore;
                     }
 
-                    ImGui::InputFloat("XScale:", &transformComp->m_xScale);
-                    if ((ImGui::IsItemDeactivatedAfterEdit() && tXStore != transformComp->m_xPos) || tXStore != transformComp->m_xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    tXScale = transformComp->m_xScale;
+                    ImGui::InputFloat("XScale:", &tXScale);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tXScale != transformComp->m_xScale) || tXScale != transformComp->m_xScale && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
-                        undoStack->Add(new InputFloat(&tXStore, &(transformComp->m_xPos)));
-                        tXStore = transformComp->m_xPos;
-                        //tXStore = 0;
+                        redoStack->Empty();
+                        undoStack->Add(new InputFloat(&(transformComp->m_xScale) ,&tXScale));
+                        transformComp->m_xScale = tXScale;
                     }
 
-                    ImGui::InputFloat("YScale:", &transformComp->m_yScale);
-                    if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->m_yPos) || tYStore != transformComp->m_yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    tYScale = transformComp->m_yScale;
+                    ImGui::InputFloat("YScale:", &tYScale);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tYScale != transformComp->m_yScale) || tYScale != transformComp->m_yScale && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
-                        undoStack->Add(new InputFloat(&tYStore, &(transformComp->m_yPos)));
-                        tYStore = transformComp->m_yPos;
-                        //tYStore = 0;
+                        redoStack->Empty();
+                        undoStack->Add(new InputFloat(&(transformComp->m_yScale), &tYScale));
+                        transformComp->m_yScale = tYScale;
                     }
-                    ImGui::InputFloat("Rotation:", &transformComp->m_rotation);
-                    if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->m_yPos) || tYStore != transformComp->m_yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+
+                    tRot = transformComp->m_rotation;
+                    ImGui::InputFloat("Rotation:", &tRot);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tRot != transformComp->m_rotation) || tRot != transformComp->m_rotation && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
-                        undoStack->Add(new InputFloat(&tYStore, &(transformComp->m_yPos)));
-                        tYStore = transformComp->m_yPos;
-                        //tYStore = 0;
+                        redoStack->Empty();
+                        undoStack->Add(new InputFloat(&(transformComp->m_rotation), &tRot));
+                        transformComp->m_rotation = tRot;
                     }
                 }
 
-                //////////////////////////////////////////////////////////
+                /////////////////////////////BOX2D/////////////////////////////
                 if (dynamic_cast<Physics::Box2dComponent*>(comp)) {
                     // Is Transform component //
                     Physics::Box2dComponent* physicsComp = dynamic_cast<Physics::Box2dComponent*>(comp);
@@ -87,11 +93,29 @@ void Inspector::RunInspector(EditorUtil& values)
 
                     ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
 
-                    ImGui::InputFloat("#Width:", &physicsComp->width);
-                    ImGui::InputFloat("#Height:", &physicsComp->height);
+
+                    tBoxWidth = physicsComp->width;
+                    ImGui::InputFloat("Width:", &physicsComp->width);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tBoxWidth != physicsComp->width) || tBoxWidth != physicsComp->width && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new InputFloat(&(physicsComp->width), &tBoxWidth));
+                        physicsComp->width = tBoxWidth;
+                    }
+
+                    tBoxHeight = physicsComp->height;
+                    ImGui::InputFloat("Height:", &physicsComp->height);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tBoxHeight != physicsComp->height) || tBoxHeight != physicsComp->height && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new InputFloat(&(physicsComp->height), &tBoxHeight));
+                        physicsComp->height = tBoxHeight;
+                    }
+
                     checkbox.CheckBox();
                     physicsComp->dynamic = checkbox.ReturnBool();
                 }
+
                 //////////////////////////////////////////////////////////
                 if (dynamic_cast<Audio::EffectComponent*>(comp)) {
                     // Is Effect component //
@@ -297,7 +321,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     }       //end of texture search dropdown
                 }
 
-                ///////////////////////////////////////////////////////////
+                ///////////////////////////SPRITE RENDERER////////////////////////////////
                 if (dynamic_cast<Graphics::SpriteRenderComponent*>(comp)) {
                     // Is Sprite Render component //
                     Graphics::SpriteRenderComponent* SpriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
@@ -309,8 +333,25 @@ void Inspector::RunInspector(EditorUtil& values)
                         ImGui::EndPopup();
                     }
                     ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
-                    ImGui::InputFloat("Width:", &SpriteComp->w);
-                    ImGui::InputFloat("Height:", &SpriteComp->h);
+
+
+                    tSWidth = SpriteComp->w;
+                    ImGui::InputFloat("Width:", &tSWidth);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tSWidth != SpriteComp->w) || tSWidth != SpriteComp->w && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new InputFloat(&(SpriteComp->w), &tSWidth));
+                        SpriteComp->w = tSWidth;
+                    }
+
+                    tSHeight = SpriteComp->h;
+                    ImGui::InputFloat("Height:", &tSHeight);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tSHeight != SpriteComp->h) || tSHeight != SpriteComp->h && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new InputFloat(&(SpriteComp->h), &tSHeight));
+                        SpriteComp->h = tSHeight;
+                    }
 
                     std::wstring spriteDestinationFolder = values.destinationFolder;
                     spriteDestinationFolder += L"Images";

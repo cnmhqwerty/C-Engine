@@ -93,15 +93,15 @@ namespace Runtime {
 			UI::UITextComponent* UIComponent = (UI::UITextComponent*)component;
 			file << "\n#7: Music Component" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "Font Size\t" << UIComponent->FontSize << std::endl;
-			file << "Font Choice\t" << UIComponent->FontChoice << std::endl;
-			file << "ColourChoice1\t" << UIComponent->ColourChoice[0] << std::endl;
-			file << "ColourChoice2\t" << UIComponent->ColourChoice[1] << std::endl;
-			file << "ColourChoice3\t" << UIComponent->ColourChoice[2] << std::endl;
-			file << "AnchorChoice\t" << UIComponent->AnchorChoice << std::endl;
-			file << "OffsetChoiceX\t" << UIComponent->OffsetChoiceX << std::endl;
-			file << "OffsetChoiceY\t" << UIComponent->OffsetChoiceY << std::endl;
-			file << "textToDraw\t" << UIComponent->textToDraw << std::endl;
+			//file << "Font Size\t" << UIComponent->FontSize << std::endl;
+			//file << "Font Choice\t" << UIComponent->FontChoice << std::endl;
+			//file << "ColourChoice1\t" << UIComponent->ColourChoice[0] << std::endl;
+			//file << "ColourChoice2\t" << UIComponent->ColourChoice[1] << std::endl;
+			//file << "ColourChoice3\t" << UIComponent->ColourChoice[2] << std::endl;
+			//file << "AnchorChoice\t" << UIComponent->AnchorChoice << std::endl;
+			//file << "OffsetChoiceX\t" << UIComponent->OffsetChoiceX << std::endl;
+			//file << "OffsetChoiceY\t" << UIComponent->OffsetChoiceY << std::endl;
+			//file << "textToDraw\t" << UIComponent->textToDraw << std::endl;
 		}
 
 	#pragma endregion
@@ -256,15 +256,15 @@ namespace Runtime {
 			UI::UITextComponent* uiComponent = dynamic_cast<UI::UITextComponent*>(ownerObj->GetComponent<UI::UITextComponent>());
 			//change component values on owner object
 			if (uiComponent == nullptr) { return; }
-			uiComponent->FontSize = Tokenizer::NextTokenInt();
-			uiComponent->FontChoice = Tokenizer::NextTokenInt();
-			uiComponent->ColourChoice[0] = Tokenizer::NextTokenFloat();
-			uiComponent->ColourChoice[1] = Tokenizer::NextTokenFloat();
-			uiComponent->ColourChoice[2] = Tokenizer::NextTokenFloat();
-			uiComponent->AnchorChoice = Tokenizer::NextTokenInt();
-			uiComponent->OffsetChoiceX = Tokenizer::NextTokenInt();
-			uiComponent->OffsetChoiceY = Tokenizer::NextTokenInt();
-			uiComponent->textToDraw = Tokenizer::NextTokenString();
+			//uiComponent->FontSize = Tokenizer::NextTokenInt();
+			//uiComponent->FontChoice = Tokenizer::NextTokenInt();
+			//uiComponent->ColourChoice[0] = Tokenizer::NextTokenFloat();
+			//uiComponent->ColourChoice[1] = Tokenizer::NextTokenFloat();
+			//uiComponent->ColourChoice[2] = Tokenizer::NextTokenFloat();
+			//uiComponent->AnchorChoice = Tokenizer::NextTokenInt();
+			//uiComponent->OffsetChoiceX = Tokenizer::NextTokenInt();
+			//uiComponent->OffsetChoiceY = Tokenizer::NextTokenInt();
+			//uiComponent->textToDraw = Tokenizer::NextTokenString();
 		}
 	#pragma endregion
 #pragma endregion

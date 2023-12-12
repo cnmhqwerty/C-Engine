@@ -1,70 +1,36 @@
 #pragma once
 #include "../Runtime/Component.h"
+#include "Ui.h"
 #include "stdafx.h"
 #include <SDL_pixels.h>
 #include <SDL_render.h>
 #include <SDL_ttf.h>
+#include <vector>
 
 namespace UI
 {
 	class UITextComponent : public Runtime::Component
 	{
-	public:
+	private:
+		vector<float> RGBColour;
 		int FontSize;
-		int FontChoice;
-			//cout << "(1) Pixel,(2) Cheese: ";
-		float ColourChoice[3] = { 1.0f, 0.0f, 0.2f };
-
-		int AnchorChoice;
-			//cout << "(1)Top Left,(2)Top Right,(3)Bottom Left,(4)Bottom Right: ";
-		int OffsetChoiceX;
-			//cout << "Anchor X Offset? ";
-		int OffsetChoiceY;
-			//cout << "Anchor Y Offset? ";
+		int FontStyle;
+		int OffsetX;
+		int OffsetY;
 		string textToDraw;
-			//cout << "Text to display? ";
-		//getline(cin, textToDraw);
-		//getline(cin, textToDraw);
-		bool quit;
-		int Width;
+		const char* FontName;
 		SDL_Color Colour;
 		SDL_Renderer* renderer;
-		TTF_Font* font;
-		TTF_Font* font2;
+		TTF_Font* Font;
+		UI* pUI;
+	public:
+		bool quit;
+		int Width;
 
 		virtual ~UITextComponent() {}
-		UITextComponent()
-		{
-			TTF_Init();
-			font = TTF_OpenFont("fonts\\Pixel Font.ttf", FontSize);
-			font2 = TTF_OpenFont("fonts\\MouldyCheese.ttf", FontSize);
-			FontSize = 15;
-			FontChoice = 1;
-			//cout << "(1) Pixel,(2) Cheese: ";
-			//cout << "(1) White,(2) Red,(3) Green,(4) Blue: ";
+		UITextComponent(UI* pUI, std::string TexttoDraw, const char* FontName, vector<float>RGBcolour, int FontStyle);
 
-			AnchorChoice = 1;
-			//cout << "(1)Top Left,(2)Top Right,(3)Bottom Left,(4)Bottom Right: ";
-
-			OffsetChoiceX = 0;
-			//cout << "Anchor X Offset? ";
-
-			OffsetChoiceY = 0;
-			//cout << "Anchor Y Offset? ";
-
-			textToDraw = "";
-
-			//cout << "Text to display? ";
-			//getline(cin, textToDraw);
-			//getline(cin, textToDraw);
-
-			quit = false;
-
-			Width = 800;
-
-			SDL_Renderer* renderer = NULL;
-		}
-
+		void DrawText();
 		void Start() override {}
 		void Update() override {
 
@@ -101,7 +67,7 @@ namespace UI
 				TTF_STYLE_STRIKETHROUGH
 				Have the text stroken through
 
-			*/
+			
 			SDL_Surface* surfaceMessage = nullptr;
 
 			if (FontChoice == 1)
@@ -113,7 +79,7 @@ namespace UI
 				surfaceMessage = TTF_RenderText_Blended_Wrapped(font2, textToDraw.c_str(), Colour, 800);
 			}
 
-			/*
+			
 			// as TTF_RenderText_Solid could only be used on
 		    // SDL_Surface then you have to create the surface first
 			// now you can convert it into a texture
@@ -185,14 +151,12 @@ namespace UI
 			// Don't forget to free your surface and texture
 			SDL_DestroyTexture(Message);
 			delete graphics;
-			SDL_FreeSurface(surfaceMessage);
-			*/
-			SDL_Color Colour = { ColourChoice[1],ColourChoice[2],ColourChoice[3] };
+			SDL_FreeSurface(surfaceMessage);*/
 		}
 
 		Runtime::Component* DuplicateComponent(uint32_t id) override
 		{
-			UITextComponent* newComp = new UITextComponent();
+			UITextComponent* newComp = new UITextComponent(pUI, textToDraw, FontName, RGBColour, FontStyle);
 			return nullptr;
 		}
 	};

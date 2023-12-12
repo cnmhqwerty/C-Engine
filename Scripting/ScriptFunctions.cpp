@@ -8,12 +8,10 @@ extern "C"
 #include "lua.h"
 #include "lauxlib.h"
 #include "lualib.h"
-};
 
 // this is where to put engine functions bound to lua
 // functions should be added to BindAllFunctions at the bottom
 
-extern "C" {
 	static int SetObjectPosition(lua_State* L)
 	{
 		// expects three paramters, object name, x, y
@@ -31,19 +29,20 @@ extern "C" {
 			Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objName);
 			if (obj != nullptr)
 			{
-				// todo: needs setposition in object class
 				Runtime::TransformComponent* tr = obj->GetComponent<Runtime::TransformComponent>();
 				tr->m_xPos = x;
 				tr->m_yPos = y;
+				// if there is a physics component, need to update that position too
+				Physics::Box2dComponent* phys = obj->GetComponent<Physics::Box2dComponent>();
+				if ( phys != nullptr )
+					phys->SetPosition(x, y);
+
 			}
 		}
-
 		// no return value
 		return 0;
 	}
-}
 
-extern "C" {
 	static int SetObjectRotation(lua_State* L)
 	{
 		// expects three paramters, object name, x,
@@ -68,9 +67,7 @@ extern "C" {
 		// no return value
 		return 0;
 	}
-}
 
-extern "C" {
 	static int GetObjectPosition(lua_State* L)
 	{
 		// expects one parameter, object name
@@ -101,9 +98,7 @@ extern "C" {
 		lua_pushnumber(L, y);
 		return 2;
 	}
-}
 
-extern "C" {
 	static int GetChild(lua_State* L)
 	{
 		// expects two parameters, object name and child index, returns name or empty string
@@ -132,9 +127,23 @@ extern "C" {
 		lua_pushstring(L, childName.c_str());
 		return 1;
 	}
-}
 
-extern "C" {
+	int GetKeyDown(lua_State* L)
+	{
+		// expects a single string argument (name of the key)
+		// queries global engine state for input, and returns a boolean
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - getkeydown");
+			lua_error(L);
+		}
+		string argument = lua_tostring(L, 1);
+		bool result = Input::Keyboard::Button(argument);
+		lua_pushboolean(L, result);        // push the result to the Lua stack
+		return 1;						// return the number of results 
+	}
+
 	int GetKeyPressed(lua_State* L)
 	{
 		// expects a single string argument (name of the key)
@@ -146,13 +155,11 @@ extern "C" {
 			lua_error(L);
 		}
 		string argument = lua_tostring(L, 1);
-		bool result = Input::Keyboard::Button(argument);
+		bool result = Input::Keyboard::ButtonDown(argument);
 		lua_pushboolean(L, result);        // push the result to the Lua stack
 		return 1;						// return the number of results 
 	}
-}
 
-extern "C" {
 	int SpawnObject(lua_State* L)
 	{
 		// expects a single string argument (name of the object to duplicate for spawning)
@@ -169,14 +176,14 @@ extern "C" {
 		if (obj != nullptr)
 		{
 			Runtime::GameObject* newObj = Runtime::EngineRuntime::GetHierarchy()->DuplicateObject(obj);
+			// call start on the object
+			newObj->Start();
 			newName = newObj->name;
 		}
 		lua_pushstring(L, newName.c_str());   // push the result to the Lua stack
 		return 1;							// return the number of results 
 	}
-}
 
-extern "C" {
 	int AddImpulse(lua_State* L)
 	{
 		// arguments - name (string), x (number), y (number)
@@ -203,7 +210,104 @@ extern "C" {
 		}
 		return 0; // no results, this one's a procedure
 	}
-}
+
+	int PlaySFX(lua_State* L)
+	{
+		// arguments - name (string)
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_error(L);
+		}
+		string objectName = lua_tostring(L, 1);
+		Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objectName);
+		if (obj != nullptr)
+		{
+			// find an effect component
+			Audio::EffectComponent *eff = obj->GetComponent<Audio::EffectComponent>();
+			if (eff != nullptr)
+			{
+				eff->PlaySfx();
+			}
+		}
+		return 0; // no results, this one's a procedure
+	}
+
+	int PlayMusic(lua_State* L)
+	{
+		// arguments - name (string)
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_error(L);
+		}
+		string objectName = lua_tostring(L, 1);
+		Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objectName);
+		if (obj != nullptr)
+		{
+			// find an effect component
+			Audio::MusicComponent* eff = obj->GetComponent<Audio::MusicComponent>();
+			if (eff != nullptr)
+			{
+				eff->Play();
+			}
+		}
+		return 0; // no results, this one's a procedure
+	}
+
+	int MuteMusic(lua_State* L)
+	{
+		Mix_Music* Music;
+
+		// arguments - name (string)
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_error(L);
+		}
+		string objectName = lua_tostring(L, 1);
+		Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objectName);
+		if (obj != nullptr)
+		{
+			// find an effect component
+			Audio::MusicComponent* eff = obj->GetComponent<Audio::MusicComponent>();
+			Music = Mix_LoadMUS(eff->GetFileName().c_str());
+			if (eff != nullptr)
+			{
+				eff->Volume(Music);
+			}
+		}
+		return 0; // no results, this one's a procedure
+	}
+
+	int MuteSfx(lua_State* L)
+	{
+		Mix_Music* Music{};
+
+		// arguments - name (string)
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_error(L);
+		}
+		string objectName = lua_tostring(L, 1);
+		Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objectName);
+		if (obj != nullptr)
+		{
+			// find an effect component
+			Audio::EffectComponent* eff = obj->GetComponent<Audio::EffectComponent>();
+			if (eff != nullptr)
+			{
+				eff->Volume(Music, 0);
+			}
+		}
+		return 0; // no results, this one's a procedure
+	}
+} // extern "C"
 
 // add a C function to the Lua VM, and bind it to a global name.
 void BindFunction(lua_State* L,lua_CFunction func, const string& luaName)
@@ -219,7 +323,9 @@ void BindAllFunctions(lua_State* L)
 	BindFunction(L, SetObjectRotation, "set_object_rotation"); // name (str), angle (num) : void
 	BindFunction(L, GetObjectPosition, "get_object_position"); // name(str) : x(num), y(num)
 	BindFunction(L, GetChild, "get_child"); // name(str), index (num) : child(string)	
-	BindFunction(L, GetKeyPressed, "get_key_down"); // key(str) : bool
+	BindFunction(L, GetKeyDown, "get_key_down"); // key(str) : bool
+	BindFunction(L, GetKeyPressed, "get_key_pressed"); // key(str) : bool
 	BindFunction(L, SpawnObject, "spawn_object");  // name (str) : str (new object name, "" if failed)
 	BindFunction(L, AddImpulse, "add_impulse"); // name (str), x(num), y(num) : void
+	BindFunction(L, PlaySFX, "play_sound"); // name (str) : void
 }

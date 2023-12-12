@@ -14,11 +14,13 @@
 #include <vector>
 #include <limits>
 #include <EditorUtil.h>
+#include "EditCheckboxes.h"
 
 namespace Editor
 {
     class Inspector
     {
+        EditCheckboxes checkbox;
         Stack* undoStack;
         Stack* redoStack;
 
@@ -44,7 +46,9 @@ namespace Editor
 
     public:
         Inspector() : undoStack(nullptr), redoStack(nullptr) {};
-        Inspector(Stack* undo, Stack* redo) : undoStack(undo), redoStack(redo) {};
+        Inspector(Stack* undo, Stack* redo) : undoStack(undo), redoStack(redo) {
+            checkbox = EditCheckboxes("Is Dynamic?", undoStack, redoStack);
+        };
         void RunInspector();
         //virtual ~Inspector();
         //static void UpdateSelection();

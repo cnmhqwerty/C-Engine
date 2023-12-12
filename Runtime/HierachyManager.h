@@ -2,6 +2,8 @@
 #include "stdafx.h"
 #include "TransformComponent.h"
 #include "GameObject.h"
+#include "Flaggable.h"
+#include "TagManager.h"
 #include <vector>
 #include <algorithm>
 #include <string>
@@ -31,15 +33,15 @@ namespace Runtime
 		void AddSpritesToList(vector<GameObject*>& spriteList, vector<GameObject*> objectList);
 		vector<GameObject*> AddSpritesToList();
 
-		void RenderHierarchy();
-
+		void RenderHierarchy(bool isViewer);
+		void UpdateTransforms();
 		const bool DoesIDExist(uint32_t& newInt);
 		void SetCurrentID(uint32_t newID);
 		uint32_t GetCurrentID() { return m_currentID; }
 		GameObject* FindObjectByID(std::vector<GameObject*> objects, const uint32_t objectID);
 
 		GameObject* CreateObject();
-		GameObject* CreateObject(string name, uint32_t id, string tag, uint32_t parentID);
+		GameObject* CreateObject(string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID);
 
 		GameObject* DuplicateObject(GameObject* object);
 	private:
@@ -48,8 +50,8 @@ namespace Runtime
 	public:
 		GameObject* AddObject();
 		GameObject* AddObject(string name);
-		GameObject* AddObject(string name, uint32_t id, string tag);
-		GameObject* AddObject(string name, uint32_t id, string tag, uint32_t parentID);
+		GameObject* AddObject(string name, uint32_t id, Runtime::TagProperty* tag);
+		GameObject* AddObject(string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID);
 		GameObject* FindObject(string name);
 		void RemoveObject(string name);
 		void Start();

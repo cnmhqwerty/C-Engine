@@ -2,6 +2,7 @@
 #include <string>
 #include "imgui.h"
 #include "../Runtime/Component.h"
+#include "../Runtime/EngineRuntime.h"
 #include <vector>
 
 namespace Editor
@@ -13,7 +14,7 @@ namespace Editor
 
         void runHierarchy();
         virtual ~Hierarchy();
-        bool saveMenuOpen = false;
+        bool saveMenuOpen = false, RenameOpen = false;
         void open();
         void AddToHierarchy(std::string name);
         void LoadIntoHierarchy(int n, Runtime::GameObject* obj, ImGuiTreeNodeFlags base_flags, string* markedForRemoval);

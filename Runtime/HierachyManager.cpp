@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "HierachyManager.h"
+#include "EngineRuntime.h"
 
 Runtime::GameObject* Runtime::HierachyManager::FindObjectByID(std::vector<GameObject*> objects, const uint32_t objectID)
 {
@@ -26,7 +27,7 @@ Runtime::GameObject* Runtime::HierachyManager::CreateObject()
 	return new GameObject(this, CreateNewID());
 }
 
-Runtime::GameObject* Runtime::HierachyManager::CreateObject(string name, uint32_t id, string tag, uint32_t parentID)
+Runtime::GameObject* Runtime::HierachyManager::CreateObject(string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID)
 {
 	MakeIDUnique(id);
 	return new GameObject(this, name, id, tag, parentID);
@@ -104,7 +105,7 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject(string name)
 	return newObject;
 }
 
-Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, string tag)
+Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, Runtime::TagProperty* tag)
 {
 	// Check ID is valid/unique
 	MakeIDUnique(id);
@@ -117,7 +118,7 @@ Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t i
 	return newObject;
 }
 
-Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, string tag, uint32_t parentID)
+Runtime::GameObject* Runtime::HierachyManager::AddObject(string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID)
 {
 	// Check ID is valid/unique
 	MakeIDUnique(id);
@@ -140,9 +141,26 @@ void Runtime::HierachyManager::Start()
 }
 void Runtime::HierachyManager::Update()
 {
-	for (auto object : m_objects)
+	auto it = m_objects.begin();
+	for (int i = 0; i < m_objects.size(); )
 	{
-		object->Update();
+		if ((*(it + i))->needsDestroying())
+		{
+			RemoveObject((*(it + i))->name);
+			continue;
+		}
+		if ((*(it+i))->isEnabled())
+			(*(it + i))->Update();
+		i++;
+	}
+}
+void Runtime::HierachyManager::UpdateTransforms() //called by the Scene Viewer only
+{
+	auto it = m_objects.begin();
+	while (it != m_objects.end())
+	{
+		(*it)->UpdateTransforms();
+		++it;
 	}
 }
 
@@ -172,7 +190,7 @@ void Runtime::HierachyManager::RemoveObject(string name)
 		{
 			delete* it;
 			it = m_objects.erase(it);
-			
+
 			return;
 		}
 		if ((*it)->RemoveChild(name))
@@ -199,11 +217,14 @@ void Runtime::HierachyManager::AddSpritesToList(vector<Runtime::GameObject*>& sp
 	Graphics::SpriteRenderComponent* pSprite = nullptr;
 	for (Runtime::GameObject* object : objectList)
 	{
-		pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
-		if (pSprite != nullptr)
+		if (object->isEnabled() && object->isVisible())
 		{
-			//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
-			spriteList.push_back(object);
+			pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+			if (pSprite != nullptr)
+			{
+				//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
+				spriteList.push_back(object);
+			}
 		}
 	}
 }
@@ -214,15 +235,18 @@ vector<Runtime::GameObject*> Runtime::HierachyManager::AddSpritesToList()
 	Graphics::SpriteRenderComponent* pSprite = nullptr;
 	for (Runtime::GameObject* object : m_objects)
 	{
-		pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
-		if (pSprite != nullptr)
+		if (object->isEnabled() && object->isVisible())
 		{
-			//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
-			spriteList.push_back(object);
-		}
+			pSprite = object->GetComponent<Graphics::SpriteRenderComponent>();
+			if (pSprite != nullptr)
+			{
+				//const SpriteRendererComponent& constPSprite = const_cast<const SpriteRendererComponent&>(*pSprite);
+				spriteList.push_back(object);
+			}
 
-		//do same for children
-		AddSpritesToList(spriteList, object->children);
+			//do same for children
+			AddSpritesToList(spriteList, object->children);
+		}
 	}
 	// HL commented this out for now until sprites have a z element added
 	//std::sort(spriteList.begin(), spriteList.end());
@@ -230,7 +254,7 @@ vector<Runtime::GameObject*> Runtime::HierachyManager::AddSpritesToList()
 }
 
 
-void Runtime::HierachyManager::RenderHierarchy()
+void Runtime::HierachyManager::RenderHierarchy(bool isViewer)
 {
 	vector<GameObject*> spritesList = AddSpritesToList();
 	for (GameObject* object : spritesList)
@@ -243,11 +267,9 @@ void Runtime::HierachyManager::RenderHierarchy()
 			pSprite->SetPosOnScreen(t->m_xAbs, t->m_yAbs, t->m_xScaleAbs, t->m_yScaleAbs);
 			pSprite->SetAngle(t->m_rotAbs);
 		}
-		pSprite->DrawSprite();
+		pSprite->DrawSprite(isViewer);
 	}
 }
-
-
 
 #pragma region ID Functions
 void Runtime::HierachyManager::SetCurrentID(uint32_t newID)

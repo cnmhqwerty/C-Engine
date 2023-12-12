@@ -7,9 +7,15 @@
 #include "scripting.h"
 #include<iostream>
 
-Runtime::GameLoop::GameLoop() : m_timer(Timer()), m_pausedLoop(false), m_exitLoop(false) {}
+Runtime::GameLoop::GameLoop() : m_timer(Timer()), m_pausedLoop(false), m_exitLoop(false), m_isSceneViewer(false) {}
 
-Runtime::GameLoop::~GameLoop() {}
+Runtime::GameLoop::GameLoop(bool sceneViewer) : m_isSceneViewer(sceneViewer), m_exitLoop(false), m_pausedLoop(false)
+{
+}
+
+Runtime::GameLoop::~GameLoop()
+{
+}
 
 void Runtime::GameLoop::RunLoop()
 {
@@ -17,7 +23,13 @@ void Runtime::GameLoop::RunLoop()
 	double previousTime = m_timer.Elapsed() * 1000.0;
 	double lag = 0.0f;
 	Start();
+
 	while (true) {
+		// Check game loop is connected to scene viewer
+		if (m_isSceneViewer) {
+			SceneViewerRender();
+			continue;
+		}
 
 		// Check to stop game loop
 		if (m_exitLoop) { break; }
@@ -68,6 +80,17 @@ void Runtime::GameLoop::Start()
 	}
 }
 
+void Runtime::GameLoop::SceneViewerRender()
+{
+	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
+	Runtime::EngineRuntime::GetGraphics()->StartViewerRender();
+
+	Runtime::EngineRuntime::GetHierarchy()->UpdateTransforms();
+	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy(true);
+
+	Runtime::EngineRuntime::GetGraphics()->FinishViewerRender();
+}
+
 void Runtime::GameLoop::HandleEvents()
 {
 	// Loop stuff like:
@@ -85,13 +108,12 @@ void Runtime::GameLoop::Update(double const deltaTime)
 	// keyboard input update - this is the only place that processes SDL events, which is needed for the window to behave properly
 	Input::Keyboard::Update();
 	//loop through all the objects and update them and all its components excluding the sprite renderer
-	for (Runtime::GameObject* o : Runtime::EngineRuntime::GetHierarchy()->GetObjects())
+	// HL - changed this loop to a regular indexed for loop
+	// if an an object is spawned in the middle of the update (e.g. a script spawns an object), then push_back is
+	// called on the object list, which invalidates iterators.
+	for (int i = 0; i < Runtime::EngineRuntime::GetHierarchy()->GetObjects().size(); i++)
 	{
-		o->Update();
-		for (Runtime::Component* c : o->GetComponents())
-		{	
-			c->Update();
-		}
+		Runtime::EngineRuntime::GetHierarchy()->GetObjects()[i]->Update();
 	}
 }
 
@@ -99,10 +121,8 @@ void Runtime::GameLoop::Update(double const deltaTime)
 void Runtime::GameLoop::Render()
 {
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
-
 	Runtime::EngineRuntime::GetGraphics()->StartRender();
-	//Runtime::EngineRuntime::GetGraphics()->DrawSprite("assets/images/test512.png", 0, 0, 150, 150, -20.0f);
-	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy();
+	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy(false);
 	Runtime::EngineRuntime::GetGraphics()->FinishRender();
 
 }

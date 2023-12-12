@@ -129,6 +129,12 @@
     <ClInclude Include="TransformComponent.h">
       <Filter>Header Files\Components</Filter>
     </ClInclude>
+    <ClInclude Include="Flaggable.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TagManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Header Files">

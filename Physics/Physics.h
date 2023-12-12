@@ -64,34 +64,39 @@ namespace Physics
 		void startContact() { m_contacting = true; }
 		void endContact() { m_contacting = false; }
 		void ApplyImpulse(float x, float y);
+		void SetPosition(float x, float y);
+		/*void SetSize(float w, float h) { width = w; height = h; }
+		float GetWidth() { return width; }
+		float GetWidth() { return height; }*/
+		void SetVelocity(float x, float y);
 	};	
 
 	class MyContactListener :public b2ContactListener
 	{
 		void BeginContact(b2Contact* contact)
 		{
-			void* bodyUserData = contact->GetFixtureA()->GetBody();
-			if (bodyUserData)
-			{
-				static_cast<Box2dComponent*>(bodyUserData)->startContact();
-			}
-
-			bodyUserData = contact->GetFixtureB()->GetBody();
-			if (bodyUserData)
-			{
-				static_cast<Box2dComponent*>(bodyUserData)->startContact();
-			}
+#if 0
+			//Get colliders
+			void* bodyUserDataA = static_cast<Box2dComponent*>(contact->GetFixtureA()->GetBody());
+			void* bodyUserDataB = static_cast<Box2dComponent*>(contact->GetFixtureA()->GetBody());
+			
+			//Trigger events
+			Runtime :: EngineRuntime :: GetEventQueue()->CreateCollisionEvent(bodyUserDataA->owner,bodyUserDataB->owner,true);
+			Runtime :: EngineRuntime :: GetEventQueue()->CreateCollisionEvent(bodyUserDataB->owner,bodyUserDataA->owner,true);
+#endif
 		}
 
 		void EndContact(b2Contact* contact)
 		{
-			void* bodyUserData = contact->GetFixtureA()->GetBody();
-			if (bodyUserData)
-				static_cast<Box2dComponent*>(bodyUserData)->endContact();
-
-			bodyUserData = contact->GetFixtureB()->GetBody();
-			if (bodyUserData)
-				static_cast<Box2dComponent*>(bodyUserData)->endContact();
+#if 0
+			//Get colliders
+			void* bodyUserDataA = static_cast<Box2dComponent*>(contact->GetFixtureA()->GetBody());
+			void* bodyUserDataB = static_cast<Box2dComponent*>(contact->GetFixtureA()->GetBody());
+			
+			//Trigger events
+			Runtime :: EngineRuntime :: GetEventQueue()->CreateCollisionEvent(bodyUserDataA->owner,bodyUserDataB->owner,false);
+			Runtime :: EngineRuntime :: GetEventQueue()->CreateCollisionEvent(bodyUserDataB->owner,bodyUserDataA->owner,false);
+#endif
 		}
 	};
 

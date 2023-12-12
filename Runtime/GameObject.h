@@ -5,25 +5,27 @@
 #include <vector>
 #include "Component.h"
 #include "ComponentLibrary.h"
+#include "Flaggable.h"
+#include "TagManager.h"
 #include <set>
 
 namespace Runtime
 {
 	class HierachyManager;
-	class GameObject
+	class GameObject :Flaggable
 	{
 	private:
 		HierachyManager* owner;
 		GameObject* parent;
 
-		GameObject(HierachyManager* owner, string name, uint32_t id, string tag);
-		GameObject(HierachyManager* owner, string name, uint32_t id, string tag, uint32_t parentID);
+		GameObject(HierachyManager* owner, string name, uint32_t id, Runtime::TagProperty* tag);
+		GameObject(HierachyManager* owner, string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID);
 		GameObject(HierachyManager* owner, uint32_t id);
 		GameObject(HierachyManager* owner, string name, uint32_t id);
 	public:
 		friend class HierachyManager;
 		std::string name;
-		std::string tag;
+		Runtime::TagProperty* tag;
 
 		std::vector<GameObject*> children;
 
@@ -32,7 +34,7 @@ namespace Runtime
 		int GetID() const { return m_id; }
 		int GetParentID() const { return parent != nullptr ? parent->GetID() : 0; }
 		void SetID(uint32_t value) { m_id = value; }
-		bool isEnabled = true;
+		//bool isEnabled = true;
 
 	private:
 		uint32_t m_id;
@@ -61,7 +63,7 @@ namespace Runtime
 	public:
 		void Start();
 		void Update();
-
+		void UpdateTransforms();
 		/*template<class T>*/
 		void AddComponent(Component* c)
 		{
@@ -104,7 +106,7 @@ namespace Runtime
 
 		//bool ExcludeComponent(Component* comp);
 
-		bool RemoveComponent(Component *comp);
+		bool RemoveComponent(Component* comp);
 		std::vector<Component*> GetComponents();
 
 		void SetParent(GameObject* parent);

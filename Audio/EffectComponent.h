@@ -8,13 +8,30 @@ namespace Audio
 {
 	class EffectComponent : public Runtime::Component
 	{
+
+	public:
 		SoundManager* sound;
 		string fileName;
 		bool loop;
 		int delay;
 		bool isDelayed;
+		bool playonawake;
 
-	public:
+		bool GetIsDelayed() { return isDelayed; }
+		void SetIsDelayed(bool m_isDelayed) { isDelayed = m_isDelayed; }
+
+		int GetDelayed() { return delay; }
+		void SetDelayed(int m_delay) { delay = m_delay; }
+
+		bool GetLoop() { return loop; }
+		void SetLoop(bool m_loop) { loop = m_loop; }
+
+		string GetFileName() { return fileName; }
+		void SetFileName(string m_fileName) { fileName = m_fileName; }
+
+		SoundManager* GetSound() { return sound; }
+		void SetSound(SoundManager* m_sound) { sound = m_sound; }
+
 		EffectComponent(SoundManager* sound, const string& fileName, bool isDelayed) : Component(), sound(sound), fileName(fileName), loop(loop), delay(delay), isDelayed(isDelayed) { }
 
 		EffectComponent(SoundManager* sound, const string& fileName, bool, int delay, bool isDelayed) :
@@ -22,10 +39,20 @@ namespace Audio
 		{
 		}
 
+		EffectComponent(SoundManager* sound) : Component(), sound(sound)
+		{
+			fileName = "";
+			loop = false;
+			playonawake = false;
+			delay = 0;
+			isDelayed = false;
+		}
+
 		virtual void Start() override
 		{
 			SoundManager::Instance()->InitMixer();
 			SoundManager::Instance()->LoadEffect("Sound1", fileName);
+			PlaySfx();
 		}
 
 		virtual void Update() override
@@ -41,7 +68,7 @@ namespace Audio
 					SoundManager::Instance()->PlayEffect("Sound1", 0);
 				}
 			}
-			else if (!loop) 
+			else if (playonawake) 
 			{
 				if (isDelayed)
 				{

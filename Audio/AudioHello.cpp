@@ -17,10 +17,9 @@ namespace Audio
 		std::cout << "hello from audio team member Molly" << std::endl;
 		std::cout << "hello from audio team member Edd" << std::endl;
 		std::cout << "hello from audio team member Rory" << std::endl;
-		std::cout << "hello from audio team member 3" << std::endl;
-		std::cout << "hello from audio team member 4" << std::endl;
-		std::cout << "hello from audio team member 5" << std::endl;
-		std::cout << "hello from audio team member 6" << std::endl;
+		std::cout << "hello from audio team member Joe" << std::endl;
+		std::cout << "hello from audio team member Lewis" << std::endl;
+		std::cout << "hello from audio team member Ben" << std::endl;
 	}
 
 	int AudioPlay() 
@@ -102,7 +101,7 @@ namespace Audio
 			testEditor::loop();
 			testEditor::begin_render();
 			testEditor::end_render();
-			comp.Volume(Music, 60);
+			comp.Volume(Music);
 			if (testEditor::keystates[SDL_SCANCODE_Q]) Ecomp.PlaySfx();
 			//if (testEditor::keystates[SDL_SCANCODE_P]) Ecomp.P
 			/*if (testEditor::keystates[SDL_SCANCODE_V]) */

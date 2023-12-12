@@ -133,6 +133,7 @@
   <ItemGroup>
     <ClInclude Include="AssetWindow.h" />
     <ClInclude Include="Audio.h" />
+    <ClInclude Include="Options.h" />
     <ClInclude Include="EditFloat.h" />
     <ClInclude Include="EditorUtil.h" />
     <ClInclude Include="Commands.h" />
@@ -146,8 +147,6 @@
     <ClInclude Include="EditUI.h" />
     <ClInclude Include="EditUIVars.h" />
     <ClInclude Include="EditVariables.h" />
-    <ClInclude Include="Effect.h" />
-    <ClInclude Include="GameWindow.h" />
     <ClInclude Include="Hierarchy.h" />
     <ClInclude Include="imgui-docking\imconfig.h" />
     <ClInclude Include="imgui-docking\imgui.h" />
@@ -155,11 +154,13 @@
     <ClInclude Include="imgui-docking\imstb_rectpack.h" />
     <ClInclude Include="imgui-docking\imstb_textedit.h" />
     <ClInclude Include="imgui-docking\imstb_truetype.h" />
+    <ClInclude Include="ImGuiSceneView.h" />
     <ClInclude Include="Layout.h" />
     <ClInclude Include="imgui_stdlib.h" />
     <ClInclude Include="Inspector.h" />
     <ClInclude Include="PhysicsValues.h" />
     <ClInclude Include="Preferences.h" />
+    <ClInclude Include="SceneWindowManager.h" />
     <ClInclude Include="ShortcutHandler.h" />
     <ClInclude Include="MenuBar.h" />
     <ClInclude Include="Stack.h" />
@@ -171,6 +172,7 @@
     <ClCompile Include="Audio.cpp">
       <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Default</LanguageStandard>
     </ClCompile>
+    <ClCompile Include="Options.cpp" />
     <ClCompile Include="EditorUtil.cpp" />
     <ClCompile Include="Commands.cpp" />
     <ClCompile Include="Demo.cpp" />
@@ -184,8 +186,6 @@
     <ClCompile Include="EditUI.cpp" />
     <ClCompile Include="EditUIVars.cpp" />
     <ClCompile Include="EditVariables.cpp" />
-    <ClCompile Include="Effect.cpp" />
-    <ClCompile Include="GameWindow.cpp" />
     <ClCompile Include="Hierarchy.cpp" />
     <ClCompile Include="imgui-docking\backends\imgui_impl_glfw.cpp" />
     <ClCompile Include="imgui-docking\backends\imgui_impl_opengl3.cpp" />
@@ -194,12 +194,14 @@
     <ClCompile Include="imgui-docking\imgui_draw.cpp" />
     <ClCompile Include="imgui-docking\imgui_tables.cpp" />
     <ClCompile Include="imgui-docking\imgui_widgets.cpp" />
+    <ClCompile Include="ImGuiSceneView.cpp" />
     <ClCompile Include="Layout.cpp" />
     <ClCompile Include="imgui_stdlib.cpp" />
     <ClCompile Include="Inspector.cpp" />
     <ClCompile Include="PhysicsValues.cpp" />
     <ClCompile Include="Preferences.cpp" />
     <ClCompile Include="MenuBar.cpp" />
+    <ClCompile Include="SceneWindowManager.cpp" />
     <ClCompile Include="ShortcutHandler.cpp" />
     <ClCompile Include="Stack.cpp" />
   </ItemGroup>

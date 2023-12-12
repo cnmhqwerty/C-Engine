@@ -2,6 +2,7 @@
 #include "Hierarchy.h"
 #include "Editor.h"
 #include "../Runtime/GameObject.h"
+#include "../Scripting/Scripting.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
@@ -46,8 +47,111 @@ void Inspector::RunInspector(EditorUtil& values)
                         tYStore = transformComp->m_yPos;
                         //tYStore = 0;
                     }
+
+                    ImGui::InputFloat("XScale:", &transformComp->m_xScale);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tXStore != transformComp->m_xPos) || tXStore != transformComp->m_xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tXStore, &(transformComp->m_xPos)));
+                        tXStore = transformComp->m_xPos;
+                        //tXStore = 0;
+                    }
+
+                    ImGui::InputFloat("YScale:", &transformComp->m_yScale);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->m_yPos) || tYStore != transformComp->m_yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tYStore, &(transformComp->m_yPos)));
+                        tYStore = transformComp->m_yPos;
+                        //tYStore = 0;
+                    }
+                    ImGui::InputFloat("Rotation:", &transformComp->m_rotation);
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tYStore != transformComp->m_yPos) || tYStore != transformComp->m_yPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        undoStack->Add(new InputFloat(&tYStore, &(transformComp->m_yPos)));
+                        tYStore = transformComp->m_yPos;
+                        //tYStore = 0;
+                    }
                 }
 
+                //////////////////////////////////////////////////////////
+                if (dynamic_cast<Physics::Box2dComponent*>(comp)) {
+                    // Is Transform component //
+                    Physics::Box2dComponent* physicsComp = dynamic_cast<Physics::Box2dComponent*>(comp);
+                    ImGui::Selectable("Physics Box2D");
+                    
+                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    {
+                        if (ImGui::Button("Remove Component"))
+                            object->RemoveComponent(physicsComp);
+                        ImGui::EndPopup();
+                    }
+
+                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+
+                    ImGui::InputFloat("#Width:", &physicsComp->width);
+                    ImGui::InputFloat("#Height:", &physicsComp->height);
+                    checkbox.CheckBox();
+                    physicsComp->dynamic = checkbox.ReturnBool();
+                }
+                //////////////////////////////////////////////////////////
+                if (dynamic_cast<Audio::EffectComponent*>(comp)) {
+                    // Is Effect component //
+                    Audio::EffectComponent* FXComp = dynamic_cast<Audio::EffectComponent*>(comp);
+                    ImGui::Selectable("Sound Effect Component");
+
+                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    {
+                        if (ImGui::Button("Remove Component"))
+                            object->RemoveComponent(FXComp);
+                        ImGui::EndPopup();
+                    }
+                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+
+                    std::wstring effectDestinationFolder = values.destinationFolder;
+                    effectDestinationFolder += L"Audio"; //Folder location/destination
+                    std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(effectDestinationFolder); //Implemented in EditorUtil  
+
+                    static char searchBuffer[256] = "";
+                    ImGui::InputText("Sound Effect File", searchBuffer, sizeof(searchBuffer));
+
+                    // Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
+                    if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+                        ImGui::OpenPopup("SearchBarContextMenu");
+
+                    //ContextMenu
+                    if (ImGui::BeginPopup("SearchBarContextMenu"))
+                    {
+                        ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
+
+                        for (const auto& menuItem : contextMenuItems)
+                        {
+                            std::string narrowMenuItem(menuItem.begin(), menuItem.end());
+
+                            //Item selected 
+                            if (ImGui::Selectable(narrowMenuItem.c_str()))
+                            {
+                                std::string filePath = "Assets/Audio/" + narrowMenuItem;
+                                FXComp->SetFileName(filePath);
+
+                                // Set the selected item in the search buffer
+                                strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
+
+                                // Import the selected audio file
+                                ImGui::CloseCurrentPopup(); //Close the pop up automatically after selecting an item.
+                            }
+                        }
+
+                        ImGui::EndChild();
+                        ImGui::EndPopup();
+                    }
+
+                    //ImGui::Checkbox("Mute", &FXComp.IsMuted);
+                    ImGui::Checkbox("Loop", &FXComp->loop);
+                    ImGui::Checkbox("Is Delayed", &FXComp->isDelayed);
+                    ImGui::InputInt("Delay", &FXComp->delay);
+                    ImGui::Checkbox("Play On Awake", &FXComp->playonawake);
+                    //ImGui::SliderInt("% Volume", &FXComp->volume, 0, 100);
+
+                }
                 //////////////////////////////////////////////////////////
                 if (dynamic_cast<UI::UITextComponent*>(comp)) {
                     // Is UI Text component //
@@ -141,6 +245,58 @@ void Inspector::RunInspector(EditorUtil& values)
                     ImGui::ColorEdit3("Colour", TextComp->ColourChoice);//colour choice
                 }
 
+                //////////////////////////////////////////////////////
+                if (dynamic_cast<Scripting::ScriptComponent*>(comp)) {
+                    // Is UI Text component //
+                    Scripting::ScriptComponent* ScriptComp = dynamic_cast<Scripting::ScriptComponent*>(comp);
+
+                    ImGui::Selectable("Script");
+
+                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    {
+                        if (ImGui::Button("Remove Component"))
+                            object->RemoveComponent(ScriptComp);
+                        ImGui::EndPopup();
+                    }
+
+                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+                    std::wstring scriptDestinationFolder = values.destinationFolder;
+                    scriptDestinationFolder += L"Scripts";
+                    std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(scriptDestinationFolder);
+                    static char searchBuffer[256] = "";
+                    ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
+
+                    // Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
+                    if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+                        ImGui::OpenPopup("SearchBarContextMenu");
+
+                    if (ImGui::BeginPopup("SearchBarContextMenu"))
+                    {
+                        ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
+
+                        for (const auto& menuItem : contextMenuItems)
+                        {
+                            std::string narrowMenuItem(menuItem.begin(), menuItem.end());
+
+                            if (ImGui::Selectable(narrowMenuItem.c_str()))
+                            {
+                                // Set the file name to the component
+                                std::string filePath = "Assets/Scripts/" + narrowMenuItem;
+                                ScriptComp->UpdateScriptFileName(filePath);
+                                //spriteComp->TextureName = narrowMenuItem;
+                                
+                                // Set the selected item in the search buffer
+                                strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
+
+                                ImGui::CloseCurrentPopup();
+                            }
+                        }
+
+                        ImGui::EndChild();
+                        ImGui::EndPopup();
+                    }       //end of texture search dropdown
+                }
+
                 ///////////////////////////////////////////////////////////
                 if (dynamic_cast<Graphics::SpriteRenderComponent*>(comp)) {
                     // Is Sprite Render component //
@@ -177,8 +333,13 @@ void Inspector::RunInspector(EditorUtil& values)
                             if (ImGui::Selectable(narrowMenuItem.c_str()))
                             {
                                 std::wcout << L"Selected file: " << menuItem << std::endl;
-                                SpriteComp->TextureName = narrowMenuItem;
-                                //SpriteComp->SetTexture(); <<----- needs global graphics first
+
+                                // Set the file name to the component
+                                Graphics::SpriteRenderComponent* spriteComp = dynamic_cast<Graphics::SpriteRenderComponent*>(comp);
+                                std::string filePath = "Assets/Images/" + narrowMenuItem;
+                                spriteComp->TextureName = filePath;
+                                //spriteComp->TextureName = narrowMenuItem;
+                                
                                 // Set the selected item in the search buffer
                                 strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
 
@@ -209,7 +370,6 @@ void Inspector::RunInspector(EditorUtil& values)
                     std::wstring audioDestinationFolder = values.destinationFolder;
                     audioDestinationFolder += L"Audio"; //Folder location/destination
                     std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(audioDestinationFolder); //Implemented in EditorUtil  
-
                     ImGui::Selectable("Music Source");
 
                     if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
@@ -240,12 +400,11 @@ void Inspector::RunInspector(EditorUtil& values)
                             //Item selected 
                             if (ImGui::Selectable(narrowMenuItem.c_str()))
                             {
-                                std::wcout << L"Selected file: " << menuItem << std::endl;
                                 //SetSelectedItem(values, menuItem);
-
                                 // Set the selected item in the search buffer
                                 strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
-
+                                std::string filePath = "Assets/Audio/" + narrowMenuItem;
+                                MusicComp->fileName = filePath;
                                 // Import the selected audio file
                                 ImGui::CloseCurrentPopup(); //Close the pop up automatically after selecting an item.
                             }
@@ -264,11 +423,10 @@ void Inspector::RunInspector(EditorUtil& values)
                     // Display the selected item next to the search bar 
                     //ImGui::Text("Selected Item: %ls", values.selectedAudioFile.c_str());
                     //ImGui::Checkbox("Mute", /*&values.isMuted*/ MusicComp->isMuted);
-                    ImGui::Checkbox("Play On Awake", &values.playOnAwake);
-                    ImGui::SliderInt("% Volume", &values.volume, 0, 100);
+                    ImGui::Checkbox("Play On Awake", &MusicComp->playonawake);
+                    ImGui::SliderInt("% Volume", &MusicComp->volume, 0, 100);
 
                 }
-
                 //////////////////////////////////////////////////////////
 
             }
@@ -280,23 +438,26 @@ void Inspector::RunInspector(EditorUtil& values)
             {
                 if (ImGui::Button("Add Sprite Renderer") && (object->GetComponent<Graphics::SpriteRenderComponent>() == nullptr)) //if there isn't already a sprite renderer component
                 {
-                    object->AddComponent(new Graphics::SpriteRenderComponent(1.0, 1.0));
+                    object->AddComponent(new Graphics::SpriteRenderComponent());
                 }
-                if (ImGui::Button("Add Physics Box2D") /* && (object->GetComponent<Physics::Box2dComponent>() == nullptr)*/) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Physics Box2D")) //if there isn't already a sprite renderer component
                 {
-                    //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true,1.0,1.0));
-                    cout << "should add box2d" << endl;
+                    //object->AddComponent(new Physics::Box2dComponent(1.0, 1.0, true, 1.0, 1.0));
+                    object->AddComponent(new Physics::Box2dComponent(1.0, 1.0,true));
                 }
-                if (ImGui::Button("Add Physics Rigidbody") /* && (object->GetComponent<Physics::Box2dComponent>() == nullptr)*/) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Script")) //if there isn't already a sprite renderer component
                 {
-                    //object->AddComponent(new Physics::Rigidbody Component(1.0, 1.0,true,1.0,1.0));
+                    object->AddComponent(new Scripting::ScriptComponent());
                 }
-                if (ImGui::Button("Add Music Component") && (object->GetComponent<Audio::MusicComponent>() == nullptr)) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Music Component")) //if there isn't already a sprite renderer component
                 {
-                    cout << "should add Music" << endl;
-                    //object->AddComponent(new Audio::MusicComponent());
+                    object->AddComponent(new Audio::MusicComponent(SoundManager::Instance()));
                 }
-                if (ImGui::Button("Add UI Text Component") && (object->GetComponent<Audio::MusicComponent>() == nullptr)) //if there isn't already a sprite renderer component
+                if (ImGui::Button("Add Effect Component")) //if there isn't already a sprite renderer component
+                {
+                    object->AddComponent(new Audio::EffectComponent(SoundManager::Instance(), "assets/sounds/gun-gunshot-01.wav", false));
+                }
+                if (ImGui::Button("Add UI Text Component")) //if there isn't already a sprite renderer component
                 {
                     object->AddComponent(new UI::UITextComponent());
                 }

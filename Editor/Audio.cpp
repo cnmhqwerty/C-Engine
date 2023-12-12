@@ -26,6 +26,7 @@ namespace Editor
         {
             static char searchBuffer[256] = "";
             ImGui::InputText("Sound File", searchBuffer, sizeof(searchBuffer));
+            
 
             // Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
             if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
@@ -38,19 +39,23 @@ namespace Editor
 
                 for (const auto& menuItem : contextMenuItems)
                 {
-                    std::string narrowMenuItem(menuItem.begin(), menuItem.end());
-
-                    // Item selected 
-                    if (ImGui::Selectable(narrowMenuItem.c_str()))
+                    // Check if the file has the desired extension (in this case .mp3 and .wav)
+                    if (menuItem.size() >= 4 &&
+                        (menuItem.substr(menuItem.size() - 4) == L".mp3" || menuItem.substr(menuItem.size() - 4) == L".wav"))
                     {
-                        std::wcout << L"Selected file: " << menuItem << std::endl;
-                        SetSelectedItem(values, menuItem);
+                        std::string narrowMenuItem(menuItem.begin(), menuItem.end());
 
-                        // Set the selected item in the search buffer
-                        strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
+                        // Item selected 
+                        if (ImGui::Selectable(narrowMenuItem.c_str()))
+                        {
+                            // Handle item selection
+                            std::wcout << L"Selected file: " << menuItem << std::endl;
+                            SetSelectedItem(values, menuItem);
 
-                        // Import the selected audio file
-                        ImGui::CloseCurrentPopup(); // Close the popup automatically after selecting an item.
+                            strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str()); // Set the selected item in the search buffer
+
+                            ImGui::CloseCurrentPopup(); // Close the popup automatically after selecting an item.
+                        }
                     }
                 }
                 ImGui::EndChild();
@@ -66,6 +71,7 @@ namespace Editor
             ImGui::Checkbox("Mute", &values.isMuted);
             ImGui::Checkbox("Play On Awake", &values.playOnAwake);
             ImGui::SliderInt("% Volume", &values.volume, 0, 100);
+            ImGui::InputDouble("Play from Seconds", &values.soundPlayFromSeconds);
         }
         ImGui::End();
     }

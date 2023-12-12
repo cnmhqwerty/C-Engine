@@ -92,7 +92,66 @@ void Inspector::RunInspector(EditorUtil& values)
                     checkbox.CheckBox();
                     physicsComp->dynamic = checkbox.ReturnBool();
                 }
+                //////////////////////////////////////////////////////////
+                if (dynamic_cast<Audio::EffectComponent*>(comp)) {
+                    // Is Effect component //
+                    Audio::EffectComponent* FXComp = dynamic_cast<Audio::EffectComponent*>(comp);
+                    ImGui::Selectable("Sound Effect Component");
 
+                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    {
+                        if (ImGui::Button("Remove Component"))
+                            object->RemoveComponent(FXComp);
+                        ImGui::EndPopup();
+                    }
+                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+
+                    std::wstring effectDestinationFolder = values.destinationFolder;
+                    effectDestinationFolder += L"Audio"; //Folder location/destination
+                    std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(effectDestinationFolder); //Implemented in EditorUtil  
+
+                    static char searchBuffer[256] = "";
+                    ImGui::InputText("Sound Effect File", searchBuffer, sizeof(searchBuffer));
+
+                    // Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
+                    if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+                        ImGui::OpenPopup("SearchBarContextMenu");
+
+                    //ContextMenu
+                    if (ImGui::BeginPopup("SearchBarContextMenu"))
+                    {
+                        ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
+
+                        for (const auto& menuItem : contextMenuItems)
+                        {
+                            std::string narrowMenuItem(menuItem.begin(), menuItem.end());
+
+                            //Item selected 
+                            if (ImGui::Selectable(narrowMenuItem.c_str()))
+                            {
+                                std::string filePath = "Assets/Audio/" + narrowMenuItem;
+                                FXComp->SetFileName(filePath);
+
+                                // Set the selected item in the search buffer
+                                strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
+
+                                // Import the selected audio file
+                                ImGui::CloseCurrentPopup(); //Close the pop up automatically after selecting an item.
+                            }
+                        }
+
+                        ImGui::EndChild();
+                        ImGui::EndPopup();
+                    }
+
+                    //ImGui::Checkbox("Mute", &FXComp.IsMuted);
+                    ImGui::Checkbox("Loop", &FXComp->loop);
+                    ImGui::Checkbox("Is Delayed", &FXComp->isDelayed);
+                    ImGui::InputInt("Delay", &FXComp->delay);
+                    ImGui::Checkbox("Play On Awake", &FXComp->playonawake);
+                    //ImGui::SliderInt("% Volume", &FXComp->volume, 0, 100);
+
+                }
                 //////////////////////////////////////////////////////////
                 if (dynamic_cast<UI::UITextComponent*>(comp)) {
                     // Is UI Text component //
@@ -216,8 +275,6 @@ void Inspector::RunInspector(EditorUtil& values)
 
                             if (ImGui::Selectable(narrowMenuItem.c_str()))
                             {
-                                std::wcout << L"Selected file: " << menuItem << std::endl;
-
                                 // Set the file name to the component
                                 std::string filePath = "Assets/Scripts/" + narrowMenuItem;
                                 ScriptComp->UpdateScriptFileName(filePath);
@@ -308,7 +365,6 @@ void Inspector::RunInspector(EditorUtil& values)
                     std::wstring audioDestinationFolder = values.destinationFolder;
                     audioDestinationFolder += L"Audio"; //Folder location/destination
                     std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(audioDestinationFolder); //Implemented in EditorUtil  
-                    wcout << audioDestinationFolder << endl;
                     ImGui::Selectable("Music Source");
 
                     if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
@@ -339,11 +395,11 @@ void Inspector::RunInspector(EditorUtil& values)
                             //Item selected 
                             if (ImGui::Selectable(narrowMenuItem.c_str()))
                             {
-                                std::wcout << L"Selected file: " << menuItem << std::endl;
                                 //SetSelectedItem(values, menuItem);
                                 // Set the selected item in the search buffer
                                 strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
-
+                                std::string filePath = "Assets/Audio/" + narrowMenuItem;
+                                MusicComp->fileName = filePath;
                                 // Import the selected audio file
                                 ImGui::CloseCurrentPopup(); //Close the pop up automatically after selecting an item.
                             }
@@ -362,8 +418,8 @@ void Inspector::RunInspector(EditorUtil& values)
                     // Display the selected item next to the search bar 
                     //ImGui::Text("Selected Item: %ls", values.selectedAudioFile.c_str());
                     //ImGui::Checkbox("Mute", /*&values.isMuted*/ MusicComp->isMuted);
-                    ImGui::Checkbox("Play On Awake", &values.playOnAwake);
-                    ImGui::SliderInt("% Volume", &values.volume, 0, 100);
+                    ImGui::Checkbox("Play On Awake", &MusicComp->playonawake);
+                    ImGui::SliderInt("% Volume", &MusicComp->volume, 0, 100);
 
                 }
                 //////////////////////////////////////////////////////////
@@ -390,7 +446,11 @@ void Inspector::RunInspector(EditorUtil& values)
                 }
                 if (ImGui::Button("Add Music Component")) //if there isn't already a sprite renderer component
                 {
-                    object->AddComponent(new Audio::MusicComponent());
+                    object->AddComponent(new Audio::MusicComponent(SoundManager::Instance()));
+                }
+                if (ImGui::Button("Add Effect Component")) //if there isn't already a sprite renderer component
+                {
+                    object->AddComponent(new Audio::EffectComponent(SoundManager::Instance(), "assets/sounds/gun-gunshot-01.wav", false));
                 }
                 if (ImGui::Button("Add UI Text Component")) //if there isn't already a sprite renderer component
                 {

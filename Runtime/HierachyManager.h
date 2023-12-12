@@ -2,6 +2,7 @@
 #include "stdafx.h"
 #include "TransformComponent.h"
 #include "GameObject.h"
+#include "Flaggable.h"
 #include "TagManager.h"
 #include <vector>
 #include <algorithm>

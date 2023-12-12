@@ -7,13 +7,15 @@ namespace Audio
 {
 	class MusicComponent : public Runtime::Component
 	{
+	public:
+
 		SoundManager* sound;
-		const char* fileName;
+		string fileName;
 		bool playonawake;
 		Mix_Music* music;
-		int delay;
+		int delay, volume = 100;
 		bool isDelayed;
-	public:
+
 		bool GetIsDelayed() { return isDelayed; }
 		void SetIsDelayed(bool m_isDelayed) { isDelayed = m_isDelayed; }
 
@@ -23,8 +25,8 @@ namespace Audio
 		bool GetPlayOnAwake() { return playonawake; }
 		void SetPlayOnAwake(bool m_playonawake) { playonawake = m_playonawake; }
 
-		const char* GetFileName() { return fileName; }
-		void SetFileName(const char* m_fileName) { fileName = m_fileName; }
+		string GetFileName() { return fileName; }
+		void SetFileName(string m_fileName) { fileName = m_fileName; }
 
 		SoundManager* GetSound() { return sound; }
 		void SetSound(SoundManager* m_sound) { sound = m_sound; }
@@ -38,7 +40,7 @@ namespace Audio
 
 		}
 
-		MusicComponent() : Component()
+		MusicComponent(SoundManager* sound) : Component()
 		{
 			fileName = "";
 			playonawake = false;
@@ -54,10 +56,9 @@ namespace Audio
 			{
 				if (isDelayed) 
 				{
-					//Sleep(delay);
+					Sleep(delay);
 				}
-				SoundManager::Instance()->PlayMusic("Sound1");
-				
+				Play();
 			}
 		}
 
@@ -72,7 +73,7 @@ namespace Audio
 			SoundManager::Instance()->PlayMusic("Sound1");
 		}
 
-		void Volume(Mix_Music* music ,int volume)
+		void Volume(Mix_Music* music)
 		{
 			SoundManager::Instance()->SetVolume(music, volume);
 		}

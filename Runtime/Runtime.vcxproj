@@ -141,6 +141,7 @@
     <ClInclude Include="EventHandler.h" />
     <ClInclude Include="EventQueue.h" />
     <ClInclude Include="FileFormat.h" />
+    <ClInclude Include="Flaggable.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="HierachyManager.h" />
     <ClInclude Include="CollisionEventPayload.h" />

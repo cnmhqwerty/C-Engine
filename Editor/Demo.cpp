@@ -9,7 +9,6 @@
 #include "EditPhysics.h"
 #include "Commands.h"
 #include "Audio.h"
-#include "Effect.h"
 #include "AssetWindow.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
@@ -334,7 +333,6 @@ void Editor::RunDemo()
 
         inspector.RunInspector(audioValues);
         Audio::Audio(audioValues);
-        Effect::Effect(audioValues);
         EditPhysics::EditPhysics(physicsValues, *physicsPriorityBox, *physicsPriorityBox2);
         assetwindow::assetwindow(audioValues);
         

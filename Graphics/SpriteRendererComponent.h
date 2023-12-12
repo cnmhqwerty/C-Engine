@@ -34,7 +34,17 @@ namespace Graphics
 			renderer = graphics->GetRenderer();
 		}
 		
+		/*constexpr uint32_t flagVisible = (1 << 0);
+		constexpr uint32_t flagMarkForDelete = (1 << 1);
 
+		uint32_t flags = 0;
+
+		flags = flags | flagVisible;
+		flags = flags & ~flagVisible;
+		*/
+		// or... look into bitfields
+
+			
 		inline bool operator< (SpriteRenderComponent* rhs);
 		inline bool operator> (SpriteRenderComponent* rhs) { return rhs < this; }
 		inline bool operator<=(SpriteRenderComponent* rhs) { return !(this > rhs); }

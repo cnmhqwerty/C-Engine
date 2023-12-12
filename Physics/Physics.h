@@ -8,7 +8,6 @@
 #include "../Runtime/Component.h"
 #include "../Runtime/TransformComponent.h"
 #include "../Runtime/HierachyManager.h"
-#include "../Runtime/EngineRuntime.h"
 #include <b2_world.h>
 #include <b2_body.h>
 #include <b2_polygon_shape.h>
@@ -76,28 +75,28 @@ namespace Physics
 	{
 		void BeginContact(b2Contact* contact)
 		{
+#if 0
 			//Get colliders
-			void* bodyUserDataA = contact->GetFixtureA()->GetBody();
-			void* bodyUserDataB = contact->GetFixtureA()->GetBody();
-
-			Box2dComponent* componentA = reinterpret_cast<Box2dComponent*>(contact->GetFixtureA()->GetBody()->GetUserData().pointer);
-			Box2dComponent* componentB = reinterpret_cast<Box2dComponent*>(contact->GetFixtureB()->GetBody()->GetUserData().pointer);
-
+			void* bodyUserDataA = static_cast<Box2dComponent*>(contact->GetFixtureA()->GetBody());
+			void* bodyUserDataB = static_cast<Box2dComponent*>(contact->GetFixtureA()->GetBody());
+			
 			//Trigger events
-			Runtime::EngineRuntime::GetEventQueue()->CreateCollisionEvent(componentA->GetOwnerID(), componentB->GetOwnerID(), true);
+			Runtime :: EngineRuntime :: GetEventQueue()->CreateCollisionEvent(bodyUserDataA->owner,bodyUserDataB->owner,true);
+			Runtime :: EngineRuntime :: GetEventQueue()->CreateCollisionEvent(bodyUserDataB->owner,bodyUserDataA->owner,true);
+#endif
 		}
 
 		void EndContact(b2Contact* contact)
 		{
+#if 0
 			//Get colliders
-			void* bodyUserDataA = contact->GetFixtureA()->GetBody();
-			void* bodyUserDataB = contact->GetFixtureA()->GetBody();
-
-			Box2dComponent* componentA = reinterpret_cast<Box2dComponent*>(contact->GetFixtureA()->GetBody()->GetUserData().pointer);
-			Box2dComponent* componentB = reinterpret_cast<Box2dComponent*>(contact->GetFixtureB()->GetBody()->GetUserData().pointer);
-
+			void* bodyUserDataA = static_cast<Box2dComponent*>(contact->GetFixtureA()->GetBody());
+			void* bodyUserDataB = static_cast<Box2dComponent*>(contact->GetFixtureA()->GetBody());
+			
 			//Trigger events
-			Runtime::EngineRuntime::GetEventQueue()->CreateCollisionEvent(componentA->GetOwnerID(), componentB->GetOwnerID(), false);
+			Runtime :: EngineRuntime :: GetEventQueue()->CreateCollisionEvent(bodyUserDataA->owner,bodyUserDataB->owner,false);
+			Runtime :: EngineRuntime :: GetEventQueue()->CreateCollisionEvent(bodyUserDataB->owner,bodyUserDataA->owner,false);
+#endif
 		}
 	};
 

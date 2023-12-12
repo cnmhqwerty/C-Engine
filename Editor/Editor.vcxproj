@@ -147,7 +147,6 @@
     <ClInclude Include="EditUI.h" />
     <ClInclude Include="EditUIVars.h" />
     <ClInclude Include="EditVariables.h" />
-    <ClInclude Include="Effect.h" />
     <ClInclude Include="Hierarchy.h" />
     <ClInclude Include="imgui-docking\imconfig.h" />
     <ClInclude Include="imgui-docking\imgui.h" />
@@ -187,7 +186,6 @@
     <ClCompile Include="EditUI.cpp" />
     <ClCompile Include="EditUIVars.cpp" />
     <ClCompile Include="EditVariables.cpp" />
-    <ClCompile Include="Effect.cpp" />
     <ClCompile Include="Hierarchy.cpp" />
     <ClCompile Include="imgui-docking\backends\imgui_impl_glfw.cpp" />
     <ClCompile Include="imgui-docking\backends\imgui_impl_opengl3.cpp" />

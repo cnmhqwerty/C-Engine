@@ -6,7 +6,6 @@
 #include "../Runtime/GameObject.h"
 #include "../Runtime/Serializer.h"
 
-
 #include <vector>
 #include "imgui.h"
 #include "imgui_stdlib.h"
@@ -280,7 +279,9 @@ namespace Editor {
 		}*/
 		std::wstring str = getOpenFileName();
 		wprintf(str.c_str());
+
 		Runtime::EngineRuntime::SetHierarchy(Runtime::Serializer::DeserializeFile(str));
+		
 		//objectManager = Runtime::FileManager::Deserialise(str);
 	}
 }

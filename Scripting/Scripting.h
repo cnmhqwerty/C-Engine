@@ -14,12 +14,12 @@ namespace Scripting
 	{
 	public:
 
-		ScriptComponent(const std::string& fileName) : Component(), scriptText(scriptText)
+		ScriptComponent(const std::string& fileName) : Component(), scriptText(scriptText), m_filePath(fileName)
 		{
 			UpdateScriptFileName(fileName);
 		}
 
-		ScriptComponent() : Component(), scriptText(scriptText)
+		ScriptComponent() : Component(), scriptText(scriptText), m_filePath("")
 		{
 
 		}
@@ -40,10 +40,14 @@ namespace Scripting
 			}
 		}
 
+		// Getters
+		std::string GetFilePath() { return m_filePath; }
+		void SetFilePath(std::string text) { m_filePath = text; }
+
 		void SetVariableInScript(const std::string& varName, const std::string& value);
 		void SetVariableInScript(const std::string& varName, double value);
 		void SetVariableInScript(const std::string& varName, bool value);
-
+		
 		std::map<std::string, std::string> GetVariables();
 
 		virtual void Start() override;
@@ -56,6 +60,7 @@ namespace Scripting
 		}
 
 	private:
+		std::string m_filePath;
 		std::string scriptText;
 		std::string objectName;
 	};

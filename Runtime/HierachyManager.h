@@ -8,7 +8,6 @@
 #include <algorithm>
 #include <string>
 #include <set>
-//#include "../Graphics/SpriteRendererComponent.h"
 
 namespace Runtime
 {
@@ -33,7 +32,7 @@ namespace Runtime
 		void AddSpritesToList(vector<GameObject*>& spriteList, vector<GameObject*> objectList);
 		vector<GameObject*> AddSpritesToList();
 
-		void RenderHierarchy(bool isViewer);
+		void RenderHierarchy();
 		void UpdateTransforms();
 		const bool DoesIDExist(uint32_t& newInt);
 		void SetCurrentID(uint32_t newID);

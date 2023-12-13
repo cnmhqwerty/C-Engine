@@ -18,7 +18,7 @@ void EditVariables::InputVar()
 {
     ImGui::Text(widgetName.c_str());
 
-    ImGui::InputTextWithHint(widgetLabel.c_str(), storedInput, input, 8);
+    ImGui::InputTextWithHint(widgetLabel.c_str(), storedInput, input, MAX_SIZE);
 
     if (input[0] != 0&&ImGui::IsWindowFocused()&&ImGui::IsKeyPressed(ImGuiKey_Enter))
     {

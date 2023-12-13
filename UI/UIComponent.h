@@ -1,39 +1,48 @@
 #pragma once
 #include "../Runtime/Component.h"
-#include "Ui.h"
+#include "../Graphics/graphics.h"
 #include "stdafx.h"
 #include <SDL_pixels.h>
 #include <SDL_render.h>
 #include <SDL_ttf.h>
 #include <vector>
+#include <string>
+#include <graphics.h>
 
 namespace UI
 {
 	class UITextComponent : public Runtime::Component
 	{
 	private:
+		
+	public:
+		bool Quit;
+		int Width;
 		vector<float> RGBColour;
 		int FontSize;
 		int FontStyle;
 		int OffsetX;
 		int OffsetY;
-		string textToDraw;
+		string TextToDraw;
 		const char* FontName;
 		SDL_Color Colour;
+		SDL_Rect MessageRect;
 		SDL_Renderer* renderer;
 		TTF_Font* Font;
-		UI* pUI;
-	public:
-		bool quit;
-		int Width;
-
+		Graphics::Graphics* graphics = new Graphics::Graphics(800, 600);
 		virtual ~UITextComponent() {}
-		UITextComponent(UI* pUI, std::string TexttoDraw, const char* FontName, vector<float>RGBcolour, int FontStyle);
+		UITextComponent(uint32_t ownerid, std::string TextToDraw, const char* FontName, vector<float>RGBcolour, int FontStyle, int x, int y);
+		UITextComponent(uint32_t ownerID);
 
 		void DrawText();
 		void Start() override {}
-		void Update() override {
+		void Update() override {}
 
+		Runtime::Component* DuplicateComponent(uint32_t id) override
+		{
+			UITextComponent* newComp = new UITextComponent(id, TextToDraw, FontName, RGBColour, FontStyle, MessageRect.x, MessageRect.y);
+			return nullptr;
+		}
 			//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
 			//Graphics::Graphics* graphics = new Graphics::Graphics(800, Width);
 			// this is the color in rgb format,
@@ -152,12 +161,5 @@ namespace UI
 			SDL_DestroyTexture(Message);
 			delete graphics;
 			SDL_FreeSurface(surfaceMessage);*/
-		}
-
-		Runtime::Component* DuplicateComponent(uint32_t id) override
-		{
-			UITextComponent* newComp = new UITextComponent(pUI, textToDraw, FontName, RGBColour, FontStyle);
-			return nullptr;
-		}
 	};
 }

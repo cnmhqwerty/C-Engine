@@ -24,7 +24,10 @@ Runtime::GameObject* Runtime::HierachyManager::FindObjectByID(std::vector<GameOb
 
 Runtime::GameObject* Runtime::HierachyManager::CreateObject()
 {
-	return new GameObject(this, CreateNewID());
+	GameObject* obj = new GameObject(this, CreateNewID());
+	obj->Enable();
+	obj->SetVisible();
+	return obj;
 }
 
 Runtime::GameObject* Runtime::HierachyManager::CreateObject(string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID)
@@ -36,7 +39,7 @@ Runtime::GameObject* Runtime::HierachyManager::CreateObject(string name, uint32_
 Runtime::GameObject* Runtime::HierachyManager::DuplicateObject(GameObject* object)
 {
 	// Create a new object
-	GameObject* dupeObject = new GameObject(this, "Object", CreateNewID(), object->tag, object->GetParentID());
+	GameObject* dupeObject = new GameObject(this, "Object", CreateNewID(), object->m_tag, object->GetParentID());
 	if (object->GetParentID() == 0) {
 		m_objects.push_back(dupeObject);
 	}
@@ -49,6 +52,9 @@ Runtime::GameObject* Runtime::HierachyManager::DuplicateObject(GameObject* objec
 
 	// Children
 	DuplicateChild(dupeObject, object);
+
+	// duplicate flags
+	dupeObject->CopyFlags(*object);
 
 	return dupeObject;
 }
@@ -73,7 +79,7 @@ void Runtime::HierachyManager::DuplicateChild(GameObject* dupeObject, GameObject
 	// Recurse through children
 	for (GameObject* child : objectParent->GetChildren()) {
 		// Create a new instance of the child
-		GameObject* dupeChildObject = new GameObject(this, "Object", CreateNewID(), child->tag, child->GetParentID());
+		GameObject* dupeChildObject = new GameObject(this, "Object", CreateNewID(), child->m_tag, child->GetParentID());
 		dupeObject->SetChild(dupeChildObject);
 
 		// Pass children
@@ -88,7 +94,9 @@ void Runtime::HierachyManager::DuplicateChild(GameObject* dupeObject, GameObject
 Runtime::GameObject* Runtime::HierachyManager::AddObject()
 {
 	GameObject* newObject = new GameObject(this, CreateNewID());
-
+	// default objects to visible and enabled
+	newObject->SetVisible();
+	newObject->Enable();
 	// Add object to vector
 	m_objects.push_back(newObject);
 
@@ -230,7 +238,6 @@ void Runtime::HierachyManager::AddSpritesToList(vector<Runtime::GameObject*>& sp
 }
 vector<Runtime::GameObject*> Runtime::HierachyManager::AddSpritesToList()
 {
-
 	vector<Runtime::GameObject*> spriteList;
 	Graphics::SpriteRenderComponent* pSprite = nullptr;
 	for (Runtime::GameObject* object : m_objects)
@@ -250,11 +257,13 @@ vector<Runtime::GameObject*> Runtime::HierachyManager::AddSpritesToList()
 	}
 	// HL commented this out for now until sprites have a z element added
 	//std::sort(spriteList.begin(), spriteList.end());
-	return spriteList;
+	vector<Runtime::GameObject*> test = spriteList;
+	return test;
+	//return spriteList;
 }
 
 
-void Runtime::HierachyManager::RenderHierarchy(bool isViewer)
+void Runtime::HierachyManager::RenderHierarchy()
 {
 	vector<GameObject*> spritesList = AddSpritesToList();
 	for (GameObject* object : spritesList)
@@ -267,7 +276,7 @@ void Runtime::HierachyManager::RenderHierarchy(bool isViewer)
 			pSprite->SetPosOnScreen(t->m_xAbs, t->m_yAbs, t->m_xScaleAbs, t->m_yScaleAbs);
 			pSprite->SetAngle(t->m_rotAbs);
 		}
-		pSprite->DrawSprite(isViewer);
+		pSprite->DrawSprite();
 	}
 }
 

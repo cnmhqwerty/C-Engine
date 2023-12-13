@@ -97,7 +97,7 @@ namespace Physics
 		boxFixtureDef.density = 1;
 		boxFixtureDef.isSensor = false;
 		box2dBody->CreateFixture(&boxFixtureDef);
-		//box2dBody->GetUserData();
+		box2dBody->GetUserData().pointer = (uintptr_t)this;
 	}
 
 	void Box2dComponent::ApplyImpulse(float x, float y) {

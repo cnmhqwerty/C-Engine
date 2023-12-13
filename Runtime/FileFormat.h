@@ -4,6 +4,7 @@
 #include "ComponentLibrary.h"
 #include "Tokenizer.h"
 #include "HierachyManager.h"
+#include "Scripting.h"
 
 namespace Runtime {
 	struct FileFormat {
@@ -16,7 +17,7 @@ namespace Runtime {
 			file << " FileID\t\t> " << object->GetID() << std::endl;
 			// Check tag
 			//if (object->tag == "") { object->tag = "None"; }
-			file << " Tag\t\t> " << object->tag->GetTag() << std::endl;
+			file << " Tag\t\t> " << object->m_tag->GetTag() << std::endl;
 			// Check parent
 			if (object->GetParent() == nullptr) {
 				file << " ParentID\t> 0" << std::endl;
@@ -32,8 +33,25 @@ namespace Runtime {
 					SerializeTransformComponent(file, component);
 				}
 				else if (dynamic_cast<Graphics::SpriteRenderComponent*>(component) != nullptr) {
-					SerializeTransformComponent(file, component);
+					SerializeSpriteRendererComponent(file, component);
 				}
+				else if (dynamic_cast<Physics::Box2dComponent*>(component) != nullptr) {
+					SerializeColliderComponent(file, component);
+				}
+				else if (dynamic_cast<Audio::EffectComponent*>(component) != nullptr) {
+					SerializeEffectComponent(file, component);
+				}
+				else if (dynamic_cast<Audio::MusicComponent*>(component) != nullptr) {
+					SerializeMusicComponent(file, component);
+				}
+				else if (dynamic_cast<UI::UITextComponent*>(component) != nullptr) {
+					SerializeUIComponent(file, component);
+				}
+				else if (dynamic_cast<Scripting::ScriptComponent*>(component) != nullptr) {
+					SerializeScriptComponent(file, component);
+
+				}
+
 			}
 		}
 	#pragma region Serialize Components
@@ -50,14 +68,14 @@ namespace Runtime {
 			file << " Rotation\t> " << transformCom->m_rotation << std::endl;
 		}
 
-		static void SerializeSpriteRenderer(std::ofstream& file, Component* component) {
+		static void SerializeSpriteRendererComponent(std::ofstream& file, Component* component) {
 			// Create sprite renderer component to text format
 			Graphics::SpriteRenderComponent* spriteRenderCom = (Graphics::SpriteRenderComponent*)component;
 			file << "\n#3: Sprite Renderer Component" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "Width\t> " << spriteRenderCom->w << std::endl;
-			file << "Height\t> " << spriteRenderCom->h << std::endl;
-			file << "Texture Name\t> " << spriteRenderCom->TextureName << std::endl;
+			file << "Width\t\t> " << spriteRenderCom->w << std::endl;
+			file << "Height\t\t> " << spriteRenderCom->h << std::endl;
+			file << "Texture Path\t> " << spriteRenderCom->GetTextureName() << std::endl;
 		}
 
 		static void SerializeColliderComponent(std::ofstream& file, Component* component) {
@@ -91,17 +109,23 @@ namespace Runtime {
 
 		static void SerializeUIComponent(std::ofstream& file, Component* component) {
 			UI::UITextComponent* UIComponent = (UI::UITextComponent*)component;
-			file << "\n#7: Music Component" << std::endl;
+			file << "\n#9: UITextComponent" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			//file << "Font Size\t" << UIComponent->FontSize << std::endl;
-			//file << "Font Choice\t" << UIComponent->FontChoice << std::endl;
-			//file << "ColourChoice1\t" << UIComponent->ColourChoice[0] << std::endl;
-			//file << "ColourChoice2\t" << UIComponent->ColourChoice[1] << std::endl;
-			//file << "ColourChoice3\t" << UIComponent->ColourChoice[2] << std::endl;
-			//file << "AnchorChoice\t" << UIComponent->AnchorChoice << std::endl;
-			//file << "OffsetChoiceX\t" << UIComponent->OffsetChoiceX << std::endl;
-			//file << "OffsetChoiceY\t" << UIComponent->OffsetChoiceY << std::endl;
-			//file << "textToDraw\t" << UIComponent->textToDraw << std::endl;
+			file << "Quit\t>" << UIComponent->Quit << std::endl;
+			file << "Width\t" << UIComponent->Width << std::endl;
+			file << "FontSize\t" << UIComponent->FontSize << std::endl;
+			file << "FontStyle\t" << UIComponent->FontStyle << std::endl;
+			file << "OffsetX\t" << UIComponent->OffsetX << std::endl;
+			file << "OffsetY\t" << UIComponent->OffsetY << std::endl;
+			file << "TextToDraw\t" << UIComponent->TextToDraw << std::endl;
+
+		}
+
+		static void SerializeScriptComponent(std::ofstream& file, Component* component) {
+			Scripting::ScriptComponent* ScriptComponent = (Scripting::ScriptComponent*)component;
+			file << "\n#6: ScriptComponent" << std::endl;
+			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
+			file << "FilePath\t" << ScriptComponent->GetFilePath() << std::endl;
 		}
 
 	#pragma endregion
@@ -133,13 +157,16 @@ namespace Runtime {
 					ReadColliderComponent(objectManager);
 					break;
 				case 6:	// Script Component
-
+					
 					break;
 				case 7: // Music Component
 					ReadMusicComponent(objectManager);
 					break;
 				case 8: // Sound Effect Component
 					ReadEffectComponent(objectManager);
+					break;
+				case 9: //UI Component 
+					ReadUIComponent(objectManager);
 					break;
 				}
 			}
@@ -206,13 +233,18 @@ namespace Runtime {
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
 			Graphics::SpriteRenderComponent* spriteRendererComponent = dynamic_cast<Graphics::SpriteRenderComponent*>(ownerObj->GetComponent<Graphics::SpriteRenderComponent>());
 			// Change transform component values on owner object
-			if (spriteRendererComponent == nullptr) { return; }
+			if (spriteRendererComponent == nullptr) { 
+				// Add new component to object
+				spriteRendererComponent = new Graphics::SpriteRenderComponent(ownerObj->GetID());
+			}
 			spriteRendererComponent->w = Tokenizer::NextTokenFloat();
 			spriteRendererComponent->h = Tokenizer::NextTokenFloat();
-			spriteRendererComponent->TextureName = Tokenizer::NextTokenString();
+			spriteRendererComponent->SetTextureName(Tokenizer::NextTokenString());
 			// Assign other variables
 			spriteRendererComponent->SetRenderer(EngineRuntime::GetGraphics()->GetRenderer());
 			spriteRendererComponent->SetTexture();
+			// Add component to object
+			ownerObj->AddComponent(spriteRendererComponent);
 		}
 		static void ReadColliderComponent(HierachyManager* objectManager) {
 			// Create a box2d renderer component
@@ -250,22 +282,31 @@ namespace Runtime {
 			musicComponent->SetIsDelayed(Tokenizer::NextTokenBool());
 		}
 		static void ReadUIComponent(HierachyManager* objectManager) {
-			//create a sprite renderer component
+			//create a UI renderer component
 			int ownerID = Tokenizer::NextTokenInt();
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
-			UI::UITextComponent* uiComponent = dynamic_cast<UI::UITextComponent*>(ownerObj->GetComponent<UI::UITextComponent>());
-			//change component values on owner object
-			if (uiComponent == nullptr) { return; }
-			//uiComponent->FontSize = Tokenizer::NextTokenInt();
-			//uiComponent->FontChoice = Tokenizer::NextTokenInt();
-			//uiComponent->ColourChoice[0] = Tokenizer::NextTokenFloat();
-			//uiComponent->ColourChoice[1] = Tokenizer::NextTokenFloat();
-			//uiComponent->ColourChoice[2] = Tokenizer::NextTokenFloat();
-			//uiComponent->AnchorChoice = Tokenizer::NextTokenInt();
-			//uiComponent->OffsetChoiceX = Tokenizer::NextTokenInt();
-			//uiComponent->OffsetChoiceY = Tokenizer::NextTokenInt();
-			//uiComponent->textToDraw = Tokenizer::NextTokenString();
+			UI::UITextComponent* UIComponent = dynamic_cast<UI::UITextComponent*>(ownerObj->GetComponent<UI::UITextComponent>());
+			//change component values on owner objects 
+			if (UIComponent == nullptr) { return; }
+		    UIComponent->Quit=Tokenizer::NextTokenBool();
+			UIComponent->Width=Tokenizer::NextTokenInt();
+			UIComponent->FontSize = Tokenizer::NextTokenInt();
+			UIComponent->FontStyle = Tokenizer::NextTokenInt();
+			UIComponent->OffsetX = Tokenizer::NextTokenInt();
+			UIComponent->OffsetY = Tokenizer::NextTokenInt();
+			UIComponent->TextToDraw = Tokenizer::NextTokenString();
 		}
+		static void ReadScriptComponent(HierachyManager* objectManager) {
+			//create a script render component
+			int ownerID = Tokenizer::NextTokenInt();
+			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
+			Scripting::ScriptComponent* ScriptComponent = dynamic_cast<Scripting::ScriptComponent*>(ownerObj->GetComponent<Scripting::ScriptComponent>());
+			//change component value on owner objects
+			if (ScriptComponent == nullptr) { return; }
+			ScriptComponent->SetFilePath(Tokenizer::NextTokenString());
+
+		}
+
 	#pragma endregion
 #pragma endregion
 	};

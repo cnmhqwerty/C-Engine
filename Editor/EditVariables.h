@@ -12,7 +12,7 @@ namespace Editor
 {
 	class EditVariables
 	{
-		 const static int MAX_SIZE=20;
+		 const static int MAX_SIZE=999;
 
 		 char input[MAX_SIZE];
 		 char storedInput[MAX_SIZE];

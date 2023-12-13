@@ -52,7 +52,8 @@ namespace Audio
 		{
 			SoundManager::Instance()->InitMixer();
 			SoundManager::Instance()->LoadEffect("Sound1", fileName);
-			//PlaySfx(loop);
+			if ( playonawake )
+				PlaySfx();
 		}
 
 		virtual void Update() override
@@ -69,8 +70,6 @@ namespace Audio
 			{
 				SoundManager::Instance()->PlayEffect("Sound1", 0);
 			}
-			
-			
 		}
 
 		void Volume(Mix_Music* music, int volume)

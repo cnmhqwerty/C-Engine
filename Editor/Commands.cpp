@@ -112,7 +112,6 @@ void Editor::InputFloat::Undo()
 	curVal = prevVal;
 
 	*storedLocation = curVal;
-	*inputLocation = curVal;
 }
 
 void Editor::InputFloat::Redo()
@@ -121,7 +120,6 @@ void Editor::InputFloat::Redo()
 	curVal = nextVal;
 
 	*storedLocation = curVal;
-	*inputLocation = curVal;
 }
 
 //--- Input String ---
@@ -144,6 +142,35 @@ void Editor::InputString::Undo()
 }
 
 void Editor::InputString::Redo()
+{
+	prevVal = curVal;
+	curVal = nextVal;
+
+	*storedLocation = curVal;
+	*inputLocation = curVal;
+}
+
+
+//--- Input Int ---
+Editor::InputInt::InputInt(int* storedVar, int* inputVar)
+{
+	storedLocation = storedVar;
+	inputLocation = inputVar;
+
+	prevVal = *storedVar;
+	curVal = *inputVar;
+}
+
+void Editor::InputInt::Undo()
+{
+	nextVal = curVal;
+	curVal = prevVal;
+
+	*storedLocation = curVal;
+	*inputLocation = curVal;
+}
+
+void Editor::InputInt::Redo()
 {
 	prevVal = curVal;
 	curVal = nextVal;

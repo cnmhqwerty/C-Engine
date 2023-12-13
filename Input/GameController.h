@@ -12,9 +12,9 @@ namespace Input
 	class GameController
 	{
 	private:
-		typedef struct SDL_GameControllerButtonBind
+		struct SDL_GameControllerButtonBind
 		{
-			SDL_GameControllerBindType bindType;
+			//SDL_GameControllerBindType bindType;
 			union
 			{
 				int button;
@@ -24,8 +24,7 @@ namespace Input
 					int hat_mask;
 				} hat;
 			} value;
-
-		} SDL_GameControllerButtonBind;
+		};
 
 	public:
 		static void Init();

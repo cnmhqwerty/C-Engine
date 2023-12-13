@@ -31,11 +31,11 @@
     <ClCompile Include="CameraComponent.cpp">
       <Filter>Source Files\Components</Filter>
     </ClCompile>
-    <ClCompile Include="EngineRuntime.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="EventHandler.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EngineRuntime.cpp">
+      <Filter>Source Files\Runtime</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -120,9 +120,6 @@
     <ClInclude Include="Tokenizer.h">
       <Filter>Header Files\Serializer</Filter>
     </ClInclude>
-    <ClInclude Include="EngineRuntime.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="EventHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -134,6 +131,9 @@
     </ClInclude>
     <ClInclude Include="TagManager.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EngineRuntime.h">
+      <Filter>Header Files\Runtime</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -163,6 +163,12 @@
     </Filter>
     <Filter Include="Header Files\Serializer">
       <UniqueIdentifier>{c8b0397a-3a53-474e-8d3f-db2d3c5a3379}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Runtime">
+      <UniqueIdentifier>{e2f6af74-ee6a-4ae2-9c71-e9e375a6c433}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Runtime">
+      <UniqueIdentifier>{a02770eb-5419-47e1-9102-f4513c42dba4}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

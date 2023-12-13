@@ -83,11 +83,12 @@ namespace Audio
 		bool playOnAwake = true;
 		int delay= 4;
 		bool isDelayed = true;
+		int loops = 5;
 		Mix_Music* Music;
 		Music = Mix_LoadMUS(music);
 
 		MusicComponent comp(SoundManager::Instance(), music, playOnAwake, Music, delay, isDelayed);
-		EffectComponent Ecomp(SoundManager::Instance(), sound, false);
+		EffectComponent Ecomp(SoundManager::Instance(), sound, false, true);
 
 		testEditor::init();
 		/*SoundManager::Instance()->InitMixer();

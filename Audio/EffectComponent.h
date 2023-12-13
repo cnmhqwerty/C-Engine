@@ -24,7 +24,7 @@ namespace Audio
 		void SetDelayed(int m_delay) { delay = m_delay; }
 
 		bool GetLoop() { return loop; }
-		void SetLoop(bool m_loop) { loop = m_loop; }
+		void SetLoop(int m_loop) { loop = m_loop; }
 
 		string GetFileName() { return fileName; }
 		void SetFileName(string m_fileName) { fileName = m_fileName; }
@@ -32,9 +32,9 @@ namespace Audio
 		SoundManager* GetSound() { return sound; }
 		void SetSound(SoundManager* m_sound) { sound = m_sound; }
 
-		EffectComponent(SoundManager* sound, const string& fileName, bool isDelayed) : Component(), sound(sound), fileName(fileName), loop(loop), delay(delay), isDelayed(isDelayed) { }
+		EffectComponent(SoundManager* sound, const string& fileName, bool isDelayed, bool loop) : Component(), sound(sound), fileName(fileName), loop(loop), delay(delay), isDelayed(isDelayed) { }
 
-		EffectComponent(SoundManager* sound, const string& fileName, bool, int delay, bool isDelayed) :
+		EffectComponent(SoundManager* sound, const string& fileName, bool loop, int delay, bool isDelayed) :
 			Component(), sound(sound), fileName(fileName), loop(loop), delay(delay), isDelayed(isDelayed)
 		{
 		}
@@ -63,22 +63,13 @@ namespace Audio
 
 		void PlaySfx() 
 		{
-			if (loop) 
-			{
-				// this is a busy loop which will lock the engine up. Probably not a great idea.
-				while (loop) {
-					SoundManager::Instance()->PlayEffect("Sound1", 0);
-				}
+			if (loop) {
+				SoundManager::Instance()->PlayEffect("Sound1", -1);
 			}
-			else 
+			else
 			{
-				if (isDelayed) // this will also lock the engine up for the whole delay. This would only work on a separate thread.
-				{
-					Sleep(delay);
-				}
 				SoundManager::Instance()->PlayEffect("Sound1", 0);
 			}
-			
 		}
 
 		void Volume(Mix_Music* music, int volume)

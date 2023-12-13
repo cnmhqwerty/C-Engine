@@ -155,6 +155,9 @@ namespace Editor {
 				ImGui::Text("This a popup for \"%s\"!", obj->name.c_str());
 
 				if (ImGui::Button("Remove Object")) {
+					if (obj == node_clicked) {
+						node_clicked = NULL;
+					}
 					*markedForRemoval = obj->name;
 				}
 
@@ -210,6 +213,9 @@ namespace Editor {
 				ImGui::Text("This a popup for \"%s\"!", obj->name.c_str());
 
 				if (ImGui::Button("Remove Object")) {
+					if (obj == node_clicked) {
+						node_clicked = NULL;
+					}
 					*markedForRemoval = obj->name;//objectManager.GetObjects().begin() + n;
 					//markedForRemoval = &(objectManager.GetObjects().begin() + n);
 				}

@@ -34,6 +34,16 @@ namespace Runtime {
 				else if (dynamic_cast<Graphics::SpriteRenderComponent*>(component) != nullptr) {
 					SerializeSpriteRendererComponent(file, component);
 				}
+				else if (dynamic_cast<Physics::Box2dComponent*>(component) != nullptr) {
+					SerializeColliderComponent(file, component);
+				}
+				else if (dynamic_cast<Audio::EffectComponent*>(component) != nullptr) {
+					SerializeEffectComponent(file, component);
+				}
+				else if (dynamic_cast<Audio::MusicComponent*>(component) != nullptr) {
+					SerializeMusicComponent(file, component);
+				}
+
 			}
 		}
 	#pragma region Serialize Components
@@ -91,7 +101,7 @@ namespace Runtime {
 
 		static void SerializeUIComponent(std::ofstream& file, Component* component) {
 			UI::UITextComponent* UIComponent = (UI::UITextComponent*)component;
-			file << "\n#7: Music Component" << std::endl;
+			file << "\n#9: UITextComponent" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
 			//file << "Font Size\t" << UIComponent->FontSize << std::endl;
 			//file << "Font Choice\t" << UIComponent->FontChoice << std::endl;
@@ -140,6 +150,9 @@ namespace Runtime {
 					break;
 				case 8: // Sound Effect Component
 					ReadEffectComponent(objectManager);
+					break;
+				case 9: //UI Component 
+					ReadUIComponent(objectManager);
 					break;
 				}
 			}

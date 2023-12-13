@@ -3,6 +3,7 @@
 #include "../Runtime/HierachyManager.h"
 #include "scripting.h"
 #include "Keyboard.h"
+#include "Joystick.h"
 extern "C"
 {
 #include "lua.h"
@@ -307,6 +308,81 @@ extern "C"
 		}
 		return 0; // no results, this one's a procedure
 	}
+
+	int GetControllerStickInput(lua_State* L)
+	{
+		// string argument ("left" or "right", returns (x,y) tuple in [-1,1])
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_error(L);
+		}
+		string axisName = lua_tostring(L, 1);
+
+		int x, y;
+		if (axisName == "left")
+		{
+			x = Input::Joystick::GetAxis(0, Input::Joystick::Axis::LeftStickHorizontal);
+			y = Input::Joystick::GetAxis(0, Input::Joystick::Axis::LeftStickVertical);
+		}
+		else if (axisName == "right")
+		{
+			x = Input::Joystick::GetAxis(0, Input::Joystick::Axis::RightStickHorizontal);
+			y = Input::Joystick::GetAxis(0, Input::Joystick::Axis::RightStickVertical);
+		}
+		else // triggers
+		{
+			x = Input::Joystick::GetAxis(0, Input::Joystick::Axis::LeftTrigger);
+			y = Input::Joystick::GetAxis(0, Input::Joystick::Axis::RightTrigger);
+		}
+
+		int deadZone = 2000;
+		if (abs(x) < deadZone) x = 0;
+		if (abs(y) < deadZone) y = 0;
+		if (x > 0)
+			x -= deadZone;
+		else if (x < 0)
+			x += deadZone;
+
+		if (y > 0)
+			y -= deadZone;
+		else if (y < 0)
+			y += deadZone;
+
+		float xMod, yMod;
+		xMod = (float)x / (32768 - deadZone);
+		yMod = (float)y / (32768 - deadZone);
+
+		lua_pushnumber(L, xMod);
+		lua_pushnumber(L, yMod);
+
+		return 2; 
+	}
+	int GetControllerButton(lua_State* L)
+	{
+		// string argument ("A", "X", "B", "Y"), returns bool
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_error(L);
+		}
+		string buttonName = lua_tostring(L, 1);
+
+		bool result = false;
+		if (buttonName == "A")
+			result = Input::Joystick::GetButton(0, Input::Joystick::Button::A);
+		else if (buttonName == "B")
+			result = Input::Joystick::GetButton(0, Input::Joystick::Button::B);
+		else if (buttonName == "Y")
+			result = Input::Joystick::GetButton(0, Input::Joystick::Button::Y);
+		else if (buttonName == "X")
+			result = Input::Joystick::GetButton(0, Input::Joystick::Button::X);
+
+		lua_pushboolean(L, result);
+		return 1;
+	}
 } // extern "C"
 
 // add a C function to the Lua VM, and bind it to a global name.
@@ -328,4 +404,6 @@ void BindAllFunctions(lua_State* L)
 	BindFunction(L, SpawnObject, "spawn_object");  // name (str) : str (new object name, "" if failed)
 	BindFunction(L, AddImpulse, "add_impulse"); // name (str), x(num), y(num) : void
 	BindFunction(L, PlaySFX, "play_sound"); // name (str) : void
+	BindFunction(L, GetControllerStickInput, "get_controller_axis"); // name (str, left, right or triggers) : number, number (x,y)
+	BindFunction(L, GetControllerButton, "get_controller_button"); // name (str, A, B, X, Y) : bool
 }

@@ -20,27 +20,54 @@ namespace Editor
 {
     class Inspector
     {
-        EditCheckboxes checkbox;
         Stack* undoStack;
         Stack* redoStack;
+        bool storeSlider1;
 
         //POSITION COMPONENT
         float tXStore = 0;
         float tYStore = 0;
 
+        //SCALE COMPONENT
+        float tXScale = 1;
+        float tYScale = 1;
+
+        //ROTATION COMPONENT
+        float tRot = 0;
+
+        //BOX2D COMPONENT
+        float tBoxWidth = 0;
+        float tBoxHeight = 0;
+
+        bool tDynamicCheck = false;
+
+        //SPRITE RENDERER COMPONENT
+        float tSWidth = 0;
+        float tSHeight = 0;
+
         //UITEXT COMPONENT
         const static int MAX_SIZE = 999;
 
-        char BLANKCHAR[MAX_SIZE];
         char UITextInput[MAX_SIZE];
         char UITextStoredInput[MAX_SIZE];
+
+        string UITextInputStr = "";
+
+        int UITextSize = 15;
+
+        int UITextFont = 1;
+
+        //AUDIO COMPONENT
+        int tVol = 100;
+
+        //EFFECT COMPONENT
+        int tDelay = 0;
 
         //ImGuiViewport* viewport;
 
     public:
         Inspector() : undoStack(nullptr), redoStack(nullptr) {};
         Inspector(Stack* undo, Stack* redo) : undoStack(undo), redoStack(redo) {
-            checkbox = EditCheckboxes("Is Dynamic?", undoStack, redoStack);
         };
         void RunInspector();
         //virtual ~Inspector();

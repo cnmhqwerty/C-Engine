@@ -5,11 +5,12 @@
 #include "ComponentLibrary.h"
 #include "keyboard.h"
 #include "scripting.h"
-#include<iostream>
+#include "EngineRuntime.h"
+#include <iostream>
 
 Runtime::GameLoop::GameLoop() : m_timer(Timer()), m_pausedLoop(false), m_exitLoop(false), m_isSceneViewer(false) {}
 
-Runtime::GameLoop::GameLoop(bool sceneViewer) : m_isSceneViewer(sceneViewer), m_exitLoop(false), m_pausedLoop(false)
+Runtime::GameLoop::GameLoop(bool sceneViewer) : m_timer(Timer()), m_isSceneViewer(sceneViewer), m_exitLoop(false), m_pausedLoop(false)
 {
 }
 
@@ -24,17 +25,22 @@ void Runtime::GameLoop::RunLoop()
 	double lag = 0.0f;
 	Start();
 
-	while (true) {
-		// Check game loop is connected to scene viewer
-		if (m_isSceneViewer) {
-			SceneViewerRender();
-			continue;
+	// Check game loop is part of editor
+	if (m_isSceneViewer) {
+		// Editor game loop - Runs Render
+		while (true) {
+			EditorRender();
 		}
+		return;
+	}
 
+	// Main game loop - Runs Render, update, start, etc...
+	while (true)
+	{
 		// Check to stop game loop
 		if (m_exitLoop) { break; }
 
-		// Check to pause game loop (Not fully implemented
+		// Check to pause game loop (Not fully implemented)
 		if (m_pausedLoop) { return; }
 
 		double currentTime = m_timer.Elapsed() * 1000.0;
@@ -80,16 +86,6 @@ void Runtime::GameLoop::Start()
 	}
 }
 
-void Runtime::GameLoop::SceneViewerRender()
-{
-	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
-	Runtime::EngineRuntime::GetGraphics()->StartViewerRender();
-
-	Runtime::EngineRuntime::GetHierarchy()->UpdateTransforms();
-	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy(true);
-
-	Runtime::EngineRuntime::GetGraphics()->FinishViewerRender();
-}
 
 void Runtime::GameLoop::HandleEvents()
 {
@@ -98,11 +94,9 @@ void Runtime::GameLoop::HandleEvents()
 	//      - Input
 }
 
-
 //add a fixedTime parameter to update  
 void Runtime::GameLoop::Update(double const deltaTime)
 {
-	HandleEvents();
 	// physics update
 	Runtime::EngineRuntime::GetPhysics()->Update();
 	// keyboard input update - this is the only place that processes SDL events, which is needed for the window to behave properly
@@ -115,15 +109,27 @@ void Runtime::GameLoop::Update(double const deltaTime)
 	{
 		Runtime::EngineRuntime::GetHierarchy()->GetObjects()[i]->Update();
 	}
-}
 
+	// Call events
+	HandleEvents();
+}
 
 void Runtime::GameLoop::Render()
 {
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
 	Runtime::EngineRuntime::GetGraphics()->StartRender();
-	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy(false);
+	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy();
 	Runtime::EngineRuntime::GetGraphics()->FinishRender();
-
 }
 
+void Runtime::GameLoop::EditorRender()
+{
+	for (int i = 0; i < Runtime::EngineRuntime::GetHierarchy()->GetObjects().size(); i++)
+	{
+		Runtime::EngineRuntime::GetHierarchy()->GetObjects()[i]->Update();
+	}
+	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
+	Runtime::EngineRuntime::GetGraphics()->StartRender();
+	Runtime::EngineRuntime::GetHierarchy()->RenderHierarchy();
+	Runtime::EngineRuntime::GetGraphics()->FinishRender();
+}

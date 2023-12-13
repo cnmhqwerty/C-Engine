@@ -1,65 +1,69 @@
 #pragma once
-#include "../Runtime/GameLoop.h"
-#include "../Runtime/EngineRuntime.h"
+#include "../Runtime/Serializer.h"
 
 namespace Editor {
 	class SceneWindowManager {
 		SceneWindowManager();
 		~SceneWindowManager();
 		
-		static Runtime::GameLoop* sm_activePlayLoop;
-		static Runtime::GameLoop* sm_sceneViewerLoop;
 		static bool sm_playWindowOpen;
-		static bool sm_sceneViewerWindowOpen;
 	public:
+		static void OnEditorLoadUp() {
+			// Set editor loop
+			Runtime::EngineRuntime::SetGameLoop(new Runtime::GameLoop(true));
+			// Update window title
+			Runtime::EngineRuntime::GetGraphics()->SetGraphicsWindowTitle("TTE - Editor: CHOO CHOO!");
 
-		static void OpenSceneViewer() {
-
-			// Check if window is open
-			if (sm_sceneViewerWindowOpen) { return; }
-			sm_sceneViewerWindowOpen = true;
-
-			if (sm_sceneViewerLoop) {
-				delete sm_sceneViewerLoop;
-			}
-			sm_sceneViewerLoop = new Runtime::GameLoop(true);
-
-			std::thread sceneViewerThread(&Runtime::GameLoop::RunLoop, sm_sceneViewerLoop);
-			sceneViewerThread.detach();
+			// Create thread for Editor Render loop
+			std::thread gameWindowThread(&Runtime::GameLoop::RunLoop, Runtime::EngineRuntime::GetGameLoop());
+			gameWindowThread.detach();
 		}
-
-
 		static void OpenPlayWindow()
 		{
 			// Check if the window is open
 			if (sm_playWindowOpen) { return; }
 			sm_playWindowOpen = true;
 
+			// Serialize Tags
+			Runtime::Serializer::SerializeTags(Runtime::EngineRuntime::GetTagManager());
+			// Serialize the hierarchy
+			Runtime::Serializer::SerializeHierarchy(Runtime::EngineRuntime::GetHierarchy(), "Assets/PlayModeSave.txt");
+			
 			// Open window
 			Runtime::EngineRuntime::GetGraphics()->ShowGraphicsWindow();
 
-			// Create loop instance
-			sm_activePlayLoop = new Runtime::GameLoop();
+			// Check engine runtime loop exists
+			Runtime::EngineRuntime::SetGameLoop(new Runtime::GameLoop());
 
 			// Create thread
-			std::thread gameWindowThread(&Runtime::GameLoop::RunLoop, sm_activePlayLoop);
+			std::thread gameWindowThread(&Runtime::GameLoop::RunLoop, Runtime::EngineRuntime::GetGameLoop());
 			gameWindowThread.detach();
+
+			// Update window title
+			Runtime::EngineRuntime::GetGraphics()->SetGraphicsWindowTitle("TTE - Play Mode: CHOO CHOO!");
 		}
 
 		static void ClosePlayWindow()
 		{
-			// Check window is open
+			// Check play window is open
 			if (!sm_playWindowOpen) { return; }
 			sm_playWindowOpen = false;
 
 			// Exit loop
-			sm_activePlayLoop->ExitLoop();
+			Runtime::EngineRuntime::GetGameLoop()->ExitLoop();
+			// Set new game loop (editor loop)
+			Runtime::EngineRuntime::SetGameLoop(new Runtime::GameLoop(true));
 
-			// Delete game loop
-			if (sm_activePlayLoop) { delete sm_activePlayLoop; }
+			// Deserialize hierarchy and tags
+			Runtime::EngineRuntime::SetTagManager(Runtime::Serializer::DeserializeTags());
+			Runtime::EngineRuntime::SetHierarchy(Runtime::Serializer::DeserializeFile(L"Assets/PlayModeSave.txt"));
 
-			// Close window (UI)
-			Runtime::EngineRuntime::GetGraphics()->HideGraphicsWindow();
+			// Update window title
+			Runtime::EngineRuntime::GetGraphics()->SetGraphicsWindowTitle("TTE - Editor: CHOO CHOO!");
+
+			// Create thread for Editor Render loop
+			std::thread gameWindowThread(&Runtime::GameLoop::RunLoop, Runtime::EngineRuntime::GetGameLoop());
+			gameWindowThread.detach();
 		}
 
 		static void PausePlayWindow()
@@ -68,7 +72,7 @@ namespace Editor {
 			if (!sm_playWindowOpen) { return; }
 
 			// Pause game loop
-			sm_activePlayLoop->PauseLoop();
+			Runtime::EngineRuntime::GetGameLoop()->PauseLoop();
 		}
 	};
 }

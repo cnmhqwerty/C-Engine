@@ -8,6 +8,8 @@ namespace Runtime {
 
 	//the properties that each tag should have - an ID and a name
 	class TagProperty {
+		~TagProperty() {}
+
 		std::string m_name;
 		uint32_t m_id;
 	public:
@@ -20,26 +22,46 @@ namespace Runtime {
 
 	//containing a list of tags with a max of 20 tags in total
 	class TagManager {
-		std::list<TagProperty*> m_tags;
+		std::list<TagProperty*>* m_tags;
 		uint32_t m_tagLength;
 	public:
-		uint32_t GetLength() { return m_tagLength; }
-
-		TagManager(uint32_t length) : m_tagLength(length) {
+		TagManager(uint32_t length) : m_tagLength(length), m_tags(new std::list<TagProperty*>()) {
 			//for loop to give each tag its specific ID
 			for (int i = 0; i < m_tagLength; i++) {
-				m_tags.push_back(new TagProperty(i, ""));
+				if (i == 0) {
+					m_tags->push_back(new TagProperty(i, "Default"));
+					continue;
+				}
+				m_tags->push_back(new TagProperty(i, "NULL"));
 			}
-			auto it = m_tags.begin();
-			(*it)->SetTagName("default");
+		}
+		TagManager() : m_tagLength(0), m_tags(new std::list<TagProperty*>()) {
+
+		}
+		~TagManager() {
+			delete m_tags;
 		}
 
 		//method to return all tags (id & name)
-		std::list<TagProperty*> GetTags() { return m_tags; }
+		uint32_t GetLength() { return m_tagLength; }
+		std::list<TagProperty*>* GetTags() { return m_tags; }
+		void SetLength(uint32_t newLength) {
+			m_tagLength = newLength;
+			// Populate list
+			delete m_tags;
+			m_tags = new std::list<TagProperty*>();
+			for (int i = 0; i < m_tagLength; i++) {
+				if (i == 0) {
+					m_tags->push_back(new TagProperty(i, "Default"));
+					continue;
+				}
+				m_tags->push_back(new TagProperty(i, "NULL"));
+			}
+		}
 
 		TagProperty* FindTagByName(std::string name)
 		{
-			for (TagProperty* tag : m_tags)
+			for (TagProperty* tag : (*m_tags))
 			{
 				if (tag->GetName() == name)
 				{
@@ -50,7 +72,7 @@ namespace Runtime {
 
 		TagProperty* FindTagByID(uint32_t ID)
 		{
-			for (TagProperty* tag : m_tags)
+			for (TagProperty* tag : (*m_tags))
 			{
 				if (tag->GetTag() == ID)
 				{
@@ -61,7 +83,7 @@ namespace Runtime {
 
 		//method to add a name to a tag ID
 		void SetTagName(uint32_t index, std::string newName) {
-			auto it = m_tags.begin();
+			auto it = m_tags->begin();
 			std::advance(it, index);
 			(*it)->SetTagName(newName);
 		}

@@ -1,6 +1,6 @@
 #include "ImGuiSceneView.h"
 #include <iostream>
-#include "GameLoop.h"
+#include "../Runtime/EngineRuntime.h"
 
 void Editor::ImGuiSceneView::UpdateImGuiSceneView() {
 

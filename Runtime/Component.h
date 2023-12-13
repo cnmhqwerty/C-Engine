@@ -7,7 +7,7 @@ namespace Runtime
 {
 	class GameObject;
 
-	class Component :Flaggable
+	class Component : Flaggable
 	{
 	protected:
 		uint32_t ownerID;

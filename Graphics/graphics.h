@@ -13,7 +13,6 @@ namespace Graphics
 
 	class Graphics
 	{
-
 		friend class SpriteRenderComponent;
 		bool dockSceneView; 
 		int windowW, windowH;
@@ -21,30 +20,17 @@ namespace Graphics
 		SDL_Renderer* renderer = NULL;
 		SheetManager* sheetmanager;
 
-		// Scene Viewer
-		SDL_Window* sceneViewerWindow = NULL;
-		SDL_Renderer* sceneViewerRenderer = NULL;
-		SheetManager* sceneSheetManager = NULL;
-
 		const char* currentImage;
 		const char* currentAnimation;
 
 		void InitWindow(int Width, int Height)
 		{
 			SDL_Init(SDL_INIT_EVERYTHING);
-			window = SDL_CreateWindow("Game Viewer", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
+			window = SDL_CreateWindow("TTE: CHOO CHOO!", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Width, Height, SDL_WINDOW_RESIZABLE);
 			renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 			sheetmanager = new SheetManager(renderer);
 			int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
 			IMG_Init(imgFlags);
-
-			// Scene viewer properties
-			sceneViewerWindow = SDL_CreateWindow("Scene Viewer", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, Width, Height, SDL_WINDOW_RESIZABLE);
-			sceneViewerRenderer = SDL_CreateRenderer(sceneViewerWindow, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
-
-			sceneSheetManager = new SheetManager(sceneViewerRenderer);
-			SDL_RenderClear(sceneViewerRenderer);
-			SDL_RenderPresent(sceneViewerRenderer);
 		}
 	public:
 		Graphics(int w, int h)
@@ -55,7 +41,9 @@ namespace Graphics
 			currentImage = "../Graphics/Images/image1.png"; //for now the first image we had before
 			currentAnimation = "../Graphics/Chicken/tile0.png";
 		}
-
+		void UpdateWindowTitle(std::string title) {
+			SDL_SetWindowTitle(window, title.c_str());
+		}
 		void HideGraphicsWindow() {
 			// Hide graphics window
 			SDL_HideWindow(window);
@@ -90,36 +78,6 @@ namespace Graphics
 		{
 			SDL_RenderClear(renderer);
 		}
-
-#pragma region Scene Viewer Window
-		void StartViewerRender()
-		{
-			SDL_RenderClear(sceneViewerRenderer);
-		}
-
-		void DrawSpriteOnViewer(const char* Filename, int X, int Y, int W, int H, double angle = 0.0) {// give the filepath and the start x,y position and the size on the screen
-			SDL_Texture* txt;
-			if ((txt = sceneSheetManager->getSheet(Filename, true)) == nullptr)
-				sceneSheetManager->addspritesheet(Filename);
-
-			//DrawSprite(X, Y, W, H, angle);
-			SDL_Rect rect{};
-			rect.x = X;
-			rect.y = Y;
-			rect.w = W;
-			rect.h = H;
-
-			SDL_Point center = { W / 2, H / 2 }; // rotation center is the center of the sprite
-
-			SDL_RenderCopyEx(sceneViewerRenderer, txt, NULL, &rect, angle, &center, SDL_FLIP_NONE);
-			//SDL_RenderCopy(renderer, txt, NULL, &rect);
-		}
-		void FinishViewerRender()
-		{
-			SDL_RenderPresent(sceneViewerRenderer);
-		}
-#pragma endregion
-
 
 		// return a new texture that is a part of the original texture.
 
@@ -265,25 +223,22 @@ namespace Graphics
 		void UpdateWindowPos(int topLeftX, int topLeftY, int windowWidth, int windowHeight) {
 
 			if (dockSceneView) {
-				SDL_SetWindowPosition(sceneViewerWindow, topLeftX, topLeftY);
-				SDL_SetWindowSize(sceneViewerWindow, windowWidth, windowHeight);
-				SDL_SetWindowBordered(sceneViewerWindow, SDL_FALSE);
-				SDL_SetWindowAlwaysOnTop(sceneViewerWindow, SDL_TRUE);
+				SDL_SetWindowPosition(window, topLeftX, topLeftY);
+				SDL_SetWindowSize(window, windowWidth, windowHeight);
+				SDL_SetWindowBordered(window, SDL_FALSE);
+				SDL_SetWindowAlwaysOnTop(window, SDL_TRUE);
 			}
 			else {
-				SDL_SetWindowBordered(sceneViewerWindow, SDL_TRUE);
-				SDL_SetWindowAlwaysOnTop(sceneViewerWindow, SDL_FALSE);
+				SDL_SetWindowBordered(window, SDL_TRUE);
+				SDL_SetWindowAlwaysOnTop(window, SDL_FALSE);
 			}
 
 			//pp pp
 
 			int tempX;
 			int tempY;
-			SDL_GetWindowPosition(sceneViewerWindow, &tempX, &tempY);
+			SDL_GetWindowPosition(window, &tempX, &tempY);
 			//std::cout << tempX << " || " << tempY << std::endl;
-
-
-
 		}
 
 		SDL_Renderer* GetRenderer() 

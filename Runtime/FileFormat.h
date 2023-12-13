@@ -16,7 +16,7 @@ namespace Runtime {
 			file << " FileID\t\t> " << object->GetID() << std::endl;
 			// Check tag
 			//if (object->tag == "") { object->tag = "None"; }
-			file << " Tag\t\t> " << object->tag->GetTag() << std::endl;
+			file << " Tag\t\t> " << object->m_tag->GetTag() << std::endl;
 			// Check parent
 			if (object->GetParent() == nullptr) {
 				file << " ParentID\t> 0" << std::endl;
@@ -32,8 +32,18 @@ namespace Runtime {
 					SerializeTransformComponent(file, component);
 				}
 				else if (dynamic_cast<Graphics::SpriteRenderComponent*>(component) != nullptr) {
-					SerializeTransformComponent(file, component);
+					SerializeSpriteRendererComponent(file, component);
 				}
+				else if (dynamic_cast<Physics::Box2dComponent*>(component) != nullptr) {
+					SerializeColliderComponent(file, component);
+				}
+				else if (dynamic_cast<Audio::EffectComponent*>(component) != nullptr) {
+					SerializeEffectComponent(file, component);
+				}
+				else if (dynamic_cast<Audio::MusicComponent*>(component) != nullptr) {
+					SerializeMusicComponent(file, component);
+				}
+
 			}
 		}
 	#pragma region Serialize Components
@@ -50,14 +60,14 @@ namespace Runtime {
 			file << " Rotation\t> " << transformCom->m_rotation << std::endl;
 		}
 
-		static void SerializeSpriteRenderer(std::ofstream& file, Component* component) {
+		static void SerializeSpriteRendererComponent(std::ofstream& file, Component* component) {
 			// Create sprite renderer component to text format
 			Graphics::SpriteRenderComponent* spriteRenderCom = (Graphics::SpriteRenderComponent*)component;
 			file << "\n#3: Sprite Renderer Component" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "Width\t> " << spriteRenderCom->w << std::endl;
-			file << "Height\t> " << spriteRenderCom->h << std::endl;
-			file << "Texture Name\t> " << spriteRenderCom->TextureName << std::endl;
+			file << "Width\t\t> " << spriteRenderCom->w << std::endl;
+			file << "Height\t\t> " << spriteRenderCom->h << std::endl;
+			file << "Texture Path\t> " << spriteRenderCom->GetTextureName() << std::endl;
 		}
 
 		static void SerializeColliderComponent(std::ofstream& file, Component* component) {
@@ -91,17 +101,17 @@ namespace Runtime {
 
 		static void SerializeUIComponent(std::ofstream& file, Component* component) {
 			UI::UITextComponent* UIComponent = (UI::UITextComponent*)component;
-			file << "\n#7: Music Component" << std::endl;
+			file << "\n#9: UITextComponent" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "Font Size\t" << UIComponent->FontSize << std::endl;
-			file << "Font Choice\t" << UIComponent->FontChoice << std::endl;
-			file << "ColourChoice1\t" << UIComponent->ColourChoice[0] << std::endl;
-			file << "ColourChoice2\t" << UIComponent->ColourChoice[1] << std::endl;
-			file << "ColourChoice3\t" << UIComponent->ColourChoice[2] << std::endl;
-			file << "AnchorChoice\t" << UIComponent->AnchorChoice << std::endl;
-			file << "OffsetChoiceX\t" << UIComponent->OffsetChoiceX << std::endl;
-			file << "OffsetChoiceY\t" << UIComponent->OffsetChoiceY << std::endl;
-			file << "textToDraw\t" << UIComponent->textToDraw << std::endl;
+			//file << "Font Size\t" << UIComponent->FontSize << std::endl;
+			//file << "Font Choice\t" << UIComponent->FontChoice << std::endl;
+			//file << "ColourChoice1\t" << UIComponent->ColourChoice[0] << std::endl;
+			//file << "ColourChoice2\t" << UIComponent->ColourChoice[1] << std::endl;
+			//file << "ColourChoice3\t" << UIComponent->ColourChoice[2] << std::endl;
+			//file << "AnchorChoice\t" << UIComponent->AnchorChoice << std::endl;
+			//file << "OffsetChoiceX\t" << UIComponent->OffsetChoiceX << std::endl;
+			//file << "OffsetChoiceY\t" << UIComponent->OffsetChoiceY << std::endl;
+			//file << "textToDraw\t" << UIComponent->textToDraw << std::endl;
 		}
 
 	#pragma endregion
@@ -140,6 +150,9 @@ namespace Runtime {
 					break;
 				case 8: // Sound Effect Component
 					ReadEffectComponent(objectManager);
+					break;
+				case 9: //UI Component 
+					ReadUIComponent(objectManager);
 					break;
 				}
 			}
@@ -206,13 +219,18 @@ namespace Runtime {
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
 			Graphics::SpriteRenderComponent* spriteRendererComponent = dynamic_cast<Graphics::SpriteRenderComponent*>(ownerObj->GetComponent<Graphics::SpriteRenderComponent>());
 			// Change transform component values on owner object
-			if (spriteRendererComponent == nullptr) { return; }
+			if (spriteRendererComponent == nullptr) { 
+				// Add new component to object
+				spriteRendererComponent = new Graphics::SpriteRenderComponent(ownerObj->GetID());
+			}
 			spriteRendererComponent->w = Tokenizer::NextTokenFloat();
 			spriteRendererComponent->h = Tokenizer::NextTokenFloat();
-			spriteRendererComponent->TextureName = Tokenizer::NextTokenString();
+			spriteRendererComponent->SetTextureName(Tokenizer::NextTokenString());
 			// Assign other variables
 			spriteRendererComponent->SetRenderer(EngineRuntime::GetGraphics()->GetRenderer());
 			spriteRendererComponent->SetTexture();
+			// Add component to object
+			ownerObj->AddComponent(spriteRendererComponent);
 		}
 		static void ReadColliderComponent(HierachyManager* objectManager) {
 			// Create a box2d renderer component
@@ -256,15 +274,15 @@ namespace Runtime {
 			UI::UITextComponent* uiComponent = dynamic_cast<UI::UITextComponent*>(ownerObj->GetComponent<UI::UITextComponent>());
 			//change component values on owner object
 			if (uiComponent == nullptr) { return; }
-			uiComponent->FontSize = Tokenizer::NextTokenInt();
-			uiComponent->FontChoice = Tokenizer::NextTokenInt();
-			uiComponent->ColourChoice[0] = Tokenizer::NextTokenFloat();
-			uiComponent->ColourChoice[1] = Tokenizer::NextTokenFloat();
-			uiComponent->ColourChoice[2] = Tokenizer::NextTokenFloat();
-			uiComponent->AnchorChoice = Tokenizer::NextTokenInt();
-			uiComponent->OffsetChoiceX = Tokenizer::NextTokenInt();
-			uiComponent->OffsetChoiceY = Tokenizer::NextTokenInt();
-			uiComponent->textToDraw = Tokenizer::NextTokenString();
+			//uiComponent->FontSize = Tokenizer::NextTokenInt();
+			//uiComponent->FontChoice = Tokenizer::NextTokenInt();
+			//uiComponent->ColourChoice[0] = Tokenizer::NextTokenFloat();
+			//uiComponent->ColourChoice[1] = Tokenizer::NextTokenFloat();
+			//uiComponent->ColourChoice[2] = Tokenizer::NextTokenFloat();
+			//uiComponent->AnchorChoice = Tokenizer::NextTokenInt();
+			//uiComponent->OffsetChoiceX = Tokenizer::NextTokenInt();
+			//uiComponent->OffsetChoiceY = Tokenizer::NextTokenInt();
+			//uiComponent->textToDraw = Tokenizer::NextTokenString();
 		}
 	#pragma endregion
 #pragma endregion

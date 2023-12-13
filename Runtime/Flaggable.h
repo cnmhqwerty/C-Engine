@@ -7,6 +7,7 @@ namespace Runtime {
 
 	class Flaggable
 	{
+	protected:
 		uint32_t flags = 0;
 	public:
 		Flaggable()
@@ -16,10 +17,12 @@ namespace Runtime {
 		//return flags
 		bool isEnabled()
 		{
+			return true;
 			return ((flags & enabled) == enabled);
 		}
 		bool isVisible()
 		{
+			return true;
 			return ((flags & visible) == visible);
 		}
 		bool needsDestroying()
@@ -49,7 +52,5 @@ namespace Runtime {
 			flags = flags & ~visible;
 		}
 	};
-
-
 }
 

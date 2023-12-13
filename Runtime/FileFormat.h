@@ -280,22 +280,21 @@ namespace Runtime {
 			musicComponent->SetIsDelayed(Tokenizer::NextTokenBool());
 		}
 		static void ReadUIComponent(HierachyManager* objectManager) {
-			//create a sprite renderer component
+			//create a UI renderer component
 			int ownerID = Tokenizer::NextTokenInt();
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
-			UI::UITextComponent* uiComponent = dynamic_cast<UI::UITextComponent*>(ownerObj->GetComponent<UI::UITextComponent>());
-			//change component values on owner object
-			if (uiComponent == nullptr) { return; }
-			//uiComponent->FontSize = Tokenizer::NextTokenInt();
-			//uiComponent->FontChoice = Tokenizer::NextTokenInt();
-			//uiComponent->ColourChoice[0] = Tokenizer::NextTokenFloat();
-			//uiComponent->ColourChoice[1] = Tokenizer::NextTokenFloat();
-			//uiComponent->ColourChoice[2] = Tokenizer::NextTokenFloat();
-			//uiComponent->AnchorChoice = Tokenizer::NextTokenInt();
-			//uiComponent->OffsetChoiceX = Tokenizer::NextTokenInt();
-			//uiComponent->OffsetChoiceY = Tokenizer::NextTokenInt();
-			//uiComponent->textToDraw = Tokenizer::NextTokenString();
+			UI::UITextComponent* UIComponent = dynamic_cast<UI::UITextComponent*>(ownerObj->GetComponent<UI::UITextComponent>());
+			//change component values on owner objects 
+			if (UIComponent == nullptr) { return; }
+		    UIComponent->Quit=Tokenizer::NextTokenBool();
+			UIComponent->Width=Tokenizer::NextTokenInt();
+			UIComponent->FontSize = Tokenizer::NextTokenInt();
+			UIComponent->FontStyle = Tokenizer::NextTokenInt();
+			UIComponent->OffsetX = Tokenizer::NextTokenInt();
+			UIComponent->OffsetY = Tokenizer::NextTokenInt();
+			UIComponent->TextToDraw = Tokenizer::NextTokenString();
 		}
+
 	#pragma endregion
 #pragma endregion
 	};

@@ -52,7 +52,8 @@ namespace Audio
 		{
 			SoundManager::Instance()->InitMixer();
 			SoundManager::Instance()->LoadEffect("Sound1", fileName);
-			PlaySfx();
+			if ( playonawake )
+				PlaySfx();
 		}
 
 		virtual void Update() override
@@ -64,13 +65,14 @@ namespace Audio
 		{
 			if (loop) 
 			{
+				// this is a busy loop which will lock the engine up. Probably not a great idea.
 				while (loop) {
 					SoundManager::Instance()->PlayEffect("Sound1", 0);
 				}
 			}
-			else if (playonawake) 
+			else 
 			{
-				if (isDelayed)
+				if (isDelayed) // this will also lock the engine up for the whole delay. This would only work on a separate thread.
 				{
 					Sleep(delay);
 				}

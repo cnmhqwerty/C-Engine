@@ -24,7 +24,10 @@ Runtime::GameObject* Runtime::HierachyManager::FindObjectByID(std::vector<GameOb
 
 Runtime::GameObject* Runtime::HierachyManager::CreateObject()
 {
-	return new GameObject(this, CreateNewID());
+	GameObject* obj = new GameObject(this, CreateNewID());
+	obj->Enable();
+	obj->SetVisible();
+	return obj;
 }
 
 Runtime::GameObject* Runtime::HierachyManager::CreateObject(string name, uint32_t id, Runtime::TagProperty* tag, uint32_t parentID)
@@ -49,6 +52,9 @@ Runtime::GameObject* Runtime::HierachyManager::DuplicateObject(GameObject* objec
 
 	// Children
 	DuplicateChild(dupeObject, object);
+
+	// duplicate flags
+	dupeObject->CopyFlags(*object);
 
 	return dupeObject;
 }
@@ -88,7 +94,9 @@ void Runtime::HierachyManager::DuplicateChild(GameObject* dupeObject, GameObject
 Runtime::GameObject* Runtime::HierachyManager::AddObject()
 {
 	GameObject* newObject = new GameObject(this, CreateNewID());
-
+	// default objects to visible and enabled
+	newObject->SetVisible();
+	newObject->Enable();
 	// Add object to vector
 	m_objects.push_back(newObject);
 

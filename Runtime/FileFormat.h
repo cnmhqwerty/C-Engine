@@ -4,6 +4,7 @@
 #include "ComponentLibrary.h"
 #include "Tokenizer.h"
 #include "HierachyManager.h"
+#include "Scripting.h"
 
 namespace Runtime {
 	struct FileFormat {
@@ -45,6 +46,10 @@ namespace Runtime {
 				}
 				else if (dynamic_cast<UI::UITextComponent*>(component) != nullptr) {
 					SerializeUIComponent(file, component);
+				}
+				else if (dynamic_cast<Scripting::ScriptComponent*>(component) != nullptr) {
+					SerializeScriptComponent(file, component);
+
 				}
 
 			}
@@ -114,16 +119,13 @@ namespace Runtime {
 			file << "OffsetY\t" << UIComponent->OffsetY << std::endl;
 			file << "TextToDraw\t" << UIComponent->TextToDraw << std::endl;
 
+		}
 
-			//file << "Font Size\t" << UIComponent->FontSize << std::endl;
-			//file << "Font Choice\t" << UIComponent->FontChoice << std::endl;
-			//file << "ColourChoice1\t" << UIComponent->ColourChoice[0] << std::endl;
-			//file << "ColourChoice2\t" << UIComponent->ColourChoice[1] << std::endl;
-			//file << "ColourChoice3\t" << UIComponent->ColourChoice[2] << std::endl;
-			//file << "AnchorChoice\t" << UIComponent->AnchorChoice << std::endl;
-			//file << "OffsetChoiceX\t" << UIComponent->OffsetChoiceX << std::endl;
-			//file << "OffsetChoiceY\t" << UIComponent->OffsetChoiceY << std::endl;
-			//file << "textToDraw\t" << UIComponent->textToDraw << std::endl;
+		static void SerializeScriptComponent(std::ofstream& file, Component* component) {
+			Scripting::ScriptComponent* ScriptComponent = (Scripting::ScriptComponent*)component;
+			file << "\n#6: ScriptComponent" << std::endl;
+			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
+			file << "FilePath\t" << ScriptComponent->GetFilePath() << std::endl;
 		}
 
 	#pragma endregion
@@ -155,7 +157,7 @@ namespace Runtime {
 					ReadColliderComponent(objectManager);
 					break;
 				case 6:	// Script Component
-
+					
 					break;
 				case 7: // Music Component
 					ReadMusicComponent(objectManager);
@@ -293,6 +295,16 @@ namespace Runtime {
 			UIComponent->OffsetX = Tokenizer::NextTokenInt();
 			UIComponent->OffsetY = Tokenizer::NextTokenInt();
 			UIComponent->TextToDraw = Tokenizer::NextTokenString();
+		}
+		static void ReadScriptComponent(HierachyManager* objectManager) {
+			//create a script render component
+			int ownerID = Tokenizer::NextTokenInt();
+			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
+			Scripting::ScriptComponent* ScriptComponent = dynamic_cast<Scripting::ScriptComponent*>(ownerObj->GetComponent<Scripting::ScriptComponent>());
+			//change component value on owner objects
+			if (ScriptComponent == nullptr) { return; }
+			ScriptComponent->SetFilePath(Tokenizer::NextTokenString());
+
 		}
 
 	#pragma endregion

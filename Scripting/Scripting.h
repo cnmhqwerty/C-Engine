@@ -42,6 +42,7 @@ namespace Scripting
 
 		// Getters
 		std::string GetFilePath() { return m_filePath; }
+		void SetFilePath(std::string text) { m_filePath = text; }
 
 		void SetVariableInScript(const std::string& varName, const std::string& value);
 		void SetVariableInScript(const std::string& varName, double value);

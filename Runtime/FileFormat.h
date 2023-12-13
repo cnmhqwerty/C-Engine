@@ -43,6 +43,9 @@ namespace Runtime {
 				else if (dynamic_cast<Audio::MusicComponent*>(component) != nullptr) {
 					SerializeMusicComponent(file, component);
 				}
+				else if (dynamic_cast<UI::UITextComponent*>(component) != nullptr) {
+					SerializeUIComponent(file, component);
+				}
 
 			}
 		}
@@ -103,6 +106,15 @@ namespace Runtime {
 			UI::UITextComponent* UIComponent = (UI::UITextComponent*)component;
 			file << "\n#9: UITextComponent" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
+			file << "Quit\t>" << UIComponent->Quit << std::endl;
+			file << "Width\t" << UIComponent->Width << std::endl;
+			file << "FontSize\t" << UIComponent->FontSize << std::endl;
+			file << "FontStyle\t" << UIComponent->FontStyle << std::endl;
+			file << "OffsetX\t" << UIComponent->OffsetX << std::endl;
+			file << "OffsetY\t" << UIComponent->OffsetY << std::endl;
+			file << "TextToDraw\t" << UIComponent->TextToDraw << std::endl;
+
+
 			//file << "Font Size\t" << UIComponent->FontSize << std::endl;
 			//file << "Font Choice\t" << UIComponent->FontChoice << std::endl;
 			//file << "ColourChoice1\t" << UIComponent->ColourChoice[0] << std::endl;

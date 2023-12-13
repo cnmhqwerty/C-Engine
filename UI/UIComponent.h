@@ -16,14 +16,14 @@ namespace UI
 	private:
 		
 	public:
-		bool quit;
+		bool Quit;
 		int Width;
 		vector<float> RGBColour;
 		int FontSize;
 		int FontStyle;
 		int OffsetX;
 		int OffsetY;
-		string textToDraw;
+		string TextToDraw;
 		const char* FontName;
 		SDL_Color Colour;
 		SDL_Rect MessageRect;
@@ -31,7 +31,7 @@ namespace UI
 		TTF_Font* Font;
 		Graphics::Graphics* graphics = new Graphics::Graphics(800, 600);
 		virtual ~UITextComponent() {}
-		UITextComponent(uint32_t ownerid, std::string TexttoDraw, const char* FontName, vector<float>RGBcolour, int FontStyle, int x, int y);
+		UITextComponent(uint32_t ownerid, std::string TextToDraw, const char* FontName, vector<float>RGBcolour, int FontStyle, int x, int y);
 		UITextComponent(uint32_t ownerID);
 
 		void DrawText();
@@ -40,7 +40,7 @@ namespace UI
 
 		Runtime::Component* DuplicateComponent(uint32_t id) override
 		{
-			UITextComponent* newComp = new UITextComponent(id, textToDraw, FontName, RGBColour, FontStyle, MessageRect.x, MessageRect.y);
+			UITextComponent* newComp = new UITextComponent(id, TextToDraw, FontName, RGBColour, FontStyle, MessageRect.x, MessageRect.y);
 			return nullptr;
 		}
 			//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);

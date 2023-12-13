@@ -54,10 +54,7 @@ namespace Audio
 			SoundManager::Instance()->LoadMusic("Sound1", fileName);
 			if (playonawake) 
 			{
-				if (isDelayed) 
-				{
-					Sleep(delay);
-				}
+				
 				Play();
 			}
 		}

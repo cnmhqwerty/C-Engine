@@ -91,7 +91,7 @@ Runtime::HierachyManager* TankGameScene()
 	// try to add a sound
 	Runtime::GameObject* sound = ph->AddObject();
 	sound->ChangeName("gunshot_sound");
-	sound->AddComponent(new Audio::EffectComponent(SoundManager::Instance(), "assets/sounds/gun-gunshot-01.wav", false));
+	sound->AddComponent(new Audio::EffectComponent(SoundManager::Instance(), "assets/sounds/gun-gunshot-01.wav", false, false));
 
 	return ph;
 }
@@ -106,7 +106,7 @@ int main(int argc, char* argv[])
 #ifdef _ENGINE_TEST
 	// engine test configuration
 	
-	//Audio::AudioMain();
+	Audio::AudioMain();
 	//UI::UIHello();
 	//Graphics::GraphicsHello();
 	//Input::InputMain();

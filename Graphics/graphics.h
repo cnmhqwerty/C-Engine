@@ -118,7 +118,7 @@ namespace Graphics
 			SDL_FreeSurface(surface);
 		}
 
-		void DrawSprite(const char* Filename,int X, int Y, int W, int H, double angle = 0.0) {// give the filepath and the start x,y position and the size on the screen
+		void DrawSprite(const char* Filename,int X, int Y, int W, int H, double angle = 0.0f) {// give the filepath and the start x,y position and the size on the screen
 			SDL_Texture* txt;
 			if ((txt = sheetmanager->getSheet(Filename, true)) == nullptr)
 				sheetmanager->addspritesheet(Filename);
@@ -134,6 +134,17 @@ namespace Graphics
 
 			SDL_RenderCopyEx(renderer, txt, NULL, &rect, angle, &center, SDL_FLIP_NONE);
 			//SDL_RenderCopy(renderer, txt, NULL, &rect);
+		}
+		void DrawTexture(SDL_Texture* newTexture, int x, int y, int width, int height, float angle = 0.0f) {
+			SDL_Point center = { width / 2, height / 2 }; // rotation center is the center of the sprite
+			
+			SDL_Rect rect{};
+			rect.x = x;
+			rect.y = y;
+			rect.w = width;
+			rect.h = height;
+
+			SDL_RenderCopyEx(renderer, newTexture, NULL, &rect, angle, &center, SDL_FLIP_NONE);
 		}
 
 		void DrawAnim(int X, int Y, int W, int H, double angle = 0.0) {

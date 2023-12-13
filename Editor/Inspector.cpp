@@ -8,10 +8,9 @@
 #include "imgui_impl_opengl3.h"
 #include <EditorUtil.h>
 #include <EditVariables.h>
-#include <UIComponent.h>
+#include <TextComponent.h>
 //#include <PhysicsWorld.cpp>
 //#include <Physics.h>
-
 
 
 using namespace Editor;
@@ -19,7 +18,6 @@ Runtime::GameObject* object;
 
 void Inspector::RunInspector(EditorUtil& values)
 {
-
 	object = Hierarchy::node_clicked;
 
 	if (ImGui::Begin("Inspector Window"))
@@ -209,7 +207,43 @@ void Inspector::RunInspector(EditorUtil& values)
 					}
 				}
 				//////////////////////////////////////////////////////////
-				else if (dynamic_cast<UI::UITextComponent*>(comp)) {
+				else if (dynamic_cast<UI::TextComponent*>(comp)) {
+
+                    UI::TextComponent* textComponent = dynamic_cast<UI::TextComponent*>(comp);
+
+                    ImGui::Selectable("UI Text Component");
+
+                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    {
+                        if (ImGui::Button("Remove Component"))
+                            object->RemoveComponent(textComponent);
+                        ImGui::EndPopup();
+                    }
+                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+
+                    //ImGui::InputTextWithHint("Text", UIText, sizeof((char*)TextComp->textToDraw.c_str())); //the displayed text
+
+                    ImGui::InputTextWithHint("Text", UITextStoredInput, UITextInput, 8);
+
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && UITextInput != UITextStoredInput) || UITextInput[0] != 0 && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new InputCommand(UITextStoredInput, UITextInput,MAX_SIZE));
+                        strcpy_s(UITextStoredInput, UITextInput);
+                        UITextInput[0] = 0;
+
+                        textComponent->SetText(string(UITextStoredInput));
+                    }
+
+                    // Data
+                    int textSize = textComponent->GetTextSize();
+                    ImGui::InputInt("Text Size:", &textSize);
+                    ImGui::InputInt("X Pos:", &textComponent->m_xPos);
+                    ImGui::InputInt("Y Pos:", &textComponent->m_yPos);
+                    ImGui::InputInt("Text Width:", &textComponent->m_width);
+                    ImGui::InputInt("Text Height:", &textComponent->m_height);
+                    textComponent->SetTextSize(textSize);
+
 					// Is UI Text component //
 					//UI::UITextComponent* TextComp = dynamic_cast<UI::UITextComponent*>(comp);
 					//ImGui::Selectable("UI Text Component");
@@ -585,10 +619,10 @@ void Inspector::RunInspector(EditorUtil& values)
 				{
 					object->AddComponent(new Audio::EffectComponent(SoundManager::Instance(), object->GetID()));
 				}
-				//if (ImGui::Button("Add UI Text Component")) //if there isn't already a sprite renderer component
-				//{
-				//    object->AddComponent(new UI::UITextComponent());
-				//}
+				if (ImGui::Button("Add Text Component")) //if there isn't already a sprite renderer component
+                {
+                    object->AddComponent(new UI::TextComponent(object->GetID()));
+                }
 				ImGui::EndPopup();
 			}
 		}

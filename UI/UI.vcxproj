@@ -132,11 +132,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
+    <ClInclude Include="TextComponent.h" />
     <ClInclude Include="Ui.h" />
-    <ClInclude Include="UIComponent.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="UIComponent.cpp" />
+    <ClCompile Include="TextComponent.cpp" />
     <ClCompile Include="UIHello.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

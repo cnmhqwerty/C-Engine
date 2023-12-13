@@ -44,7 +44,7 @@ namespace Runtime {
 				else if (dynamic_cast<Audio::MusicComponent*>(component) != nullptr) {
 					SerializeMusicComponent(file, component);
 				}
-				else if (dynamic_cast<UI::UITextComponent*>(component) != nullptr) {
+				else if (dynamic_cast<UI::TextComponent*>(component) != nullptr) {
 					SerializeUIComponent(file, component);
 				}
 				else if (dynamic_cast<Scripting::ScriptComponent*>(component) != nullptr) {
@@ -108,17 +108,17 @@ namespace Runtime {
 		}
 
 		static void SerializeUIComponent(std::ofstream& file, Component* component) {
-			UI::UITextComponent* UIComponent = (UI::UITextComponent*)component;
+			UI::TextComponent* UIComponent = (UI::TextComponent*)component;
+			//UI::UITextComponent* UIComponent = (UI::UITextComponent*)component;
 			file << "\n#9: UITextComponent" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "Quit\t>" << UIComponent->Quit << std::endl;
-			file << "Width\t" << UIComponent->Width << std::endl;
-			file << "FontSize\t" << UIComponent->FontSize << std::endl;
-			file << "FontStyle\t" << UIComponent->FontStyle << std::endl;
-			file << "OffsetX\t" << UIComponent->OffsetX << std::endl;
-			file << "OffsetY\t" << UIComponent->OffsetY << std::endl;
-			file << "TextToDraw\t" << UIComponent->TextToDraw << std::endl;
-
+			file << "FontSize\t" << UIComponent->GetTextSize() << std::endl;
+			file << "FontStyle\t" << UIComponent->GetFontStyle() << std::endl;
+			file << "Width\t" << UIComponent->m_width << std::endl;
+			file << "Width\t" << UIComponent->m_height << std::endl;
+			file << "OffsetX\t" << UIComponent->m_xPos << std::endl;
+			file << "OffsetY\t" << UIComponent->m_yPos << std::endl;
+			file << "TextToDraw\t" << UIComponent->GetTextData() << std::endl;
 		}
 
 		static void SerializeScriptComponent(std::ofstream& file, Component* component) {
@@ -285,16 +285,16 @@ namespace Runtime {
 			//create a UI renderer component
 			int ownerID = Tokenizer::NextTokenInt();
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
-			UI::UITextComponent* UIComponent = dynamic_cast<UI::UITextComponent*>(ownerObj->GetComponent<UI::UITextComponent>());
+			UI::TextComponent* uiComponent = dynamic_cast<UI::TextComponent*>(ownerObj->GetComponent<UI::TextComponent>());
 			//change component values on owner objects 
-			if (UIComponent == nullptr) { return; }
-		    UIComponent->Quit=Tokenizer::NextTokenBool();
-			UIComponent->Width=Tokenizer::NextTokenInt();
-			UIComponent->FontSize = Tokenizer::NextTokenInt();
-			UIComponent->FontStyle = Tokenizer::NextTokenInt();
-			UIComponent->OffsetX = Tokenizer::NextTokenInt();
-			UIComponent->OffsetY = Tokenizer::NextTokenInt();
-			UIComponent->TextToDraw = Tokenizer::NextTokenString();
+			if (uiComponent == nullptr) { return; }
+			uiComponent->SetTextSize(Tokenizer::NextTokenInt());
+			uiComponent->SetFontStyle(Tokenizer::NextTokenInt());
+			uiComponent->m_width = Tokenizer::NextTokenInt();
+			uiComponent->m_height = Tokenizer::NextTokenInt();
+			uiComponent->m_xPos = Tokenizer::NextTokenInt();
+			uiComponent->m_yPos = Tokenizer::NextTokenInt();
+			uiComponent->SetText(Tokenizer::NextTokenString());
 		}
 		static void ReadScriptComponent(HierachyManager* objectManager) {
 			//create a script render component

@@ -129,9 +129,13 @@ void Runtime::GameLoop::Render()
 
 void Runtime::GameLoop::EditorRender()
 {
+	// Update transform components - Needs improving as it isn't very efficient
 	for (int i = 0; i < Runtime::EngineRuntime::GetHierarchy()->GetObjects().size(); i++)
 	{
-		Runtime::EngineRuntime::GetHierarchy()->GetObjects()[i]->Update();
+		TransformComponent* transformComp = Runtime::EngineRuntime::GetHierarchy()->GetObjects()[i]->GetComponent<TransformComponent>();
+		if (transformComp != nullptr) {
+			transformComp->Update();
+		}
 	}
 	//loop through each object, if it has a sprite renderer component on it render it, if not leave it
 	Runtime::EngineRuntime::GetGraphics()->StartRender();

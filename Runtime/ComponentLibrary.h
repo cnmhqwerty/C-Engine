@@ -6,7 +6,8 @@
 #include "../Audio/MusicComponent.h"
 #include "../Physics/Physics.h"
 #include "TransformComponent.h"
-#include "..//UI/UIComponent.h"
+#include "..//UI/TextComponent.h"
+//#include "..//UI/UIComponent.h"
 
 namespace Runtime {
 	class CameraComponent : public Component {

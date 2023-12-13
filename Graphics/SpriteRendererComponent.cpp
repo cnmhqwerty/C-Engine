@@ -51,8 +51,8 @@ void Graphics::SpriteRenderComponent::PrepareTexture()
 }
 
 void Graphics::SpriteRenderComponent::DrawSprite() {
-	SDL_Point center = { DestinationRect.w / 2, DestinationRect.h / 2 }; // rotation center is the center of the sprite
-	SDL_RenderCopyEx(renderer, m_texture, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
+	//SDL_Point center = { DestinationRect.w / 2, DestinationRect.h / 2 }; // rotation center is the center of the sprite
+	//SDL_RenderCopyEx(renderer, m_texture, NULL, &DestinationRect, angle,  &center, SDL_FLIP_NONE);
 
 	// Set the graphics sprite depending on viewer
 	Runtime::EngineRuntime::GetGraphics()->DrawSprite(m_textureName.c_str(), DestinationRect.x, DestinationRect.y, w, h, angle);

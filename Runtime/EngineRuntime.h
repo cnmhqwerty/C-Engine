@@ -9,7 +9,6 @@
 
 namespace Runtime {
 	struct EngineRuntime {
-
 		#pragma region Getters
 		static GameLoop* GetGameLoop() { return sm_gameLoop; }
 		static HierachyManager* GetHierarchy() { return sm_hierarchy; }

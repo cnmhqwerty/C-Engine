@@ -1,18 +1,18 @@
 #include <stdint.h>
 #pragma once
 namespace Runtime {
-	constexpr uint32_t enabled = (1 << 0);
-	constexpr uint32_t visible = (1 << 1);
-	constexpr uint32_t destroying = (1 << 2);
+	constexpr uint8_t enabled = (1 << 0);
+	constexpr uint8_t visible = (1 << 1);
+	constexpr uint8_t destroying = (1 << 2);
 
 	class Flaggable
 	{
 	protected:
-		uint32_t flags = 0;
+		uint8_t flags = 0;
 	public:
 		Flaggable()
 		{
-			flags = flags & (enabled | visible);//set to enabled and visible
+			flags = flags | (enabled | visible); //set to enabled and visible
 		}
 		//return flags
 		bool isEnabled()

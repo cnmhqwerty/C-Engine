@@ -49,6 +49,7 @@ namespace Physics
 
 	void Box2dComponent::Update()
 	{
+		if (box2dBody == NULL) { return; }
 		// get the position out of the transform and update the transform component	
 		tr->m_xPos = box2dBody->GetPosition().x * invPhysScale;
 		tr->m_yPos = box2dBody->GetPosition().y * invPhysScale;

@@ -18,4 +18,4 @@
 Parent ID	> 1
 Width		> 50
 Height		> 50
-Texture Path	> Assets/Images/Karlach.png
+Texture Path	> Assets/Images/tank_base.png

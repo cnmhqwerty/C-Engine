@@ -17,10 +17,12 @@ namespace Runtime {
 		//return flags
 		bool isEnabled()
 		{
+			return true;
 			return ((flags & enabled) == enabled);
 		}
 		bool isVisible()
 		{
+			return true;
 			return ((flags & visible) == visible);
 		}
 		bool needsDestroying()

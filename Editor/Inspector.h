@@ -22,6 +22,7 @@ namespace Editor
     {
         Stack* undoStack;
         Stack* redoStack;
+        bool storeSlider1;
 
         //POSITION COMPONENT
         float tXStore = 0;
@@ -52,11 +53,15 @@ namespace Editor
 
         string UITextInputStr = "";
 
-        //UITEXT SIZE COMPONENT
         int UITextSize = 15;
 
-        //UITEXT FONT COMPONENT
         int UITextFont = 1;
+
+        //AUDIO COMPONENT
+        int tVol = 100;
+
+        //EFFECT COMPONENT
+        int tDelay = 0;
 
         //ImGuiViewport* viewport;
 

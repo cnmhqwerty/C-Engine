@@ -172,12 +172,41 @@ void Inspector::RunInspector(EditorUtil& values)
                     }
 
                     //ImGui::Checkbox("Mute", &FXComp.IsMuted);
-                    ImGui::Checkbox("Loop", &FXComp->loop);
-                    ImGui::Checkbox("Is Delayed", &FXComp->isDelayed);
-                    ImGui::InputInt("Delay", &FXComp->delay);
-                    ImGui::Checkbox("Play On Awake", &FXComp->playonawake);
-                    //ImGui::SliderInt("% Volume", &FXComp->volume, 0, 100);
 
+                    if (ImGui::Checkbox("Loop", &FXComp->loop))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new CheckboxCommand(FXComp->loop));
+                    }
+
+                    if (ImGui::Checkbox("Is Delayed", &FXComp->isDelayed))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new CheckboxCommand(FXComp->isDelayed));
+                    }
+
+                    //ImGui::InputInt("Delay", &FXComp->delay);
+                    tDelay = FXComp->delay;
+                    ImGui::InputInt("Delay", &tDelay); //size of displayed text
+
+                    if (tDelay < 0)
+                    {
+                        tDelay = 0;
+                    }
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tDelay != FXComp->delay) || tDelay != FXComp->delay && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new InputInt(&(FXComp->delay), &tDelay));
+                        FXComp->delay = tDelay;
+
+                        tDelay = 0;
+                    }
+
+                    if (ImGui::Checkbox("#Play On Awake", &FXComp->playonawake))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new CheckboxCommand(FXComp->playonawake));
+                    }
                 }
                 //////////////////////////////////////////////////////////
                 if (dynamic_cast<UI::UITextComponent*>(comp)) {
@@ -194,7 +223,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     //ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
 
                     //--- INPUT TEXT ---
-                    strcpy_s(UITextStoredInput, (TextComp->textToDraw).c_str());
+                    /*strcpy_s(UITextStoredInput, (TextComp->textToDraw).c_str());
                     ImGui::InputText("Text", UITextStoredInput, MAX_SIZE);
 
                     UITextInputStr = string(UITextStoredInput);
@@ -206,7 +235,7 @@ void Inspector::RunInspector(EditorUtil& values)
                         TextComp->textToDraw = UITextInputStr;
 
                         UITextInputStr = "";
-                    }
+                    }*/
                     //---
                     ////ImGui::InputTextWithHint("Text", UIText, sizeof((char*)TextComp->textToDraw.c_str())); //the displayed text
 
@@ -223,7 +252,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     //}
 
                     //--- INPUT SIZE ---
-                    UITextSize = TextComp->FontSize;
+                    /*UITextSize = TextComp->FontSize;
                     ImGui::InputInt("Font Size", &UITextSize); //size of displayed text
 
                     if ((ImGui::IsItemDeactivatedAfterEdit() && UITextSize != TextComp->FontSize) || UITextSize != 0 && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
@@ -233,7 +262,7 @@ void Inspector::RunInspector(EditorUtil& values)
                         TextComp->FontSize = UITextSize;
 
                         UITextSize = 0;
-                    }
+                    }*/
                     //---
 
 
@@ -500,9 +529,31 @@ void Inspector::RunInspector(EditorUtil& values)
                     // Display the selected item next to the search bar 
                     //ImGui::Text("Selected Item: %ls", values.selectedAudioFile.c_str());
                     //ImGui::Checkbox("Mute", /*&values.isMuted*/ MusicComp->isMuted);
-                    ImGui::Checkbox("Play On Awake", &MusicComp->playonawake);
-                    ImGui::SliderInt("% Volume", &MusicComp->volume, 0, 100);
 
+                    if (ImGui::Checkbox("Play On Awake", &MusicComp->playonawake))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new CheckboxCommand(MusicComp->playonawake));
+                    }
+
+                    tVol = MusicComp->volume;
+                    ImGui::InputInt("% Volume", &tVol); //size of displayed text
+                    if (tVol > 100)
+                    {
+                        tVol = 100;
+                    }
+                    else if (tVol < 0)
+                    {
+                        tVol = 0;
+                    }
+                    if ((ImGui::IsItemDeactivatedAfterEdit() && tVol != MusicComp->volume) || tVol != MusicComp->volume && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new InputInt(&(MusicComp->volume), &tVol));
+                        MusicComp->volume = tVol;
+
+                        tVol = 0;
+                    }
                 }
                 //////////////////////////////////////////////////////////
 

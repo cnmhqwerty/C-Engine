@@ -1,4 +1,5 @@
 #include "Keyboard.h"
+#include "Joystick.h"
 #include "SDL_log.h"
 #include <algorithm>
 #include "SDL_mouse.h"
@@ -80,6 +81,10 @@ namespace Input
 
 		while (SDL_PollEvent(&e) != 0)
 		{
+			if (e.type == SDL_CONTROLLERDEVICEADDED)
+				Joystick::OnJoystickConnected(e.cdevice);
+			if (e.type == SDL_CONTROLLERDEVICEREMOVED)
+				Joystick::OnJoystickDisconnected(e.cdevice);
 			if (e.type == SDL_KEYDOWN)
 			{
 				SDL_Keycode code = e.key.keysym.sym;

@@ -40,7 +40,7 @@ namespace Audio
 
 		}
 
-		MusicComponent(SoundManager* sound) : Component()
+		MusicComponent(SoundManager* sound, uint32_t ownerID) : sound(sound), Component(ownerID)
 		{
 			fileName = "";
 			playonawake = false;

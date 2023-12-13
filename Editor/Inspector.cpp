@@ -579,11 +579,11 @@ void Inspector::RunInspector(EditorUtil& values)
 				}
 				if (ImGui::Button("Add Music Component")) //if there isn't already a sprite renderer component
 				{
-					object->AddComponent(new Audio::MusicComponent(SoundManager::Instance()));
+					object->AddComponent(new Audio::MusicComponent(SoundManager::Instance(), object->GetID()));
 				}
 				if (ImGui::Button("Add Effect Component")) //if there isn't already a sprite renderer component
 				{
-					object->AddComponent(new Audio::EffectComponent(SoundManager::Instance(), "assets/sounds/gun-gunshot-01.wav", false, false));
+					object->AddComponent(new Audio::EffectComponent(SoundManager::Instance(), object->GetID()));
 				}
 				//if (ImGui::Button("Add UI Text Component")) //if there isn't already a sprite renderer component
 				//{

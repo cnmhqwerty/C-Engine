@@ -1,9 +1,9 @@
-@2:
+@1:
 
 #1: GameObject
  Name		> Object
  FileID		> 1
- Tag		> None
+ Tag		> 0
  ParentID	> 0
 
 #2: Transform Component
@@ -14,24 +14,14 @@
  Scale Y	> 1
  Rotation	> 0
 
-#2: Transform Component
- Parent ID	> 0
- Position X	> 0
- Position Y	> 0
- Scale X	> 3.14312e-26
- Scale Y	> 5.8294e-43
- Rotation	> 0
+#7: Music Component
+Parent ID	> 1
+Play On Awake	1
+Delay	0
+Is Delayed	0
 
-#1: GameObject
- Name		> Object1
- FileID		> 2
- Tag		> None
- ParentID	> 0
-
-#2: Transform Component
- Parent ID	> 2
- Position X	> 1
- Position Y	> 1
- Scale X	> 1
- Scale Y	> 1
- Rotation	> 0
+#8: Effect component
+Parent ID	> 1
+Loop	0
+delay	0
+isdelayed	1

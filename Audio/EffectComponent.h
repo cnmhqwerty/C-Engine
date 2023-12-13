@@ -39,7 +39,7 @@ namespace Audio
 		{
 		}
 
-		EffectComponent(SoundManager* sound) : Component(), sound(sound)
+		EffectComponent(SoundManager* sound, uint32_t ownerID) : sound(sound), Component(ownerID)
 		{
 			fileName = "";
 			loop = false;

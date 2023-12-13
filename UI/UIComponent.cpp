@@ -1,6 +1,7 @@
 #include "UIComponent.h"
 
-UI::UITextComponent::UITextComponent(std::string TexttoDraw, const char* FontLocation, vector<float>RGBcolour, int FontStyle, int x, int y) {
+UI::UITextComponent::UITextComponent(uint32_t ownerID, std::string TexttoDraw, const char* FontLocation, vector<float>RGBcolour, int FontStyle, int x, int y) : Component(ownerID)
+{
 	renderer = graphics->GetRenderer();
 	textToDraw = TexttoDraw;
 	RGBColour = RGBcolour;
@@ -8,7 +9,7 @@ UI::UITextComponent::UITextComponent(std::string TexttoDraw, const char* FontLoc
 
 }
 
-UI::UITextComponent::UITextComponent()
+UI::UITextComponent::UITextComponent(uint32_t ownerID) : Component(ownerID)
 {
 	renderer = graphics->GetRenderer();
 	textToDraw = "Hello World";

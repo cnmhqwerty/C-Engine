@@ -31,8 +31,8 @@ namespace UI
 		TTF_Font* Font;
 		Graphics::Graphics* graphics = new Graphics::Graphics(800, 600);
 		virtual ~UITextComponent() {}
-		UITextComponent(std::string TexttoDraw, const char* FontName, vector<float>RGBcolour, int FontStyle, int x, int y);
-		UITextComponent();
+		UITextComponent(uint32_t ownerid, std::string TexttoDraw, const char* FontName, vector<float>RGBcolour, int FontStyle, int x, int y);
+		UITextComponent(uint32_t ownerID);
 
 		void DrawText();
 		void Start() override {}

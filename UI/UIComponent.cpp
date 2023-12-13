@@ -1,12 +1,27 @@
 #include "UIComponent.h"
 
-UI::UITextComponent::UITextComponent(UI* pUI, std::string TexttoDraw, const char* FontLocation, vector<float>RGBcolour, int FontStyle) {
-	renderer = pUI->GetRenderer();
+UI::UITextComponent::UITextComponent(std::string TexttoDraw, const char* FontLocation, vector<float>RGBcolour, int FontStyle, int x, int y) {
+	renderer = graphics->GetRenderer();
 	textToDraw = TexttoDraw;
 	RGBColour = RGBcolour;
 	Font = TTF_OpenFont(FontLocation, FontSize);
+
+}
+
+UI::UITextComponent::UITextComponent()
+{
+	renderer = graphics->GetRenderer();
+	textToDraw = "Hello World";
+	FontSize = 10;
+	Font = TTF_OpenFont("fonts\\Pixel Font.ttf", FontSize);
+	MessageRect.x = 0;
+	MessageRect.y = 0;
 }
 
 void UI::UITextComponent::DrawText()
 {
+	SDL_Surface* surfacemessage = nullptr;
+	surfacemessage = TTF_RenderText_Blended_Wrapped(Font, textToDraw.c_str(), Colour, 800);
+	SDL_Texture* Message = SDL_CreateTextureFromSurface(graphics->GetRenderer(), surfacemessage);
+	SDL_RenderCopy(graphics->GetRenderer(), Message, NULL, &MessageRect);
 }

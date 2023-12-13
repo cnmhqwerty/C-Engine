@@ -36,8 +36,13 @@ namespace UI
 
 		void DrawText();
 		void Start() override {}
-		void Update() override {
+		void Update() override {}
 
+		Runtime::Component* DuplicateComponent(uint32_t id) override
+		{
+			UITextComponent* newComp = new UITextComponent(id, textToDraw, FontName, RGBColour, FontStyle, MessageRect.x, MessageRect.y);
+			return nullptr;
+		}
 			//TTF_SetFontStyle(font, TTF_STYLE_STRIKETHROUGH);
 			//Graphics::Graphics* graphics = new Graphics::Graphics(800, Width);
 			// this is the color in rgb format,
@@ -156,12 +161,5 @@ namespace UI
 			SDL_DestroyTexture(Message);
 			delete graphics;
 			SDL_FreeSurface(surfaceMessage);*/
-		}
-
-		Runtime::Component* DuplicateComponent(uint32_t id) override
-		{
-			UITextComponent* newComp = new UITextComponent(textToDraw, FontName, RGBColour, FontStyle, MessageRect.x, MessageRect.y);
-			return nullptr;
-		}
 	};
 }

@@ -1,6 +1,6 @@
 #include "Joystick.h"
 #include "SDL_log.h"
-
+#include <iostream>
 #include <algorithm>
 
 #include "SDL_events.h"
@@ -21,14 +21,18 @@ namespace Input
 			{
 				c->joystickIndex = deviceIndex;
 				std::fill(c->buttons.begin(), c->buttons.end(), false);
-				std::fill(c->buttonsDown.begin(), c->buttonsDown.end(), false);
-				std::fill(c->buttonsUp.begin(), c->buttonsUp.end(), false);
+				std::fill(c->Lastbuttons.begin(), c->Lastbuttons.end(), false);
 				std::fill(c->axes.begin(), c->axes.end(), 0.f);
 				std::fill(c->Lastaxes.begin(), c->Lastaxes.end(), 0.f);
-
-				int mapIndex = GetNextFreeIndex();
 				
+				int mapIndex = GetNextFreeIndex();
+				std::cout << "this bish connected, slayyy" << mapIndex << "," << deviceIndex << std::endl;
 				AvailableJoysticks[mapIndex] = std::move(c);
+
+			}
+			else 
+			{
+				std::cout << "error with controller device index " << deviceIndex << std::endl;
 
 			}
 		}
@@ -42,6 +46,7 @@ namespace Input
 			Controller* c = it->second.get();
 			if (c->joystickIndex==deviceIndex)
 			{
+				std::cout << "Controller disconeccted:" << deviceIndex << std::endl;
 				SDL_GameControllerClose(c->gc);
 				AvailableJoysticks.erase(it);
 				break;
@@ -66,7 +71,7 @@ namespace Input
 			Controller* c = it->second.get();
 			if (c && c->gc)
 			{
-				c->buttonsUp = c->buttons;
+				c->Lastbuttons = c->buttons;
 				c->Lastaxes = c->axes;
 
 				for (unsigned int i=0; i< static_cast<int>(Button::count);i++)
@@ -97,7 +102,7 @@ namespace Input
 		auto it = AvailableJoysticks.find(joystickId);
 		if (it != AvailableJoysticks.end())
 		{
-			return it->second->buttons[static_cast<int>(button)] && it->second->buttonsDown[static_cast<int>(button)];
+			return it->second->buttons[static_cast<int>(button)] && !it->second->Lastbuttons[static_cast<int>(button)];
 		}
 		return false;
 	}
@@ -107,7 +112,7 @@ namespace Input
 		auto it = AvailableJoysticks.find(joystickId);
 		if (it != AvailableJoysticks.end())
 		{
-			return it->second->buttons[static_cast<int>(button)] && it->second->buttonsUp[static_cast<int>(button)];
+			return it->second->buttons[static_cast<int>(button)] && it->second->Lastbuttons[static_cast<int>(button)];
 		}
 		return false;
 	}

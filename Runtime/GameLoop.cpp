@@ -5,8 +5,12 @@
 #include "ComponentLibrary.h"
 #include "keyboard.h"
 #include "scripting.h"
+
+#include "joystick.h"
+
 #include "EngineRuntime.h"
 #include <iostream>
+
 
 Runtime::GameLoop::GameLoop() : m_timer(Timer()), m_pausedLoop(false), m_exitLoop(false), m_isSceneViewer(false) {}
 
@@ -101,6 +105,7 @@ void Runtime::GameLoop::Update(double const deltaTime)
 	Runtime::EngineRuntime::GetPhysics()->Update();
 	// keyboard input update - this is the only place that processes SDL events, which is needed for the window to behave properly
 	Input::Keyboard::Update();
+	Input::Joystick::Update();
 	//loop through all the objects and update them and all its components excluding the sprite renderer
 	// HL - changed this loop to a regular indexed for loop
 	// if an an object is spawned in the middle of the update (e.g. a script spawns an object), then push_back is

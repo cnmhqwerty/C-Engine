@@ -62,6 +62,7 @@ namespace Input
 			SDL_GameController* gc = nullptr;
 
 			std::array<bool, (int)Button::count> buttons;
+			std::array<bool, (int)Button::count> Lastbuttons;
 			std::array<bool, (int)Button::count> buttonsDown;
 			std::array<bool, (int)Button::count> buttonsUp;
 			std::array<float, (int)Axis::count> axes;

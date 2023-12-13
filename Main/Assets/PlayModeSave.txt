@@ -1,4 +1,4 @@
-@1:
+@3:
 
 #1: GameObject
  Name		> Object
@@ -8,14 +8,42 @@
 
 #2: Transform Component
  Parent ID	> 1
- Position X	> 50
- Position Y	> 50
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object1
+ FileID		> 2
+ Tag		> 0
+ ParentID	> 0
+
+#2: Transform Component
+ Parent ID	> 2
+ Position X	> 0
+ Position Y	> 0
+ Scale X	> 1
+ Scale Y	> 1
+ Rotation	> 0
+
+#1: GameObject
+ Name		> Object2
+ FileID		> 3
+ Tag		> 0
+ ParentID	> 0
+
+#2: Transform Component
+ Parent ID	> 3
+ Position X	> 200
+ Position Y	> 250
  Scale X	> 1
  Scale Y	> 1
  Rotation	> 0
 
 #3: Sprite Renderer Component
-Parent ID	> 1
+Parent ID	> 3
 Width		> 50
 Height		> 50
-Texture Path	> Assets/Images/Karlach.png
+Texture Path	> Assets/Images/tank_base.png

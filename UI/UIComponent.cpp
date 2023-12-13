@@ -1,14 +1,12 @@
-#include "stdafx.h"
-#include <iostream>
-#include <string>
-#define SDL_MAIN_HANDLED
-#include "SDL.h"
-#include "SDL_ttf.h"
-#include "../graphics/graphics.h"
+#include "UIComponent.h"
 
+UI::UITextComponent::UITextComponent(UI* pUI, std::string TexttoDraw, const char* FontLocation, vector<float>RGBcolour, int FontStyle) {
+	renderer = pUI->GetRenderer();
+	textToDraw = TexttoDraw;
+	RGBColour = RGBcolour;
+	Font = TTF_OpenFont(FontLocation, FontSize);
+}
 
-using namespace std;
-
-namespace UI
+void UI::UITextComponent::DrawText()
 {
 }

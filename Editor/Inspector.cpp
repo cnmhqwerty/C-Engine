@@ -155,30 +155,30 @@ void Inspector::RunInspector(EditorUtil& values)
                 //////////////////////////////////////////////////////////
                 if (dynamic_cast<UI::UITextComponent*>(comp)) {
                     // Is UI Text component //
-                    UI::UITextComponent* TextComp = dynamic_cast<UI::UITextComponent*>(comp);
-                    ImGui::Selectable("UI Text Component");
+                    //UI::UITextComponent* TextComp = dynamic_cast<UI::UITextComponent*>(comp);
+                    //ImGui::Selectable("UI Text Component");
 
-                    if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
-                    {
-                        if (ImGui::Button("Remove Component"))
-                            object->RemoveComponent(TextComp);
-                        ImGui::EndPopup();
-                    }
-                    ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
+                    //if (ImGui::BeginPopupContextItem()) // <-- use last item id as popup id
+                    //{
+                    //    if (ImGui::Button("Remove Component"))
+                    //        object->RemoveComponent(TextComp);
+                    //    ImGui::EndPopup();
+                    //}
+                    //ImGui::SetItemTooltip("Right-click to open popup menu");//right click opens popup
 
-                    //ImGui::InputTextWithHint("Text", UIText, sizeof((char*)TextComp->textToDraw.c_str())); //the displayed text
+                    ////ImGui::InputTextWithHint("Text", UIText, sizeof((char*)TextComp->textToDraw.c_str())); //the displayed text
 
-                    ImGui::InputTextWithHint("Text", UITextStoredInput, UITextInput, 8);
+                    //ImGui::InputTextWithHint("Text", UITextStoredInput, UITextInput, 8);
 
-                    if ((ImGui::IsItemDeactivatedAfterEdit() && UITextInput != UITextStoredInput) || UITextInput[0] != 0 && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
-                    {
-                        redoStack->Empty();
-                        undoStack->Add(new InputCommand(UITextStoredInput, UITextInput,MAX_SIZE));
-                        strcpy_s(UITextStoredInput, UITextInput);
-                        UITextInput[0] = 0;
+                    //if ((ImGui::IsItemDeactivatedAfterEdit() && UITextInput != UITextStoredInput) || UITextInput[0] != 0 && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
+                    //{
+                    //    redoStack->Empty();
+                    //    undoStack->Add(new InputCommand(UITextStoredInput, UITextInput,MAX_SIZE));
+                    //    strcpy_s(UITextStoredInput, UITextInput);
+                    //    UITextInput[0] = 0;
 
-                        TextComp->textToDraw = string(UITextStoredInput);
-                    }
+                    //    TextComp->textToDraw = string(UITextStoredInput);
+                    //}
 
                     //if ((ImGui::IsItemDeactivatedAfterEdit() && UITextStr != TextComp->textToDraw) || UITextStr != TextComp->textToDraw && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     //{
@@ -202,7 +202,7 @@ void Inspector::RunInspector(EditorUtil& values)
                         UITextStr = TextComp->textToDraw;
                         UITextStr = "";
                         strcpy_s(UIText, BLANKCHAR);
-                    }*/
+                    }
 
                     ImGui::InputInt("Font Size", &TextComp->FontSize); //size of displayed text
 
@@ -237,7 +237,8 @@ void Inspector::RunInspector(EditorUtil& values)
                     ImGui::InputInt("Anchor Offset X", &TextComp->OffsetChoiceX);//anchor offset X
                     ImGui::InputInt("Anchor Offset Y", &TextComp->OffsetChoiceY);//anchor offset X
 
-                    ImGui::ColorEdit3("Colour", TextComp->ColourChoice);//colour choice
+                    ImGui::ColorEdit3("Colour", TextComp->ColourChoice);//colour choice 
+                    */
                 }
 
                 //////////////////////////////////////////////////////
@@ -451,12 +452,12 @@ void Inspector::RunInspector(EditorUtil& values)
                 }
                 if (ImGui::Button("Add Effect Component")) //if there isn't already a sprite renderer component
                 {
-                    object->AddComponent(new Audio::EffectComponent(SoundManager::Instance(), "assets/sounds/gun-gunshot-01.wav", false));
+                    object->AddComponent(new Audio::EffectComponent(SoundManager::Instance(), "assets/sounds/gun-gunshot-01.wav", false, false));
                 }
-                if (ImGui::Button("Add UI Text Component")) //if there isn't already a sprite renderer component
-                {
-                    object->AddComponent(new UI::UITextComponent());
-                }
+                //if (ImGui::Button("Add UI Text Component")) //if there isn't already a sprite renderer component
+                //{
+                //    object->AddComponent(new UI::UITextComponent());
+                //}
                 ImGui::EndPopup();
             }
         }

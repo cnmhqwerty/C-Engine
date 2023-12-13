@@ -7,6 +7,7 @@ namespace Runtime {
 
 	class Flaggable
 	{
+	protected:
 		uint32_t flags = 0;
 	public:
 		Flaggable()

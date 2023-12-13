@@ -12,7 +12,7 @@
 namespace Runtime
 {
 	class HierachyManager;
-	class GameObject : Flaggable
+	class GameObject : public Flaggable
 	{
 	private:
 		HierachyManager* owner;
@@ -35,7 +35,7 @@ namespace Runtime
 		int GetParentID() const { return parent != nullptr ? parent->GetID() : 0; }
 		void SetID(uint32_t value) { m_id = value; }
 		//bool isEnabled = true;
-
+		void CopyFlags(const GameObject& other) { flags = other.flags; }
 	private:
 		uint32_t m_id;
 

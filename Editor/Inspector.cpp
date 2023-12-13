@@ -112,8 +112,11 @@ void Inspector::RunInspector(EditorUtil& values)
                         physicsComp->height = tBoxHeight;
                     }
 
-                    checkbox.CheckBox();
-                    physicsComp->dynamic = checkbox.ReturnBool();
+                    if (ImGui::Checkbox("Is Dynamic?", &physicsComp->dynamic))
+                    {
+                        redoStack->Empty();
+                        undoStack->Add(new CheckboxCommand(physicsComp->dynamic));
+                    }
                 }
 
                 //////////////////////////////////////////////////////////
@@ -336,7 +339,7 @@ void Inspector::RunInspector(EditorUtil& values)
 
 
                     tSWidth = SpriteComp->w;
-                    ImGui::InputFloat("Width:", &tSWidth);
+                    ImGui::InputFloat("#Width:", &tSWidth);
                     if ((ImGui::IsItemDeactivatedAfterEdit() && tSWidth != SpriteComp->w) || tSWidth != SpriteComp->w && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
                         redoStack->Empty();
@@ -345,7 +348,7 @@ void Inspector::RunInspector(EditorUtil& values)
                     }
 
                     tSHeight = SpriteComp->h;
-                    ImGui::InputFloat("Height:", &tSHeight);
+                    ImGui::InputFloat("#Height:", &tSHeight);
                     if ((ImGui::IsItemDeactivatedAfterEdit() && tSHeight != SpriteComp->h) || tSHeight != SpriteComp->h && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
                         redoStack->Empty();

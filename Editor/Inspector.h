@@ -20,7 +20,6 @@ namespace Editor
 {
     class Inspector
     {
-        EditCheckboxes checkbox;
         Stack* undoStack;
         Stack* redoStack;
 
@@ -38,6 +37,8 @@ namespace Editor
         //BOX2D COMPONENT
         float tBoxWidth = 0;
         float tBoxHeight = 0;
+
+        bool tDynamicCheck = false;
 
         //SPRITE RENDERER COMPONENT
         float tSWidth = 0;
@@ -62,7 +63,6 @@ namespace Editor
     public:
         Inspector() : undoStack(nullptr), redoStack(nullptr) {};
         Inspector(Stack* undo, Stack* redo) : undoStack(undo), redoStack(redo) {
-            checkbox = EditCheckboxes("Is Dynamic?", undoStack, redoStack);
         };
         void RunInspector();
         //virtual ~Inspector();

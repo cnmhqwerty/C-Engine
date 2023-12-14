@@ -16,6 +16,7 @@ namespace Runtime {
 		static Graphics::Graphics* GetGraphics() { return sm_graphics; }
 		static Physics::PhysicsManager* GetPhysics() { return sm_physics; }
 		static TagManager* GetTagManager() { return sm_tagManager; }
+
 		#pragma endregion
 
 		// --------------------------------------------------------------------------------------------------- //

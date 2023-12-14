@@ -54,7 +54,8 @@ namespace Physics
 		Runtime::TransformComponent* tr;
 
 	public:
-		Box2dComponent(float width, float height, bool dynamic) : Runtime::Component(), width(width), height(height), dynamic(dynamic) {}
+		Box2dComponent(uint32_t ownerID, float width, float height, bool dynamic) : Runtime::Component(ownerID), width(width), height(height), dynamic(dynamic) {}
+		Box2dComponent(uint32_t ownerID) : Runtime::Component(ownerID), width(0), height(0), dynamic(0) {}
 		//Initialise blank voids
 		virtual void Start() override; 
 		virtual void Update() override;

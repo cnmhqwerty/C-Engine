@@ -252,12 +252,16 @@ namespace Runtime {
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
 			Physics::Box2dComponent* box2dComponent = dynamic_cast<Physics::Box2dComponent*>(ownerObj->GetComponent<Physics::Box2dComponent>());
 			// Change component values on owner object
-			if (box2dComponent == nullptr) { return; } // Prevent error - encase object somehow has no transform
+			if (box2dComponent == nullptr) {
+				box2dComponent = new Physics::Box2dComponent(ownerObj->GetID());
+			} // Prevent error - encase object somehow has no transform
 			box2dComponent->posX = Tokenizer::NextTokenFloat();
 			box2dComponent->posY = Tokenizer::NextTokenFloat();
 			box2dComponent->dynamic = Tokenizer::NextTokenBool();
 			box2dComponent->width = Tokenizer::NextTokenFloat();
 			box2dComponent->height = Tokenizer::NextTokenFloat();
+			// Add component to object
+			ownerObj->AddComponent(box2dComponent);
 		}
 		static void ReadEffectComponent(HierachyManager* objectManager) {
 		//create a effect renderer component
@@ -265,10 +269,14 @@ namespace Runtime {
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
 			Audio::EffectComponent* effectComponent = dynamic_cast<Audio::EffectComponent*>(ownerObj->GetComponent<Audio::EffectComponent>());
 			// Change component values on owner object
-			if (effectComponent == nullptr) { return; }//Prevent error - encase object somehow has no transform
+			if (effectComponent == nullptr) { 
+				effectComponent = new Audio::EffectComponent(SoundManager::Instance(), ownerObj->GetID());
+			}//Prevent error - encase object somehow has no transform
 			effectComponent->SetLoop(Tokenizer::NextTokenBool());
 			effectComponent->SetDelayed(Tokenizer::NextTokenFloat());
 			effectComponent->SetIsDelayed(Tokenizer::NextTokenBool());
+			// Add component to object
+			ownerObj->AddComponent(effectComponent);
 		}
 		static void ReadMusicComponent(HierachyManager* objectManager) {
 			//create a music renderer component
@@ -276,10 +284,14 @@ namespace Runtime {
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
 			Audio::MusicComponent* musicComponent = dynamic_cast<Audio::MusicComponent*>(ownerObj->GetComponent<Audio::MusicComponent>());
 			//change component values on owner object
-			if (musicComponent == nullptr) { return; }
+			if (musicComponent == nullptr) { 
+				musicComponent = new Audio::MusicComponent(SoundManager::Instance(), ownerObj->GetID());
+			}
 			musicComponent->SetPlayOnAwake(Tokenizer::NextTokenBool());
 			musicComponent->SetDelayed(Tokenizer::NextTokenFloat());
 			musicComponent->SetIsDelayed(Tokenizer::NextTokenBool());
+			// Add component to object
+			ownerObj->AddComponent(musicComponent);
 		}
 		static void ReadUIComponent(HierachyManager* objectManager) {
 			//create a UI renderer component
@@ -287,7 +299,9 @@ namespace Runtime {
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
 			UI::TextComponent* uiComponent = dynamic_cast<UI::TextComponent*>(ownerObj->GetComponent<UI::TextComponent>());
 			//change component values on owner objects 
-			if (uiComponent == nullptr) { return; }
+			if (uiComponent == nullptr) { 
+				uiComponent = new UI::TextComponent(ownerObj->GetID()); 
+			}
 			uiComponent->SetTextSize(Tokenizer::NextTokenInt());
 			uiComponent->SetFontStyle(Tokenizer::NextTokenInt());
 			uiComponent->m_width = Tokenizer::NextTokenInt();
@@ -295,6 +309,8 @@ namespace Runtime {
 			uiComponent->m_xPos = Tokenizer::NextTokenInt();
 			uiComponent->m_yPos = Tokenizer::NextTokenInt();
 			uiComponent->SetText(Tokenizer::NextTokenString());
+			// Add component to object
+			ownerObj->AddComponent(uiComponent);
 		}
 		static void ReadScriptComponent(HierachyManager* objectManager) {
 			//create a script render component
@@ -304,8 +320,8 @@ namespace Runtime {
 			//change component value on owner objects
 			if (scriptComponent == nullptr) { return; }
 			scriptComponent->SetFilePath(Tokenizer::NextTokenString());
-
-
+			// Add component to object
+			ownerObj->AddComponent(scriptComponent);
 		}
 
 	#pragma endregion

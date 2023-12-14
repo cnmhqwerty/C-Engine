@@ -18,7 +18,7 @@ UI::TextComponent::TextComponent(uint32_t ownerID, std::string textData, uint32_
 UI::TextComponent::TextComponent(uint32_t ownerID)
 	: Component(ownerID), m_textData("Text Box"), m_fontSize(32), m_fontStyle(0), m_fontName("fonts\\DefaultSans-Regular.ttf"), m_textTexture(nullptr), m_angle(0.0f), m_width(100), m_height(100), m_xPos(0), m_yPos(0)
 {
-	m_textFont = TTF_OpenFont(m_fontName, m_fontSize);
+	m_textFont = TTF_OpenFont(m_fontName.c_str(), m_fontSize);
 	m_textBoxRect.x = m_xPos;
 	m_textBoxRect.y = m_yPos;
 	m_textBoxRect.w = m_width;
@@ -104,7 +104,7 @@ void UI::TextComponent::SetFontStyle(uint32_t style)
 
 void UI::TextComponent::SetFontName(std::string newName)
 {
-	m_fontName = newName.c_str();
-	m_textFont = TTF_OpenFont(m_fontName, m_fontSize);
+	m_fontName = newName;
+	m_textFont = TTF_OpenFont(m_fontName.c_str(), m_fontSize);
 }
 

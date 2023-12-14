@@ -190,19 +190,24 @@ void Inspector::RunInspector(EditorUtil& values)
 
 						for (const auto& menuItem : contextMenuItems)
 						{
-							std::string narrowMenuItem(menuItem.begin(), menuItem.end());
+							if (menuItem.size() >= 4 &&
+								(menuItem.substr(menuItem.size() - 4) == L".mp3" || menuItem.substr(menuItem.size() - 4) == L".wav")) {
 
-							//Item selected 
-							if (ImGui::Selectable(narrowMenuItem.c_str()))
-							{
-								std::string filePath = "Assets/Audio/" + narrowMenuItem;
-								FXComp->SetFileName(filePath);
+								std::string narrowMenuItem(menuItem.begin(), menuItem.end());
 
-								// Set the selected item in the search buffer
-								strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
 
-								// Import the selected audio file
-								ImGui::CloseCurrentPopup(); //Close the pop up automatically after selecting an item.
+								//Item selected 
+								if (ImGui::Selectable(narrowMenuItem.c_str()))
+								{
+									std::string filePath = "Assets/Audio/" + narrowMenuItem;
+									FXComp->SetFileName(filePath);
+
+									// Set the selected item in the search buffer
+									strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
+
+									// Import the selected audio file
+									ImGui::CloseCurrentPopup(); //Close the pop up automatically after selecting an item.
+								}
 							}
 						}
 

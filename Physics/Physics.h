@@ -55,6 +55,7 @@ namespace Physics
 
 	public:
 		Box2dComponent(float width, float height, bool dynamic) : Runtime::Component(), width(width), height(height), dynamic(dynamic) {}
+		//Box2dComponent(float width, float height, enum bodyType) : Runtime::Component(), width(width), height(height), dynamic(dynamic) {}
 		//Initialise blank voids
 		virtual void Start() override; 
 		virtual void Update() override;

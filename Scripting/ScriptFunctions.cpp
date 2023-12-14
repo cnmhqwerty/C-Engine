@@ -218,7 +218,7 @@ extern "C"
 		int n = lua_gettop(L);
 		if (n != 1 || !lua_isstring(L, 1))
 		{
-			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_pushliteral(L, "incorrect arguments - playsfx");
 			lua_error(L);
 		}
 		string objectName = lua_tostring(L, 1);
@@ -241,7 +241,7 @@ extern "C"
 		int n = lua_gettop(L);
 		if (n != 1 || !lua_isstring(L, 1))
 		{
-			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_pushliteral(L, "incorrect arguments - PlayMusic");
 			lua_error(L);
 		}
 		string objectName = lua_tostring(L, 1);
@@ -266,7 +266,7 @@ extern "C"
 		int n = lua_gettop(L);
 		if (n != 1 || !lua_isstring(L, 1))
 		{
-			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_pushliteral(L, "incorrect arguments - MuteMusic");
 			lua_error(L);
 		}
 		string objectName = lua_tostring(L, 1);
@@ -292,7 +292,7 @@ extern "C"
 		int n = lua_gettop(L);
 		if (n != 1 || !lua_isstring(L, 1))
 		{
-			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_pushliteral(L, "incorrect arguments - MuteSfx");
 			lua_error(L);
 		}
 		string objectName = lua_tostring(L, 1);
@@ -315,7 +315,7 @@ extern "C"
 		int n = lua_gettop(L);
 		if (n != 1 || !lua_isstring(L, 1))
 		{
-			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_pushliteral(L, "incorrect arguments - GetCOntrollerStickInput");
 			lua_error(L);
 		}
 		string axisName = lua_tostring(L, 1);
@@ -365,7 +365,7 @@ extern "C"
 		int n = lua_gettop(L);
 		if (n != 1 || !lua_isstring(L, 1))
 		{
-			lua_pushliteral(L, "incorrect arguments - playsound");
+			lua_pushliteral(L, "incorrect arguments - GetControllerButton");
 			lua_error(L);
 		}
 		string buttonName = lua_tostring(L, 1);
@@ -382,6 +382,16 @@ extern "C"
 
 		lua_pushboolean(L, result);
 		return 1;
+	}
+	int DestroyObject(lua_State* L)
+	{
+		
+		int n = lua_gettop(L);
+		if (n != 1 || !lua_isstring(L, 1))
+		{
+			lua_pushliteral(L, "incorrect arguments - DestroyObject");
+			lua_error(L);
+		}
 	}
 } // extern "C"
 

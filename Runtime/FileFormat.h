@@ -17,7 +17,7 @@ namespace Runtime {
 			file << " FileID\t\t> " << object->GetID() << std::endl;
 			// Check tag
 			//if (object->tag == "") { object->tag = "None"; }
-			file << " Tag\t\t> " << object->m_tag->GetTag() << std::endl;
+			file << " Tag\t\t> " << object->m_tag->GetTagID() << std::endl;
 			// Check parent
 			if (object->GetParent() == nullptr) {
 				file << " ParentID\t> 0" << std::endl;
@@ -300,10 +300,11 @@ namespace Runtime {
 			//create a script render component
 			int ownerID = Tokenizer::NextTokenInt();
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
-			Scripting::ScriptComponent* ScriptComponent = dynamic_cast<Scripting::ScriptComponent*>(ownerObj->GetComponent<Scripting::ScriptComponent>());
+			Scripting::ScriptComponent* scriptComponent = dynamic_cast<Scripting::ScriptComponent*>(ownerObj->GetComponent<Scripting::ScriptComponent>());
 			//change component value on owner objects
-			if (ScriptComponent == nullptr) { return; }
-			ScriptComponent->SetFilePath(Tokenizer::NextTokenString());
+			if (scriptComponent == nullptr) { return; }
+			scriptComponent->SetFilePath(Tokenizer::NextTokenString());
+
 
 		}
 

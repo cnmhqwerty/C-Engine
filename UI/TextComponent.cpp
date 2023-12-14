@@ -38,17 +38,39 @@ void UI::TextComponent::RenderText()
 {
 	TTF_Init();
 	m_textFont = TTF_OpenFont(m_fontName, m_fontSize);
+	//set font style
+	if (m_fontStyle == 0) 
+	{
+		TTF_SetFontStyle(m_textFont, TTF_STYLE_NORMAL);
+	}
+	else if (m_fontStyle == 1)
+	{
+		TTF_SetFontStyle(m_textFont, TTF_STYLE_STRIKETHROUGH);
+	}
+	else if (m_fontStyle == 2)
+	{
+		TTF_SetFontStyle(m_textFont, TTF_STYLE_BOLD);
+	}
+	else if (m_fontStyle == 3)
+	{
+		TTF_SetFontStyle(m_textFont, TTF_STYLE_ITALIC);
+	}
+	else if (m_fontStyle == 4)
+	{
+		TTF_SetFontStyle(m_textFont, TTF_STYLE_UNDERLINE);
+	}
 	// Create image of text
-	SDL_Surface* surefaceMessage = TTF_RenderText_Blended_Wrapped(m_textFont, m_textData.c_str(), m_textColour, 800);
+	SDL_Surface* surfaceMessage = TTF_RenderText_Blended_Wrapped(m_textFont, m_textData.c_str(), m_textColour, 800);
+
 	// Convert to texture that can be rendered on window
-	m_textTexture = SDL_CreateTextureFromSurface(Runtime::EngineRuntime::GetGraphics()->GetRenderer(), surefaceMessage);
+	m_textTexture = SDL_CreateTextureFromSurface(Runtime::EngineRuntime::GetGraphics()->GetRenderer(), surfaceMessage);
 	//SDL_QueryTexture(m_textTexture, nullptr, nullptr, &m_textBoxRect.x, &m_textBoxRect.y);
 
 	//SDL_RenderCopyEx(Runtime::EngineRuntime::GetGraphics()->GetRenderer(), m_textTexture, NULL, &m_textBoxRect, m_angle, &centerPoint, SDL_FLIP_NONE);
 	Runtime::EngineRuntime::GetGraphics()->DrawTexture(m_textTexture, m_textBoxRect.x, m_textBoxRect.y, m_textBoxRect.w, m_textBoxRect.h, m_angle);
 
 	// Free up memory
-	SDL_FreeSurface(surefaceMessage);
+	SDL_FreeSurface(surfaceMessage);
 	SDL_DestroyTexture(m_textTexture);
 	TTF_CloseFont(m_textFont);
 	TTF_Quit();

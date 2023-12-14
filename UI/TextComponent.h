@@ -38,12 +38,12 @@ namespace UI {
 		float m_angle;
 		std::string m_textData;
 		uint32_t m_fontSize;
-		uint32_t m_fontStyle;
+		uint32_t m_fontStyle = 0;
 		SDL_Rect m_textBoxRect;
 
 		const char* m_fontName;
 		SDL_Color m_textColour;
-		TTF_Font* m_textFont;
+		TTF_Font* m_textFont = nullptr;
 		SDL_Texture* m_textTexture;
 	};
 }

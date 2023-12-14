@@ -383,7 +383,7 @@ extern "C"
 		lua_pushboolean(L, result);
 		return 1;
 	}
-	int DestroyObject(lua_State* L)
+	/*int DestroyObject(lua_State* L)
 	{
 		
 		int n = lua_gettop(L);
@@ -392,7 +392,7 @@ extern "C"
 			lua_pushliteral(L, "incorrect arguments - DestroyObject");
 			lua_error(L);
 		}
-	}
+	}*/
 } // extern "C"
 
 // add a C function to the Lua VM, and bind it to a global name.

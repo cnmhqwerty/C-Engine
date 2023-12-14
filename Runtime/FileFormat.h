@@ -300,10 +300,11 @@ namespace Runtime {
 			//create a script render component
 			int ownerID = Tokenizer::NextTokenInt();
 			GameObject* ownerObj = objectManager->FindObjectByID(objectManager->GetObjects(), ownerID);
-			Scripting::ScriptComponent* ScriptComponent = dynamic_cast<Scripting::ScriptComponent*>(ownerObj->GetComponent<Scripting::ScriptComponent>());
+			Scripting::ScriptComponent* scriptComponent = dynamic_cast<Scripting::ScriptComponent*>(ownerObj->GetComponent<Scripting::ScriptComponent>());
 			//change component value on owner objects
-			if (ScriptComponent == nullptr) { return; }
-			ScriptComponent->SetFilePath(Tokenizer::NextTokenString());
+			if (scriptComponent == nullptr) { return; }
+			scriptComponent->SetFilePath(Tokenizer::NextTokenString());
+
 
 		}
 

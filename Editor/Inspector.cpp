@@ -281,6 +281,47 @@ void Inspector::RunInspector(EditorUtil& values)
                         textComponent->SetText(string(UITextStoredInput));
                     }
 
+					std::wstring fontDestinationFolder = values.getFilePath(L"\\Main\\");
+					fontDestinationFolder += L"fonts"; //Folder location/destination
+					std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(fontDestinationFolder); //Implemented in EditorUtil  
+
+					static char searchBuffer[256] = "";
+					ImGui::InputText("Font File", searchBuffer, sizeof(searchBuffer));
+
+					// Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
+					if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+						ImGui::OpenPopup("FontSearchBarContextMenu");
+
+					//ContextMenu
+					if (ImGui::BeginPopup("FontSearchBarContextMenu"))
+					{
+						ImGui::BeginChild("FontContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
+
+						for (const auto& menuItem : contextMenuItems)
+						{
+							if (menuItem.size() >= 4 && menuItem.substr(menuItem.size() - 4) == L".ttf") {
+
+								std::string narrowMenuItem(menuItem.begin(), menuItem.end());
+
+
+								//Item selected 
+								if (ImGui::Selectable(narrowMenuItem.c_str()))
+								{
+									std::string filePath = "Main/fonts/" + narrowMenuItem;
+									cout << filePath << endl;
+									textComponent->SetFont(filePath);
+
+									// Set the selected item in the search buffer
+									strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
+
+									// Import the selected audio file
+									ImGui::CloseCurrentPopup(); //Close the pop up automatically after selecting an item.
+								}
+							}
+						}
+						ImGui::EndChild();
+						ImGui::EndPopup();
+					}
                     // Data
                     int textSize = textComponent->GetTextSize();
                     ImGui::InputInt("Text Size:", &textSize);

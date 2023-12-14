@@ -44,7 +44,6 @@ void Runtime::GameObject::Init(uint32_t objectID)
 {
 	// Check tag
 	if (m_tag == nullptr) { m_tag = *Runtime::EngineRuntime::GetTagManager()->GetTags()->begin(); }
-
 	parent = nullptr;
 	// Create Transform component (Add to component list)
 

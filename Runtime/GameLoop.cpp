@@ -34,6 +34,7 @@ void Runtime::GameLoop::RunLoop()
 		// Editor game loop - Runs Render
 		while (true) {
 			EditorRender();
+			Sleep(100); // improves stability until we get synchronization done properly
 		}
 		return;
 	}

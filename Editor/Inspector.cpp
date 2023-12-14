@@ -16,7 +16,6 @@
 
 using namespace Editor;
 Runtime::GameObject* object;
-
 void Inspector::RunInspector(EditorUtil& values)
 {
 	object = Hierarchy::node_clicked;
@@ -28,12 +27,14 @@ void Inspector::RunInspector(EditorUtil& values)
 			ImGui::SeparatorText(object->name.c_str());
 
 			// Display tag
-			static char searchBuffer[256] = "";
-			ImGui::InputText("Tag Type:", searchBuffer, sizeof(searchBuffer));
+			static char tagSearchBuffer[256] = "";
+			ImGui::InputText("Tag Type", tagSearchBuffer, sizeof(tagSearchBuffer));
 
 			std::list<Runtime::TagProperty*> tagMenuItems = *Runtime::EngineRuntime::GetTagManager()->GetTags();
+			if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
+				ImGui::OpenPopup("TagSearchMenu"); 
 
-			if (ImGui::BeginPopup("Tag"))
+			if (ImGui::BeginPopup("TagSearchMenu"))
 			{
 				ImGui::BeginChild("Tag", ImVec2(200, tagMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
 
@@ -54,7 +55,7 @@ void Inspector::RunInspector(EditorUtil& values)
 						// Assign tag to object
 						//SetSelectedItem(values, menuItem);
 
-						//strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str()); // Set the selected item in the search buffer
+						strcpy_s(tagSearchBuffer, sizeof(tagSearchBuffer), tagName.c_str()); // Set the selected item in the search buffer
 
 						ImGui::CloseCurrentPopup(); // Close the popup automatically after selecting an item.
 					}

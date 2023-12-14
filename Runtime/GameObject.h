@@ -89,7 +89,12 @@ namespace Runtime
 		}
 		bool RemoveChild(string name);
 
-		GameObject* GetChildByIndex(int index) { return children[index]; }
+		GameObject* GetChildByIndex(int index)
+		{
+			if (index < 0 || index >= children.size())
+				return nullptr;
+			return children[index];
+		}
 
 		template<class T>
 		T* GetComponent(/*const T& comp*/)

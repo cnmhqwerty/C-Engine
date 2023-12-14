@@ -69,13 +69,12 @@ namespace Physics
 		float GetWidth() { return width; }
 		float GetWidth() { return height; }*/
 		void SetVelocity(float x, float y);
-	};	
 
-	Box2dComponent:: ~Box2dComponent()
-	{
+		~Box2dComponent()
+		{
 		myBody->GetWorld()->DestroyBody(myBody);
-	}
-
+		}
+	};	
 
 	class MyContactListener :public b2ContactListener
 	{

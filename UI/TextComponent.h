@@ -35,11 +35,11 @@ namespace UI {
 		uint32_t& GetTextSize() { return m_fontSize; }
 
 		int m_width, m_height, m_xPos, m_yPos;
+		uint32_t m_fontStyle = 0;
 	private:
 		float m_angle;
 		std::string m_textData;
 		uint32_t m_fontSize;
-		uint32_t m_fontStyle = 0;
 		SDL_Rect m_textBoxRect;
 
 		const char* m_fontName;

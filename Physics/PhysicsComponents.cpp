@@ -107,7 +107,7 @@ namespace Physics
 
 	Runtime::Component* Box2dComponent::DuplicateComponent(uint32_t newID)
 	{
-		Box2dComponent* newComp = new Box2dComponent(width, height, dynamic);
+		Box2dComponent* newComp = new Box2dComponent(newID, width, height, dynamic);
 		return static_cast<Runtime::Component*>(newComp);
 	}
 

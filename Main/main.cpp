@@ -56,7 +56,7 @@ Runtime::HierachyManager* TankGameScene()
 	Runtime::GameObject* pBulletPrototype = ph->AddObject();
 	pBulletPrototype->ChangeName("bullet_prefab");
 	pBulletPrototype->AddComponent(new Graphics::SpriteRenderComponent(pBulletPrototype->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 16, 16));
-	pBulletPrototype->AddComponent(new Physics::Box2dComponent(8, 8, true));
+	pBulletPrototype->AddComponent(new Physics::Box2dComponent(pBulletPrototype->GetID(), 8, 8, true));
 	// put it off screen
 	tr = pBulletPrototype->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 1000.0f;
@@ -68,25 +68,25 @@ Runtime::HierachyManager* TankGameScene()
 	wall->AddComponent(new Graphics::SpriteRenderComponent(wall->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 20, 600));
 	tr = wall->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 10; tr->m_yPos = 300;
-	wall->AddComponent(new Physics::Box2dComponent(10, 300, false));
+	wall->AddComponent(new Physics::Box2dComponent(wall->GetID(), 10, 300, false));
 
 	wall = ph->AddObject();
 	wall->AddComponent(new Graphics::SpriteRenderComponent(wall->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 800, 20));
 	tr = wall->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 400; tr->m_yPos = 10;
-	wall->AddComponent(new Physics::Box2dComponent(400, 10, false));
+	wall->AddComponent(new Physics::Box2dComponent(wall->GetID(), 400, 10, false));
 
 	wall = ph->AddObject();
 	wall->AddComponent(new Graphics::SpriteRenderComponent(wall->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 20, 600));
 	tr = wall->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 790; tr->m_yPos = 300;
-	wall->AddComponent(new Physics::Box2dComponent(10, 300, false));
+	wall->AddComponent(new Physics::Box2dComponent(wall->GetID(), 10, 300, false));
 
 	wall = ph->AddObject();
 	wall->AddComponent(new Graphics::SpriteRenderComponent(wall->GetID(), Runtime::EngineRuntime::GetGraphics(), "assets/images/test512.png", 800, 20));
 	tr = wall->GetComponent<Runtime::TransformComponent>();
 	tr->m_xPos = 400; tr->m_yPos = 590;
-	wall->AddComponent(new Physics::Box2dComponent(400, 10, false));
+	wall->AddComponent(new Physics::Box2dComponent(wall->GetID(), 400, 10, false));
 
 	// try to add a sound
 	Runtime::GameObject* sound = ph->AddObject();

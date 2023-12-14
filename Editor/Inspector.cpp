@@ -696,7 +696,7 @@ void Inspector::RunInspector(EditorUtil& values)
 				if (ImGui::Button("Add Physics Box2D")) //if there isn't already a sprite renderer component
 				{
 					//object->AddComponent(new Physics::Box2dComponent(1.0, 1.0, true, 1.0, 1.0));
-					object->AddComponent(new Physics::Box2dComponent(1.0, 1.0, true));
+					object->AddComponent(new Physics::Box2dComponent(object->GetID(), 1.0, 1.0, true));
 				}
 				if (ImGui::Button("Add Script")) //if there isn't already a sprite renderer component
 				{

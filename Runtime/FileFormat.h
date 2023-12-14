@@ -17,7 +17,7 @@ namespace Runtime {
 			file << " FileID\t\t> " << object->GetID() << std::endl;
 			// Check tag
 			//if (object->tag == "") { object->tag = "None"; }
-			file << " Tag\t\t> " << object->m_tag->GetTag() << std::endl;
+			file << " Tag\t\t> " << object->m_tag->GetTagID() << std::endl;
 			// Check parent
 			if (object->GetParent() == nullptr) {
 				file << " ParentID\t> 0" << std::endl;

@@ -15,7 +15,7 @@ namespace Runtime {
 	public:
 		void SetTagName(std::string newName) { if (m_id != 0) { m_name = newName; } }
 		std::string GetName() { return m_name; }
-		uint32_t GetTag() { return m_id; }
+		uint32_t GetTagID() { return m_id; }
 
 		TagProperty(uint32_t _id, std::string _name) : m_id(_id), m_name(_name) {}
 	};
@@ -74,7 +74,7 @@ namespace Runtime {
 		{
 			for (TagProperty* tag : (*m_tags))
 			{
-				if (tag->GetTag() == ID)
+				if (tag->GetTagID() == ID)
 				{
 					return tag;
 				}

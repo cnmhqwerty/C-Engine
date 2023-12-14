@@ -3,6 +3,7 @@
 #include "Editor.h"
 #include "../Runtime/GameObject.h"
 #include "../Scripting/Scripting.h"
+#include "../Runtime/EngineRuntime.h"
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
@@ -23,7 +24,45 @@ void Inspector::RunInspector(EditorUtil& values)
 	if (ImGui::Begin("Inspector Window"))
 	{
 		if (object != NULL) {
+			// Display object name
 			ImGui::SeparatorText(object->name.c_str());
+
+			// Display tag
+			static char searchBuffer[256] = "";
+			ImGui::InputText("Tag Type:", searchBuffer, sizeof(searchBuffer));
+
+			std::list<Runtime::TagProperty*> tagMenuItems = *Runtime::EngineRuntime::GetTagManager()->GetTags();
+
+			if (ImGui::BeginPopup("Tag"))
+			{
+				ImGui::BeginChild("Tag", ImVec2(200, tagMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
+
+				// Loop through the tags and display them
+				for (Runtime::TagProperty* tag : tagMenuItems)
+				{
+					// Check if the file has the desired extension (in this case .mp3 and .wav)
+					std::string tagName = tag->GetName();
+					uint32_t tagID = tag->GetTagID();
+					//std::string narrowMenuItem(tag.begin(), tag.end());
+
+					// Item selected
+					if (ImGui::Selectable(tagName.c_str()))
+					{
+						// Handle item selection
+						std::wcout << L"Selected file: " << tag << std::endl;
+
+						// Assign tag to object
+						//SetSelectedItem(values, menuItem);
+
+						//strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str()); // Set the selected item in the search buffer
+
+						ImGui::CloseCurrentPopup(); // Close the popup automatically after selecting an item.
+					}
+				}
+				ImGui::EndChild();
+				ImGui::EndPopup();
+			}
+			// Component displays
 			for (Runtime::Component* comp : object->GetComponents()) {
 				if (dynamic_cast<Runtime::TransformComponent*>(comp)) {
 					// Is Transform component //
@@ -32,34 +71,6 @@ void Inspector::RunInspector(EditorUtil& values)
 
 					tXStore = transformComp->m_xPos;
 					ImGui::InputFloat("X:", &tXStore);
-
-					/////////////////////////////////
-					/*std::list<Runtime::TagProperty*> tagMenuItems = Runtime::EngineRuntime::GetTagManager()->GetTags();
-					if (ImGui::BeginPopup("SearchTag"))
-					{
-						ImGui::BeginChild("Tag", ImVec2(200, tagMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
-
-						for (const auto& menuItem : tagMenuItems)
-						{
-							// Check if the file has the desired extension (in this case .mp3 and .wav)
-							std::string narrowMenuItem(menuItem.begin(), menuItem.end());
-
-							// Item selected 
-							if (ImGui::Selectable(narrowMenuItem.c_str()))
-							{
-								// Handle item selection
-								std::wcout << L"Selected file: " << menuItem << std::endl;
-								SetSelectedItem(values, menuItem);
-
-								strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str()); // Set the selected item in the search buffer
-
-								ImGui::CloseCurrentPopup(); // Close the popup automatically after selecting an item.
-							}
-						}
-						ImGui::EndChild();
-						ImGui::EndPopup();
-					}*/
-					////////////////////////////////////////////
 
 					if ((ImGui::IsItemDeactivatedAfterEdit() && tXStore != transformComp->m_xPos) || tXStore != transformComp->m_xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
 					{

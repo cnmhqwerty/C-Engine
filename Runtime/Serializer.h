@@ -29,7 +29,7 @@ namespace Runtime {
 
 				// Write all tags
 				while (currentTag != tagManager->GetTags()->end()) {
-					writeToFile << (*currentTag)->GetName() << " > " << std::to_string((*currentTag)->GetTag()) << std::endl;
+					writeToFile << (*currentTag)->GetName() << " > " << std::to_string((*currentTag)->GetTagID()) << std::endl;
 					currentTag++;
 				}
 			}

@@ -71,6 +71,12 @@ namespace Physics
 		void SetVelocity(float x, float y);
 	};	
 
+	Box2dComponent:: ~Box2dComponent()
+	{
+		myBody->GetWorld()->DestroyBody(myBody);
+	}
+
+
 	class MyContactListener :public b2ContactListener
 	{
 		void BeginContact(b2Contact* contact)

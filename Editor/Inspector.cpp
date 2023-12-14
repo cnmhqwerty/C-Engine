@@ -309,7 +309,7 @@ void Inspector::RunInspector(EditorUtil& values)
 								{
 									std::string filePath = "Main/fonts/" + narrowMenuItem;
 									cout << filePath << endl;
-									textComponent->SetFont(filePath);
+									textComponent->SetFontName(filePath);
 
 									// Set the selected item in the search buffer
 									strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());

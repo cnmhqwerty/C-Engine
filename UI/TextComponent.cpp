@@ -12,24 +12,35 @@ UI::TextComponent::TextComponent(uint32_t ownerID, std::string textData, uint32_
 	m_textBoxRect.w = m_width;
 	m_textBoxRect.h = m_height;
 
-	RenderText();
+	//RenderText();
 }
 
 UI::TextComponent::TextComponent(uint32_t ownerID)
 	: Component(ownerID), m_textData("Text Box"), m_fontSize(32), m_fontStyle(0), m_fontName("fonts\\DefaultSans-Regular.ttf"), m_textTexture(nullptr), m_angle(0.0f), m_width(100), m_height(100), m_xPos(0), m_yPos(0)
 {
+	m_textFont = TTF_OpenFont(m_fontName, m_fontSize);
 	m_textBoxRect.x = m_xPos;
 	m_textBoxRect.y = m_yPos;
 	m_textBoxRect.w = m_width;
 	m_textBoxRect.h = m_height;
 	// Default colour
 	m_textColour = { 255, 255, 255, 255};
+	// Create image of text
+	surfaceMessage = TTF_RenderText_Blended_Wrapped(m_textFont, m_textData.c_str(), m_textColour, 800);
 
-	RenderText();
+	// Convert to texture that can be rendered on window
+	m_textTexture = SDL_CreateTextureFromSurface(Runtime::EngineRuntime::GetGraphics()->GetRenderer(), surfaceMessage);
+
+	//RenderText();
 }
 
 UI::TextComponent::~TextComponent()
 {
+	TTF_CloseFont(m_textFont);
+	// Free up memory
+	SDL_FreeSurface(surfaceMessage);
+	SDL_DestroyTexture(m_textTexture);
+
 	delete m_textTexture;
 	delete m_textFont;
 }
@@ -37,7 +48,6 @@ UI::TextComponent::~TextComponent()
 void UI::TextComponent::RenderText()
 {
 	TTF_Init();
-	m_textFont = TTF_OpenFont(m_fontName, m_fontSize);
 	//set font style
 	if (m_fontStyle == 0) 
 	{
@@ -59,21 +69,9 @@ void UI::TextComponent::RenderText()
 	{
 		TTF_SetFontStyle(m_textFont, TTF_STYLE_UNDERLINE);
 	}
-	// Create image of text
-	SDL_Surface* surfaceMessage = TTF_RenderText_Blended_Wrapped(m_textFont, m_textData.c_str(), m_textColour, 800);
-
-	// Convert to texture that can be rendered on window
-	m_textTexture = SDL_CreateTextureFromSurface(Runtime::EngineRuntime::GetGraphics()->GetRenderer(), surfaceMessage);
 	//SDL_QueryTexture(m_textTexture, nullptr, nullptr, &m_textBoxRect.x, &m_textBoxRect.y);
 
-	//SDL_RenderCopyEx(Runtime::EngineRuntime::GetGraphics()->GetRenderer(), m_textTexture, NULL, &m_textBoxRect, m_angle, &centerPoint, SDL_FLIP_NONE);
 	Runtime::EngineRuntime::GetGraphics()->DrawTexture(m_textTexture, m_textBoxRect.x, m_textBoxRect.y, m_textBoxRect.w, m_textBoxRect.h, m_angle);
-
-	// Free up memory
-	SDL_FreeSurface(surfaceMessage);
-	SDL_DestroyTexture(m_textTexture);
-	TTF_CloseFont(m_textFont);
-	TTF_Quit();
 }
 
 void UI::TextComponent::SetPosOnScreen(float x, float y, float xScale, float yScale)
@@ -104,9 +102,9 @@ void UI::TextComponent::SetFontStyle(uint32_t style)
 	m_fontStyle = style;
 }
 
-void UI::TextComponent::SetFont(std::string FontName)
+void UI::TextComponent::SetFontName(std::string newName)
 {
-	filePath = FontName;
-	m_textFont = TTF_OpenFont(FontName.c_str(), m_fontSize);
+	m_fontName = newName.c_str();
+	m_textFont = TTF_OpenFont(m_fontName, m_fontSize);
 }
 

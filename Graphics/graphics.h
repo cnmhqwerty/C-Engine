@@ -5,6 +5,7 @@
 #include "SheetManager.h"
 #include <vector>
 #include <iostream>
+#include <SDL_ttf.h>
 
 // main header file for the graphics library which exposes the API for the graphics system
 namespace Graphics
@@ -31,6 +32,7 @@ namespace Graphics
 			sheetmanager = new SheetManager(renderer);
 			int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
 			IMG_Init(imgFlags);
+			TTF_Init();
 		}
 	public:
 		Graphics(int w, int h)

@@ -146,7 +146,6 @@ namespace Editor {
 
 			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
 				node_clicked = obj; //opens node
-				//cout << node_clicked->name.c_str() << endl;
 				//update selection
 			}
 
@@ -204,7 +203,6 @@ namespace Editor {
 
 			if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
 				node_clicked = obj; //opens node
-				//cout << node_clicked->name.c_str() << endl;
 			}
 
 

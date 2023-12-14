@@ -52,6 +52,11 @@ void Runtime::GameObject::Init(uint32_t objectID)
 	components.back()->SetOwner(this);
 }
 
+void Runtime::GameObject::SetTag(Runtime::TagProperty* newTag)
+{
+	m_tag = newTag;
+}
+
 void Runtime::GameObject::ChangeName(string name)
 {
 	//cout << "original: " << name << endl;

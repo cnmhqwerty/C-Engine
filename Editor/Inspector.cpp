@@ -27,8 +27,9 @@ void Inspector::RunInspector(EditorUtil& values)
 			ImGui::SeparatorText(object->name.c_str());
 
 			// Display tag
-			static char tagSearchBuffer[256] = "";
-			ImGui::InputText("Tag Type", tagSearchBuffer, sizeof(tagSearchBuffer));
+			//char tagSearchBuffer;
+			strcpy_s(tTag, (object->m_tag->GetName()).c_str());
+			ImGui::InputText("Tag Type", tTag, MAX_SIZE);
 
 			std::list<Runtime::TagProperty*> tagMenuItems = *Runtime::EngineRuntime::GetTagManager()->GetTags();
 			if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
@@ -41,21 +42,18 @@ void Inspector::RunInspector(EditorUtil& values)
 				// Loop through the tags and display them
 				for (Runtime::TagProperty* tag : tagMenuItems)
 				{
-					// Check if the file has the desired extension (in this case .mp3 and .wav)
+					
 					std::string tagName = tag->GetName();
 					uint32_t tagID = tag->GetTagID();
 					//std::string narrowMenuItem(tag.begin(), tag.end());
-
 					// Item selected
-					if (ImGui::Selectable(tagName.c_str()))
+					if (ImGui::Selectable((std::to_string(tagID) + ": " + tagName).c_str()))
 					{
 						// Handle item selection
-						std::wcout << L"Selected file: " << tag << std::endl;
+						std::wcout << L"Selected file: " << tagID << std::endl;
 
 						// Assign tag to object
-						//SetSelectedItem(values, menuItem);
-
-						strcpy_s(tagSearchBuffer, sizeof(tagSearchBuffer), tagName.c_str()); // Set the selected item in the search buffer
+						object->SetTag(Runtime::EngineRuntime::GetTagManager()->FindTagByID(tagID));
 
 						ImGui::CloseCurrentPopup(); // Close the popup automatically after selecting an item.
 					}

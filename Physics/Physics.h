@@ -47,6 +47,7 @@ namespace Physics
 		float posX = 0;
 		float posY = 0;
 		bool dynamic = true;
+		//enum bodyType{staticBody, dynamicBody, kinimaticBody};
 		float width = 0;
 		float height = 0;
 

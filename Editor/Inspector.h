@@ -63,6 +63,9 @@ namespace Editor
         //EFFECT COMPONENT
         int tDelay = 0;
 
+        //TAGS
+        char tTag[MAX_SIZE];
+
         //ImGuiViewport* viewport;
 
     public:

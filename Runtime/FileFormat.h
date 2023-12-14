@@ -49,9 +49,7 @@ namespace Runtime {
 				}
 				else if (dynamic_cast<Scripting::ScriptComponent*>(component) != nullptr) {
 					SerializeScriptComponent(file, component);
-
 				}
-
 			}
 		}
 	#pragma region Serialize Components
@@ -112,20 +110,21 @@ namespace Runtime {
 			//UI::UITextComponent* UIComponent = (UI::UITextComponent*)component;
 			file << "\n#9: UITextComponent" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "FontSize\t" << UIComponent->GetTextSize() << std::endl;
-			file << "FontStyle\t" << UIComponent->GetFontStyle() << std::endl;
-			file << "Width\t" << UIComponent->m_width << std::endl;
-			file << "Width\t" << UIComponent->m_height << std::endl;
-			file << "OffsetX\t" << UIComponent->m_xPos << std::endl;
-			file << "OffsetY\t" << UIComponent->m_yPos << std::endl;
-			file << "TextToDraw\t" << UIComponent->GetTextData() << std::endl;
+			file << "Font Size\t> " << UIComponent->GetTextSize() << std::endl;
+			file << "Font Style\t> " << UIComponent->GetFontStyle() << std::endl;
+			file << "Font Name\t> " << UIComponent->GetFontName() << std::endl;
+			file << "Position X\t> " << UIComponent->m_xPos << std::endl;
+			file << "Position Y\t> " << UIComponent->m_yPos << std::endl;
+			file << "Width\t\t> " << UIComponent->m_width << std::endl;
+			file << "Height\t\t> " << UIComponent->m_height << std::endl;
+			file << "Text Data\t> " << UIComponent->GetTextData() << std::endl;
 		}
 
 		static void SerializeScriptComponent(std::ofstream& file, Component* component) {
 			Scripting::ScriptComponent* ScriptComponent = (Scripting::ScriptComponent*)component;
 			file << "\n#6: ScriptComponent" << std::endl;
 			file << "Parent ID\t> " << component->GetOwnerID() << std::endl;
-			file << "FilePath\t" << ScriptComponent->GetFilePath() << std::endl;
+			file << "FilePath\t> " << ScriptComponent->GetFilePath() << std::endl;
 		}
 
 	#pragma endregion
@@ -235,7 +234,7 @@ namespace Runtime {
 			// Change transform component values on owner object
 			if (spriteRendererComponent == nullptr) { 
 				// Add new component to object
-				spriteRendererComponent = new Graphics::SpriteRenderComponent(ownerObj->GetID());
+				spriteRendererComponent = new Graphics::SpriteRenderComponent(ownerID);
 			}
 			spriteRendererComponent->w = Tokenizer::NextTokenFloat();
 			spriteRendererComponent->h = Tokenizer::NextTokenFloat();
@@ -304,10 +303,11 @@ namespace Runtime {
 			}
 			uiComponent->SetTextSize(Tokenizer::NextTokenInt());
 			uiComponent->SetFontStyle(Tokenizer::NextTokenInt());
-			uiComponent->m_width = Tokenizer::NextTokenInt();
-			uiComponent->m_height = Tokenizer::NextTokenInt();
+			uiComponent->SetFontName(Tokenizer::NextTokenString());
 			uiComponent->m_xPos = Tokenizer::NextTokenInt();
 			uiComponent->m_yPos = Tokenizer::NextTokenInt();
+			uiComponent->m_width = Tokenizer::NextTokenInt();
+			uiComponent->m_height = Tokenizer::NextTokenInt();
 			uiComponent->SetText(Tokenizer::NextTokenString());
 			// Add component to object
 			ownerObj->AddComponent(uiComponent);

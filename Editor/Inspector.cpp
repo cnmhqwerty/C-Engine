@@ -27,8 +27,9 @@ void Inspector::RunInspector(EditorUtil& values)
 			ImGui::SeparatorText(object->name.c_str());
 
 			// Display tag
-			static char tagSearchBuffer[256] = "";
-			ImGui::InputText("Tag Type", tagSearchBuffer, sizeof(tagSearchBuffer));
+			//char tagSearchBuffer;
+			strcpy_s(tTag, (std::to_string(object->m_tag->GetTagID())+": " + object->m_tag->GetName()).c_str());
+			ImGui::InputText("Tag Type", tTag, MAX_SIZE);
 
 			std::list<Runtime::TagProperty*> tagMenuItems = *Runtime::EngineRuntime::GetTagManager()->GetTags();
 			if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
@@ -41,21 +42,18 @@ void Inspector::RunInspector(EditorUtil& values)
 				// Loop through the tags and display them
 				for (Runtime::TagProperty* tag : tagMenuItems)
 				{
-					// Check if the file has the desired extension (in this case .mp3 and .wav)
+					
 					std::string tagName = tag->GetName();
 					uint32_t tagID = tag->GetTagID();
 					//std::string narrowMenuItem(tag.begin(), tag.end());
-
 					// Item selected
-					if (ImGui::Selectable(tagName.c_str()))
+					if (ImGui::Selectable((std::to_string(tagID) + ": " + tagName).c_str()))
 					{
 						// Handle item selection
-						std::wcout << L"Selected file: " << tag << std::endl;
+						std::wcout << L"Selected file: " << tagID << std::endl;
 
 						// Assign tag to object
-						//SetSelectedItem(values, menuItem);
-
-						strcpy_s(tagSearchBuffer, sizeof(tagSearchBuffer), tagName.c_str()); // Set the selected item in the search buffer
+						object->SetTag(Runtime::EngineRuntime::GetTagManager()->FindTagByID(tagID));
 
 						ImGui::CloseCurrentPopup(); // Close the popup automatically after selecting an item.
 					}
@@ -177,14 +175,15 @@ void Inspector::RunInspector(EditorUtil& values)
 					std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(effectDestinationFolder); //Implemented in EditorUtil  
 
 					static char searchBuffer[256] = "";
+					strcpy_s(searchBuffer, sizeof(searchBuffer), FXComp->fileName.c_str());
 					ImGui::InputText("Sound Effect File", searchBuffer, sizeof(searchBuffer));
 
 					// Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
 					if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
-						ImGui::OpenPopup("SearchBarContextMenu");
+						ImGui::OpenPopup("FXSearchBarContextMenu");
 
 					//ContextMenu
-					if (ImGui::BeginPopup("SearchBarContextMenu"))
+					if (ImGui::BeginPopup("FXSearchBarContextMenu"))
 					{
 						ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
 
@@ -286,6 +285,7 @@ void Inspector::RunInspector(EditorUtil& values)
 					std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(fontDestinationFolder); //Implemented in EditorUtil  
 
 					static char searchBuffer[256] = "";
+					strcpy_s(searchBuffer, sizeof(searchBuffer), textComponent->filePath.c_str());
 					ImGui::InputText("Font File", searchBuffer, sizeof(searchBuffer));
 
 					// Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
@@ -309,7 +309,7 @@ void Inspector::RunInspector(EditorUtil& values)
 								{
 									std::string filePath = "Main/fonts/" + narrowMenuItem;
 									cout << filePath << endl;
-									textComponent->SetFont(filePath);
+									textComponent->SetFontName(filePath);
 
 									// Set the selected item in the search buffer
 									strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());
@@ -473,13 +473,14 @@ void Inspector::RunInspector(EditorUtil& values)
 					scriptDestinationFolder += L"Scripts";
 					std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(scriptDestinationFolder);
 					static char searchBuffer[256] = "";
+					strcpy_s(searchBuffer, sizeof(searchBuffer), ScriptComp->filePath.c_str());
 					ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
 
 					// Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
 					if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
-						ImGui::OpenPopup("SearchBarContextMenu");
+						ImGui::OpenPopup("ScriptSearchBarContextMenu");
 
-					if (ImGui::BeginPopup("SearchBarContextMenu"))
+					if (ImGui::BeginPopup("ScriptSearchBarContextMenu"))
 					{
 						ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
 
@@ -541,14 +542,16 @@ void Inspector::RunInspector(EditorUtil& values)
 					std::wstring spriteDestinationFolder = values.destinationFolder;
 					spriteDestinationFolder += L"Images";
 					std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(spriteDestinationFolder);
+
 					static char searchBuffer[256] = "";
+					strcpy_s(searchBuffer, sizeof(searchBuffer), SpriteComp->GetTextureName().c_str());
 					ImGui::InputText("-", searchBuffer, sizeof(searchBuffer));
 
 					// Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
 					if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
-						ImGui::OpenPopup("SearchBarContextMenu");
+						ImGui::OpenPopup("ImageSearchBarContextMenu");
 
-					if (ImGui::BeginPopup("SearchBarContextMenu"))
+					if (ImGui::BeginPopup("ImageSearchBarContextMenu"))
 					{
 						ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
 
@@ -607,16 +610,17 @@ void Inspector::RunInspector(EditorUtil& values)
 					}
 
 					static char searchBuffer[256] = "";
+					strcpy_s(searchBuffer, sizeof(searchBuffer), MusicComp->fileName.c_str());
 					ImGui::InputText("Sound File", searchBuffer, sizeof(searchBuffer));
 
 					// Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.
 					if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(1))
-						ImGui::OpenPopup("SearchBarContextMenu");
+						ImGui::OpenPopup("MusicSearchBarContextMenu");
 
 					//ImGui::SameLine();
 
 					//ContextMenu
-					if (ImGui::BeginPopup("SearchBarContextMenu"))
+					if (ImGui::BeginPopup("MusicSearchBarContextMenu"))
 					{
 						ImGui::BeginChild("ContextChild", ImVec2(200, contextMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
 

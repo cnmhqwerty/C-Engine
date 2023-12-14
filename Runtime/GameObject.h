@@ -29,6 +29,8 @@ namespace Runtime
 
 		std::vector<GameObject*> children;
 
+		void SetTag(Runtime::TagProperty* newTag);
+
 		void ChangeName(string name);
 		~GameObject();
 		int GetID() const { return m_id; }

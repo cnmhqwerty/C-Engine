@@ -27,15 +27,19 @@ namespace UI {
 		void SetText(std::string text);
 		void SetTextSize(uint32_t size);
 		void SetFontStyle(uint32_t style);
-		void SetFont(std::string FontName);
+		void SetFontName(std::string newName);
 
 		// Getters
+		std::string GetFontName() { return m_fontName; }
 		std::string GetTextData() { return m_textData; }
 		uint32_t GetFontStyle() { return m_fontStyle; }
 		uint32_t& GetTextSize() { return m_fontSize; }
 
 		int m_width, m_height, m_xPos, m_yPos;
 		uint32_t m_fontStyle = 0;
+
+		std::string filePath = "";
+		SDL_Surface* surfaceMessage = nullptr;
 	private:
 		float m_angle;
 		std::string m_textData;

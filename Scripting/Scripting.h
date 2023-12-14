@@ -9,11 +9,11 @@
 namespace Scripting
 {
 	void ScriptingHello(); // placeholder
-
 	class ScriptComponent : public Runtime::Component
 	{
 	public:
 
+		std::string filePath = "";
 		ScriptComponent(const std::string& fileName) : Component(), scriptText(scriptText), m_filePath(fileName)
 		{
 			UpdateScriptFileName(fileName);
@@ -26,6 +26,7 @@ namespace Scripting
 
 		void UpdateScriptFileName(const std::string& fileName)
 		{
+			filePath = fileName;
 			std::ifstream in_file(fileName);
 			if (in_file.is_open())
 			{

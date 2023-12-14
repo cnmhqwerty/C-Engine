@@ -14,14 +14,43 @@
  Scale Y	> 1
  Rotation	> 0
 
-#7: Music Component
+#9: UITextComponent
 Parent ID	> 1
-Play On Awake	1
-Delay	0
-Is Delayed	0
+Font Size	> 32
+Font Style	> 0
+Font Name	> нннннннннннннннннннннннннннннннннннннннннннннннннннн
+Position X	> 0
+Position Y	> 0
+Width		> 100
+Height		> 100
+Text Data	> sdfghsrgrsf
+
+#3: Sprite Renderer Component
+Parent ID	> 1
+Width		> 1
+Height		> 1
+Texture Path	> Assets/Images/cat.png
+
+#6: ScriptComponent
+Parent ID	> 0
+FilePath	> 
 
 #8: Effect component
 Parent ID	> 1
-Loop	0
+Loop	1
 delay	0
-isdelayed	1
+isdelayed	0
+
+#5: Collider Component
+Parent ID	> 0
+PosX	0
+PosY	0
+Dynamic	1
+Width	1
+Height	1
+
+#7: Music Component
+Parent ID	> 1
+Play On Awake	0
+Delay	0
+Is Delayed	0

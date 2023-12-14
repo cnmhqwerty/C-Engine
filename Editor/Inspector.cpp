@@ -285,7 +285,7 @@ void Inspector::RunInspector(EditorUtil& values)
 					std::vector<std::wstring> contextMenuItems = values.ListFilesInFolderAsVector(fontDestinationFolder); //Implemented in EditorUtil  
 
 					static char searchBuffer[256] = "";
-					strcpy_s(searchBuffer, sizeof(searchBuffer), textComponent->filePath.c_str());
+					strcpy_s(searchBuffer, sizeof(searchBuffer), textComponent->m_fontName.c_str());
 					ImGui::InputText("Font File", searchBuffer, sizeof(searchBuffer));
 
 					// Check if mouse is on the search box. Then check if the right button is clicked. If it has, open the context menu.

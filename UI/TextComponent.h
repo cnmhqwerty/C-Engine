@@ -40,13 +40,13 @@ namespace UI {
 
 		std::string filePath = "";
 		SDL_Surface* surfaceMessage = nullptr;
+		std::string m_fontName;
 	private:
 		float m_angle;
 		std::string m_textData;
 		uint32_t m_fontSize;
 		SDL_Rect m_textBoxRect;
 
-		const char* m_fontName;
 		SDL_Color m_textColour;
 		TTF_Font* m_textFont = nullptr;
 		SDL_Texture* m_textTexture;

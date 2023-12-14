@@ -27,6 +27,7 @@ namespace UI {
 		void SetText(std::string text);
 		void SetTextSize(uint32_t size);
 		void SetFontStyle(uint32_t style);
+		void SetFont(std::string FontName);
 
 		// Getters
 		std::string GetTextData() { return m_textData; }

@@ -28,7 +28,7 @@ void Inspector::RunInspector(EditorUtil& values)
 
 			// Display tag
 			//char tagSearchBuffer;
-			strcpy_s(tTag, (object->m_tag->GetName()).c_str());
+			strcpy_s(tTag, (std::to_string(object->m_tag->GetTagID())+": " + object->m_tag->GetName()).c_str());
 			ImGui::InputText("Tag Type", tTag, MAX_SIZE);
 
 			std::list<Runtime::TagProperty*> tagMenuItems = *Runtime::EngineRuntime::GetTagManager()->GetTags();

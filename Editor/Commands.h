@@ -35,9 +35,9 @@ namespace Editor {
 		char* storedLocation;
 		char* inputLocation;
 
-		char prevVal[20];
-		char curVal[20];
-		char nextVal[20];
+		char prevVal[999];
+		char curVal[999];
+		char nextVal[999];
 		
 		int len;
 

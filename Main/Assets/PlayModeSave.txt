@@ -13,3 +13,14 @@
  Scale X	> 1
  Scale Y	> 1
  Rotation	> 0
+
+#9: UITextComponent
+Parent ID	> 1
+Font Size	> 50
+Font Style	> 0
+Font Name	> fonts\DefaultSans-Regular.ttf
+Position X	> 50
+Position Y	> 50
+Width		> 200
+Height		> 200
+Text Data	> dsads

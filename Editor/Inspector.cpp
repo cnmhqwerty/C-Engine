@@ -268,7 +268,7 @@ void Inspector::RunInspector(EditorUtil& values)
 
                     //ImGui::InputTextWithHint("Text", UIText, sizeof((char*)TextComp->textToDraw.c_str())); //the displayed text
 
-                    ImGui::InputTextWithHint("Text", UITextStoredInput, UITextInput, 8);
+                    ImGui::InputTextWithHint("Text", UITextStoredInput, UITextInput, MAX_SIZE);
 
                     if ((ImGui::IsItemDeactivatedAfterEdit() && UITextInput != UITextStoredInput) || UITextInput[0] != 0 && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
                     {
@@ -309,7 +309,7 @@ void Inspector::RunInspector(EditorUtil& values)
 								{
 									std::string filePath = "Main/fonts/" + narrowMenuItem;
 									cout << filePath << endl;
-									textComponent->SetFont(filePath);
+									textComponent->SetFontName(filePath);
 
 									// Set the selected item in the search buffer
 									strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str());

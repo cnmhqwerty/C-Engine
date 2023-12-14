@@ -91,7 +91,6 @@ void Runtime::GameLoop::Start()
 	}
 }
 
-
 void Runtime::GameLoop::HandleEvents()
 {
 	// Loop stuff like:

@@ -95,7 +95,6 @@ void Editor::EditColors::WriteToColors(int optionID, ImVec4 updatedColor) {
     }
 
     updatedColorContent = std::to_string(updatedColor.x) + std::to_string(updatedColor.y) + std::to_string(updatedColor.z) + std::to_string(updatedColor.w);
-    std::cout << updatedColorContent + "hi" << std::endl;
 
     int start = optionID * 42;
     if (content.length() < start + 32) {
@@ -111,8 +110,6 @@ void Editor::EditColors::WriteToColors(int optionID, ImVec4 updatedColor) {
         }
     }
 
-
-    std::cout << "Content: " + content << std::endl;
 
     std::ofstream outputFile("colors.txt");
     if (outputFile.is_open()) {
@@ -234,12 +231,6 @@ void Editor::EditColors::SyncColors(int optionID) {
             std::string contentG = contentFull.substr(optionID * 42 + 8, 8);
             std::string contentB = contentFull.substr(optionID * 42 + 16, 8);
             std::string contentA = contentFull.substr(optionID * 42 + 24, 8);
-
-            //std::cout << "CONTENT RED: " + contentR << std::endl;
-            //std::cout << "CONTENT GREEN: " + contentG << std::endl;
-            //std::cout << "CONTENT BLUE: " + contentB << std::endl;
-            //std::cout << "CONTENT ALPHA: " + contentA << std::endl;
-            //std::cout << "" << std::endl;
 
             switch (optionID) {
             case 0:

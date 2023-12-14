@@ -31,12 +31,6 @@ namespace Editor
 
         void Run() 
         {
-            if (ImGui::Begin("TestWindow")) 
-            {
-                widget.CheckBox();
-                widget2.SlideSlider();
-            }
-            ImGui::End();
         }
 
     };

@@ -4,7 +4,6 @@
 
 void Editor::Layout::DisplayLayouts() {
 
-	//std::cout << "LAYOUT" << std::endl;
 	if (ImGui::MenuItem("Layout 1")) {
 		UpdateSelectedLayout("1");
 	}

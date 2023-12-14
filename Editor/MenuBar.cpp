@@ -142,7 +142,6 @@ void Editor::MenuBar::EditDropdown() {
             {
                 undoStack->ReturnTop()->Undo();
                 redoStack->Add(undoStack->ReturnAndRemove());
-                printf("UNDO!\n");//-----------------------------------------------------------------------------------------
             }
         }
 
@@ -152,7 +151,6 @@ void Editor::MenuBar::EditDropdown() {
             {
                 redoStack->ReturnTop()->Redo();
                 undoStack->Add(redoStack->ReturnAndRemove());
-                printf("REDO!\n");
             }
         }
 

@@ -10,15 +10,6 @@ void Editor::EditShortcuts::DisplayEditShortcuts() {
 
 
 
-
-
-
-
-
-
-
-    //std::cout << newChar << std::endl;
-
     input = 0;
     storedInput = '0';
 
@@ -172,8 +163,6 @@ void Editor::EditShortcuts::BottomOptions() {
 void Editor::EditShortcuts::ResetToDefault(int optionID) {
 
 
-    //std::cout << optionID << std::endl;
-
     std::string contentInput;
     std::string contentOutput;
 
@@ -223,7 +212,6 @@ void Editor::EditShortcuts::WriteToShortcuts(bool ctrl, bool shift, bool alt, ch
 
         //set content string to inputFile contents
         inputFile >> content;
-        //std::cout << content << std::endl;
 
         inputFile.close();
     }

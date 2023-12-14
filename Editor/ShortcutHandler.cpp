@@ -147,14 +147,12 @@ void Editor::ShortcutHandler::SCHFile() {
     }
     if (CheckShortcut(1)) { //open
         hierarchy.open();
-        std::cout << "keyboard shortcut: open" << std::endl;
     }
     if (CheckShortcut(2)) { //save
         hierarchy.saveMenuOpen = true;
-        std::cout << "keyboard shortcut: save" << std::endl;
     }
     if (CheckShortcut(3)) { //save as
-        std::cout << "keyboard shortcut: save as" << std::endl;
+
     }
 
                     //open recent:
@@ -209,7 +207,6 @@ void Editor::ShortcutHandler::SCHEdit() {
         if (!undoStack->IsEmpty()) {
             undoStack->ReturnTop()->Undo();
             redoStack->Add(undoStack->ReturnAndRemove());
-            std::cout << "keyboard shortcut: undo HERE" << std::endl; //------------------------------------------------------------------------------------------------------------
         }
     }
     if (CheckShortcut(5)) { //redo
@@ -217,7 +214,7 @@ void Editor::ShortcutHandler::SCHEdit() {
         {
             redoStack->ReturnTop()->Redo();
             undoStack->Add(redoStack->ReturnAndRemove());
-            std::cout << "keyboard shortcut: redo" << std::endl;
+
         }
     }
     if (CheckShortcut(6)) { //select all
@@ -249,11 +246,10 @@ void Editor::ShortcutHandler::SCHSettings() {
 
     if (CheckShortcut(11)) { // preferences
         preferences.TogglePreferences();
-        cout << "keyboard shortcut: preferences" << std::endl;
     }
 
     if (CheckShortcut(12)) { //project settings
-        std::cout << "keyboard shortcut: project settings" << std::endl;
+
     }
 }
 
@@ -265,43 +261,13 @@ void Editor::ShortcutHandler::SCHHelp() {
     ImGuiIO& io = ImGui::GetIO();
 
     if (CheckShortcut(13)) { // help
-        std::cout << "keyboard shortcut: help" << std::endl;
+
     }
 }
 
 void Editor::ShortcutHandler::SCHOther() {
     ImGuiIO& io = ImGui::GetIO();
 }
-
-/* 
-bool Editor::ShortcutHandler::getSavedShortcut(int optionID) {
-
-
-
-    std::ifstream inputFile("shortcuts.txt");
-    std::string content;
-    if (inputFile.is_open()) {
-
-        //set content string to inputFile contents
-        inputFile >> content;
-        //std::cout << content << std::endl;
-
-        inputFile.close();
-    }
-    else {
-        printf("Cant open file");
-    }
-
-    //update characters
-    
-    content[(optionID * 14)] = ctrl ? '1' : '0';
-    content[(optionID * 14) + 1] = shift ? '1' : '0';
-    content[(optionID * 14) + 2] = alt ? '1' : '0';
-    content[(optionID * 14) + 3] = 'n';
-    
-    return 0;
-}
-*/
 
 
 bool Editor::ShortcutHandler::CheckShortcut(int optionID) {
@@ -443,10 +409,10 @@ bool Editor::ShortcutHandler::keyCharPressed(char keyChar) {
     
     */
     if (pauseInput) {
-        //std::cout << "Pause Input = TRUE" << std::endl;
+
     }
     else {
-        //std::cout << "Pause Input = false" << std::endl;
+
     }
     ImGuiIO& io = ImGui::GetIO();
     for (const auto& mapping : keyMap) {
@@ -461,7 +427,6 @@ bool Editor::ShortcutHandler::keyCharPressed(char keyChar) {
             }
 
             if (ImGui::IsKeyReleased(mapping.first)) { //KEY RELEASED -> UNPAUSE INPUT
-                std::cout << "RELEASED ------------------" << std::endl;
                 std::cout << "" << std::endl;
                 pauseInput = false;
             }

@@ -38,7 +38,6 @@ Editor::Preferences::Preferences() {
 
 void Editor::Preferences::TogglePreferences() {
 
-    printf("TOGGLE PREFERENCES CALLED");
     isOpen = !isOpen;
     input = 0;
     storedInput = '0';

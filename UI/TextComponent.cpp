@@ -106,6 +106,7 @@ void UI::TextComponent::SetFontStyle(uint32_t style)
 
 void UI::TextComponent::SetFont(std::string FontName)
 {
+	filePath = FontName;
 	m_textFont = TTF_OpenFont(FontName.c_str(), m_fontSize);
 }
 

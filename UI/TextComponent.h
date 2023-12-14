@@ -36,6 +36,7 @@ namespace UI {
 
 		int m_width, m_height, m_xPos, m_yPos;
 		uint32_t m_fontStyle = 0;
+		std::string filePath = "";
 	private:
 		float m_angle;
 		std::string m_textData;

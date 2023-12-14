@@ -26,7 +26,6 @@ Editor::EditColors editColors;
 Editor::Preferences::Preferences() {
 
     isOpen = false;
-    std::cout << "preferences constructor ..." << std::endl;
     editColors.barColor = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
     editColors.windowBgColor = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
     editColors.textColor = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);

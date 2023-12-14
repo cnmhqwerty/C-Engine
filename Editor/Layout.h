@@ -1,5 +1,7 @@
 #pragma once
 #include "imgui.h"
+#include <iostream>
+#include <string>
 
 namespace Editor {
 
@@ -7,8 +9,10 @@ namespace Editor {
 
 	public:
 		void DisplayLayouts();
-
+		
 	private:
+		void UpdateSelectedLayout(std::string selectedLayout);
+
 	};
 
 }

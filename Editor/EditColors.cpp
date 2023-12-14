@@ -298,3 +298,35 @@ void Editor::EditColors::ResetDefaultColors(int optionID) {
     }
     SyncColors(optionID);
 }
+
+void Editor::EditColors::PushInitialColors() {
+
+    ImGui::PushStyleColor(ImGuiCol_Header, barColorBackground);
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, windowBgColor);
+    ImGui::PushStyleColor(ImGuiCol_Text, textColor);
+    ImGui::PushStyleColor(ImGuiCol_Button, barColor);
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_MenuBarBg, barColor);
+    ImGui::PushStyleColor(ImGuiCol_Header, barColor);
+    ImGui::PushStyleColor(ImGuiCol_ScrollbarBg, barColorBackground);
+    ImGui::PushStyleColor(ImGuiCol_ScrollbarGrab, barColor);
+    ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabHovered, buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabActive, buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_TitleBg, barColor);
+    ImGui::PushStyleColor(ImGuiCol_TitleBgActive, barColorBackground);
+    ImGui::PushStyleColor(ImGuiCol_Tab, barColor);
+    ImGui::PushStyleColor(ImGuiCol_TabActive, buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_TabHovered, buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_TabUnfocused, barColorBackground);
+    ImGui::PushStyleColor(ImGuiCol_TabUnfocusedActive, barColorBackground);
+    ImGui::PushStyleColor(ImGuiCol_HeaderActive, buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_SliderGrab, buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_SliderGrabActive, buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_FrameBg, barColor);
+    ImGui::PushStyleColor(ImGuiCol_FrameBgActive, buttonHoverColor);
+    ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, buttonActiveColor);
+    ImGui::PushStyleColor(ImGuiCol_CheckMark, buttonHoverColor);
+
+}

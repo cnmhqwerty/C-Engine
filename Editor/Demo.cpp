@@ -16,14 +16,14 @@
 #include <stdio.h>
 #include <string>
 #include <fstream>
-//---
+
 #include "Commands.h"
 #include "Stack.h"
 #include "EditVariables.h"
 #include "EditCheckboxes.h"
 #include "StackTest.h"
 #include "EditSliders.h"
-//---
+
 #define GL_SILENCE_DEPRECATION
 #if defined(IMGUI_IMPL_OPENGL_ES2)
 #include <GLES2/gl2.h>
@@ -39,8 +39,6 @@
 #include <unistd.h>
 #define GetCWD getcwd
 #endif
-
-
 
 using namespace Editor;
 
@@ -73,8 +71,6 @@ static void glfw_error_callback(int error, const char* description)
 {
     fprintf(stderr, "GLFW Error %d: %s\n", error, description);
 }
-
-
 
 // Main code
 void Editor::RunDemo()
@@ -117,37 +113,16 @@ void Editor::RunDemo()
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
 
-    //read selectedLayout
-    //write to string
-    //merge string with layout
-    //load
-
-    std::ifstream selectedLayout("selectedLayout.txt");
-    std::string content;
-    std::string layoutToRead = "layout";
-
-    if (selectedLayout.is_open()) {
-
-        selectedLayout >> content;
-        selectedLayout.close();
-
-    }
-
     //Hi Summer! - the oogly boogly maN
 
-    layoutToRead = "layout" + content + ".ini";
-    std::cout << "layout to read: /" + layoutToRead  + "/" << std::endl;
-    ImGui::LoadIniSettingsFromDisk(layoutToRead.c_str());
-
     ImGuiIO& io = ImGui::GetIO(); (void)io;
+
     io.IniFilename = "layout.ini";
 
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;         // Enable Docking
     io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;       // Enable Multi-Viewport / Platform Windows
-    //io.ConfigViewportsNoAutoMerge = true;
-    //io.ConfigViewportsNoTaskBarIcon = true;
 
     // Setup Dear ImGui style
     ImGui::StyleColorsDark();
@@ -191,7 +166,6 @@ void Editor::RunDemo()
     Stack* redoStack = new Stack();
 
     Inspector inspector = Inspector(undoStack,redoStack);
-
     
     EditorUtil audioValues;
     //EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
@@ -208,6 +182,24 @@ void Editor::RunDemo()
     EditVariables* audioPriorityBox = new EditVariables(count,"Priority",undoStack,redoStack);
     EditVariables* physicsPriorityBox = new EditVariables(count,"Width", undoStack, redoStack);
     EditVariables* physicsPriorityBox2 = new EditVariables(count,"Height", undoStack, redoStack);
+
+    //LOAD IMGUI LAYOUT FROM FILE:
+    std::ifstream selectedLayout("layouts.txt");
+    std::string layoutsContent;
+
+    if (selectedLayout.is_open()) {
+        selectedLayout >> layoutsContent;
+    }
+
+    if (layoutsContent == "1") {
+        ImGui::LoadIniSettingsFromDisk("layout1.ini");
+    }
+    else if (layoutsContent == "2") {
+        ImGui::LoadIniSettingsFromDisk("layout2.ini");
+    }
+    else if (layoutsContent == "3") {
+        ImGui::LoadIniSettingsFromDisk("layout3.ini");
+    }
 
     // Main loop
 #ifdef __EMSCRIPTEN__
@@ -240,36 +232,19 @@ void Editor::RunDemo()
             ImGui::SaveIniSettingsToDisk("layout1.ini");
 
         }
-
         if (ImGui::IsKeyDown(ImGuiKey_D) && ImGui::IsKeyDown(ImGuiKey_2)) {
-            std::cout << "1" << std::endl;
+            std::cout << "2" << std::endl;
             ImGui::SaveIniSettingsToDisk("layout2.ini");
 
         }
-
         if (ImGui::IsKeyDown(ImGuiKey_D) && ImGui::IsKeyDown(ImGuiKey_3)) {
-            std::cout << "1" << std::endl;
+            std::cout << "3" << std::endl;
             ImGui::SaveIniSettingsToDisk("layout3.ini");
 
         }
 
-        if (ImGui::IsKeyDown(ImGuiKey_L) && ImGui::IsKeyDown(ImGuiKey_1)) {
-            std::cout << "LOAD 1" << std::endl;
-            ImGui::LoadIniSettingsFromDisk("layout1.ini");
-        }
-
-        if (ImGui::IsKeyDown(ImGuiKey_L) && ImGui::IsKeyDown(ImGuiKey_2)) {
-            std::cout << "LOAD 2" << std::endl;
-            ImGui::LoadIniSettingsFromDisk("layout2.ini");
-        }
-
-        if (ImGui::IsKeyDown(ImGuiKey_L) && ImGui::IsKeyDown(ImGuiKey_3)) {
-            std::cout << "LOAD 3" << std::endl;
-            ImGui::LoadIniSettingsFromDisk("layout3.ini");
-        }
-
         imGuiSceneView.UpdateImGuiSceneView();
-        options.RenderOptions();
+        //options.RenderOptions();
         menuBar.RenderMenuBar();
         shortcutHandler.ManageShortcuts();
         preferences.DisplayPreferences();
@@ -320,9 +295,6 @@ void Editor::RunDemo()
         testWind.Run();
         //Editor::InputVar();
 
-
-
-
         //Audio
         hierarchy.runHierarchy();
 
@@ -356,8 +328,6 @@ void Editor::RunDemo()
         glfwSwapBuffers(window);
     }
 
-
-
 #ifdef __EMSCRIPTEN__
     EMSCRIPTEN_MAINLOOP_END;
 #endif
@@ -370,50 +340,16 @@ void Editor::RunDemo()
     glfwDestroyWindow(window);
     glfwTerminate();
 
-
-
     return;
 }
  
 void Editor::PushColors() {
     editColorsInitial.UpdateAutomaticColors();
-    ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColorBackground); //put these in main (push and pop styles)
-    ImGui::PushStyleColor(ImGuiCol_WindowBg, editColorsInitial.windowBgColor);
-    ImGui::PushStyleColor(ImGuiCol_Text, editColorsInitial.textColor);
-    ImGui::PushStyleColor(ImGuiCol_Button, editColorsInitial.barColor);
-    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, editColorsInitial.buttonHoverColor);
-    ImGui::PushStyleColor(ImGuiCol_ButtonActive, editColorsInitial.buttonActiveColor);
-    ImGui::PushStyleColor(ImGuiCol_MenuBarBg, editColorsInitial.barColor);
-    ImGui::PushStyleColor(ImGuiCol_Header, editColorsInitial.barColor);
-    ImGui::PushStyleColor(ImGuiCol_ScrollbarBg, editColorsInitial.barColorBackground);
-    ImGui::PushStyleColor(ImGuiCol_ScrollbarGrab, editColorsInitial.barColor);
-    ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabHovered, editColorsInitial.buttonHoverColor);
-    ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabActive, editColorsInitial.buttonActiveColor);
-    ImGui::PushStyleColor(ImGuiCol_TitleBg, editColorsInitial.barColor);
-    ImGui::PushStyleColor(ImGuiCol_TitleBgActive, editColorsInitial.barColorBackground);
-    ImGui::PushStyleColor(ImGuiCol_Tab, editColorsInitial.barColor);
-    ImGui::PushStyleColor(ImGuiCol_TabActive, editColorsInitial.buttonActiveColor);
-    ImGui::PushStyleColor(ImGuiCol_TabHovered, editColorsInitial.buttonHoverColor);
-    ImGui::PushStyleColor(ImGuiCol_TabUnfocused, editColorsInitial.barColorBackground);
-    ImGui::PushStyleColor(ImGuiCol_TabUnfocusedActive, editColorsInitial.barColorBackground);
-    ImGui::PushStyleColor(ImGuiCol_HeaderActive, editColorsInitial.buttonActiveColor);
-    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, editColorsInitial.buttonHoverColor);
-    ImGui::PushStyleColor(ImGuiCol_SliderGrab, editColorsInitial.buttonHoverColor);
-    ImGui::PushStyleColor(ImGuiCol_SliderGrabActive, editColorsInitial.buttonActiveColor);
-    ImGui::PushStyleColor(ImGuiCol_FrameBg, editColorsInitial.barColor);
-    ImGui::PushStyleColor(ImGuiCol_FrameBgActive, editColorsInitial.buttonHoverColor);
-    ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, editColorsInitial.buttonActiveColor);
-    ImGui::PushStyleColor(ImGuiCol_CheckMark, editColorsInitial.buttonHoverColor);
-
-
+    editColorsInitial.PushInitialColors();
 }
 
 void Editor::PopColors() {
-
     for (int i = 0; i < 27; i++) {
         ImGui::PopStyleColor();
     }
-
-
-
 }

@@ -8,7 +8,7 @@ void Editor::Options::RenderOptions() {
     if (ImGui::Begin("Options"))
     {
 
-        ImGui::Checkbox("Dock Scene View (broke)", &dockSceneView);
+        //ImGui::Checkbox("Dock Scene View (broke)", &dockSceneView);
 
         Runtime::EngineRuntime::GetGraphics()->SetDockSceneView(dockSceneView);
 

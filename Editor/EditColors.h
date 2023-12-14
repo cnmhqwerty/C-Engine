@@ -9,6 +9,7 @@ namespace Editor{
 		void SyncColors(int optionID);
 		void ResetDefaultColors(int optionID);
 		void UpdateAutomaticColors();
+		void PushInitialColors();
 		ImVec4 barColor;
 		ImVec4 windowBgColor;
 		ImVec4 textColor;

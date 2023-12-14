@@ -32,6 +32,35 @@ void Inspector::RunInspector(EditorUtil& values)
 
 					tXStore = transformComp->m_xPos;
 					ImGui::InputFloat("X:", &tXStore);
+
+					/////////////////////////////////
+					/*std::list<Runtime::TagProperty*> tagMenuItems = Runtime::EngineRuntime::GetTagManager()->GetTags();
+					if (ImGui::BeginPopup("SearchTag"))
+					{
+						ImGui::BeginChild("Tag", ImVec2(200, tagMenuItems.size() * ImGui::GetTextLineHeightWithSpacing()), true);
+
+						for (const auto& menuItem : tagMenuItems)
+						{
+							// Check if the file has the desired extension (in this case .mp3 and .wav)
+							std::string narrowMenuItem(menuItem.begin(), menuItem.end());
+
+							// Item selected 
+							if (ImGui::Selectable(narrowMenuItem.c_str()))
+							{
+								// Handle item selection
+								std::wcout << L"Selected file: " << menuItem << std::endl;
+								SetSelectedItem(values, menuItem);
+
+								strcpy_s(searchBuffer, sizeof(searchBuffer), narrowMenuItem.c_str()); // Set the selected item in the search buffer
+
+								ImGui::CloseCurrentPopup(); // Close the popup automatically after selecting an item.
+							}
+						}
+						ImGui::EndChild();
+						ImGui::EndPopup();
+					}*/
+					////////////////////////////////////////////
+
 					if ((ImGui::IsItemDeactivatedAfterEdit() && tXStore != transformComp->m_xPos) || tXStore != transformComp->m_xPos && ImGui::IsWindowFocused() && ImGui::IsKeyPressed(ImGuiKey_Enter))
 					{
 						redoStack->Empty();

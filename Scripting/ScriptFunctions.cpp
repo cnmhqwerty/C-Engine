@@ -383,16 +383,28 @@ extern "C"
 		lua_pushboolean(L, result);
 		return 1;
 	}
-	/*int DestroyObject(lua_State* L)
+	
+	int DestroyObject(lua_State* L)
 	{
-		
 		int n = lua_gettop(L);
 		if (n != 1 || !lua_isstring(L, 1))
 		{
 			lua_pushliteral(L, "incorrect arguments - DestroyObject");
 			lua_error(L);
 		}
-	}*/
+		string objectName = lua_tostring(L, 1);
+
+		Runtime::GameObject* obj = Runtime::EngineRuntime::GetHierarchy()->FindObject(objectName);
+		if (obj != nullptr)
+		{
+			Runtime::Flaggable* flaggable = obj->GetComponent<Runtime::Flaggable>();
+			if (flaggable != nullptr)
+			{
+				flaggable->Destroy();
+			}
+		}
+		return 0; //no results, this one's procedure
+	}
 } // extern "C"
 
 // add a C function to the Lua VM, and bind it to a global name.
@@ -416,4 +428,5 @@ void BindAllFunctions(lua_State* L)
 	BindFunction(L, PlaySFX, "play_sound"); // name (str) : void
 	BindFunction(L, GetControllerStickInput, "get_controller_axis"); // name (str, left, right or triggers) : number, number (x,y)
 	BindFunction(L, GetControllerButton, "get_controller_button"); // name (str, A, B, X, Y) : bool
+	BindFunction(L, DestroyObject, "destroy_object"); // name (str)
 }

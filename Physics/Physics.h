@@ -20,10 +20,6 @@
 // main header file for the physics library which exposes the API for the physics system
 namespace Physics
 {	
-	//void PhysicsWorld();
-	//void CreateShape(float posX, float posY, bool dynamic, float width, float height);
-
-
 	// HL these need to be in a class, rather than global
 	extern b2Vec2 gravity;
 	extern b2World myWorld;
@@ -46,16 +42,18 @@ namespace Physics
 		//Inspector variables
 		float posX = 0;
 		float posY = 0;
-		bool dynamic = true;
-		//enum bodyType{staticBody, dynamicBody, kinimaticBody};
+		bool dynamic = true;		
 		float width = 0;
 		float height = 0;
 
 		Runtime::TransformComponent* tr;
 
 	public:
+
 		Box2dComponent(uint32_t ownerID, float width, float height, bool dynamic) : Runtime::Component(ownerID), width(width), height(height), dynamic(dynamic) {}
 		Box2dComponent(uint32_t ownerID) : Runtime::Component(ownerID), width(0), height(0), dynamic(0) {}
+
+
 		//Initialise blank voids
 		virtual void Start() override; 
 		virtual void Update() override;

@@ -96,21 +96,33 @@ void Runtime::GameObject::Start()
 
 void Runtime::GameObject::Update()
 {
+	//delete components
+	auto componentIt = components.begin();
+	for (int i = 0; i < components.size();)
+	{
+		if ((*(componentIt + i))->needsDestroying())//if marked for destruction, destroy and skip iteration (to account for the now missing component)
+		{
+			delete (*(componentIt + i));
+			components.erase(componentIt + i);
+		}
+		i++;
+	}
+	//update components
 	for (auto component : components)
 	{
 		component->Update();
 	}
 	// HL - update children here
-	auto it = children.begin();
+	auto childrenIt = children.begin();
 	for (int i = 0; i<children.size();)
 	{
-		if ((*(it + i))->needsDestroying())//if marked for destruction, destroy and skip update and iteration (to account for the now missing object)
+		if ((*(childrenIt + i))->needsDestroying())//if marked for destruction, destroy and skip update and iteration (to account for the now missing object)
 		{
-			owner->RemoveObject((*(it + i))->name);
+			owner->RemoveObject((*(childrenIt + i))->name);
 			continue;
 		}
 		//update and iterate
-		(*(it + i))->Update();
+		(*(childrenIt + i))->Update();
 		i++;
 	}
 }
